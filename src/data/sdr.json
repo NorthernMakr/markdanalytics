@@ -1451,6 +1451,80 @@
       }
     },
     {
+      "adobe": "eVar27",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-06"
+      ],
+      "name": {
+        "en": "Previous page",
+        "fr": "Page précédente"
+      },
+      "dl": "previousPage.name",
+      "example": "implementation:sdr",
+      "expiry": "Hit",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Page views after the first in the visit",
+        "fr": "Pages vues après la première de la visite"
+      },
+      "meaning": {
+        "en": "The page viewed just before this one, in the same visit and tab. Same value as prop23.",
+        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur que prop23."
+      },
+      "metrics": {
+        "en": "Page views; use with Previous page percent viewed",
+        "fr": "Pages vues; à utiliser avec Pourcentage vu de la page précédente"
+      },
+      "why": {
+        "en": "eVar, Hit expiry, on page views: breaks down the previous page by conversion metrics on the page that followed it.",
+        "fr": "eVar, expiration au hit, sur les pages vues : ventile la page précédente selon les mesures de conversion de la page qui l’a suivie."
+      },
+      "ga4": {
+        "name": "previous_page_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar28",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-06"
+      ],
+      "name": {
+        "en": "Previous page percent viewed",
+        "fr": "Pourcentage vu de la page précédente"
+      },
+      "dl": "previousPage.percentViewed",
+      "example": "55",
+      "expiry": "Hit",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Page views after the first in the visit",
+        "fr": "Pages vues après la première de la visite"
+      },
+      "meaning": {
+        "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as prop24.",
+        "fr": "La part de la page précédente qui a été à l’écran à son point le plus bas, de 0 à 100 (une page qui tient à l’écran vaut 100). Notre version Web SDK du module getPercentPageViewed d’Adobe; aussi dans le XDM (_tenant.previousPage) pour AEP et CJA. Même valeur que prop24."
+      },
+      "metrics": {
+        "en": "Average or bucketed depth by Previous page; pair with Page scroll reach (event11-14)",
+        "fr": "Profondeur moyenne ou par tranche selon la Page précédente; à associer au Défilement de la page atteint (event11-14)"
+      },
+      "why": {
+        "en": "eVar, Hit expiry, on page views: breaks down the previous page by conversion metrics on the page that followed it.",
+        "fr": "eVar, expiration au hit, sur les pages vues : ventile la page précédente selon les mesures de conversion de la page qui l’a suivie."
+      },
+      "ga4": {
+        "name": "previous_page_percent_viewed",
+        "scope": "Event"
+      }
+    },
+    {
       "adobe": "campaign",
       "type": "campaign",
       "status": "proposed",
@@ -2301,6 +2375,80 @@
       },
       "ga4": {
         "name": "video_length_type",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop23",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-06"
+      ],
+      "name": {
+        "en": "Previous page",
+        "fr": "Page précédente"
+      },
+      "dl": "previousPage.name",
+      "example": "implementation:sdr",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views after the first in the visit",
+        "fr": "Pages vues après la première de la visite"
+      },
+      "meaning": {
+        "en": "The page viewed just before this one, in the same visit and tab. Same value as eVar27.",
+        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur qu’eVar27."
+      },
+      "metrics": {
+        "en": "Page views; use with Previous page percent viewed",
+        "fr": "Pages vues; à utiliser avec Pourcentage vu de la page précédente"
+      },
+      "why": {
+        "en": "Prop: counts page views by the previous page on the page view hit; no extra hit is sent.",
+        "fr": "Prop : compte les pages vues selon la page précédente sur le hit de page vue; aucun hit supplémentaire n’est envoyé."
+      },
+      "ga4": {
+        "name": "previous_page_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop24",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-06"
+      ],
+      "name": {
+        "en": "Previous page percent viewed",
+        "fr": "Pourcentage vu de la page précédente"
+      },
+      "dl": "previousPage.percentViewed",
+      "example": "55",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views after the first in the visit",
+        "fr": "Pages vues après la première de la visite"
+      },
+      "meaning": {
+        "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as eVar28.",
+        "fr": "La part de la page précédente qui a été à l’écran à son point le plus bas, de 0 à 100 (une page qui tient à l’écran vaut 100). Notre version Web SDK du module getPercentPageViewed d’Adobe; aussi dans le XDM (_tenant.previousPage) pour AEP et CJA. Même valeur qu’eVar28."
+      },
+      "metrics": {
+        "en": "Average or bucketed depth by Previous page; pair with Page scroll reach (event11-14)",
+        "fr": "Profondeur moyenne ou par tranche selon la Page précédente; à associer au Défilement de la page atteint (event11-14)"
+      },
+      "why": {
+        "en": "Prop: counts page views by the previous page on the page view hit; no extra hit is sent.",
+        "fr": "Prop : compte les pages vues selon la page précédente sur le hit de page vue; aucun hit supplémentaire n’est envoyé."
+      },
+      "ga4": {
+        "name": "previous_page_percent_viewed",
         "scope": "Event"
       }
     },

@@ -129,6 +129,9 @@ content_category = dlv("content.category")
 content_section = dlv("content.section")
 content_author = dlv("content.author")
 content_publish = dlv("content.publishDate")
+# Previous page and how much of it was viewed (src/scripts/scroll.ts; empty on the first page of a visit)
+previous_page = dlv("previousPage.name")
+previous_ppv = dlv("previousPage.percentViewed")
 
 # --- Google tag (GA4), fires first on every page ------------------------------
 tags.append({
@@ -152,6 +155,8 @@ tags.append({
             ("content_section", content_section),
             ("content_author", content_author),
             ("content_publish_date", content_publish),
+            ("previous_page_name", previous_page),
+            ("previous_page_percent_viewed", previous_ppv),
         ]),
     ],
     "firingTriggerId": [INITIALIZATION], "tagFiringOption": "ONCE_PER_EVENT",

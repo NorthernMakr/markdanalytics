@@ -129,6 +129,16 @@ Ajoutés à l’objet de page sur les types de pages indiqués. Les valeurs sont
 | `checkout.step` | nombre | Oui | `1` livraison, `2` paiement, `3` confirmation |
 | `checkout.stepName` | chaîne | Oui | `shipping`, `payment`, `confirmation` |
 
+### 6.5 `previousPage` sur chaque page après la première d’une visite
+
+Notre version Web SDK du module [getPercentPageViewed](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/plugins/getpercentpageviewed) d’Adobe, qui, selon Adobe, n’est pas pris en charge dans le Web SDK. `src/scripts/scroll.ts` consigne la part de chaque page qui a été à l’écran; la page suivante la lit au chargement. Absent sur la première page d’une visite, dans un nouvel onglet ou quand le stockage est bloqué.
+
+| Clé | Type | Requis | Format | Exemple |
+|---|---|---|---|---|
+| `previousPage.name` | chaîne | Oui | Le `page.name` de la page précédente | `implementation:sdr` |
+| `previousPage.percentViewed` | nombre | Oui | Pourcentage le plus élevé de la page à l’écran, de 0 à 100 | `55` |
+| `previousPage.initialPercentViewed` | nombre | Oui | Pourcentage à l’écran au chargement, de 0 à 100 | `11` |
+
 ## 7. Formats d’article communs
 
 Chaque événement de commerce utilise la même forme d’article : un produit est identique dans tous les événements.
@@ -197,7 +207,7 @@ Pour ajouter une valeur ou un événement : l’ajouter d’abord à la liste pe
 
 | Version | Date | Modification |
 |---|---|---|
-| 1.5 | 2026-11-28 | Ajout de `page_scroll` / `page scrolled` sur chaque page |
+| 1.5 | 2026-11-28 | Ajout de `page_scroll` / `page scrolled` sur chaque page, et de `previousPage` (pourcentage vu de la page précédente) |
 | 1.4 | 2026-11-24 | Ajout de `link_click` / `link clicked` et des champs de nom de lien sur les événements existants |
 | 1.3 | 2026-11-02 | Sections renommées (basics, process, implementation, data-quality, case-studies, about) |
 | 1.2 | 2026-11-02 | `page.path` est la vraie adresse, dans la langue de la page; adresses françaises introduites |

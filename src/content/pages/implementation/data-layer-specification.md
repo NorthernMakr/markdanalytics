@@ -129,6 +129,16 @@ Added to the page object on the page types listed. Values are English on both la
 | `checkout.step` | number | Yes | `1` shipping, `2` payment, `3` confirmation |
 | `checkout.stepName` | string | Yes | `shipping`, `payment`, `confirmation` |
 
+### 6.5 `previousPage` on every page after the first in a visit
+
+Our Web SDK version of Adobe's [getPercentPageViewed](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/plugins/getpercentpageviewed) plugin, which Adobe says isn't supported in the Web SDK. `src/scripts/scroll.ts` records how much of each page was on screen; the next page reads it as it loads. Missing on the first page of a visit, in a new tab, or when storage is blocked.
+
+| Key | Type | Req. | Format | Example |
+|---|---|---|---|---|
+| `previousPage.name` | string | Yes | The previous page's `page.name` | `implementation:sdr` |
+| `previousPage.percentViewed` | number | Yes | Highest percent of the page on screen, 0–100 | `55` |
+| `previousPage.initialPercentViewed` | number | Yes | Percent on screen when it loaded, 0–100 | `11` |
+
 ## 7. Shared item formats
 
 Every ecommerce event uses the same item shape, so a product looks identical in every event.
@@ -197,7 +207,7 @@ To add a value or event: add it to the allowed list first, then to this document
 
 | Version | Date | Change |
 |---|---|---|
-| 1.5 | 2026-11-28 | Added `page_scroll` / `page scrolled` on every page |
+| 1.5 | 2026-11-28 | Added `page_scroll` / `page scrolled` on every page, and `previousPage` (previous page percent viewed) |
 | 1.4 | 2026-11-24 | Added `link_click` / `link clicked` and the link name fields on existing events |
 | 1.3 | 2026-11-02 | Sections renamed (basics, process, implementation, data-quality, case-studies, about) |
 | 1.2 | 2026-11-02 | `page.path` is the real address in the page's language; French addresses introduced |

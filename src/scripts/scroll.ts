@@ -41,11 +41,40 @@ export function trackScrollDepth(el: Element | null, marks = [25, 50, 75, 100]) 
 // Adobe: 25/50/75/100 → event11/event12/event13/event14 (public/lab/websdk-bridge.js)
 export const PAGE_SCROLL_MARKS = [25, 50, 75, 100] as const;
 
+// Previous page percent viewed (our Web SDK version of Adobe's getPercentPageViewed
+// plugin, which only works with AppMeasurement). Percent VIEWED = how much of the
+// page has been on screen: (scroll position + window height) ÷ page height, so a
+// page that fits on screen is 100. The highest value, and the value on load, are
+// kept in session storage for the CURRENT page; nothing is sent. Base.astro reads
+// the record as the next page loads (window.labPage.previousPage), so it rides on
+// that page view: no extra hits. The last page of a visit never gets a value.
+export const PPV_KEY = 'lab-ppv';
+let ppvMax = 0;
+let ppvInitial: number | undefined;
+const percentViewed = () => {
+  const h = document.documentElement.scrollHeight;
+  return h > 0 ? Math.min(100, Math.round(((window.scrollY + window.innerHeight) / h) * 100)) : 0;
+};
+function savePercentViewed() {
+  const pct = percentViewed();
+  if (ppvInitial === undefined) ppvInitial = pct;
+  ppvMax = Math.max(ppvMax, pct);
+  try {
+    window.sessionStorage.setItem(PPV_KEY, JSON.stringify({
+      name: window.labPage?.page?.name, percentViewed: ppvMax, initialPercentViewed: ppvInitial,
+    }));
+  } catch { /* storage blocked: no previous-page value on the next page */ }
+}
+
 export function trackPageScroll() {
   const fired = new Set<number>();
   let ticking = false;
+  savePercentViewed();
+  // Late-loading images can change the page height: re-measure once everything has loaded
+  window.addEventListener('load', savePercentViewed);
   const check = () => {
     ticking = false;
+    savePercentViewed();
     const doc = document.documentElement;
     const range = doc.scrollHeight - window.innerHeight;
     if (range <= 0) return;

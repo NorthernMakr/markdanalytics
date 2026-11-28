@@ -88,7 +88,10 @@ Case studies, Store, Media site, About.
   content.characterCount, search.*) + bridge + GTM + tests. Sites are all / store-media / store / media.
 - Page scroll reach is LIVE on every page (`trackPageScroll` in `src/scripts/scroll.ts`, loaded from Base.astro):
   page_scroll / page scrolled at 25/50/75/100% of the scrollable page → event11-14. Article body reading
-  (`trackScrollDepth`, content scrolled, event3 proposed) is separate.
+  (`trackScrollDepth`, content scrolled, event3 proposed) is separate. Previous page percent viewed (our Web SDK
+  version of getPercentPageViewed) is LIVE: scroll.ts saves {name, percentViewed, initialPercentViewed} in
+  sessionStorage `lab-ppv`; Base.astro reads it into labPage.previousPage; bridge → prop23/eVar27 name,
+  prop24/eVar28 percent, XDM `_markdanalytics.previousPage` (stands for the tenant ID). No extra hits.
 - Data quality: TODO: why QA matters; QA docs = spec tables + checked/date/method columns,
   quarterly cadence, automated checks listed, illustrative history; spider design page
   (build later, downloadable for visitors, possibly a Claude agent).

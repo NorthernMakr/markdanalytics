@@ -105,6 +105,11 @@
   //
   // Page scroll reach (page scrolled, every page): one counter event per
   // milestone, 25/50/75/100% → event11/event12/event13/event14.
+  //
+  // Previous page percent viewed (window.labPage.previousPage, page views only):
+  //   prop23 + eVar27 previous page name, prop24 + eVar28 its highest percent
+  //   viewed. Also in XDM (_markdanalytics.previousPage; "_markdanalytics" stands
+  //   for the organisation's tenant ID) so it reaches an AEP dataset and CJA.
   function contextVars() {
     var p = page();
     var u = (window.labPage && window.labPage.user) || {};
@@ -143,7 +148,14 @@
       var wp = webPage();
       wp.webPageDetails.pageViews = { value: 1 };
       xdm = { eventType: 'web.webpagedetails.pageViews', web: wp };
-      data.__adobe = { analytics: assign(contextVars(), { prop1: page().name }) };
+      var view = { prop1: page().name };
+      var prev = window.labPage && window.labPage.previousPage;
+      if (prev && prev.name) {
+        var pct = String(prev.percentViewed);
+        assign(view, { prop23: prev.name, eVar27: prev.name, prop24: pct, eVar28: pct });
+        xdm._markdanalytics = { previousPage: clone(prev) };
+      }
+      data.__adobe = { analytics: assign(contextVars(), view) };
       return { xdm: xdm, data: data };
     }
 

@@ -136,6 +136,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
         u.browserLanguage = bl;
         u.languageMatch = !!bl && bl.slice(0, 2).toLowerCase() === window.labPage.page.language.slice(0, 2);
       })(window.labPage.user);
+      /* Previous page percent viewed, saved by src/scripts/scroll.ts on the page before (same tab, same session) */
+      try {
+        var ppv = JSON.parse(window.sessionStorage.getItem('lab-ppv') || 'null');
+        if (ppv && ppv.name) window.labPage.previousPage = { name: ppv.name, percentViewed: ppv.percentViewed, initialPercentViewed: ppv.initialPercentViewed };
+      } catch (e) { /* storage blocked */ }
       /* Outside production, warn when a push breaks the conventions in src/config/analytics.ts */
       var labRules = ${conventions};
       var labCheck = function (layer, list, evt) {
