@@ -214,6 +214,14 @@ ga4_event("GA4 - Event - Link click", link_trigger, params=[
     ("link_url", dlv("link_url")),
 ])
 
+# --- Site search (wiki, store, news): Google's recommended search event ------------------
+search_trigger = event_trigger("CE - search", "^search$")
+ga4_event("GA4 - Event - Search", search_trigger, params=[
+    ("search_term", dlv("search_term")),
+    ("search_results", dlv("search_results")),
+    ("search_site", dlv("search_site")),
+])
+
 # --- Catalog filter -------------------------------------------------------------------
 filter_trigger = event_trigger("CE - filter_applied", "^filter_applied$")
 ga4_event("GA4 - Event - Filter applied", filter_trigger, params=[

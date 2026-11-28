@@ -15,9 +15,10 @@ const ELEMENTS = [
   ['.shop-logo', 'header:logo'],
   ['.shop-nav li:nth-child(2) a', 'header:nav:packs-and-bags'],
   ['.shop-cart', 'header:cart'],
+  ['.shop-head form.search-box button', 'header:search'],
   ['.crumbs a:nth-of-type(2)', 'pdp:breadcrumb:packs-and-bags'],
   ['.swatch-picker label:nth-of-type(2)', 'pdp:colour:buoy:tidepool-daypack:tg-pk-101'],
-  ['form button[type=submit]', 'pdp:add-to-cart:tidepool-daypack:tg-pk-101'],
+  ['.add-form button[type=submit]', 'pdp:add-to-cart:tidepool-daypack:tg-pk-101'],
   ['.added-msg a', 'pdp:view-cart:tidepool-daypack:tg-pk-101'],
   ['[data-wishlist]', 'pdp:wishlist:tidepool-daypack:tg-pk-101'],
   ['[data-module=related] .card:nth-child(2) h3 a', null], // pdp:related:2:{product}:{sku}
@@ -35,7 +36,11 @@ const ELEMENTS = [
     await page.goto(B + path);
     await page.waitForTimeout(800);
     // Stay on the page: links still fire their handlers, but don't navigate
-    await page.evaluate(() => document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); }, true));
+    await page.evaluate(() => {
+      document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); }, true);
+      document.addEventListener('submit', (e) => e.preventDefault(), true);
+      document.querySelector('.shop-head form.search-box input').value = 'tent';
+    });
     names[lang] = [];
     for (const [sel, expected] of ELEMENTS) {
       const before = await page.evaluate(() => window.dataLayer.length);

@@ -10,6 +10,10 @@
   <text x="663" y="54" font-size="15" font-weight="400" fill="#4A5363" text-anchor="start">Camp</text>
   <circle cx="278" cy="24" r="15" fill="#F5C445" stroke="#14213D" stroke-width="2"/>
   <text x="278" y="29" font-size="14" font-weight="700" fill="#14213D" text-anchor="middle">2</text>
+  <rect x="800" y="32" width="170" height="32" rx="16" fill="#FFFFFF" stroke="#B9C0CA" stroke-width="1.5"/>
+  <text x="814" y="53" font-size="14" font-weight="400" fill="#7B8494" text-anchor="start">Search</text>
+  <circle cx="788" cy="24" r="15" fill="#F5C445" stroke="#14213D" stroke-width="2"/>
+  <text x="788" y="29" font-size="14" font-weight="700" fill="#14213D" text-anchor="middle">12</text>
   <text x="1000" y="54" font-size="15" font-weight="600" fill="#4A5363" text-anchor="start">Cart (0)</text>
   <circle cx="980" cy="24" r="15" fill="#F5C445" stroke="#14213D" stroke-width="2"/>
   <text x="980" y="29" font-size="14" font-weight="700" fill="#14213D" text-anchor="middle">3</text>

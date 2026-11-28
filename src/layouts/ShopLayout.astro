@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import SearchBox from '../components/SearchBox.astro';
 import { categories, categoryLabel, categoryName } from '../data/products';
 import { langFromPath, localize, tr } from '../i18n';
 import '../styles/shop.css';
@@ -42,6 +43,7 @@ const steps = tr(lang, ['Cart', 'Shipping', 'Payment', 'Done'], ['Panier', 'Livr
           {steps.map((s, i) => <li aria-current={i === checkoutStep ? 'step' : undefined} class={i < checkoutStep ? 'done' : ''}>{s}</li>)}
         </ol>
       )}
+      {checkoutStep === undefined && <SearchBox site="store" class="shop-search" />}
       <a class="shop-cart" href={l('/shop/cart/')} data-module="cart">{tr(lang, 'Cart', 'Panier')} <span class="cart-count" aria-label={tr(lang, 'items in cart', 'articles dans le panier')}>0</span></a>
     </div>
   </header>

@@ -30,7 +30,7 @@ export const FR_SEGMENTS: Record<string, string> = {
   // Demo sites and site pages
   shop: 'boutique', catalog: 'catalogue', product: 'produit', cart: 'panier',
   checkout: 'caisse', payment: 'paiement', media: 'medias',
-  'site-notes': 'notes-du-site', sitemap: 'plan-du-site',
+  'site-notes': 'notes-du-site', sitemap: 'plan-du-site', search: 'recherche',
   // Pages in the content sections (src/content/pages/<section>/<file>.md)
   'how-this-sites-data-layer-works': 'comment-fonctionne-la-couche-de-donnees',
   'testing-adobe-web-sdk-without-an-adobe-account': 'tester-adobe-web-sdk-sans-compte-adobe',

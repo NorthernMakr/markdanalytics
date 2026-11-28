@@ -35,7 +35,7 @@ L = {
     links="Link names", h_links=["Attribute","Put it on","Value","Example"],
     links_intro="Links are named region:element:detail by src/scripts/link-names.ts. Templates mark containers; every link inside inherits the context. Format rules: product page specification, section 4.",
     links_rows=[
-      ("data-region", "The page area", "header, pdp or footer", '<header data-region="header">'),
+      ("data-region", "The page area", "header, pdp, footer or search", '<header data-region="header">'),
       ("data-module", "A component in the area; on the link itself for a single-purpose link (its text is left out)", "Lowercase component name", '<ul data-module="nav">'),
       ("data-position", "Each item in a repeating list", "Position, counting from 1", '<article data-position="2">'),
       ("data-item-id + data-item-name", "The container of what the link acts on", "SKU and English product name", '<form data-item-id="TG-PK-101" data-item-name="Tidepool daypack">'),
@@ -64,7 +64,7 @@ L = {
     links="Noms de liens", h_links=["Attribut","Où le mettre","Valeur","Exemple"],
     links_intro="Les liens sont nommés région:élément:détail par src/scripts/link-names.ts. Les gabarits balisent les conteneurs; chaque lien à l’intérieur hérite du contexte. Règles de format : spécification de la fiche produit, section 4.",
     links_rows=[
-      ("data-region", "La zone de la page", "header, pdp ou footer", '<header data-region="header">'),
+      ("data-region", "La zone de la page", "header, pdp, footer ou search", '<header data-region="header">'),
       ("data-module", "Un composant dans la zone; sur le lien lui-même pour un lien à usage unique (son texte est omis)", "Nom du composant, en minuscules", '<ul data-module="nav">'),
       ("data-position", "Chaque élément d’une liste répétée", "Position, en comptant à partir de 1", '<article data-position="2">'),
       ("data-item-id + data-item-name", "Le conteneur de ce sur quoi le lien agit", "SKU et nom anglais du produit", '<form data-item-id="TG-PK-101" data-item-name="Tidepool daypack">'),

@@ -1,0 +1,10 @@
+---
+// Store search: the demo store's products.
+import ShopLayout from '../../layouts/ShopLayout.astro';
+import SearchResults from '../../components/SearchResults.astro';
+import { langFromPath, tr } from '../../i18n';
+const lang = langFromPath(Astro.url.pathname);
+---
+<ShopLayout title={tr(lang, 'Search', 'Recherche')} pageType="search results" pageName="shop:search">
+  <SearchResults site="store" />
+</ShopLayout>

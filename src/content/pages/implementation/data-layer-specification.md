@@ -54,7 +54,7 @@ Pushed once per page, before tag managers load.
 | Key | Type | Req. | Allowed values / format | Example | Source |
 |---|---|---|---|---|---|
 | `page.name` | string | Yes | Lowercase, colon-separated, starts with the section | `shop:product:tidepool-daypack` | Template + slug |
-| `page.type` | string | Yes | `home`, `article list`, `article`, `section front`, `contact`, `error`, `product listing`, `product detail`, `cart`, `checkout`, `order confirmation` | `product detail` | Template |
+| `page.type` | string | Yes | `home`, `article list`, `article`, `section front`, `contact`, `error`, `product listing`, `product detail`, `cart`, `checkout`, `order confirmation`, `search results` | `product detail` | Template |
 | `page.section` | string | Yes | `home`, `basics`, `process`, `implementation`, `data-quality`, `case-studies`, `about`, `contact`, `error`, `shop`, `media`, `site` | `shop` | Template |
 | `page.siteName` | string | Yes | One per site | `Taiga Supply Co. (demo)` | Site config |
 | `page.path` | string | Yes | The real path, in the page's language | `/fr/boutique/produit/sac-de-jour-tidepool/` | URL |
@@ -139,6 +139,18 @@ Our Web SDK version of Adobe's [getPercentPageViewed](https://experienceleague.a
 | `previousPage.percentViewed` | number | Yes | Highest percent of the page on screen, 0–100 | `55` |
 | `previousPage.initialPercentViewed` | number | Yes | Percent on screen when it loaded, 0–100 | `11` |
 
+### 6.6 Site search (`page.type` = `search results`)
+
+The wiki, the store and the news site each have a search page (`site:search`, `shop:search`, `media:search`). Each search sends one event, `search` / `search performed`, after the results are listed.
+
+| Key (GA4 / Adobe) | Type | Format | Example |
+|---|---|---|---|
+| `search_term` / `search.term` | string | What the visitor typed: trimmed, lowercase, 100 characters at most, in the language typed. Sent as `[redacted]` if it looks like an email address or a phone or card number | `rain shell` |
+| `search_results` / `search.results` | number | Results found | `2` |
+| `search_site` / `search.site` | string | `wiki`, `store` or `media` | `store` |
+
+The term is the one value that isn't always English: it's the visitor's own words. `page.language` tells the languages apart. GA4's event name follows Google's [recommended `search` event](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#search).
+
 ## 7. Shared item formats
 
 Every ecommerce event uses the same item shape, so a product looks identical in every event.
@@ -183,6 +195,7 @@ The full list of allowed events. Payloads, triggers and timing for the product p
 | Checkout | `begin_checkout`, `add_shipping_info`, `add_payment_info`, `purchase` | `checkout started`, `checkout step`, `purchase` | Store |
 | Promotions | `view_promotion`, `select_promotion` | `promotion viewed`, `promotion clicked` | Store |
 | Catalog filter | `filter_applied` | `search filtered` | Store |
+| Site search | `search` | `search performed` | Every site (section 6.6) |
 | Video | `video_start`, `video_progress`, `video_pause`, `video_seek`, `video_complete` | `media start`, `media milestone`, `media pause`, `media seek`, `media complete` | Media |
 | Reading | `scroll_depth` | `content scrolled` | Media |
 | Page scroll reach (25/50/75/100%) | `page_scroll` (`percent_scrolled`) | `page scrolled` (`scroll.depth`) | Every page |
@@ -207,7 +220,7 @@ To add a value or event: add it to the allowed list first, then to this document
 
 | Version | Date | Change |
 |---|---|---|
-| 1.5 | 2026-11-28 | Added `page_scroll` / `page scrolled` on every page, and `previousPage` (previous page percent viewed) |
+| 1.5 | 2026-11-28 | Added `page_scroll` / `page scrolled` on every page, `previousPage` (previous page percent viewed) and site search |
 | 1.4 | 2026-11-24 | Added `link_click` / `link clicked` and the link name fields on existing events |
 | 1.3 | 2026-11-02 | Sections renamed (basics, process, implementation, data-quality, case-studies, about) |
 | 1.2 | 2026-11-02 | `page.path` is the real address in the page's language; French addresses introduced |

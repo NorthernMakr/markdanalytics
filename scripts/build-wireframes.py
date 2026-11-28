@@ -7,11 +7,11 @@ import pathlib
 OUT = pathlib.Path(__file__).resolve().parent.parent / "public/images/specs"
 
 T = {
-  "en": dict(logo="Taiga Supply Co.", nav=["Shop all", "Packs & bags", "Apparel", "Camp"], cart="Cart (0)", lang="EN | FR",
+  "en": dict(logo="Taiga Supply Co.", nav=["Shop all", "Packs & bags", "Apparel", "Camp"], cart="Cart (0)", lang="EN | FR", search="Search",
              crumb="Shop all / Packs & bags", title="Tidepool daypack", price="$129.00", blurb="Short description",
              colour="Colour", qty="Qty 1 ▾", add="Add to cart", wish="Save to wishlist", details="Product details (4 bullets)",
              related="You might also like", footer="Footer links", image="Product image"),
-  "fr": dict(logo="Taiga Supply Co.", nav=["Tout voir", "Sacs", "Vêtements", "Camping"], cart="Panier (0)", lang="EN | FR",
+  "fr": dict(logo="Taiga Supply Co.", nav=["Tout voir", "Sacs", "Vêtements", "Camping"], cart="Panier (0)", lang="EN | FR", search="Rechercher",
              crumb="Tout voir / Sacs", title="Sac de jour Tidepool", price="129,00 $", blurb="Courte description",
              colour="Couleur", qty="Qté 1 ▾", add="Ajouter au panier", wish="Ajouter aux favoris", details="Détails du produit (4 puces)",
              related="Vous aimerez peut-être aussi", footer="Liens du pied de page", image="Image du produit"),
@@ -36,6 +36,7 @@ def svg(t):
     for item in t["nav"]:
         text(x, 54, item, 15); x += len(item) * 9 + 40
     mark(2, 290, 30)
+    box(800, 32, 170, 32, "#FFFFFF", 16); text(814, 53, t["search"], 14, 400, "#7B8494"); mark(12, 800, 30)
     text(1000, 54, t["cart"], 15, 600); mark(3, 992, 30)
     text(1100, 54, t["lang"], 14, 600); mark(4, 1092, 30)
     # image

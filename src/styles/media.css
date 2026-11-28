@@ -74,3 +74,7 @@
 .section-nav { padding: 4px 0; }
 .section-nav a { display: inline-block; padding: 10px 0; }
 .media-foot a { display: inline-block; padding: 8px 0; text-decoration: underline; }
+
+/* Date and search box share the top line of the masthead */
+.masthead-top { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 10px; }
+.masthead-top .masthead-date { margin: 0; }

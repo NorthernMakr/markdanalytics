@@ -1,6 +1,7 @@
 ---
 import Base, { type PageData } from './Base.astro';
 import LangSwitch from '../components/LangSwitch.astro';
+import SearchBox from '../components/SearchBox.astro';
 import { siteMeta } from '../config/tags';
 import { NAV } from '../config/sections';
 import { langFromPath, basePath, localize, tr } from '../i18n';
@@ -43,6 +44,7 @@ const isExact = (href: string) => base === href;
         {siteMeta.blogName}
       </a>
       <div class="blog-tools">
+        <SearchBox site="wiki" class="blog-search" />
         <a class="blog-contact" href={l('/contact/')} aria-current={base === '/contact/' ? 'page' : undefined}>{tr(lang, 'Contact', 'Me joindre')}</a>
         <LangSwitch class="blog-lang" />
       </div>

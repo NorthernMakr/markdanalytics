@@ -20,7 +20,7 @@ const round = (n) => Math.round(n * 100) / 100;
     const page = await (await browser.newContext()).newPage();
     await page.goto(B + run.pdp);
     await page.selectOption('#qty', String(run.qty));
-    await page.locator('form button[type=submit]').first().click();
+    await page.locator('.add-form button[type=submit]').first().click();
     await page.goto(B + run.checkout);
     await page.check(`input[name=tier][value=${run.tier}]`);
     await page.click('.ship-form button[type=submit]');

@@ -37,7 +37,7 @@ const B = process.argv[2] || 'http://lab.test:8787';
     const page = await ctx.newPage();
     // Product page: page view, product viewed, product list viewed, then cart add
     await page.goto(B + pdp);
-    await page.locator('form button[type=submit]').first().click();
+    await page.locator('.add-form button[type=submit]').first().click();
     const shop = check(`${lang} product page`, await sent(page), lang);
     // Media: page view, video start, teaser click
     await page.goto(B + story);

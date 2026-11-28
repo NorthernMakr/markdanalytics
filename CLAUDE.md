@@ -17,6 +17,7 @@ Read this first; open other files only when the task needs them.
 | `<head>`, data layer setup, load order | `src/layouts/Base.astro` |
 | Site chrome (menu, footer) | `src/layouts/BlogLayout.astro`; store `ShopLayout.astro`; news `MediaLayout.astro` |
 | Store events / video / scroll | `src/scripts/commerce.ts`, `video.ts`, `scroll.ts` |
+| Site search (wiki, store, news) | index: `src/lib/search.ts`; box and results: `src/components/SearchBox.astro`, `SearchResults.astro`; matching + events: `src/scripts/search.ts` |
 | Adobe Web SDK mapping (eVars/props/XDM) | `public/lab/websdk-bridge.js` |
 | GA4 container | `gtm/build-container.py` → regenerate JSON with `python3 gtm/build-container.py` |
 | Demo products / stories (with French text) | `src/data/products.ts`, `src/data/articles.ts` |
@@ -55,6 +56,7 @@ npm run test:purchase                # GA4/Adobe purchase payloads
 npm run test:adobe                   # eVars/props on every Web SDK hit (uses lab.test)
 npm run test:links                   # product page link names, EN = FR, Adobe link vars
 npm run test:scroll                  # page scroll reach 25/50/75/100 → event11-14
+npm run test:search                  # search on all three sites, EN+FR, result click names
 ```
 (Playwright: `npm install --no-save playwright && npx playwright install chromium`.)
 Commit as Mark Dykeman <mark.toronto@gmail.com>.
@@ -83,15 +85,19 @@ Case studies, Store, Media site, About.
   prop4+eVar9 name, prop5+eVar10 region, event5). The dev SDR page renders the script's source;
   `npm run test:links` checks EN = FR. Other store pages and the media site aren't named yet.
 - SDR 1.3 (Nov 28): Mark's requirements BR-11..BR-21 imported from his Excel; new variables (article/video
-  metadata as eVar11-24 + prop8-20, prop6/7 page type/section, campaign, eVar25/prop21 search, event6-10) are all
+  metadata as eVar11-24 + prop8-20, prop6/7 page type/section, campaign, event6-8) are
   PROPOSED: designed, not sent. Building them needs data layer keys (media.author/subject/publishDate,
-  content.characterCount, search.*) + bridge + GTM + tests. Sites are all / store-media / store / media.
+  content.characterCount) + bridge + GTM + tests. Sites are all / store-media / store / media.
 - Page scroll reach is LIVE on every page (`trackPageScroll` in `src/scripts/scroll.ts`, loaded from Base.astro):
   page_scroll / page scrolled at 25/50/75/100% of the scrollable page → event11-14. Article body reading
   (`trackScrollDepth`, content scrolled, event3 proposed) is separate. Previous page percent viewed (our Web SDK
   version of getPercentPageViewed) is LIVE: scroll.ts saves {name, percentViewed, initialPercentViewed} in
   sessionStorage `lab-ppv`; Base.astro reads it into labPage.previousPage; bridge → prop23/eVar27 name,
   prop24/eVar28 percent, XDM `_markdanalytics.previousPage` (stands for the tenant ID). No extra hits.
+- Site search is LIVE on all three sites (Mark calls the main site his "wiki"; site = all means wiki + store + media):
+  `/search/`, `/shop/search/`, `/media/search/` (FR `/recherche/`). Index built at build time, searched in the browser.
+  search / search performed → prop21 + eVar25 term, event9, event10 (no results); result clicks are link names in
+  region `search`. The term is the visitor's words (not translated); emails/long numbers are sent as [redacted].
 - Data quality: TODO: why QA matters; QA docs = spec tables + checked/date/method columns,
   quarterly cadence, automated checks listed, illustrative history; spider design page
   (build later, downloadable for visitors, possibly a Claude agent).

@@ -1,6 +1,6 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-11-28 20:49:14",
+  "exportTime": "2026-11-28 21:20:04",
   "containerVersion": {
     "path": "accounts/0/containers/0/versions/0",
     "accountId": "0",
@@ -805,7 +805,92 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "tagId": "48",
+        "tagId": "49",
+        "name": "GA4 - Event - Search",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "{{Event}}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "{{GA4 - Measurement ID}}"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "sendEcommerceData",
+            "value": "false"
+          },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "search_term"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - search_term}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "search_results"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - search_results}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "search_site"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - search_site}}"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": [
+          "45"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "monitoringMetadata": {
+          "type": "MAP"
+        },
+        "consentSettings": {
+          "consentStatus": "NOT_SET"
+        }
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "53",
         "name": "GA4 - Event - Filter applied",
         "type": "gaawe",
         "parameter": [
@@ -862,7 +947,7 @@
           }
         ],
         "firingTriggerId": [
-          "45"
+          "50"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
         "monitoringMetadata": {
@@ -875,7 +960,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "tagId": "53",
+        "tagId": "58",
         "name": "GA4 - Event - Forms",
         "type": "gaawe",
         "parameter": [
@@ -947,7 +1032,7 @@
           }
         ],
         "firingTriggerId": [
-          "49"
+          "54"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
         "monitoringMetadata": {
@@ -960,7 +1045,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "tagId": "57",
+        "tagId": "62",
         "name": "GA4 - Event - Language switch",
         "type": "gaawe",
         "parameter": [
@@ -1047,7 +1132,7 @@
           }
         ],
         "firingTriggerId": [
-          "54"
+          "59"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
         "monitoringMetadata": {
@@ -1207,6 +1292,30 @@
         "accountId": "0",
         "containerId": "0",
         "triggerId": "45",
+        "name": "CE - search",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "MATCH_REGEX",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "^search$"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "50",
         "name": "CE - filter_applied",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
@@ -1230,7 +1339,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "triggerId": "49",
+        "triggerId": "54",
         "name": "CE - Form events",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
@@ -1254,7 +1363,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "triggerId": "54",
+        "triggerId": "59",
         "name": "CE - language_switch",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
@@ -2051,6 +2160,78 @@
         "accountId": "0",
         "containerId": "0",
         "variableId": "46",
+        "name": "DLV - search_term",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "search_term"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "47",
+        "name": "DLV - search_results",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "search_results"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "48",
+        "name": "DLV - search_site",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "search_site"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "51",
         "name": "DLV - filter_type",
         "type": "v",
         "parameter": [
@@ -2074,7 +2255,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "47",
+        "variableId": "52",
         "name": "DLV - filter_value",
         "type": "v",
         "parameter": [
@@ -2098,7 +2279,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "50",
+        "variableId": "55",
         "name": "DLV - form_name",
         "type": "v",
         "parameter": [
@@ -2122,7 +2303,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "51",
+        "variableId": "56",
         "name": "DLV - form_topic",
         "type": "v",
         "parameter": [
@@ -2146,7 +2327,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "52",
+        "variableId": "57",
         "name": "DLV - error_field",
         "type": "v",
         "parameter": [
@@ -2170,7 +2351,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "55",
+        "variableId": "60",
         "name": "DLV - language_from",
         "type": "v",
         "parameter": [
@@ -2194,7 +2375,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "56",
+        "variableId": "61",
         "name": "DLV - language_to",
         "type": "v",
         "parameter": [

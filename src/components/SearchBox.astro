@@ -1,0 +1,32 @@
+---
+// Search box for the header of each site (wiki, store, news). A plain GET form:
+// it opens that site's search page with ?q=, which does the searching.
+// The button is named "header:search" for analytics wherever the header is a
+// data-region (the store); it sends no event of its own.
+import { SEARCH_PATH, type SearchSite } from '../lib/search';
+import { langFromPath, localize, tr } from '../i18n';
+
+interface Props { site: SearchSite; class?: string }
+const { site, class: cls = '' } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const id = `search-${site}`;
+---
+<form class={`search-box ${cls}`} role="search" action={localize(SEARCH_PATH[site], lang)} method="get">
+  <label class="visually-hidden" for={id}>{tr(lang, 'Search this site', 'Rechercher dans ce site')}</label>
+  <input id={id} name="q" type="search" required maxlength="100" placeholder={tr(lang, 'Search', 'Rechercher')} />
+  <button type="submit" data-module="search" data-link-name="Search">{tr(lang, 'Search', 'Rechercher')}</button>
+</form>
+
+<style>
+  .search-box { display: inline-flex; align-items: stretch; gap: 0; max-width: 100%; }
+  .search-box input {
+    min-width: 0; width: 12rem; padding: 7px 10px; font: inherit; font-size: 14px;
+    border: 1.5px solid currentColor; border-right: 0; border-radius: 999px 0 0 999px; background: #fff; color: #14213d;
+  }
+  .search-box button {
+    padding: 7px 12px; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer;
+    border: 1.5px solid currentColor; border-radius: 0 999px 999px 0; background: transparent; color: inherit;
+  }
+  .search-box button:hover { color: #fff; background: #14213d; }
+  @media (max-width: 560px) { .search-box input { width: 100%; } .search-box { width: 100%; } }
+</style>

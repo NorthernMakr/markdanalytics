@@ -1,0 +1,10 @@
+---
+// News search: the demo news site's stories.
+import MediaLayout from '../../layouts/MediaLayout.astro';
+import SearchResults from '../../components/SearchResults.astro';
+import { langFromPath, tr } from '../../i18n';
+const lang = langFromPath(Astro.url.pathname);
+---
+<MediaLayout title={tr(lang, 'Search', 'Recherche')} pageType="search results" pageName="media:search">
+  <SearchResults site="media" />
+</MediaLayout>

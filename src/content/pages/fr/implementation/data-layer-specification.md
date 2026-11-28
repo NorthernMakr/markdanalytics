@@ -54,7 +54,7 @@ Envoyé une fois par page, avant le chargement des gestionnaires de balises.
 | Clé | Type | Oblig. | Valeurs permises / format | Exemple | Source |
 |---|---|---|---|---|---|
 | `page.name` | chaîne | Oui | Minuscules, séparées par des deux-points, commence par la section | `shop:product:tidepool-daypack` | Gabarit + slug |
-| `page.type` | chaîne | Oui | `home`, `article list`, `article`, `section front`, `contact`, `error`, `product listing`, `product detail`, `cart`, `checkout`, `order confirmation` | `product detail` | Gabarit |
+| `page.type` | chaîne | Oui | `home`, `article list`, `article`, `section front`, `contact`, `error`, `product listing`, `product detail`, `cart`, `checkout`, `order confirmation`, `search results` | `product detail` | Gabarit |
 | `page.section` | chaîne | Oui | `home`, `basics`, `process`, `implementation`, `data-quality`, `case-studies`, `about`, `contact`, `error`, `shop`, `media`, `site` | `shop` | Gabarit |
 | `page.siteName` | chaîne | Oui | Une valeur par site | `Taiga Supply Co. (demo)` | Configuration du site |
 | `page.path` | chaîne | Oui | Le vrai chemin, dans la langue de la page | `/fr/boutique/produit/sac-de-jour-tidepool/` | URL |
@@ -139,6 +139,18 @@ Notre version Web SDK du module [getPercentPageViewed](https://experienceleague.
 | `previousPage.percentViewed` | nombre | Oui | Pourcentage le plus élevé de la page à l’écran, de 0 à 100 | `55` |
 | `previousPage.initialPercentViewed` | nombre | Oui | Pourcentage à l’écran au chargement, de 0 à 100 | `11` |
 
+### 6.6 Recherche sur le site (`page.type` = `search results`)
+
+Le wiki, la boutique et le site de nouvelles ont chacun une page de recherche (`site:search`, `shop:search`, `media:search`). Chaque recherche envoie un événement, `search` / `search performed`, une fois les résultats affichés.
+
+| Clé (GA4 / Adobe) | Type | Format | Exemple |
+|---|---|---|---|
+| `search_term` / `search.term` | chaîne | Ce que le visiteur a tapé : sans espaces superflus, en minuscules, 100 caractères au plus, dans la langue utilisée. Envoyé sous la forme `[redacted]` si ça ressemble à une adresse courriel ou à un numéro de téléphone ou de carte | `rain shell` |
+| `search_results` / `search.results` | nombre | Nombre de résultats | `2` |
+| `search_site` / `search.site` | chaîne | `wiki`, `store` ou `media` | `store` |
+
+Le terme est la seule valeur qui n’est pas toujours en anglais : ce sont les mots du visiteur. `page.language` distingue les langues. Le nom de l’événement GA4 suit l’[événement `search` recommandé](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#search) par Google.
+
 ## 7. Formats d’article communs
 
 Chaque événement de commerce utilise la même forme d’article : un produit est identique dans tous les événements.
@@ -183,6 +195,7 @@ La liste complète des événements permis. Les données, déclencheurs et momen
 | Caisse | `begin_checkout`, `add_shipping_info`, `add_payment_info`, `purchase` | `checkout started`, `checkout step`, `purchase` | Boutique |
 | Promotions | `view_promotion`, `select_promotion` | `promotion viewed`, `promotion clicked` | Boutique |
 | Filtre du catalogue | `filter_applied` | `search filtered` | Boutique |
+| Recherche sur le site | `search` | `search performed` | Chaque site (section 6.6) |
 | Vidéo | `video_start`, `video_progress`, `video_pause`, `video_seek`, `video_complete` | `media start`, `media milestone`, `media pause`, `media seek`, `media complete` | Médias |
 | Lecture | `scroll_depth` | `content scrolled` | Médias |
 | Défilement de la page (25/50/75/100 %) | `page_scroll` (`percent_scrolled`) | `page scrolled` (`scroll.depth`) | Chaque page |
@@ -207,7 +220,7 @@ Pour ajouter une valeur ou un événement : l’ajouter d’abord à la liste pe
 
 | Version | Date | Modification |
 |---|---|---|
-| 1.5 | 2026-11-28 | Ajout de `page_scroll` / `page scrolled` sur chaque page, et de `previousPage` (pourcentage vu de la page précédente) |
+| 1.5 | 2026-11-28 | Ajout de `page_scroll` / `page scrolled` sur chaque page, de `previousPage` (pourcentage vu de la page précédente) et de la recherche sur le site |
 | 1.4 | 2026-11-24 | Ajout de `link_click` / `link clicked` et des champs de nom de lien sur les événements existants |
 | 1.3 | 2026-11-02 | Sections renommées (basics, process, implementation, data-quality, case-studies, about) |
 | 1.2 | 2026-11-02 | `page.path` est la vraie adresse, dans la langue de la page; adresses françaises introduites |

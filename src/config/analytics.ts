@@ -23,6 +23,7 @@ export const PAGE_TYPES = [
   'cart',
   'checkout',           // shipping and payment steps
   'order confirmation',
+  'search results',     // site search page on the wiki, store and news site
 ] as const;
 
 /** page.section: the top-level area of the site. Lowercase, from this list only. */
@@ -48,6 +49,7 @@ export const GA4_EVENTS = [
   // content and navigation
   'scroll_depth', 'content_click', 'filter_applied',
   'page_scroll', // 25/50/75/100% of the whole page, every page (src/scripts/scroll.ts)
+  'search', // site search (Google recommended event; search_term)
   'link_click', // named link or button with no event of its own (src/scripts/link-names.ts)
   // forms (generate_lead is Google recommended)
   'form_start', 'generate_lead', 'form_error',
@@ -64,6 +66,7 @@ export const ADOBE_EVENTS = [
   'media start', 'media milestone', 'media complete', 'media pause', 'media seek',
   'content scrolled', 'content clicked',
   'page scrolled', // 25/50/75/100% of the whole page, every page (src/scripts/scroll.ts)
+  'search performed', // site search, with search.term and search.results
   'link clicked', // named link or button with no event of its own (src/scripts/link-names.ts)
   'form started', 'form submitted', 'form error',
   'language switched',

@@ -106,6 +106,9 @@
   // Page scroll reach (page scrolled, every page): one counter event per
   // milestone, 25/50/75/100% → event11/event12/event13/event14.
   //
+  // Site search (search performed, wiki/store/news search pages): prop21 + eVar25
+  // search term, event9 every search, event10 when nothing was found.
+  //
   // Previous page percent viewed (window.labPage.previousPage, page views only):
   //   prop23 + eVar27 previous page name, prop24 + eVar28 its highest percent
   //   viewed. Also in XDM (_markdanalytics.previousPage; "_markdanalytics" stands
@@ -133,6 +136,11 @@
     if (e.event === 'page scrolled' && e.scroll) {
       var scrollEvent = { 25: 'event11', 50: 'event12', 75: 'event13', 100: 'event14' }[e.scroll.depth];
       if (scrollEvent) events.push(scrollEvent);
+    }
+    if (e.event === 'search performed' && e.search) {
+      c.prop21 = e.search.term; c.eVar25 = e.search.term;
+      events.push('event9');
+      if (e.search.results === 0) events.push('event10');
     }
     if (events.length) c.events = events.join(',');
     return c;

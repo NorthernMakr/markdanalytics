@@ -1,0 +1,38 @@
+---
+// The body of a search page, the same on all three sites. The site's index is
+// embedded as JSON; src/scripts/search.ts searches it and lists the results.
+// Results sit in a data-region, so each click is named search:results:{position}:…
+import SearchBox from './SearchBox.astro';
+import { searchIndex, type SearchSite } from '../lib/search';
+import { langFromPath, tr } from '../i18n';
+
+interface Props { site: SearchSite }
+const { site } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const items = await searchIndex(site, lang);
+const json = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+<section class="search-page" data-site={site}>
+  <h1>{tr(lang, 'Search', 'Recherche')}</h1>
+  <SearchBox site={site} class="search-page-box" />
+  <p class="search-status" role="status"></p>
+  <div data-region="search">
+    <ol class="search-results" data-module="results"></ol>
+  </div>
+  <script type="application/json" id="search-index" set:html={json}></script>
+</section>
+
+<script>
+  import { runSearchPage } from '../scripts/search';
+  runSearchPage(document.querySelector<HTMLElement>('.search-page')!.dataset.site!);
+</script>
+
+<style>
+  .search-page { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  .search-page h1 { margin: 0 0 16px; }
+  .search-status { margin: 18px 0 8px; font-weight: 600; }
+  .search-results { padding-left: 1.4em; margin: 0; }
+  .search-results :global(li) { margin: 0 0 16px; }
+  .search-results :global(a) { font-weight: 600; font-size: 1.05em; }
+  .search-results :global(p) { margin: 4px 0 0; color: #4a5568; }
+</style>

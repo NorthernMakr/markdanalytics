@@ -167,3 +167,7 @@
 .card h3 a { display: inline-block; padding: 6px 0; }
 .card h3 { margin-top: 6px; }
 .shop-foot a { display: inline-block; padding: 8px 0; }
+
+/* Search box in the header, between the menu and the cart */
+.shop-search { margin-left: auto; }
+.shop-search + .shop-cart { margin-left: 0; }

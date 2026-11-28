@@ -341,7 +341,7 @@
     },
     {
       "id": "BR-17",
-      "site": "media",
+      "site": "all",
       "priority": "High",
       "owner": {
         "en": "UX designer / site owner",
@@ -362,7 +362,7 @@
     },
     {
       "id": "BR-18",
-      "site": "store-media",
+      "site": "all",
       "priority": "High",
       "owner": {
         "en": "All",
@@ -383,7 +383,7 @@
     },
     {
       "id": "BR-19",
-      "site": "store-media",
+      "site": "all",
       "priority": "Medium",
       "owner": {
         "en": "All",
@@ -836,8 +836,8 @@
         "fr": "Clics sur des liens nommés"
       },
       "meaning": {
-        "en": "Where on the page the last named link was (its region): header, pdp (product page body) or footer. Same value as prop5.",
-        "fr": "L’endroit de la page où se trouvait le dernier lien nommé (sa zone) : header, pdp (corps de la fiche produit) ou footer. Même valeur que prop5."
+        "en": "Where on the page the last named link was (its region): header, pdp (product page body), footer or search (search results). Same value as prop5.",
+        "fr": "L’endroit de la page où se trouvait le dernier lien nommé (sa zone) : header, pdp (corps de la fiche produit), footer ou search (résultats de recherche). Même valeur que prop5."
       },
       "metrics": {
         "en": "Named link clicks (event5), orders, revenue",
@@ -1378,7 +1378,7 @@
     {
       "adobe": "eVar25",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-18",
         "BR-19"
@@ -1387,17 +1387,17 @@
         "en": "Internal search term",
         "fr": "Terme de recherche interne"
       },
-      "dl": "search.term (new key)",
+      "dl": "search.term",
       "example": "rain shell",
       "expiry": "Visit",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Search results pages",
-        "fr": "Pages de résultats de recherche"
+        "en": "Search results pages, when a search runs",
+        "fr": "Pages de résultats de recherche, quand une recherche est lancée"
       },
       "meaning": {
-        "en": "What the visitor typed in site search, lowercased. Persists so later result clicks and orders are credited to the term. Same value as prop21.",
-        "fr": "Ce que le visiteur a tapé dans la recherche du site, en minuscules. Persiste pour que les clics sur les résultats et les commandes qui suivent soient crédités au terme. Même valeur que prop21."
+        "en": "What the visitor typed in the search box of the wiki, store or news site: lowercase, in the language they typed. Anything that looks like an email address or a phone or card number is sent as [redacted] (BR-10). Persists so later result clicks and orders are credited to the term. Same value as prop21.",
+        "fr": "Ce que le visiteur a tapé dans la boîte de recherche du wiki, de la boutique ou du site de nouvelles : en minuscules, dans la langue utilisée. Tout ce qui ressemble à une adresse courriel ou à un numéro de téléphone ou de carte est envoyé sous la forme [redacted] (BR-10). Persiste pour que les clics sur les résultats et les commandes qui suivent soient crédités au terme. Même valeur que prop21."
       },
       "metrics": {
         "en": "Searches (event9), null searches (event10), result clicks (event5), orders, revenue",
@@ -1408,7 +1408,7 @@
         "fr": "eVar à expiration à la visite : un terme de recherche est crédité des clics et des commandes qui le suivent."
       },
       "ga4": {
-        "name": "search_term",
+        "name": "search_term (plus search_results, search_site)",
         "scope": "Event"
       }
     },
@@ -1731,8 +1731,8 @@
         "fr": "Clics sur des liens nommés"
       },
       "meaning": {
-        "en": "Where on the page the clicked link was (its region): header, pdp or footer.",
-        "fr": "L’endroit de la page où se trouvait le lien cliqué (sa zone) : header, pdp ou footer."
+        "en": "Where on the page the clicked link was (its region): header, pdp, footer or search.",
+        "fr": "L’endroit de la page où se trouvait le lien cliqué (sa zone) : header, pdp, footer ou search."
       },
       "metrics": {
         "en": "Occurrences, named link clicks (event5)",
@@ -2307,7 +2307,7 @@
     {
       "adobe": "prop21",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-18"
       ],
@@ -2315,17 +2315,17 @@
         "en": "Internal search term",
         "fr": "Terme de recherche interne"
       },
-      "dl": "search.term (new key)",
+      "dl": "search.term",
       "example": "rain shell",
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Search results pages",
-        "fr": "Pages de résultats de recherche"
+        "en": "Search results pages, when a search runs",
+        "fr": "Pages de résultats de recherche, quand une recherche est lancée"
       },
       "meaning": {
-        "en": "What the visitor typed in site search, lowercased. Same value as eVar25.",
-        "fr": "Ce que le visiteur a tapé dans la recherche du site, en minuscules. Même valeur qu’eVar25."
+        "en": "What the visitor typed in the search box of the wiki, store or news site: lowercase, in the language they typed. Anything that looks like an email address or a phone or card number is sent as [redacted] (BR-10). Same value as eVar25.",
+        "fr": "Ce que le visiteur a tapé dans la boîte de recherche du wiki, de la boutique ou du site de nouvelles : en minuscules, dans la langue utilisée. Tout ce qui ressemble à une adresse courriel ou à un numéro de téléphone ou de carte est envoyé sous la forme [redacted] (BR-10). Même valeur qu’eVar25."
       },
       "metrics": {
         "en": "Searches, path reports",
@@ -2336,7 +2336,7 @@
         "fr": "Prop : compte chaque recherche sur son propre hit."
       },
       "ga4": {
-        "name": "search_term",
+        "name": "search_term (plus search_results, search_site)",
         "scope": "Event"
       }
     },
@@ -2752,7 +2752,7 @@
     {
       "adobe": "event9",
       "type": "event",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-18"
       ],
@@ -2760,13 +2760,13 @@
         "en": "Internal searches",
         "fr": "Recherches internes"
       },
-      "dl": "search performed (new event)",
+      "dl": "search performed",
       "example": "event9",
       "expiry": "—",
       "allocation": "—",
       "setOn": {
-        "en": "Every site search",
-        "fr": "Chaque recherche sur le site"
+        "en": "Every search on the wiki, store or news site",
+        "fr": "Chaque recherche sur le wiki, la boutique ou le site de nouvelles"
       },
       "meaning": {
         "en": "A visitor searched the site.",
@@ -2781,14 +2781,14 @@
         "fr": "Événement compteur : recherches par terme et par visite."
       },
       "ga4": {
-        "name": "search (search_term)",
+        "name": "search",
         "scope": "Event"
       }
     },
     {
       "adobe": "event10",
       "type": "event",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-18"
       ],
@@ -2796,7 +2796,7 @@
         "en": "Searches with no results",
         "fr": "Recherches sans résultat"
       },
-      "dl": "search performed with results = 0",
+      "dl": "search performed (search.results = 0)",
       "example": "event10",
       "expiry": "—",
       "allocation": "—",

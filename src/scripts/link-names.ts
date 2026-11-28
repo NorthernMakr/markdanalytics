@@ -3,7 +3,7 @@
 // SDR for developers (/implementation/sdr-developers/), which shows this file.
 //
 // Templates mark CONTAINERS, not links. Every link inside inherits the context:
-//   data-region="header"        where the link is: header, pdp, footer (fixed list)
+//   data-region="header"        where the link is: header, pdp, footer, search (fixed list)
 //   data-module="nav"           which component it's in (optional). On the link
 //                               itself, the link IS the component (logo, cart)
 //                               and its text is left out.

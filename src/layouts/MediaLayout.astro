@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import SearchBox from '../components/SearchBox.astro';
 import { langFromPath, localize, tr, LOCALE } from '../i18n';
 import '../styles/media.css';
 
@@ -22,7 +23,7 @@ const today = new Date().toLocaleDateString(LOCALE[lang], { weekday: 'long', mon
     'Site de nouvelles démo pour tester l’analytique. Les articles, les personnes et la vidéo sont fictifs.')}>
   <header class="masthead">
     <div class="media-wrap">
-      <p class="masthead-date">{today}</p>
+      <div class="masthead-top"><p class="masthead-date">{today}</p><SearchBox site="media" class="media-search" /></div>
       {pageType === 'section front'
         ? <h1 class="masthead-h1"><a class="masthead-name" href={l('/media/')}>Balsam Daily</a></h1>
         : <a class="masthead-name" href={l('/media/')}>Balsam Daily</a>}
