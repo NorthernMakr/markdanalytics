@@ -2693,8 +2693,8 @@
       "expiry": "—",
       "allocation": "—",
       "setOn": {
-        "en": "An on-site ad or internal promotion is shown, then clicked",
-        "fr": "Une publicité sur le site ou une promotion interne est affichée, puis cliquée"
+        "en": "An on-site ad (internal promotion) is shown, then clicked",
+        "fr": "Une publicité sur le site (promotion interne) est affichée, puis cliquée"
       },
       "meaning": {
         "en": "On-site ad impressions and clicks; pair with Internal promotion (eVar8).",
