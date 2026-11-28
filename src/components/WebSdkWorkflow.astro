@@ -1,0 +1,34 @@
+---
+import { langFromPath, tr } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const t = (en: string, fr: string) => tr(lang, en, fr);
+const doc = (path: string) => 'https://experienceleague.adobe.com/' + lang + '/docs/' + path;
+const tutorial = 'platform-learn/implement-web-sdk/';
+const publishing = 'experience-platform/tags/publish/publishing-flow';
+const rows = [
+  [[t('Access, requirements and SDR', 'Accès, besoins et SDR'), doc('experience-platform/tags/admin/user-permissions')]],
+  [[t('Analytics · report suite', 'Analytics · suite de rapports'), doc(tutorial + 'applications-setup/setup-analytics')],
+   [t('CJA · event dataset and data view', 'CJA · jeu de données et vue de données'), doc('analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk')]],
+  [[t('Configure the datastream and Web SDK', 'Configurer le flux et le SDK Web'), doc(tutorial + 'tags-configuration/install-web-sdk')]],
+  [[t('Read the product and send the event', 'Lire les données du produit et envoyer l’événement'), doc(tutorial + 'tags-configuration/create-tag-rule')]],
+  [[t('Build and validate in Development', 'Compiler et valider en développement'), doc(tutorial + 'tags-configuration/validate-with-debugger')]],
+  [[t('Submit and test in Staging', 'Soumettre et tester en préproduction'), doc(publishing)]],
+  [[t('Fail · correct and rebuild', 'Échec · corriger et recompiler'), doc(publishing + '#submitted')],
+   [t('Pass · approve, publish and verify', 'Réussite · approuver, publier et vérifier'), doc(publishing + '#approved')]],
+];
+---
+<figure class="sdk-flow">
+  <figcaption>{t('From team access to a production release', 'Des accès de l’équipe à la mise en production')}</figcaption>
+  <ol>
+    {rows.map((row) => <li>{row.map(([label, href]) => <a href={href}>{label}</a>)}</li>)}
+  </ol>
+</figure>
+<style>
+  .sdk-flow { margin: 1.5rem 0; text-align: center; }
+  figcaption { font-weight: 700; margin-bottom: .8rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0; }
+  li + li::before { content: '↓'; flex-basis: 100%; line-height: 1.3; }
+  a { border: 1px solid currentColor; border-radius: .4rem; padding: .4rem .75rem; }
+</style>

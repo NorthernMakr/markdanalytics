@@ -1,0 +1,113 @@
+---
+title: "Adobe Web SDK implementation workflow"
+description: "Follow one product view in the Taiga store from the business requirement to a verified result in reporting."
+pubDate: 2026-11-28
+category: Analytics practice
+tags: [Adobe Analytics, Web SDK, CJA, SDR]
+platform: Adobe
+---
+import WebSdkWorkflow from '../../../components/WebSdkWorkflow.astro';
+
+Follow one product view in the Taiga store from the business requirement to a verified result in reporting.
+
+Which products are people viewing? Open the [Tidepool daypack](/shop/product/tidepool-daypack/) and inspect the Event log. Find `product viewed` in `adobeDataLayer`. In the SDK request, look for `commerce.productViews.value` of `1` and `productListItems[0].SKU` of `TG-PK-101`.
+
+The [product-page specification](/implementation/product-page-specification/) and [SDR](/implementation/sdr/) define the expected result. The store runs Adobe’s SDK with a bridge script and a simulated collection endpoint. You can inspect the browser request here. The Assurance and Workspace checks below describe what you would verify in an Adobe organization. [How the demo works](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/).
+
+<WebSdkWorkflow />
+
+## Access and measurement design
+
+### 1. Confirm access for the team
+
+An Adobe administrator assigns users or groups to an existing or new Data Collection product profile scoped to the Web platform and the intended property. Develop covers rules and development builds. Approve covers staging and approval. Publish covers production. Allow Manage Extensions, Manage Environments, or the company right Manage Properties for the people performing those setup tasks.
+
+[Tags permissions](https://experienceleague.adobe.com/en/docs/experience-platform/tags/admin/user-permissions)
+
+### 2. Grant Platform and reporting access
+
+Assign Platform roles for the required sandbox. Grant view or manage rights for datastreams, schemas, datasets, and identity namespaces according to each person’s work. Give the analyst access to the test report suite or CJA data view used for acceptance.
+
+[Platform resource permissions](https://experienceleague.adobe.com/en/docs/experience-platform/tags/admin/user-permissions#platform-permissions) · [Web SDK data in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk) · [Adobe Analytics setup](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)
+
+### 3. Specify the event and its reporting outcome
+
+Agree on the trigger, the values available at that instant, what counts as one event, and the expected dimension and metric. Document consent behavior and which identities are available before and after sign-in.
+
+[Implementation tutorial](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/overview) · [Rule events and actions](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/tags-configuration/create-tag-rule)
+
+## Configure the site and destinations
+
+### 4. Choose the collection and reporting paths
+
+Adobe Analytics: enable the Analytics service on the datastream and select the report suite. An Analytics-only implementation can send recognized data.__adobe.analytics fields without creating an XDM schema. For native CJA collection, create or reuse an XDM ExperienceEvent schema and event dataset. Enable the Adobe Experience Platform service on the datastream and select that dataset. For reporting QA, connect the test dataset to CJA, choose its Person ID, and expose the fields in a test data view. Both services can be enabled. Map any fields needed by CJA into XDM.
+
+[Adobe Analytics setup](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics) · [Analytics migration using the data object](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/analytics-extension-to-web-sdk) · [Datastream setup](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/initial-configuration/configure-datastream) · [Web SDK data in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)
+
+### 5. Connect Tags to the intended datastream
+
+Create or reuse the Web property and environments. Under Extensions, install or configure Adobe Experience Platform Web SDK. Explicitly select the intended datastream for Development, Staging, and Production. An empty development or staging selection falls back to the production datastream.
+
+[Property and extension setup](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/tags-configuration/install-web-sdk) · [Datastreams by environment](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams)
+
+### 6. Implement consent and identity
+
+Set the SDK’s default consent according to the agreed policy. Wire the consent manager’s initial decision and later changes to the Web SDK Set consent action. If authenticated identity is in scope, populate identityMap in the agreed namespace when the ID is available. The SDK handles ECID.
+
+[Consent management platform integration](https://experienceleague.adobe.com/en/docs/platform-learn/data-collection/web-sdk/consent/tutorial) · [Variable and identity map data elements](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/data-element-types)
+
+### 7. Install any optional plugin helpers
+
+If a rule needs a helper such as getPreviousValue, install Common Web SDK Plugins and create the corresponding data element before referencing it. Standard data-layer reads can go directly into the next step.
+
+[Common Web SDK Plugins](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk-plugins)
+
+## Build event collection in Tags
+
+### 8. Create source and payload data elements
+
+Read each value from the site’s actual data-layer structure. Create a Web SDK Variable data element for XDM, Data, or one of each as needed. For XDM select the sandbox and schema. For an Analytics Data variable select Adobe Analytics.
+
+[Variable and identity map data elements](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/data-element-types)
+
+### 9. Create the rule and send the event
+
+Have the site emit `product viewed` when the SKU is available. In Tags, listen for that event and apply the relevant conditions. Use Update variable to set `commerce.productViews.value` to `1` and populate `productListItems`. Pass the XDM variable to Send event. If an existing rule already sends this view, enrich that rule to avoid a duplicate.
+
+[Rule events and actions](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/tags-configuration/create-tag-rule) · [Adobe Analytics setup](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)
+
+### 10. Build and load the development library
+
+Add the changed rules, data elements, and extensions to a library and build it to Development. On a new site, install the environment’s Tags embed code in the site template. On an existing site, confirm the embed already loads the right library. Adobe Debugger can temporarily switch libraries in your browser for QA.
+
+[Tags libraries](https://experienceleague.adobe.com/en/docs/experience-platform/tags/publish/libraries) · [Build and install the embed code](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/getting-started) · [Browser validation](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/tags-configuration/validate-with-debugger)
+
+## Validate, publish, and monitor
+
+### 11. Verify the event from browser to report
+
+Trigger one known interaction. In Debugger compare the event count and payload to the data layer. Use Assurance to inspect Edge processing and routing. Confirm the expected value and count in the test report after processing. Repeat with consent denied, changed, and granted, and check a second interaction for duplicate events or stale values.
+
+[Browser validation](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/tags-configuration/validate-with-debugger) · [Edge validation with Assurance](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/tags-configuration/validate-with-assurance) · [Adobe Analytics setup](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics) · [Web SDK data in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)
+
+### 12. Submit and test the staging build
+
+After Development QA passes, submit the library. In the staged release path, an approver builds it to Staging and tests the staging site with its own embed and datastream. If QA fails, reject the submitted library, fix the affected resource, rebuild in Development, and repeat QA.
+
+[Tags publishing flow](https://experienceleague.adobe.com/en/docs/experience-platform/tags/publish/publishing-flow)
+
+### 13. Approve and publish to production
+
+After staging QA passes, approve the library for publishing. A user with Publish rights then builds and publishes it to Production. Confirm the live site loads the production embed and sends to the intended datastream.
+
+[Tags publishing flow](https://experienceleague.adobe.com/en/docs/experience-platform/tags/publish/publishing-flow) · [Datastreams by environment](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams)
+
+### 14. Verify reporting and monitor later releases
+
+In Analytics, verify the metric and breakdown in the intended report suite. In CJA, include the event dataset in a connection, choose its Person ID, and expose the fields as components in a data view. In Workspace, check a known interaction and watch event volume and missing dimension values after launch.
+
+[Adobe Analytics setup](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics) · [Web SDK data in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)
+
+**Acceptance criterion.** In isolated test data, opening the Tidepool page once gives one product view for `TG-PK-101`. Opening another product gives one view for that product’s own SKU.
+
+[Return to the Adobe Analytics approach](/process/adobe-analytics-approach/).

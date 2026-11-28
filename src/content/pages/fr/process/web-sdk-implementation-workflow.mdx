@@ -1,0 +1,113 @@
+---
+title: "Mise en œuvre du SDK Web d’Adobe"
+description: "Suivez une consultation de produit dans la boutique Taiga, depuis le besoin d’affaires jusqu’à sa validation dans un rapport."
+pubDate: 2026-11-28
+category: Pratique d’analytique
+tags: [Adobe Analytics, Web SDK, CJA, SDR]
+platform: Adobe
+---
+import WebSdkWorkflow from '../../../../components/WebSdkWorkflow.astro';
+
+Suivez une consultation de produit dans la boutique Taiga, depuis le besoin d’affaires jusqu’à sa validation dans un rapport.
+
+La question est simple : quelles fiches les gens consultent-ils? Ouvrez la [fiche du sac de jour Tidepool](/fr/boutique/produit/sac-de-jour-tidepool/) et consultez le journal des événements. Repérez `product viewed` dans `adobeDataLayer`. Dans la requête du SDK, cherchez `commerce.productViews.value` égal à `1` et `productListItems[0].SKU` égal à `TG-PK-101`.
+
+La [spécification de la fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/) et la [SDR](/fr/mise-en-oeuvre/sdr/) décrivent le résultat attendu. La boutique utilise le SDK d’Adobe, un script passerelle et un point de collecte simulé. Le navigateur permet donc de vérifier la requête. Les étapes de validation dans Assurance et Workspace ci-dessous s’appliquent à une organisation qui dispose d’un environnement Adobe. [Fonctionnement de la démonstration](/fr/qualite-des-donnees/tester-adobe-web-sdk-sans-compte-adobe/).
+
+<WebSdkWorkflow />
+
+## Accès et plan de mesure
+
+### 1. Accorder les accès à l’équipe
+
+Dans Adobe Admin Console, associez les personnes ou les groupes à un profil de produit de collecte de données pour la propriété Web visée. Le droit de développement permet de créer des règles et des bibliothèques. Attribuez les droits d’approbation et de publication aux responsables des mises en production. Accordez aussi les droits de gestion des extensions, des environnements ou des propriétés aux personnes qui les configurent.
+
+[Autorisations dans Tags](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/admin/user-permissions)
+
+### 2. Donner accès à la plateforme et aux rapports
+
+Dans le bon environnement sandbox, attribuez les droits de consultation ou de gestion des flux de données, des schémas, des jeux de données et des espaces de noms d’identité selon les tâches de chacun. La personne qui valide les résultats doit aussi pouvoir consulter la suite de rapports ou la vue de données de test.
+
+[Accès aux ressources de la plateforme](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/admin/user-permissions#platform-permissions) · [Données du SDK Web dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk) · [Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)
+
+### 3. Définir ce qui compte comme une consultation
+
+Inscrivez dans la référence de conception de la solution (SDR) le déclencheur, les valeurs disponibles au moment de l’événement et le résultat attendu. Pour la boutique, une seule ouverture de la fiche doit donner une consultation pour le SKU affiché. Précisez le comportement attendu selon le consentement et les identifiants disponibles avant et après la connexion.
+
+[Tutoriel de mise en œuvre](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/overview) · [Déclencheurs et actions des règles](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/create-tag-rule)
+
+## Configuration du site et des destinations
+
+### 4. Choisir où acheminer les données
+
+Pour Adobe Analytics, activez le service Analytics dans le flux de données et choisissez la suite de rapports. Une mise en œuvre réservée à Analytics peut utiliser les champs reconnus de `data.__adobe.analytics` sans créer de schéma XDM. Pour alimenter directement Customer Journey Analytics (CJA), choisissez un schéma XDM ExperienceEvent et un jeu de données d’événements. Activez le service Adobe Experience Platform dans le flux et sélectionnez ce jeu de données. Dans CJA, ajoutez-le à une connexion, choisissez l’identifiant de personne et exposez les champs dans une vue de données de test. Les deux services peuvent partager un flux.
+
+[Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics) · [Migration avec l’objet data](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/web-sdk/analytics-extension-to-web-sdk) · [Configuration du flux](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/initial-configuration/configure-datastream) · [Données du SDK Web dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)
+
+### 5. Relier la propriété de balises au bon flux
+
+Dans la propriété Web, installez ou configurez l’extension Adobe Experience Platform Web SDK. Associez explicitement un flux aux environnements de développement, de préproduction et de production. Si le champ du développement ou de la préproduction reste vide, l’extension utilise le flux de production.
+
+[Propriété et extension](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/install-web-sdk) · [Flux par environnement](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams)
+
+### 6. Configurer le consentement et les identités
+
+Réglez le consentement par défaut selon la politique convenue. Reliez le choix initial de la personne et ses changements de préférence à l’action `Set consent`. Si vous mesurez les visites authentifiées, renseignez `identityMap` dans l’espace de noms prévu lorsque l’identifiant est disponible. Le SDK prend en charge l’ECID.
+
+[Intégration du gestionnaire de consentement](https://experienceleague.adobe.com/fr/docs/platform-learn/data-collection/web-sdk/consent/tutorial) · [Variables et carte des identités](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/data-element-types)
+
+### 7. Ajouter les modules externes utiles
+
+Si une règle a besoin d’une fonction comme `getPreviousValue`, installez l’extension Common Web SDK Plugins, puis créez l’élément de données correspondant. Une valeur déjà présente dans la couche de données peut être lue directement.
+
+[Modules externes du SDK Web](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk-plugins)
+
+## Collecte des événements dans Tags
+
+### 8. Créer les éléments de données
+
+Lisez les valeurs dans la structure réellement émise par le site. Créez un élément de données de type `Variable` pour l’objet XDM, pour l’objet `data`, ou un de chaque selon les besoins. Pour XDM, choisissez le sandbox et le schéma. Pour une variable `data` destinée à Analytics, sélectionnez Adobe Analytics.
+
+[Variables et carte des identités](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/data-element-types)
+
+### 9. Créer la règle et envoyer l’événement
+
+Demandez à l’équipe Web d’émettre `product viewed` dès que le SKU est disponible. Dans Tags, choisissez le déclencheur correspondant et les conditions applicables. Avec `Update variable`, renseignez `commerce.productViews.value` et `productListItems`, puis passez la variable XDM à `Send event`. Si une règle envoie déjà cette consultation, modifiez-la pour éviter un double comptage.
+
+[Déclencheurs et actions des règles](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/create-tag-rule) · [Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)
+
+### 10. Compiler et charger la bibliothèque de développement
+
+Ajoutez les règles, les éléments de données et les extensions modifiés à la bibliothèque, puis compilez-la en développement. Installez le code d’intégration de cet environnement dans le gabarit du site, ou vérifiez celui qui est déjà en place. Pour un essai dans votre navigateur, Adobe Experience Platform Debugger permet de charger temporairement la bibliothèque de développement.
+
+[Bibliothèques de balises](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/publish/libraries) · [Compilation et code d’intégration](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/getting-started) · [Validation dans le navigateur](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/validate-with-debugger)
+
+## Validation, publication et suivi
+
+### 11. Suivre une consultation du navigateur au rapport
+
+Ouvrez la fiche une fois. Comparez la couche de données à la requête dans Debugger. Dans un environnement Adobe, utilisez Assurance pour examiner le traitement sur le réseau Edge et l’acheminement. Après traitement, vérifiez la consultation et le SKU dans le rapport de test. Répétez l’essai après un refus, une acceptation et un changement de consentement. Ouvrez ensuite une autre fiche pour repérer un doublon ou un SKU conservé par erreur.
+
+[Validation dans le navigateur](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/validate-with-debugger) · [Validation du réseau Edge avec Assurance](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/validate-with-assurance) · [Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics) · [Données du SDK Web dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)
+
+### 12. Soumettre la bibliothèque et vérifier la préproduction
+
+Une fois les essais de développement réussis, soumettez la bibliothèque. La personne responsable de l’approbation compile la version de préproduction. Vérifiez-la sur le site de préproduction avec le code d’intégration et le flux prévus. En cas d’échec, rejetez la version soumise, corrigez la cause et reprenez les essais en développement.
+
+[Processus de publication](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/publish/publishing-flow)
+
+### 13. Approuver la version et la publier
+
+Après la validation en préproduction, approuvez la bibliothèque pour publication. La personne qui détient le droit de publication compile et publie la version de production. Vérifiez que le site public charge le bon code d’intégration et que ses requêtes sont acheminées au flux prévu.
+
+[Processus de publication](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/publish/publishing-flow) · [Flux par environnement](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams)
+
+### 14. Confirmer les résultats et surveiller les versions suivantes
+
+Dans Adobe Analytics, vérifiez la mesure ventilée par produit dans la suite de rapports prévue. Dans CJA, ouvrez un projet Workspace fondé sur la vue de données reliée au jeu d’événements et vérifiez les composants choisis. Après chaque mise en production, surveillez le volume de consultations et la proportion de SKU manquants.
+
+[Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics) · [Données du SDK Web dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)
+
+**Critère d’acceptation.** Dans des données de test isolées, une ouverture de la fiche Tidepool donne une consultation pour le SKU `TG-PK-101`. Une ouverture de la fiche suivante donne une consultation pour son propre SKU.
+
+[Revenir à l’approche Adobe Analytics](/fr/processus/approche-adobe-analytics/).
