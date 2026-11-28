@@ -1425,7 +1425,7 @@
         "en": "Video length type",
         "fr": "Type de durée de la vidéo"
       },
-      "dl": "media.length → 'short' under 60 seconds, otherwise 'long' (set in tag management)",
+      "dl": "media.length → 'short' under 360 seconds (6 minutes), otherwise 'long' (set in tag management)",
       "example": "short",
       "expiry": "Hit",
       "allocation": "Most recent",
@@ -1434,8 +1434,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "Short or long, worked out from the video length when the hit is sent, so no Adobe classification is needed. The 60-second line is an editorial choice. Same value as prop22.",
-        "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. La limite de 60 secondes est un choix éditorial. Même valeur que prop22."
+        "en": "Short or long, worked out from the video length when the hit is sent, so no Adobe classification is needed. Short means under 6 minutes; 6 minutes or more is long. Same value as prop22.",
+        "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. Courte signifie moins de 6 minutes; 6 minutes ou plus, c’est longue. Même valeur que prop22."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2), seconds watched (event8)",
@@ -2353,7 +2353,7 @@
         "en": "Video length type",
         "fr": "Type de durée de la vidéo"
       },
-      "dl": "media.length → 'short' under 60 seconds, otherwise 'long' (set in tag management)",
+      "dl": "media.length → 'short' under 360 seconds (6 minutes), otherwise 'long' (set in tag management)",
       "example": "short",
       "expiry": "Hit",
       "allocation": "—",
@@ -2362,8 +2362,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "Short or long, worked out from the video length when the hit is sent, so no Adobe classification is needed. The 60-second line is an editorial choice. Same value as eVar26.",
-        "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. La limite de 60 secondes est un choix éditorial. Même valeur qu’eVar26."
+        "en": "Short or long, worked out from the video length when the hit is sent, so no Adobe classification is needed. Short means under 6 minutes; 6 minutes or more is long. Same value as eVar26.",
+        "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. Courte signifie moins de 6 minutes; 6 minutes ou plus, c’est longue. Même valeur qu’eVar26."
       },
       "metrics": {
         "en": "Occurrences of video events",
