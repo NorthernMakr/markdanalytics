@@ -36,13 +36,14 @@ export function search(items: SearchItem[], query: string): SearchItem[] {
  */
 export function analyticsTerm(query: string): string {
   const t = query.trim().replace(/\s+/g, ' ').toLowerCase().slice(0, 100);
-  if (/@/.test(t) || /\d{6,}/.test(t.replace(/[\s().+-]/g, ''))) return '[redacted]';
+  if (/@/.test(t) || /[0-9]{6,}/.test(t.replace(/[^0-9a-z@]/gi, ''))) return '[redacted]';
   return t;
 }
 
 export function runSearchPage(site: string) {
   const items: SearchItem[] = JSON.parse(document.getElementById('search-index')!.textContent || '[]');
-  const query = new URLSearchParams(location.search).get('q') ?? '';
+  // Base.astro keeps what was typed in labSearchQuery; the address may already read ?q=[redacted]
+  const query = (window as { labSearchQuery?: string }).labSearchQuery ?? new URLSearchParams(location.search).get('q') ?? '';
   const input = document.querySelector<HTMLInputElement>('.search-page input[name="q"]');
   if (input) input.value = query;
   const list = document.querySelector<HTMLOListElement>('.search-results')!;

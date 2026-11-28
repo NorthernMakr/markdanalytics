@@ -97,7 +97,8 @@ Case studies, Store, Media site, About.
 - Site search is LIVE on all three sites (Mark calls the main site his "wiki"; site = all means wiki + store + media):
   `/search/`, `/shop/search/`, `/media/search/` (FR `/recherche/`). Index built at build time, searched in the browser.
   search / search performed → prop21 + eVar25 term, event9, event10 (no results); result clicks are link names in
-  region `search`. The term is the visitor's words (not translated); emails/long numbers are sent as [redacted].
+  region `search`. The term is the visitor's words (not translated); emails/long numbers are sent as [redacted],
+  and Base.astro rewrites the address to ?q=[redacted] before any tag reads it (keep both tests in step).
 - Data quality: TODO: why QA matters; QA docs = spec tables + checked/date/method columns,
   quarterly cadence, automated checks listed, illustrative history; spider design page
   (build later, downloadable for visitors, possibly a Claude agent).

@@ -5,7 +5,8 @@
 //     (plus event10 when nothing is found) and eVar1-6
 //   - result clicks are named search:results:{position}:… (same name in EN and FR
 //     for the same product)
-//   - terms that look like an email address or a phone number become [redacted]
+//   - terms that look like an email address or a phone number become [redacted],
+//     in the events AND in the page address every tag reads
 // Usage: node tests/check-search.cjs [base URL, default http://lab.test:8787]
 const { chromium } = require('playwright');
 const B = process.argv[2] || 'http://lab.test:8787';
@@ -30,6 +31,8 @@ const EMAIL = ['jane', 'example.org'].join('@');
       type: window.labPage.page.type,
       ga4: window.dataLayer.filter((e) => e && e.event === 'search'),
       hits: (window.labEdgeLog || []).filter((e) => e.data && e.data.lab && e.data.lab.search).map((e) => e.data.__adobe.analytics),
+      sent: JSON.stringify([window.dataLayer, window.adobeDataLayer, window.labEdgeLog || []]) + location.href + document.title,
+      box: document.querySelector('.search-page input[name=q]').value,
       shown: document.querySelectorAll('.search-results li').length,
     }));
   };
@@ -69,6 +72,8 @@ const EMAIL = ['jane', 'example.org'].join('@');
     for (const pd of [EMAIL, '416 555 0199']) {
       const red = await run(page, path, pd);
       if (red.ga4[0]?.search_term !== '[redacted]' || red.hits[0]?.eVar25 !== '[redacted]') failures.push(`${site} ${lang}: "${pd}" sent as ${red.ga4[0]?.search_term}`);
+      if (red.sent.includes(pd) || red.sent.includes(encodeURIComponent(pd))) failures.push(`${site} ${lang}: "${pd}" is still in the address or a payload`);
+      if (red.box !== pd) failures.push(`${site} ${lang}: search box lost what was typed`);
     }
     console.log(site, lang, `"${q}": ${r.shown} results, first click ${name}`);
     await ctx.close();

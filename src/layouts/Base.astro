@@ -129,6 +129,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <script is:inline set:html={`
       window.dataLayer = window.dataLayer || [];
       window.adobeDataLayer = window.adobeDataLayer || [];
+      /* Search pages (?q=): a query that looks like personal data (an email address, a phone or card number)
+         is taken out of the ADDRESS before any tag reads it, because Adobe and GA4 both record the page URL (BR-10).
+         The page still searches for what was typed. Same test as analyticsTerm() in src/scripts/search.ts. */
+      (function () {
+        try {
+          var sp = new URLSearchParams(location.search), q = sp.get('q');
+          if (q === null) return;
+          window.labSearchQuery = q;
+          if (/@/.test(q) || /[0-9]{6,}/.test(q.replace(/[^0-9a-z@]/gi, ''))) {
+            sp.set('q', '[redacted]');
+            history.replaceState(null, '', location.pathname + '?' + sp.toString() + location.hash);
+          }
+        } catch (e) { /* old browser: the address is left as it is */ }
+      })();
       window.labPage = ${pageJson};
       /* The visitor's browser language, read at run time (the page language is fixed at build time) */
       (function (u) {

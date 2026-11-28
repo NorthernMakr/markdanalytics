@@ -149,6 +149,8 @@ The wiki, the store and the news site each have a search page (`site:search`, `s
 | `search_results` / `search.results` | number | Results found | `2` |
 | `search_site` / `search.site` | string | `wiki`, `store` or `media` | `store` |
 
+A redacted term is also replaced in the page address (`?q=[redacted]`) before any tag loads, because Adobe and GA4 both record the page URL. The page still searches for what was typed.
+
 The term is the one value that isn't always English: it's the visitor's own words. `page.language` tells the languages apart. GA4's event name follows Google's [recommended `search` event](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#search).
 
 ## 7. Shared item formats

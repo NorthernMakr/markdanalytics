@@ -149,6 +149,8 @@ Le wiki, la boutique et le site de nouvelles ont chacun une page de recherche (`
 | `search_results` / `search.results` | nombre | Nombre de résultats | `2` |
 | `search_site` / `search.site` | chaîne | `wiki`, `store` ou `media` | `store` |
 
+Un terme masqué est aussi remplacé dans l’adresse de la page (`?q=[redacted]`) avant le chargement de toute balise, parce qu’Adobe et GA4 enregistrent tous deux l’adresse de la page. La page cherche quand même ce qui a été tapé.
+
 Le terme est la seule valeur qui n’est pas toujours en anglais : ce sont les mots du visiteur. `page.language` distingue les langues. Le nom de l’événement GA4 suit l’[événement `search` recommandé](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#search) par Google.
 
 ## 7. Formats d’article communs
