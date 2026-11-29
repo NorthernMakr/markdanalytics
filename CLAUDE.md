@@ -116,6 +116,11 @@ Case studies, Store, Media site, About.
   or other-site click sends its OWN event instead of `link_click`: `file_download` / `file downloaded` (event17, XDM type
   download) and `outbound_click` / `exit link clicked` (event18, XDM type exit), both also with event5 and prop/eVar22-23.
   Same-page anchors are not tracked. `npm run test:wikilinks` checks all of it; SDR 1.6, data layer spec 1.7.
+- Adobe-side settings page (Nov 29, version 0.1 DRAFT, Mark has not read it yet): `/implementation/adobe-side-settings/`
+  (FR `reglages-cote-adobe`): processing rules (none, and why), datastream, expiry, event types, merchandising, marketing
+  channels, classifications, bot rules, internal URL filters, purchaseID, VISTA, currency; "Still to decide" list; a
+  Google-side note (custom dimensions, Enhanced measurement duplicates). A design only: no Adobe account. Every Adobe link
+  was fetched and returned 200 in EN and FR. No Excel sheet for it yet.
 - SDR 1.5 (Nov 29): business view has "Which page name do I use?", an every-hit eVar warning, a "Don't pair it with" column
   (optional `avoid` {en, fr} per row in sdr.json; blank when none; the xlsx business sheet mirrors it) and an "Example on this page"
   column (SdrTable.astro `here`/`varies`); BR-10 reworded; event16 consent choice proposed; demo-sites note on the SDR page and
