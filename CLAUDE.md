@@ -181,6 +181,7 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    business SDR that the last article/video/campaign keeps credit until replaced. DECIDED: link name, link location and
    search term stay Visit (on a second visit they shouldn't apply); internal promotion becomes Never expires (Mark:
    marketers like things to get as much credit as possible; the analyst can narrow it in Workspace).
+   Product list eVar (26): stays the standard method, expires at Purchase (Mark confirmed).
    Update the SDR design rules, CLAUDE.md "Adobe" rule and bridge comments, which all say Hit expiry.
    The "Pair it with / Don't pair it with" column for the business SDR is under discussion (Mark asked for it; wording
    of each row to be reviewed by him; eVar1 pairs with actions that happen on many pages, not orders or searches).
