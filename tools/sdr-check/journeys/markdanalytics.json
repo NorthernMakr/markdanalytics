@@ -185,6 +185,39 @@
           "wait": 1000
         }
       ]
+    },
+    {
+      "name": "Wiki link clicks",
+      "description": "On a wiki page: a menu link, a link in the text, a file download and a link to another site (each is a named click; the last two send their own events).",
+      "steps": [
+        {
+          "goto": "/implementation/sdr/"
+        },
+        {
+          "click": ".blog-menu .nav-split a"
+        },
+        {
+          "goto": "/implementation/sdr/"
+        },
+        {
+          "click": ".post-body a[href^=\"/implementation/\"]:not([href*=\"#\"])"
+        },
+        {
+          "goto": "/implementation/sdr/"
+        },
+        {
+          "click": ".post-body a[href*=\"/downloads/\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": ".post-body a[href^=\"https://experienceleague.adobe.com\"]"
+        },
+        {
+          "wait": 1000
+        }
+      ]
     }
   ]
 }

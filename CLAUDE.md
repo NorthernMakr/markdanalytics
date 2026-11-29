@@ -46,6 +46,8 @@ sitemap, RSS and llms.txt update themselves. Template: `src/content/pages/_page-
   eVar21 interaction (Hit expiry), prop22/eVar22 link name, prop23/eVar23 link location, prop41 video title. There is NO language
   match variable: it stays in the data layer only (a segment on eVar6 + eVar11 finds matches and mismatches). Page names start with
   the site: `wiki:implementation:sdr`, `wiki:home`, `shop:cart`, `media:article:<slug>`; `page.subsection` is the next level.
+- **Links:** names are English and identical in both languages (`region:module:detail`, see the product page spec section 4);
+  prose links are named by destination; files and other sites send their own events (event17, event18). Never name a link from French text.
 - **GA4 purchase `value`** = sum of price × quantity (no tax/shipping). Adobe XDM
   `order.priceTotal` includes tax and shipping.
 - Nothing that directly identifies a person in data layers or analytics (BR-10: no name, email, phone, address, typed text);
@@ -66,6 +68,8 @@ npm run test:adobe                   # eVars/props on every Web SDK hit (uses la
 npm run test:links                   # product page link names, EN = FR, Adobe link vars
 npm run test:scroll                  # page scroll reach 25/50/75/100 → event11-14
 npm run test:search                  # search on all three sites, EN+FR, result click names
+npm run test:wikilinks               # wiki link names (home, content page, hub; EN = FR), download and outbound events, Adobe vars
+npm run test:navhits                 # clicks that LEAVE the page still deliver their hit (needs port 443 for a local HTTPS Edge)
 node --test tools/sdr-check/         # SDR checker unit tests (no site needed)
 npm run test:sdrcheck                # same, plus the checker against a deliberately wrong SDR (needs the site up)
 npm run check:sdr                    # SDR compliance checker on the local site; report in tools/sdr-check/out/
@@ -101,7 +105,17 @@ Case studies, Store, Media site, About.
   (`link_click` / `link clicked`, region:element:detail) are BUILT on the product page by
   `src/scripts/link-names.ts` (templates mark containers: data-region/-module/-position/-item-id;
   prop22+eVar22 name, prop23+eVar23 region, event5). The dev SDR page renders the script's source;
-  `npm run test:links` checks EN = FR. Other store pages and the media site aren't named yet.
+  `npm run test:links` checks EN = FR. The same script now runs on every WIKI page (`BlogLayout`) and on every store
+  page (`ShopLayout`; only the header and footer carry regions there besides the product page); the news site is not
+  switched on. Wiki regions: `header` (logo, `header:nav:{english label}`, drop-downs add `data-group` levels, e.g.
+  `header:nav:implementation:implementation-artifacts:sdr`; caret buttons are `data-link-skip`), `footer`, `home`
+  (`home:trail:{n}:{text}`, modules `demo-sites`, `recent`, `contact`) and `body`. Text of content pages is named by DESTINATION
+  (`data-link-by="destination"` on `.post-body`, hub lists, breadcrumb, sitemap, notes): internal `body:link:implementation-sdr`
+  (English path, same in FR), hub list `body:hub:…`, file `body:download:markdanalytics-sdr-xlsx` (language ending dropped),
+  other site `body:exit:experienceleague-adobe-com-docs` (host + first path part, a `/en/` or `/fr/` folder skipped). A file
+  or other-site click sends its OWN event instead of `link_click`: `file_download` / `file downloaded` (event17, XDM type
+  download) and `outbound_click` / `exit link clicked` (event18, XDM type exit), both also with event5 and prop/eVar22-23.
+  Same-page anchors are not tracked. `npm run test:wikilinks` checks all of it; SDR 1.6, data layer spec 1.7.
 - SDR 1.5 (Nov 29): business view has "Which page name do I use?", an every-hit eVar warning, a "Don't pair it with" column
   (optional `avoid` {en, fr} per row in sdr.json; blank when none; the xlsx business sheet mirrors it) and an "Example on this page"
   column (SdrTable.astro `here`/`varies`); BR-10 reworded; event16 consent choice proposed; demo-sites note on the SDR page and
@@ -134,7 +148,11 @@ Case studies, Store, Media site, About.
   `check` rules are on the live rows of `sdr.json`, taken from `websdk-bridge.js`; keep them in step when the bridge
   changes. PROVEN: this site's demo store, news site and wiki through the mock Edge (sample report
   `public/downloads/sdr-check-sample-report.html`, page `/data-quality/sdr-compliance-checker/`); unit tests with
-  fixture strings for the parsers; a run against a deliberately wrong SDR. NOT proven: real Adobe or GA4 endpoints
+  fixture strings for the parsers; a run against a deliberately wrong SDR. Latest run (Nov 29, 15 pages + 10 journeys incl. wiki link clicks, 192 Adobe hits): FAIL 0, PRIVACY 0, WARN 2, PASS 43 (runs vary: navigation-adjacent hits sometimes show as WARN or FAIL).
+  The checker hands the SDK's https://host/ee/ calls to the site over http (the SDK always calls https; nothing listens) and
+  ignores a repeated requestId; without that a failed keepalive/beacon looked like a doubled hit. Remaining WARNs: language
+  switched / link clicked on clicks that navigate at once (Playwright does not always report a beacon sent as a page closes).
+  `SDR_CHECK_URL` points the e2e test at another port NOT proven: real Adobe or GA4 endpoints
   (unreachable here), other sites, SDR rows vs GA4 parameters (GA4 hits are parsed and privacy-scanned only), consent
   banners. Agent wrapper `sdr-auditor` + `tools/sdr-check/AGENT.md` convert any SDR layout; no LLM is called from code.
   The Data quality menu item is still Mark's to do.
@@ -228,13 +246,20 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   moving the three goals + "Done So Far" to the About page. Open questions: keep the status table or only the
   sentence under "What's covered so far"; keep the sentence above the demo sites; match the browser-tab tagline.
 
-## Found by the SDR checker on this site (Nov 29, NOT fixed; tell Mark and fix with him)
+## Found by the SDR checker on this site (Nov 29)
 
-1. A click that leaves the page can lose its hit. Confirmed by hand: clicking a store menu link on the product page
-   sent "link clicked" in only 1 of 3 tries. The bridge calls `alloy('sendEvent')` without `documentUnloading: true`,
-   so the request is cancelled when the page unloads. Affects link clicked, language switched, checkout step, and
-   scroll hits just before a navigation. The existing tests miss it because they block navigation. Likely fix:
-   pass `documentUnloading: true` (the Web SDK then uses sendBeacon) for interaction events, then re-run check:sdr.
-2. `channel` (XDM web.webPageDetails.siteSection) is sent on every hit but is not in the SDR: document it or drop it.
-3. The SDR says pageName is set on "Page views"; the bridge sends it on every hit. Decide which is intended.
+1. CHANGED, NOT PROVEN FIXED (Nov 29): a click that leaves the page could lose its hit. Two causes addressed; the before/after
+   measurements do not show a clear improvement (100 ms page load: all hits arrive before and after; 0 ms: some lost before
+   and after), so do not tell Mark or the site that it is "fixed". (a) The bridge called
+   `alloy('sendEvent')` without `documentUnloading: true`; every event except the page view now sets it, so the Web SDK
+   uses sendBeacon. (b) The mock Edge (`src/worker.ts`) set an identity cookie the SDK could not decode ("Malformed kndctr
+   cookie"), so the SDK believed the visitor had no identity and fetched an ECID before EVERY event, and it never used
+   sendBeacon. The cookie is now URL-safe base64 of a protobuf message holding the ECID, the format the SDK reads. A real
+   Adobe Edge sends a valid cookie, so (b) was a flaw of the stand-in only. `tests/check-navigation-hits.cjs` clicks links
+   that leave the page WITHOUT blocking navigation and counts requests that reach a local HTTPS Edge (the SDK always calls
+   https://host/ee/, so the test starts its own on port 443). It holds each page back 100 ms (a normal connection); with
+   NAV_LATENCY_MS=0 a local server answers faster than the SDK needs (about 10 ms after the click) and some hits still lose the
+   race: that is the remaining, measured limit (see the report numbers in the commit message).
+2. STILL OPEN: `channel` (XDM web.webPageDetails.siteSection) is sent on every hit but is not in the SDR: document it or drop it.
+3. STILL OPEN: The SDR says pageName is set on "Page views"; the bridge sends it on every hit. Decide which is intended.
 

@@ -35,20 +35,26 @@ Chaque lien et bouton suivi reçoit un nom au format `région:élément:détail`
 
 | Attribut | Où le mettre | Valeur | Exemple |
 |---|---|---|---|
-| `data-region` | La zone de la page | `header`, `pdp`, `footer` ou `search` | `<header data-region="header">` |
+| `data-region` | La zone de la page | `header`, `pdp`, `footer`, `search`, `home` ou `body` | `<header data-region="header">` |
 | `data-module` | Un composant dans la zone; sur le lien lui-même pour un lien à usage unique (son texte est alors omis) | Nom du composant, en minuscules | `<ul data-module="nav">`, `<a data-module="logo">` |
+| `data-group` | Un niveau de menu ou de liste entre le module et le lien (menus déroulants). Les groupes imbriqués comptent tous, du plus externe au plus interne | Nom anglais du parent | `<ul data-group="Implementation">` |
 | `data-position` | Chaque élément d’une liste répétée | Position, en comptant à partir de 1 | `<article data-position="2">` |
 | `data-item-id` + `data-item-name` | Le conteneur de ce sur quoi le lien agit | SKU et nom anglais du produit | `<form data-item-id="TG-PK-101" data-item-name="Tidepool daypack">` |
 | `data-link-name` | Un lien dont le texte affiché est traduit ou change | Texte anglais | `<a data-link-name="Packs & bags">Sacs</a>` |
+| `data-link-by` | Un conteneur de texte traduit (pages Markdown, listes de pages) : ses liens sont nommés d’après leur destination, pas d’après leur texte | `destination` | `<div class="post-body" data-region="body" data-link-by="destination">` |
+| `data-link-skip` | Un élément ou un conteneur qui n’est jamais suivi (les boutons à flèche du menu) | Aucune valeur | `<button data-link-skip>` |
 | `data-link-event` | Un élément qui envoie déjà son propre événement | Aucune valeur | `<button data-link-event>` sur l’ajout au panier |
 
 ### Ce qu’il envoie
 
 - **Liens sans événement propre :** `link_click` dans `dataLayer` et `link clicked` dans `adobeDataLayer`, avec le nom, la zone et l’adresse.
+- **Liens vers un fichier** (`/downloads/…`, ou xlsx, pdf, json, csv, zip) : `file_download` et `file downloaded` à la place, avec le nom et l’extension du fichier. `event17` dans Adobe.
+- **Liens vers un autre site :** `outbound_click` et `exit link clicked` à la place, avec l’adresse sans chaîne de requête ni #ancre. `event18` dans Adobe.
+- **Nommés d’après la destination** (dans `data-link-by="destination"`) : un lien interne utilise son chemin anglais, donc `/fr/mise-en-oeuvre/sdr/` donne `body:link:implementation-sdr` dans les deux langues; un fichier utilise son nom sans la terminaison de langue (`body:download:markdanalytics-sdr-xlsx`); un autre site utilise son hôte et la première partie de son chemin, sans tenir compte d’un dossier de langue (`body:exit:experienceleague-adobe-com-docs`).
 - **Éléments qui ont leur propre événement** (ajout au panier, ajout aux favoris, produits suggérés, changement de langue) : `link_name` et `link_region` sont ajoutés à cet événement, et aucun deuxième événement n’est envoyé. Le gestionnaire de l’élément appelle `linkFields()`.
-- **Éléments hors d’un `data-region` :** rien n’est envoyé; une page s’inscrit donc zone par zone.
+- **Éléments hors d’un `data-region`**, liens vers un endroit de la même page (#ancre) et liens mailto: ou tel: : rien n’est envoyé; une page s’inscrit donc zone par zone. La mise en page du wiki (`BlogLayout`) et celle de la boutique (`ShopLayout`) activent l’écouteur; celle du site de nouvelles pas encore.
 
-Le test `npm run test:links` clique sur chaque élément de la page produit dans les deux langues et vérifie que les noms sont identiques, mot pour mot.
+Le test `npm run test:links` clique sur chaque élément de la page produit dans les deux langues et vérifie que les noms sont identiques, mot pour mot. `npm run test:wikilinks` fait la même chose pour la page d’accueil, une page de contenu et une page de section, et `npm run test:navhits` vérifie que le hit d’un clic qui quitte la page arrive quand même.
 
 ### Code source
 

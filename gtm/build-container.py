@@ -217,6 +217,23 @@ ga4_event("GA4 - Event - Link click", link_trigger, params=[
     ("link_url", dlv("link_url")),
 ])
 
+# Links to a file and to another site (same names and regions; the link click is not sent for them)
+download_trigger = event_trigger("CE - file_download", "^file_download$")
+ga4_event("GA4 - Event - File download", download_trigger, params=[
+    ("file_name", dlv("file_name")),
+    ("file_extension", dlv("file_extension")),
+    ("link_url", dlv("link_url")),
+    ("link_name", dlv("link_name")),
+    ("link_region", dlv("link_region")),
+])
+outbound_trigger = event_trigger("CE - outbound_click", "^outbound_click$")
+ga4_event("GA4 - Event - Outbound click", outbound_trigger, params=[
+    ("link_domain", dlv("link_domain")),
+    ("link_url", dlv("link_url")),
+    ("link_name", dlv("link_name")),
+    ("link_region", dlv("link_region")),
+])
+
 # --- Site search (wiki, store, news): Google's recommended search event ------------------
 search_trigger = event_trigger("CE - search", "^search$")
 ga4_event("GA4 - Event - Search", search_trigger, params=[

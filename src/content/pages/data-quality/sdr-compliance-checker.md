@@ -35,26 +35,26 @@ Anything with a FAIL or PRIVACY result makes the command exit with code 1, so it
 
 ## A real run on this site
 
-This is the run on a local copy of this site: 15 pages crawled plus 9 journeys (store purchase, remove from cart, news story with video, a search on each of the three sites, a search with no results, a language switch and a product page link click), 175 Adobe hits seen, no GA4 hits (see the limits below).
+This is the run on a local copy of this site: 15 pages crawled plus 10 journeys (store purchase, remove from cart, news story with video, a search on each of the three sites, a search with no results, a language switch, a product page link click and a run of wiki link clicks: a menu link, a link in the text, a file download and a link to another site), 192 Adobe hits seen, no GA4 hits (see the limits below).
 
 | Result | Count |
 |---|---|
 | FAIL | 0 |
 | PRIVACY | 0 |
-| WARN | 5 |
-| PASS (variables) | 41 |
+| WARN | 2 |
+| PASS (variables) | 43 |
 | Proposed and not sent, as documented | 49 |
 
 Items that need fixing:
 
 - **WARN: `channel` is sent but is not in the SDR.** The bridge script sends the site section in the standard XDM page field. The SDR documents it as `eVar3` and `prop3` but doesn't list the standard field. A gap in the SDR, to document or remove.
-- **WARN: four data layer events never produced a hit.** `page scrolled` (on the checkout page), `checkout step`, `language switched` and `link clicked`. In each case the click or form sent the visitor to another page straight away, which can cancel a hit that hasn't left yet. Worth confirming in a real browser.
+- **WARN: one data layer event produced no hit the checker could see.** `language switched`, once, on the store home page. The click sent the visitor to another page straight away. Which click this happens to changes from run to run: other runs of the same checker on the same build listed `link clicked` instead, and twice reported a page scroll milestone on the checkout page as missing (a scroll hit sent just before the visitor moved on). The checker's first run found that such hits were being lost, and the site has since been fixed: every event except the page view is now sent with `documentUnloading: true`, so the Web SDK uses `sendBeacon`, and the stand-in Edge now sets an identity cookie the SDK can read. The warning that remains is a click and a local page change that are faster than the SDK, and the browser does not always report a beacon sent while a page closes. A separate test, `npm run test:navhits`, measures arrival at a local Edge instead. With a normal 100 ms page load all clicks it tried arrived; with no delay at all some still did not. Worth confirming in a real browser.
 
 [Open the full sample report](/downloads/sdr-check-sample-report.html). It holds only this site's own demo data.
 
 ## Run it yourself
 
-You need Node and a copy of this site's repository. With the demo site running locally on port 8787:
+You need Node and a copy of this site's repository. With the demo site running locally on port 8787 (the checker hands the Web SDK's calls to the site's stand-in Edge over http, since nothing listens on the https address the SDK uses):
 
 ```
 npm run check:sdr

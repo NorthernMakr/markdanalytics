@@ -1,6 +1,6 @@
 {
   "_about": "Single source for the business requirements and the solution design reference (SDR). Rendered by src/components/sdr/*.astro on the Implementation pages and exported to Excel by scripts/build-sdr-xlsx.py (public/downloads/). Edit here, then run: python3 scripts/build-sdr-xlsx.py",
-  "version": "1.5",
+  "version": "1.6",
   "updated": "2026-11-29",
   "requirements": [
     {
@@ -1067,8 +1067,8 @@
       "expiry": "Visit",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Named link clicks (link clicked, plus cart add, wishlist add, product clicked and language switched when clicked)",
-        "fr": "Clics sur des liens nommés (link clicked, ainsi que cart add, wishlist add, product clicked et language switched lorsqu’ils viennent d’un clic)"
+        "en": "Named link clicks on the wiki and the store (link clicked, file downloaded, exit link clicked, plus cart add, wishlist add, product clicked and language switched when clicked)",
+        "fr": "Clics sur des liens nommés du wiki et de la boutique (link clicked, file downloaded, exit link clicked, ainsi que cart add, wishlist add, product clicked et language switched lorsqu’ils viennent d’un clic)"
       },
       "meaning": {
         "en": "The last named link clicked in the visit, same value as prop22.",
@@ -1118,8 +1118,8 @@
         "fr": "Clics sur des liens nommés"
       },
       "meaning": {
-        "en": "Where on the page the last named link was (its region): header, pdp (product page body), footer or search (search results). Same value as prop23.",
-        "fr": "L’endroit de la page où se trouvait le dernier lien nommé (sa zone) : header, pdp (corps de la fiche produit), footer ou search (résultats de recherche). Même valeur que prop23."
+        "en": "Where on the page the last named link was (its region): header, pdp (product page body), footer, search (search results), home (home page) or body (the text of a wiki page). Same value as prop23.",
+        "fr": "L’endroit de la page où se trouvait le dernier lien nommé (sa zone) : header, pdp (corps de la fiche produit), footer, search (résultats de recherche), home (page d’accueil) ou body (le texte d’une page du wiki). Même valeur que prop23."
       },
       "metrics": {
         "en": "Named link clicks (event5), orders, revenue",
@@ -2317,7 +2317,7 @@
         "en": "Link name",
         "fr": "Nom du lien"
       },
-      "dl": "link.name (store); link.text on media teasers",
+      "dl": "link.name (store and wiki); link.text on media teasers",
       "example": "pdp:add-to-cart:tidepool-daypack:tg-pk-101",
       "expiry": "Hit",
       "allocation": "—",
@@ -2326,8 +2326,8 @@
         "fr": "Clics sur des liens nommés et sur les accroches du site de nouvelles"
       },
       "meaning": {
-        "en": "The clicked link, named region:element:detail by the link name script. Media teasers still send the English headline.",
-        "fr": "Le lien cliqué, nommé région:élément:détail par le script de noms de liens. Les accroches du site de nouvelles envoient encore le titre anglais."
+        "en": "The clicked link, named region:element:detail by the link name script. Links in the text of wiki pages are named by where they go (body:link:implementation-sdr), so the name is the same in both languages. Media teasers still send the English headline.",
+        "fr": "Le lien cliqué, nommé région:élément:détail par le script de noms de liens. Les liens dans le texte des pages du wiki sont nommés d’après leur destination (body:link:implementation-sdr), donc le nom est le même dans les deux langues. Les accroches du site de nouvelles envoient encore le titre anglais."
       },
       "metrics": {
         "en": "Occurrences, clicks per page view",
@@ -2338,7 +2338,7 @@
         "fr": "Prop : compte chaque clic sur le hit où il survient."
       },
       "ga4": {
-        "name": "link_name (store) · link_text (media)",
+        "name": "link_name (store, wiki) · link_text (media)",
         "scope": "Event"
       },
       "avoid": {
@@ -2373,8 +2373,8 @@
         "fr": "Clics sur des liens nommés"
       },
       "meaning": {
-        "en": "Where on the page the clicked link was (its region): header, pdp, footer or search.",
-        "fr": "L’endroit de la page où se trouvait le lien cliqué (sa zone) : header, pdp, footer ou search."
+        "en": "Where on the page the clicked link was (its region): header, pdp, footer, search, home or body.",
+        "fr": "L’endroit de la page où se trouvait le lien cliqué (sa zone) : header, pdp, footer, search, home ou body."
       },
       "metrics": {
         "en": "Occurrences, named link clicks (event5)",
@@ -3334,8 +3334,8 @@
       "expiry": "—",
       "allocation": "—",
       "setOn": {
-        "en": "Every hit with a link name",
-        "fr": "Chaque hit qui porte un nom de lien"
+        "en": "Every hit with a link name (wiki and store), including file downloads and exit links",
+        "fr": "Chaque hit qui porte un nom de lien (wiki et boutique), y compris les téléchargements de fichiers et les liens de sortie"
       },
       "meaning": {
         "en": "A named link or button was clicked, including clicks that also send their own event (add to cart).",
@@ -3350,7 +3350,7 @@
         "fr": "Événement compteur : donne aux eVars et aux props de lien leur propre mesure de clics."
       },
       "ga4": {
-        "name": "link_click (plus link_name on the element's own event)",
+        "name": "link_click, file_download, outbound_click (plus link_name on the element’s own event)",
         "scope": "Event"
       },
       "check": {
@@ -3637,6 +3637,85 @@
       "ga4": {
         "name": "consent_choice",
         "scope": "Event"
+      }
+    },
+    {
+      "adobe": "event17",
+      "type": "event",
+      "status": "live",
+      "reqs": [
+        "BR-08"
+      ],
+      "name": {
+        "en": "File download",
+        "fr": "Téléchargement de fichier"
+      },
+      "dl": "file downloaded (link.url, file.name, file.extension)",
+      "example": "event17",
+      "expiry": "—",
+      "allocation": "—",
+      "setOn": {
+        "en": "A click on a link to a file on the wiki (the Excel workbooks, the sample report; /downloads/ or xlsx, pdf, json, csv, zip)",
+        "fr": "Un clic sur un lien vers un fichier du wiki (les classeurs Excel, le rapport d’exemple; /downloads/ ou xlsx, pdf, json, csv, zip)"
+      },
+      "meaning": {
+        "en": "A visitor clicked a link to a file. The hit also carries the link name and location (prop22, eVar22, prop23, eVar23, event5), and the web interaction type is download.",
+        "fr": "Un visiteur a cliqué sur un lien vers un fichier. Le hit porte aussi le nom et l’emplacement du lien (prop22, eVar22, prop23, eVar23, event5), et le type d’interaction Web est download."
+      },
+      "metrics": {
+        "en": "Use with Link name (eVar22) to see which files are downloaded, and from which page with Page name (eVar1)",
+        "fr": "À utiliser avec Nom du lien (eVar22) pour voir quels fichiers sont téléchargés, et depuis quelle page avec Nom de page (eVar1)"
+      },
+      "why": {
+        "en": "Counter event: downloads per file and per page. The file name itself is in the link name (body:download:markdanalytics-sdr-xlsx) and, on the GA4 side, in file_name.",
+        "fr": "Événement compteur : téléchargements par fichier et par page. Le nom du fichier se trouve dans le nom du lien (body:download:markdanalytics-sdr-xlsx) et, côté GA4, dans file_name."
+      },
+      "ga4": {
+        "name": "file_download (file_name, file_extension, link_url)",
+        "scope": "Event"
+      },
+      "check": {
+        "when": "event:file downloaded"
+      }
+    },
+    {
+      "adobe": "event18",
+      "type": "event",
+      "status": "live",
+      "reqs": [
+        "BR-08",
+        "BR-17"
+      ],
+      "name": {
+        "en": "Exit link click",
+        "fr": "Clic sur un lien de sortie"
+      },
+      "dl": "exit link clicked (link.url)",
+      "example": "event18",
+      "expiry": "—",
+      "allocation": "—",
+      "setOn": {
+        "en": "A click on a link from the wiki to another site (the Adobe and Google documentation, for example)",
+        "fr": "Un clic sur un lien du wiki vers un autre site (la documentation d’Adobe et de Google, par exemple)"
+      },
+      "meaning": {
+        "en": "A visitor left for another site. The hit also carries the link name and location (prop22, eVar22, prop23, eVar23, event5), and the web interaction type is exit. The address is sent without its query string or #anchor.",
+        "fr": "Un visiteur est parti vers un autre site. Le hit porte aussi le nom et l’emplacement du lien (prop22, eVar22, prop23, eVar23, event5), et le type d’interaction Web est exit. L’adresse est envoyée sans sa chaîne de requête ni son #ancre."
+      },
+      "metrics": {
+        "en": "Use with Link name (eVar22): the name holds the other site and its first path part (body:exit:experienceleague-adobe-com-docs)",
+        "fr": "À utiliser avec Nom du lien (eVar22) : le nom contient l’autre site et la première partie de son chemin (body:exit:experienceleague-adobe-com-docs)"
+      },
+      "why": {
+        "en": "Counter event: which pages send visitors elsewhere, and to which sites.",
+        "fr": "Événement compteur : quelles pages envoient les visiteurs ailleurs, et vers quels sites."
+      },
+      "ga4": {
+        "name": "outbound_click (link_domain, link_url)",
+        "scope": "Event"
+      },
+      "check": {
+        "when": "event:exit link clicked"
       }
     }
   ]

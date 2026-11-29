@@ -70,7 +70,7 @@ Les produits voyagent dans `productListItems` (`SKU`, `name`, `quantity`, `price
 - **Journal → onglet Web SDK.** Chaque entrée est le contenu final envoyé par le SDK, après son propre enrichissement, étiqueté avec sa destination.
 - **Outils de développement → Réseau**, filtré sur `interact`. Ce sont les vraies requêtes POST. Le corps de la requête est le contenu du SDK, et la réponse est celle de l’Edge simulé, y compris un handle `lab:received` qui renvoie ce qui est arrivé.
 - **Adobe Experience Platform Debugger.** L’extension de navigateur voit les appels de la même façon.
-- **Témoins.** Après la première requête, cherchez `kndctr_MARKDLAB000000000000000_AdobeOrg_identity` sous Application → Cookies. Sa valeur commence par `lab-ecid-`, ce qui signale un faux ECID.
+- **Témoins.** Après la première requête, cherchez `kndctr_MARKDLAB000000000000000_AdobeOrg_identity` sous Application → Cookies. Sa valeur est encodée dans le format qu’attend le SDK Web, ce qui permet au SDK de considérer le visiteur comme identifié et d’utiliser `sendBeacon`; l’ECID qu’elle contient est un faux, inventé par la simulation.
 
 ## Modes
 

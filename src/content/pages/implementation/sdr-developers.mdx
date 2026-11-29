@@ -35,20 +35,26 @@ Every tracked link and button gets a name in the format `region:element:detail`,
 
 | Attribute | Put it on | Value | Example |
 |---|---|---|---|
-| `data-region` | The page area | One of `header`, `pdp`, `footer`, `search` | `<header data-region="header">` |
+| `data-region` | The page area | One of `header`, `pdp`, `footer`, `search`, `home`, `body` | `<header data-region="header">` |
 | `data-module` | A component inside the area; on the link itself for a single-purpose link (its text is then left out) | Lowercase component name | `<ul data-module="nav">`, `<a data-module="logo">` |
+| `data-group` | A menu or list level between the module and the link (drop-downs). Nested groups all count, outermost first | English name of the parent | `<ul data-group="Implementation">` |
 | `data-position` | Each item in a repeating list | Position, counting from 1 | `<article data-position="2">` |
 | `data-item-id` + `data-item-name` | The container of what the link acts on | SKU and English product name | `<form data-item-id="TG-PK-101" data-item-name="Tidepool daypack">` |
 | `data-link-name` | A link whose visible text is translated or changes | English text | `<a data-link-name="Packs & bags">Sacs</a>` |
+| `data-link-by` | A container of translated prose (Markdown pages, lists of pages): its links are named from where they go, not from their text | `destination` | `<div class="post-body" data-region="body" data-link-by="destination">` |
+| `data-link-skip` | An element or container that is never tracked (the caret buttons of the menu) | No value | `<button data-link-skip>` |
 | `data-link-event` | An element that already sends its own event | No value | `<button data-link-event>` on add to cart |
 
 ### What it sends
 
 - **Links with no event of their own:** `link_click` in `dataLayer` and `link clicked` in `adobeDataLayer`, with the name, region and URL.
+- **Links to a file** (`/downloads/…`, or xlsx, pdf, json, csv, zip): `file_download` and `file downloaded` instead, with the file name and extension. `event17` in Adobe.
+- **Links to another site:** `outbound_click` and `exit link clicked` instead, with the address without its query string or #anchor. `event18` in Adobe.
+- **Named by destination** (inside `data-link-by="destination"`): an internal link uses its English path, so `/fr/mise-en-oeuvre/sdr/` is `body:link:implementation-sdr` in both languages; a file uses its name without the language ending (`body:download:markdanalytics-sdr-xlsx`); another site uses its host and the first part of its path, ignoring a language folder (`body:exit:experienceleague-adobe-com-docs`).
 - **Elements with their own event** (add to cart, save to wishlist, related products, language switch): `link_name` and `link_region` are added to that event, and no second event is sent. The element's handler calls `linkFields()`.
-- **Elements outside a `data-region`** send nothing, so a page opts in area by area.
+- **Elements outside a `data-region`**, links to a place on the same page (#anchor) and mailto: or tel: links send nothing, so a page opts in area by area. The wiki layout (`BlogLayout`) and the store layout (`ShopLayout`) turn the listener on; the news site's layout does not yet.
 
-The test `npm run test:links` clicks every element on the product page in both languages and checks the names match, word for word.
+The test `npm run test:links` clicks every element on the product page in both languages and checks the names match, word for word. `npm run test:wikilinks` does the same for the home page, a content page and a hub page, and `npm run test:navhits` checks that the hit of a click that leaves the page still arrives.
 
 ### Source
 

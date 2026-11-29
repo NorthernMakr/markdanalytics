@@ -26,22 +26,22 @@ const ROUTE = 'M401.9 102.9 C408.8 106.5 430.7 115.0 443.6 124.3 C456.4 133.7 46
 const MAINLAND = 'M676.6 60.0 C668.6 74.6 628.5 123.2 628.5 147.4 C628.5 171.6 666.1 192.3 676.6 205.2 C687.2 218.1 684.8 217.9 691.6 225.0 C698.4 232.1 704.6 238.2 717.3 248.1 C729.9 258.0 753.8 274.2 767.5 284.4 C781.2 294.6 789.4 303.1 799.6 309.1 C809.8 315.2 819.9 317.9 828.5 320.7 C837.0 323.4 845.9 322.9 850.9 325.6 C855.9 328.4 855.7 334.7 858.4 337.2 C861.1 339.7 866.6 335.0 867.0 340.5 C867.3 346.0 860.0 362.5 860.5 370.2 C861.1 377.9 866.1 377.1 870.2 386.7 C874.3 396.3 882.6 421.1 885.1 427.9 L1100 427.9 L1100 0 L601.6 0 Z';
 const stops = [
   { town: 'Port Hardy', x: 400.8, y: 101.2, cx: 438, cy: 74, side: 'right', icon: 'M-8 -10 H8 V10 H-8 Z M-4 -4 H4 M-4 1 H4 M-4 6 H1', title: tr(lang, 'Gather requirements', 'Recueillir les besoins'),
-    links: [[tr(lang, 'Business requirements', 'Besoins d’affaires'), '/implementation/business-requirements/']] },
+    links: [[tr(lang, 'Business requirements', 'Besoins d’affaires'), '/implementation/business-requirements/', 'Business requirements']] },
   { town: 'Campbell River', x: 639.2, y: 216.7, cx: 676, cy: 190, side: 'right', icon: 'M-9 8 L0 -10 L9 8 Z M0 -2 V8', title: tr(lang, 'The approach', 'L’approche'),
-    links: [[tr(lang, 'Review the high-level plan', 'Voir le plan d’ensemble'), '/process/adobe-analytics-approach/']] },
+    links: [[tr(lang, 'Review the high-level plan', 'Voir le plan d’ensemble'), '/process/adobe-analytics-approach/', 'Review the high-level plan']] },
   { town: 'Tofino', x: 569.7, y: 361.9, cx: 532, cy: 340, side: 'left', icon: 'M-9 8 H-3 V2 H3 V-4 H9 V-10', title: tr(lang, 'Step by step', 'Étape par étape'),
-    links: [[tr(lang, 'Review the Web SDK workflow', 'Voir le déroulement du Web SDK'), '/process/web-sdk-implementation-workflow/']] },
+    links: [[tr(lang, 'Review the Web SDK workflow', 'Voir le déroulement du Web SDK'), '/process/web-sdk-implementation-workflow/', 'Review the Web SDK workflow']] },
   { town: 'Parksville', x: 739.7, y: 333.9, cx: 800, cy: 268, side: 'right', icon: 'M-10 -8 H10 V8 H-10 Z M-10 -2 H10 M-3 -8 V8 M4 -8 V8', title: tr(lang, 'Solution design', 'Conception'),
-    links: [[tr(lang, 'Solution design reference (SDR)', 'Référence de conception (SDR)'), '/implementation/sdr/']] },
+    links: [[tr(lang, 'Solution design reference (SDR)', 'Référence de conception (SDR)'), '/implementation/sdr/', 'Solution design reference (SDR)']] },
   { town: 'Nanaimo', x: 779.3, y: 358.6, cx: 828, cy: 352, side: 'right', icon: 'M-8 -10 H3 L8 -5 V10 H-8 Z M3 -10 V-5 H8 M-4 0 H4 M-4 5 H4', title: tr(lang, 'Specifications', 'Spécifications'),
-    links: [[tr(lang, 'Data layer', 'Couche de données'), '/implementation/data-layer-specification/'], [tr(lang, 'Product page', 'Fiche produit'), '/implementation/product-page-specification/']] },
+    links: [[tr(lang, 'Data layer', 'Couche de données'), '/implementation/data-layer-specification/', 'Data layer'], [tr(lang, 'Product page', 'Fiche produit'), '/implementation/product-page-specification/', 'Product page']] },
   { town: 'Victoria', x: 840.2, y: 480.7, cx: 800, cy: 468, side: 'left', icon: 'M-9 -4 H9 L7 9 H-7 Z M-5 -4 A5 6 0 0 1 5 -4', title: tr(lang, 'See it running', 'Voyez-le en marche'),
-    links: [[tr(lang, 'Demo store', 'Boutique démo'), '/shop/'], [tr(lang, 'Demo news site', 'Site de nouvelles démo'), '/media/']] },
+    links: [[tr(lang, 'Demo store', 'Boutique démo'), '/shop/', 'Demo store'], [tr(lang, 'Demo news site', 'Site de nouvelles démo'), '/media/', 'Demo news site']] },
 ];
 const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
 ---
 <BlogLayout title={`${siteMeta.blogName} — ${tr(lang, siteMeta.blogTagline, siteMeta.blogTaglineFr).replace(/\.$/, '')}`} pageData={pageData} jsonLd={graph()}>
-  <section class="home-intro">
+  <section class="home-intro" data-region="home">
     <div class="blog-wrap home-intro-grid">
       <h1>{tr(lang, 'A Field Guide to Digital Analytics', 'Guide de terrain de l’analytique numérique')}</h1>
       <div class="hero-island">
@@ -82,12 +82,12 @@ const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
             'Je suis Mark, praticien de l’analytique numérique. Ce site montre comment je mènerais une mise en œuvre, des besoins d’affaires aux balises testées.')}</p>
           <p class="hi-hint">{tr(lang, 'Follow the implementation steps down Vancouver Island, which is my home.', 'Suivez les étapes de la mise en œuvre le long de l’île de Vancouver, où j’habite.')}</p>
         </div>
-        <ol class="hi-stops">
+        <ol class="hi-stops" data-module="trail">
           {stops.map((s, i) => (
-            <li class={s.side} style={`--x:${pct(s.cx, 1100)};--y:${pct(s.cy, 560)}`}>
+            <li class={s.side} data-position={i + 1} style={`--x:${pct(s.cx, 1100)};--y:${pct(s.cy, 560)}`}>
               <b aria-hidden="true">{i + 1}</b>
               <strong>{s.title}</strong>
-              <span>{s.links.map(([text, href], k) => <>{k > 0 && ' · '}<a href={l(href)}>{text}</a></>)}</span>
+              <span>{s.links.map(([text, href, en], k) => <>{k > 0 && ' · '}<a href={l(href)} data-link-name={en}>{text}</a></>)}</span>
             </li>
           ))}
         </ol>
@@ -117,56 +117,56 @@ const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
     </div>
   </section>
 
-  <section class="hub-section">
-    <div class="blog-wrap">
+  <section class="hub-section" data-region="home">
+    <div class="blog-wrap" data-module="demo-sites">
       <h2>{tr(lang, 'The demo sites', 'Les sites démo')}</h2>
       <p class="home-lead">{tr(lang,
         'Open either site, then open the event log at the bottom right to watch what each click sends.',
         'Ouvrez l’un ou l’autre site, puis le journal des événements en bas à droite pour voir ce que chaque clic envoie.')}</p>
       <div class="hub-cols">
-        <article class="lab-card">
+        <article class="lab-card" data-group="store">
           <h3>Taiga Supply Co. ({tr(lang, 'demo store', 'boutique démo')})</h3>
           <p>{tr(lang,
             'A pretend outdoor-gear shop with a full purchase path. Nothing is sold and no details are collected.',
             'Une fausse boutique de plein air avec un parcours d’achat complet. Rien n’est vendu et aucune donnée n’est recueillie.')}</p>
           <ol>
-            <li><a href={l('/shop/')}>{tr(lang, 'Store home', 'Accueil de la boutique')}</a></li>
-            <li><a href={l('/shop/catalog/')}>{tr(lang, 'Catalog', 'Catalogue')}</a></li>
-            <li><a href={l('/shop/product/tidepool-daypack/')}>{tr(lang, 'Product detail', 'Fiche produit')}</a></li>
-            <li><a href={l('/shop/cart/')}>{tr(lang, 'Cart', 'Panier')}</a></li>
-            <li><a href={l('/shop/checkout/')}>{tr(lang, 'Checkout: shipping', 'Caisse : livraison')}</a></li>
-            <li><a href={l('/shop/checkout/payment/')}>{tr(lang, 'Checkout: payment', 'Caisse : paiement')}</a></li>
-            <li><a href={l('/shop/checkout/confirmation/')}>{tr(lang, 'Order confirmation', 'Confirmation de commande')}</a></li>
+            <li><a href={l('/shop/')} data-link-name="Store home">{tr(lang, 'Store home', 'Accueil de la boutique')}</a></li>
+            <li><a href={l('/shop/catalog/')} data-link-name="Catalog">{tr(lang, 'Catalog', 'Catalogue')}</a></li>
+            <li><a href={l('/shop/product/tidepool-daypack/')} data-link-name="Product detail">{tr(lang, 'Product detail', 'Fiche produit')}</a></li>
+            <li><a href={l('/shop/cart/')} data-link-name="Cart">{tr(lang, 'Cart', 'Panier')}</a></li>
+            <li><a href={l('/shop/checkout/')} data-link-name="Checkout shipping">{tr(lang, 'Checkout: shipping', 'Caisse : livraison')}</a></li>
+            <li><a href={l('/shop/checkout/payment/')} data-link-name="Checkout payment">{tr(lang, 'Checkout: payment', 'Caisse : paiement')}</a></li>
+            <li><a href={l('/shop/checkout/confirmation/')} data-link-name="Order confirmation">{tr(lang, 'Order confirmation', 'Confirmation de commande')}</a></li>
           </ol>
           <p class="events">view_item_list · select_item · view_item · add_to_cart · remove_from_cart · view_cart · begin_checkout · add_shipping_info · add_payment_info · purchase · view_promotion · select_promotion</p>
         </article>
-        <article class="lab-card">
+        <article class="lab-card" data-group="news">
           <h3>Balsam Daily ({tr(lang, 'demo media site', 'site média démo')})</h3>
           <p>{tr(lang,
             'A pretend local news site with a self-hosted video player wired for media tracking.',
             'Un faux site de nouvelles locales avec un lecteur vidéo hébergé ici, branché pour le suivi des médias.')}</p>
           <ol>
-            <li><a href={l('/media/')}>{tr(lang, 'Media home', 'Accueil du site média')}</a></li>
-            <li><a href={l('/media/article/ferry-schedule-shakeup/')}>{tr(lang, 'Article with video', 'Article avec vidéo')}</a></li>
-            <li><a href={l('/media/article/night-market-returns/')}>{tr(lang, 'Article, text only', 'Article, texte seulement')}</a></li>
+            <li><a href={l('/media/')} data-link-name="Media home">{tr(lang, 'Media home', 'Accueil du site média')}</a></li>
+            <li><a href={l('/media/article/ferry-schedule-shakeup/')} data-link-name="Article with video">{tr(lang, 'Article with video', 'Article avec vidéo')}</a></li>
+            <li><a href={l('/media/article/night-market-returns/')} data-link-name="Article text only">{tr(lang, 'Article, text only', 'Article, texte seulement')}</a></li>
           </ol>
           <p class="events">video_start · video_progress · video_complete · video_pause · {tr(lang, 'article scroll depth', 'profondeur de défilement')} · {tr(lang, 'teaser clicks', 'clics sur les accroches')} · language_switch</p>
         </article>
       </div>
       <p class="lab-note">{tr(lang,
         'Both sites also run Adobe’s Web SDK against a stand-in Edge Network on this domain.',
-        'Les deux sites font aussi tourner le Web SDK d’Adobe contre une doublure de l’Edge Network sur ce domaine.')} <a href={l('/data-quality/testing-adobe-web-sdk-without-an-adobe-account/')}>{tr(lang, 'How the mock Web SDK setup works', 'Comment fonctionne le Web SDK simulé')}</a>.</p>
+        'Les deux sites font aussi tourner le Web SDK d’Adobe contre une doublure de l’Edge Network sur ce domaine.')} <a href={l('/data-quality/testing-adobe-web-sdk-without-an-adobe-account/')} data-link-name="How the mock Web SDK setup works">{tr(lang, 'How the mock Web SDK setup works', 'Comment fonctionne le Web SDK simulé')}</a>.</p>
     </div>
   </section>
 
-  <section class="hub-section">
+  <section class="hub-section" data-region="home">
     <div class="blog-wrap">
       <h2>{tr(lang, 'Recently updated', 'Mis à jour récemment')}</h2>
-      <ul class="post-list">
+      <ul class="post-list" data-module="recent" data-link-by="destination">
         {recent.map((p) => {
           const { section, slug } = parseId(p.id);
           return (
-            <li>
+            <li data-position={recent.indexOf(p) + 1}>
               <time datetime={isoDate(p.data.updatedDate ?? p.data.pubDate)}>{formatDate(p.data.updatedDate ?? p.data.pubDate, lang)}</time>
               <div>
                 <h3><a href={l(pagePath(section, slug))}>{p.data.title}</a></h3>
@@ -179,9 +179,9 @@ const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
     </div>
   </section>
 
-  <section class="hub-section home-close">
-    <div class="blog-wrap">
-      <p>{tr(lang, 'Looking to talk?', 'Envie d’en discuter?')} <a class="home-btn" href={l('/contact/')}>{tr(lang, 'Contact me', 'Me joindre')}</a> <a class="home-alt" href={l('/about/')}>{tr(lang, 'About me', 'À propos de moi')}</a></p>
+  <section class="hub-section home-close" data-region="home">
+    <div class="blog-wrap" data-module="contact">
+      <p>{tr(lang, 'Looking to talk?', 'Envie d’en discuter?')} <a class="home-btn" href={l('/contact/')} data-link-name="Contact me">{tr(lang, 'Contact me', 'Me joindre')}</a> <a class="home-alt" href={l('/about/')} data-link-name="About me">{tr(lang, 'About me', 'À propos de moi')}</a></p>
     </div>
   </section>
 
