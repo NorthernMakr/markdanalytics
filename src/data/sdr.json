@@ -1535,8 +1535,8 @@
         "en": "Tracking code (campaign)",
         "fr": "Code de suivi (campagne)"
       },
-      "dl": "URL parameter cid (Adobe); utm_source, utm_medium, utm_campaign, utm_id, utm_content, utm_term (GA4)",
-      "example": "cid=em-2026-fall-sale · utm_source=newsletter, utm_medium=email, utm_campaign=2026-fall-sale, utm_id=em-2026-fall-sale, utm_content=hero-banner",
+      "dl": "URL parameter cid (Adobe); utm_source, utm_medium, utm_campaign, utm_term, utm_content (GA4)",
+      "example": "cid=em-2026-fall-sale · utm_source=newsletter, utm_medium=email, utm_campaign=fall_sale, utm_term=rain+shell, utm_content=hero-banner",
       "expiry": "Visit",
       "allocation": "Most recent",
       "setOn": {
@@ -1552,11 +1552,11 @@
         "fr": "Visites, démarrages de vidéo (event1), commandes, revenus, taux de sortie"
       },
       "why": {
-        "en": "Adobe’s built-in campaign variable; expiry and allocation are report suite settings. The campaign ID is also sent as utm_id, so the two tools can be matched.",
-        "fr": "La variable de campagne native d’Adobe; l’expiration et l’attribution sont des réglages de la suite de rapports. L’identifiant de campagne est aussi envoyé dans utm_id, pour pouvoir rapprocher les deux outils."
+        "en": "Adobe’s built-in campaign variable; expiry and allocation are report suite settings.",
+        "fr": "La variable de campagne native d’Adobe; l’expiration et l’attribution sont des réglages de la suite de rapports."
       },
       "ga4": {
-        "name": "Session source, medium, campaign, campaign ID, manual ad content, manual term (automatic from utm_* parameters)",
+        "name": "Session source, medium, campaign, manual term, manual ad content (automatic from the five utm_* parameters)",
         "scope": "Session"
       }
     },
