@@ -1536,7 +1536,7 @@
         "fr": "Code de suivi (campagne)"
       },
       "dl": "URL parameter cid (Adobe); utm_source, utm_medium, utm_campaign, utm_term, utm_content (GA4)",
-      "example": "cid=1234-em-2026-fall-sale · utm_source=newsletter, utm_medium=email, utm_campaign=1234-2026-fall-sale, utm_term=rain+shell, utm_content=hero-banner",
+      "example": "cid=em-1234-2026-fall-sale · utm_source=newsletter, utm_medium=email, utm_campaign=1234-2026-fall-sale, utm_term=rain+shell, utm_content=hero-banner",
       "expiry": "Visit",
       "allocation": "Most recent",
       "setOn": {
@@ -1544,8 +1544,8 @@
         "fr": "Pages d’arrivée avec un paramètre de campagne"
       },
       "meaning": {
-        "en": "The marketing campaign that brought the visit. Each campaign has a numeric ID (1234), because one season can have several campaigns. Adobe receives one tracking code that starts with the ID; its channel, campaign name and creative are added by uploading a classification file. GA4 receives the five UTM parameters on the same link, with the same ID at the front of utm_campaign, so each detail arrives as its own dimension, no upload is needed, and a campaign can be matched between the two tools.",
-        "fr": "La campagne marketing qui a amené la visite. Chaque campagne a un identifiant numérique (1234), parce qu’une même saison peut compter plusieurs campagnes. Adobe reçoit un seul code de suivi qui commence par l’identifiant; son canal, le nom de la campagne et la création sont ajoutés par le téléversement d’un fichier de classification. GA4 reçoit les cinq paramètres UTM dans le même lien, avec le même identifiant au début d’utm_campaign : chaque détail arrive dans sa propre dimension, sans téléversement, et une campagne peut être rapprochée entre les deux outils."
+        "en": "The marketing campaign that brought the visit. Each campaign has a numeric ID (1234), because one season can have several campaigns. Adobe receives one tracking code: the channel first (em for email), then the ID. Channel first lets a marketing channel processing rule use “starts with” instead of “contains”. The code’s channel, campaign name and creative are added by uploading a classification file. GA4 receives the five UTM parameters on the same link, with the same ID at the front of utm_campaign (GA4 already has the channel in utm_medium), so each detail arrives as its own dimension, no upload is needed, and a campaign can be matched between the two tools.",
+        "fr": "La campagne marketing qui a amené la visite. Chaque campagne a un identifiant numérique (1234), parce qu’une même saison peut compter plusieurs campagnes. Adobe reçoit un seul code de suivi : le canal d’abord (em pour le courriel), puis l’identifiant. Le canal en premier permet à une règle de traitement des canaux marketing d’utiliser « commence par » plutôt que « contient ». Le canal, le nom de la campagne et la création sont ajoutés par le téléversement d’un fichier de classification. GA4 reçoit les cinq paramètres UTM dans le même lien, avec le même identifiant au début d’utm_campaign (GA4 a déjà le canal dans utm_medium) : chaque détail arrive dans sa propre dimension, sans téléversement, et une campagne peut être rapprochée entre les deux outils."
       },
       "metrics": {
         "en": "Visits, video starts (event1), orders, revenue, exit rate",
