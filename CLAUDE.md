@@ -126,10 +126,10 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
      46 published date, 47 title length, 48 length in seconds, 49 length type, 50 milestone reached (prop only).
    - Fix the label slip: prop3 "Video name" and eVar18 "Video title" are today the same value (the displayed title).
    - Events keep their numbers. Live props/eVars change, so update the bridge, tests, every page (EN/FR), workbooks.
-2. **Site section: option A, DECIDED.** Section says which site: shop, media, or blog (Mark's word for the wiki).
-   Subsection is the next level (4), then a sub-subsection (5, reserved). To clarify with Mark before building: wiki
-   pages today have section = implementation/process/etc.; under this rule those become the subsection and section
-   becomes "blog" (or "wiki"?), which changes live values and the page-name rule.
+2. **Site section: option A, DECIDED.** Section says which site: `shop`, `media` or `wiki` (Mark: "it's not really a
+   blog"). Subsection (4) is the next level, then a sub-subsection (5, reserved). On the main site the current sections
+   (implementation, process, about...) move down to the subsection, and page names gain the site:
+   `implementation:sdr` → `wiki:implementation:sdr`. This changes live values, the page-name rule and tests.
    NOTE: the unmerged branch `page-name-site-prefix` (Nov 24, 5 commits) overlaps this queue: adds an "mda" site
    prefix to page names, unassigns eVar6 (language match), puts the interaction in an eVar too, adds an "Example on
    this page" column to the business SDR. Ask Mark whether that work is wanted before the renumbering.
