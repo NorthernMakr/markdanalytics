@@ -201,6 +201,12 @@ export async function runJourney(browser, journey, { start, wait, blockCollectio
       else if (step.fill) await page.locator(step.fill).first().fill(String(step.value ?? ''), { timeout: 8000 });
       else if (step.select) await page.selectOption(step.select, String(step.value), { timeout: 8000 });
       else if (step.check) await page.check(step.check, { timeout: 8000 });
+      else if (step.stub) {
+        // Answer requests to this address from the browser, so the site's server never sees them. Used to send a form
+        // that would otherwise send real mail. The page runs as it would for a visitor; only the answer is made up.
+        const answer = step.json === undefined ? {} : step.json;
+        await page.route(step.stub, (route) => route.fulfill({ status: Number(step.status || 200), contentType: 'application/json', body: JSON.stringify(answer) }));
+      }
       else if (step.press) await page.locator(step.press).first().press(step.key || 'Enter', { timeout: 8000 });
       else if (step.waitForUrl) await page.waitForURL(new RegExp(step.waitForUrl), { timeout: 10000 });
       else if (step.wait !== undefined) await page.waitForTimeout(Number(step.wait));
@@ -228,6 +234,6 @@ export async function runJourney(browser, journey, { start, wait, blockCollectio
 }
 
 function describeStep(s) {
-  const k = Object.keys(s).find((x) => !['value', 'key', 'finish', 'note'].includes(x));
+  const k = Object.keys(s).find((x) => !['value', 'key', 'finish', 'note', 'json', 'status'].includes(x));
   return `${k}${s[k] !== true ? ' ' + JSON.stringify(s[k]) : ''}${s.value !== undefined ? ' = ' + JSON.stringify(s.value) : ''}`;
 }
