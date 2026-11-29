@@ -49,7 +49,13 @@ Les identifiants sont fictifs parce que rien ne les valide. L’Edge simulé acc
 
 ## Correspondance XDM
 
-Les événements de commerce utilisent les champs XDM `commerce` standards, qu’Adobe Analytics associe automatiquement quand les données atteignent vraiment Adobe.
+Les événements de commerce utilisent les champs XDM `commerce` standards, et trois règles d’Adobe déterminent la façon de construire chaque hit :
+
+- **Une seule liste d’événements.** Quand l’objet data contient `events`, Adobe écarte les événements qu’il aurait tirés de XDM ([Adobe : événements](https://experienceleague.adobe.com/fr/docs/analytics/implementation/vars/page-vars/events/events-overview)). Un ajout au panier nommé envoie donc `scAdd,event5` ensemble dans cette seule liste. Le champ de commerce XDM est quand même envoyé, pour un jeu de données Platform.
+- **Une action de commerce est un événement de lien.** Un hit qui porte un nom de page sans type d’interaction compte comme une page vue ([Adobe : types de hits](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/hit-types)). Les consultations de produit, les ajouts au panier et les achats sont envoyés après la page vue; chacun porte donc un type d’interaction et n’ajoute aucune page vue.
+- **Les produits ne voyagent jamais sans événement.** Des produits envoyés sans événement comptent une consultation de produit ([Adobe : produits](https://experienceleague.adobe.com/fr/docs/analytics/implementation/vars/page-vars/products)). Une liste affichée, une étape de la caisse et un ajout à la liste de souhaits n’ont pas d’événement Adobe; la variable des produits est donc vidée pour Analytics sur ces hits.
+
+Une révision externe a montré qu’une version antérieure enfreignait ces trois règles. Les tests en navigateur avaient réussi, parce qu’ils vérifient ce qui est envoyé, pas la façon dont Adobe le compte. `npm run test:adoberules` applique maintenant ces règles à chaque hit de la boutique.
 
 | Événement adobeDataLayer | `eventType` XDM | Équivalent Analytics |
 |---|---|---|

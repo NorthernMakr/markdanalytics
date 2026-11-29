@@ -71,6 +71,7 @@ npm run test:search                  # search on all three sites, EN+FR, result 
 npm run test:wikilinks               # wiki link names (home, content page, hub; EN = FR), download and outbound events, Adobe vars
 npm run test:content                 # story article eVar31-38 / video eVar41-49 / event1-3, 8, 15, EN = FR, GA4 data layer (~25 s)
 npm run test:campaign                # cid campaign code, promotions (event6/7, eVar25), contact lead (event4; no mail is sent)
+npm run test:adoberules              # Adobe's rules for hit type, the one events list and products with no event, on every store hit
 npm run test:navhits                 # clicks that LEAVE the page still deliver their hit (needs port 443 for a local HTTPS Edge)
 node --test tools/sdr-check/         # SDR checker unit tests (no site needed)
 npm run test:sdrcheck                # same, plus the checker against a deliberately wrong SDR (needs the site up)
@@ -280,6 +281,25 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   moving the three goals + "Done So Far" to the About page. Open questions: keep the status table or only the
   sentence under "What's covered so far"; keep the sentence above the demo sites; match the browser-tab tagline.
 
+## Outside audit against Adobe and Google documentation (Nov 29, by ChatGPT at Mark's request; 31 findings)
+
+Mark uploaded the audit in the session (not stored in the repo). Findings 01-20 were read; 21-31 NOT yet read. The top three
+were checked against Adobe's pages and are correct. Rules that came out of it, now enforced by `npm run test:adoberules`
+(`tests/check-adobe-rules.cjs`) and by the checker's parser (`tools/sdr-check/lib/parsers.mjs`, which reports them as FAIL):
+- ONE events list: when `data.__adobe.analytics.events` is present Adobe drops XDM-derived events, so every event of a hit,
+  commerce ones included (prodView, scAdd, scRemove, scView, scCheckout, purchase), goes in that list.
+- A hit with a page name or URL and NO `web.webInteraction.type` is a PAGE VIEW to Adobe. Every non-page-view hit, commerce
+  included, carries an interaction type. On a link event Adobe nulls the page name, so `pageName` is a page-view variable
+  (its SDR check rule is `page-view`; eVar1 carries the name on every hit).
+- Products with no event count a Product View: hits with products and no event send `products: ''` in the data object.
+- Purchase XDM: payment values mapped to XDM's list (`ADOBE_PAYMENT_TYPE` in commerce.ts); shipping charge at
+  `commerce.shipping.shippingAmount`, not on the order.
+FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). OPEN, Mark decides: 04 (BR-10
+says no typed text, but the search term is typed text), 05 and 06 (consent decline flow; Global Privacy Control rule),
+09 (eVar4 subsection omitted on pages without one can carry over: send `none` or use Hit expiry). OPEN, wording: 08, 10, 11,
+12, 13, 14, 15, 17, 18, 19. Lesson: the browser tests and the mock Edge prove what is sent, never how Adobe counts it;
+check every mapping decision against Adobe's hit-type, events and products pages.
+
 ## Found by the SDR checker on this site (Nov 29)
 
 1. CHANGED, NOT PROVEN FIXED (Nov 29): a click that leaves the page could lose its hit. Two causes addressed; the before/after
@@ -295,5 +315,5 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
    NAV_LATENCY_MS=0 a local server answers faster than the SDK needs (about 10 ms after the click) and some hits still lose the
    race: that is the remaining, measured limit (see the report numbers in the commit message).
 2. STILL OPEN: `channel` (XDM web.webPageDetails.siteSection) is sent on every hit but is not in the SDR: document it or drop it.
-3. STILL OPEN: The SDR says pageName is set on "Page views"; the bridge sends it on every hit. Decide which is intended.
+3. RESOLVED (Nov 29, from the audit): Adobe nulls the page name on link events, so pageName is a page-view variable; the SDR row and its check rule say page views.
 

@@ -49,7 +49,13 @@ The IDs are placeholders because nothing validates them. The mock Edge accepts a
 
 ## XDM mapping
 
-Commerce events use the standard XDM `commerce` fields, which Adobe Analytics maps automatically when data does reach Adobe.
+Commerce events use the standard XDM `commerce` fields, and three Adobe rules decide how each hit is built:
+
+- **One list of events.** When the data object carries `events`, Adobe drops the events it would have taken from XDM ([Adobe: events](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/events/events-overview)). So a named Add to cart sends `scAdd,event5` together in that one list. The XDM commerce field is still sent, for a Platform dataset.
+- **A commerce action is a link event.** A hit with a page name and no interaction type counts as a page view ([Adobe: hit types](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/hit-types)). Product views, cart adds and purchases are sent after the page view, so each carries an interaction type and adds no page view.
+- **Products never travel without an event.** Products sent with no event count a Product View ([Adobe: products](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products)). A list shown, a checkout step and a wishlist add have no Adobe event, so the products variable is blanked for Analytics on those hits.
+
+An outside review found that an earlier version broke all three rules. The browser tests had passed, because they check what is sent, not how Adobe counts it. `npm run test:adoberules` now applies these rules to every store hit.
 
 | adobeDataLayer event | XDM `eventType` | Analytics equivalent |
 |---|---|---|

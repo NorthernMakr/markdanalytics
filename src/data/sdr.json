@@ -482,7 +482,7 @@
         "scope": "Event"
       },
       "check": {
-        "when": "every-hit",
+        "when": "page-view",
         "source": "page.name",
         "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
       }
@@ -3342,8 +3342,8 @@
       "expiry": "—",
       "allocation": "—",
       "setOn": {
-        "en": "The matching action (XDM commerce.*)",
-        "fr": "L’action correspondante (XDM commerce.*)"
+        "en": "The matching action, as a link event after the page view: in the Analytics events list and in XDM commerce.*",
+        "fr": "L’action correspondante, comme événement de lien après la page vue : dans la liste d’événements Analytics et dans XDM commerce.*"
       },
       "meaning": {
         "en": "The steps of the purchase funnel. purchaseID prevents double counting.",

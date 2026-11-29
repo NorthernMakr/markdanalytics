@@ -14,7 +14,9 @@
  *            (onBeforeEventSend returns false). No network calls at all.
  *   live   - real datastream and org IDs; data goes to Adobe.
  *
- * XDM mapping used here (commerce events map to Adobe Analytics automatically):
+ * XDM mapping used here. Each commerce hit also names its Analytics event in data.__adobe.analytics.events
+ * (Adobe uses that one list and drops XDM-derived events when it is present) and carries a web interaction
+ * type, so Adobe counts a link event and not a second page view:
  *   page loaded       -> web.webpagedetails.pageViews
  *   product viewed    -> commerce.productViews       (prodView)
  *   cart add          -> commerce.productListAdds    (scAdd)
@@ -22,7 +24,7 @@
  *   cart viewed       -> commerce.productListViews   (scView)
  *   checkout started  -> commerce.checkouts          (scCheckout)
  *   purchase          -> commerce.purchases + commerce.order (purchase)
- *   wishlist add      -> commerce.saveForLaters
+ *   wishlist add      -> commerce.saveForLaters      (no Analytics event; products blanked for Analytics)
  *   everything else   -> web.webinteraction.linkClicks, named after the event
  */
 (function () {
@@ -79,6 +81,19 @@
     'checkout started': 'checkouts',
     'purchase': 'purchases',
     'wishlist add': 'saveForLaters',
+  };
+  // The Adobe Analytics event each commerce action counts. It is written into data.__adobe.analytics.events
+  // with every other event on the hit, because Adobe uses ONE list: when that field is present, "any events
+  // set in the XDM object are overwritten and not sent to Adobe Analytics"
+  // (https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/events/events-overview).
+  // The XDM commerce field stays as well, for a Platform dataset. A wishlist add has no Analytics event.
+  var commerceEvents = {
+    'product viewed': 'prodView',
+    'cart add': 'scAdd',
+    'cart remove': 'scRemove',
+    'cart viewed': 'scView',
+    'checkout started': 'scCheckout',
+    'purchase': 'purchase',
   };
 
   // Adobe Analytics variables, set directly in data.__adobe.analytics (no
@@ -212,6 +227,7 @@
   function countVars(e) {
     var c = { prop21: e.event, eVar21: e.event };
     var events = [];
+    if (commerceEvents[e.event]) events.push(commerceEvents[e.event]);
     if (e.media) {
       videoPairs(e.media).forEach(function (pr) {
         if (pr[1] === undefined || pr[1] === '') return;
@@ -250,6 +266,14 @@
       if (e.search.results === 0) events.push('event10');
     }
     if (events.length) c.events = events.join(',');
+    // Products with no event: Adobe would count a Product View ("If this variable is set in a hit without
+    // the events variable, the Product Views metric increments by 1",
+    // https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products).
+    // A list shown, a checkout step or a wishlist add is not a product view, so the products variable is
+    // blanked for Analytics on those hits (an empty string in a data object field blanks the variable,
+    // https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping).
+    // The XDM productListItems are still sent, for a Platform dataset.
+    else if (e.productListItems && e.productListItems.length) c.products = '';
     return c;
   }
   var assign = function (a, b) { for (var k in b) if (b[k] !== undefined) a[k] = b[k]; return a; };
@@ -285,7 +309,11 @@
         commerce.order = clone(e.commerce.order);
         if (e.commerce.shipping) commerce.shipping = clone(e.commerce.shipping);
       }
-      xdm = { eventType: 'commerce.' + key, web: webPage(), commerce: commerce };
+      // A commerce action is its own hit, after the page view. It carries an interaction type so that Adobe
+      // Analytics counts it as a link event and not as a second page view: a payload with a page name or URL
+      // and no web interaction type is a page view
+      // (https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/hit-types).
+      xdm = { eventType: 'commerce.' + key, web: Object.assign(webPage(), { webInteraction: { name: name, type: 'other' } }), commerce: commerce };
       if (items(e)) xdm.productListItems = items(e);
       data.__adobe = { analytics: assign(contextVars(), countVars(e)) };
       return { xdm: xdm, data: data };

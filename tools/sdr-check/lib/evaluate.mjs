@@ -228,6 +228,17 @@ export function evaluate(sdrRules, obs, opts = {}) {
     rows.push({ variable: name, label: '(not in the SDR)', sdrStatus: 'undocumented', rule: '', inferred: false, setOn: '', status: 'WARN', targetHits: 0, hitsWithVariable: s.hits, pages: [...s.pages], examples: s.examples, notes: ['Sent but not documented.'] });
   }
 
+  // What Adobe Analytics would do with a hit that the browser cannot show (set by the parser as notes)
+  const processing = new Map();
+  for (const h of obs.hits) for (const n of h.notes || []) {
+    const key = `${h.eventName}|${n}`;
+    if (!processing.has(key)) processing.set(key, { eventName: h.eventName, note: n, count: 0, pages: new Set() });
+    const g = processing.get(key); g.count++; if (h.pageUrl) g.pages.add(safePath(h.pageUrl));
+  }
+  for (const g of processing.values()) {
+    findings.push({ level: 'FAIL', kind: 'adobe-processing', variable: g.eventName, title: `"${g.eventName}": ${g.note}`, detail: `${g.count} hit(s). This follows Adobe's documented rules for hit type, events and products; it is not something the browser shows.`, pages: [...g.pages].slice(0, 5), examples: [] });
+  }
+
   // Privacy
   const priv = new Map();
   const addPriv = (where, path, f, label) => {
