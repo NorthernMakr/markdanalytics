@@ -20,13 +20,13 @@ const l = (p: string) => localize(p, lang);
 // Menu items come from src/config/sections.ts (NAV).
 // Fly-outs list every page in a content section, in the hub page's order.
 const nav = await Promise.all(NAV.map(async (n) => ({
-  href: n.href, label: tr(lang, n.label.en, n.label.fr),
+  href: n.href, label: tr(lang, n.label.en, n.label.fr), en: n.label.en, // en: the English label, for link names
   children: n.children && await Promise.all(n.children.map(async (c) => ({
-    href: c.href, label: tr(lang, c.label.en, c.label.fr),
+    href: c.href, label: tr(lang, c.label.en, c.label.fr), en: c.label.en,
     pages: c.flyoutSection
       ? (await getSectionPages(c.flyoutSection, lang))
           .filter((p) => parseId(p.id).slug !== 'index')
-          .map((p) => ({ href: pagePath(c.flyoutSection!, parseId(p.id).slug), label: p.data.title }))
+          .map((p) => ({ href: pagePath(c.flyoutSection!, parseId(p.id).slug), label: p.data.title, en: parseId(p.id).slug }))
       : undefined,
   }))),
 })));
@@ -37,38 +37,38 @@ const isExact = (href: string) => base === href;
   <p class="draft-notice" role="note">{tr(lang,
     'Draft: this site is a work in progress. Pages are still being added and revised.',
     'Ébauche : ce site est en construction. Des pages s’ajoutent et se révisent encore.')}</p>
-  <header class="blog-nav">
+  <header class="blog-nav" data-region="header">
     <div class="blog-wrap">
-      <a class="blog-logo" href={l('/')}>
+      <a class="blog-logo" href={l('/')} data-module="logo">
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14213D"/><rect x="7" y="18" width="4" height="7" rx="1" fill="#E9A23B"/><rect x="14" y="12" width="4" height="13" rx="1" fill="#E8ECF2"/><rect x="21" y="7" width="4" height="18" rx="1" fill="#E8ECF2"/></svg>
         {siteMeta.blogName}
       </a>
       <div class="blog-tools">
         <SearchBox site="wiki" class="blog-search" />
-        <a class="blog-contact" href={l('/contact/')} aria-current={base === '/contact/' ? 'page' : undefined}>{tr(lang, 'Contact', 'Me joindre')}</a>
+        <a class="blog-contact" href={l('/contact/')} data-module="contact" aria-current={base === '/contact/' ? 'page' : undefined}>{tr(lang, 'Contact', 'Me joindre')}</a>
         <LangSwitch class="blog-lang" />
       </div>
-      <nav class="blog-menu" aria-label={tr(lang, 'Main', 'Principal')}>
+      <nav class="blog-menu" data-module="nav" aria-label={tr(lang, 'Main', 'Principal')}>
         <ul>
           {nav.map((n, i) => n.children ? (
             <li class="has-sub" data-current={isCurrent(n.href) || n.children.some((c) => isCurrent(c.href)) ? '' : undefined}>
               <span class="nav-split">
-                <a href={l(n.href)} aria-current={isExact(n.href) ? 'page' : undefined}>{n.label}</a>
-                <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls={`nav-sub-${i}`}
+                <a href={l(n.href)} data-link-name={n.en} aria-current={isExact(n.href) ? 'page' : undefined}>{n.label}</a>
+                <button type="button" class="nav-sub-toggle" data-link-skip aria-expanded="false" aria-controls={`nav-sub-${i}`}
                   aria-label={tr(lang, `${n.label}: show menu`, `${n.label} : afficher le menu`)}>
                   <svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
               </span>
-              <ul class="nav-sub" id={`nav-sub-${i}`}>
+              <ul class="nav-sub" id={`nav-sub-${i}`} data-group={n.en}>
                 {n.children.map((c) => (
                   <li class={c.pages?.length ? 'has-fly' : undefined}>
-                    <a href={l(c.href)} aria-current={isExact(c.href) ? 'page' : undefined}>
+                    <a href={l(c.href)} data-link-name={c.en} aria-current={isExact(c.href) ? 'page' : undefined}>
                       {c.label}{c.pages?.length && <svg class="fly-caret" viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>}
                     </a>
                     {c.pages?.length && (
-                      <ul class="nav-fly">
+                      <ul class="nav-fly" data-group={c.en}>
                         {c.pages.map((pg) => (
-                          <li><a href={l(pg.href)} aria-current={isExact(pg.href) ? 'page' : undefined}>{pg.label}</a></li>
+                          <li><a href={l(pg.href)} data-link-name={pg.en} aria-current={isExact(pg.href) ? 'page' : undefined}>{pg.label}</a></li>
                         ))}
                       </ul>
                     )}
@@ -77,7 +77,7 @@ const isExact = (href: string) => base === href;
               </ul>
             </li>
           ) : (
-            <li><a href={l(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            <li><a href={l(n.href)} data-link-name={n.en} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
           ))}
         </ul>
       </nav>
@@ -87,6 +87,9 @@ const isExact = (href: string) => base === href;
     <slot />
   </main>
   <script>
+    // Link names for every wiki page (src/scripts/link-names.ts): header, footer and the regions each page marks
+    import { trackLinkNames } from '../scripts/link-names';
+    trackLinkNames();
     // Menu drop-downs: open on click or tap (and on hover with a mouse, in CSS).
     // Escape or a click elsewhere closes them.
     const toggles = [...document.querySelectorAll<HTMLButtonElement>('.nav-sub-toggle')];
@@ -107,15 +110,15 @@ const isExact = (href: string) => base === href;
       open?.focus();
     });
   </script>
-  <footer class="blog-footer">
+  <footer class="blog-footer" data-region="footer">
     <div class="blog-wrap">
       <p>© {new Date().getFullYear()} {siteMeta.owner}. {tr(lang, 'Independent notes, not affiliated with Adobe or Google.', 'Notes indépendantes, sans lien avec Adobe ni Google.')}</p>
       <nav aria-label={tr(lang, 'Footer', 'Pied de page')}>
         <ul class="footer-links">
-          <li><a href={l('/contact/')}>{tr(lang, 'Contact', 'Contact')}</a></li>
-          <li><a href={l('/site-notes/')}>{tr(lang, 'How this site was built', 'Comment ce site a été construit')}</a></li>
-          <li><a href={l('/sitemap/')}>{tr(lang, 'Sitemap', 'Plan du site')}</a></li>
-          <li><a href={l('/rss.xml')}>RSS</a></li>
+          <li><a href={l('/contact/')} data-link-name="Contact">{tr(lang, 'Contact', 'Contact')}</a></li>
+          <li><a href={l('/site-notes/')} data-link-name="How this site was built">{tr(lang, 'How this site was built', 'Comment ce site a été construit')}</a></li>
+          <li><a href={l('/sitemap/')} data-link-name="Sitemap">{tr(lang, 'Sitemap', 'Plan du site')}</a></li>
+          <li><a href={l('/rss.xml')} data-link-name="RSS">RSS</a></li>
         </ul>
       </nav>
     </div>

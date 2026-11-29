@@ -71,6 +71,8 @@ export const GA4_EVENTS = [
   'page_scroll', // 25/50/75/100% of the whole page, every page (src/scripts/scroll.ts)
   'search', // site search (Google recommended event; search_term)
   'link_click', // named link or button with no event of its own (src/scripts/link-names.ts)
+  'file_download', // link to a file (/downloads/…, xlsx, pdf…): file_name, file_extension, link_url, link name and region
+  'outbound_click', // link to another site: link_domain, link_url, link name and region
   // forms (generate_lead is Google recommended)
   'form_start', 'generate_lead', 'form_error',
   // language
@@ -88,6 +90,8 @@ export const ADOBE_EVENTS = [
   'page scrolled', // 25/50/75/100% of the whole page, every page (src/scripts/scroll.ts)
   'search performed', // site search, with search.term and search.results
   'link clicked', // named link or button with no event of its own (src/scripts/link-names.ts)
+  'file downloaded', // link to a file: link {name, region, url} and file {name, extension}; event17
+  'exit link clicked', // link to another site: link {name, region, url}; event18
   'form started', 'form submitted', 'form error',
   'language switched',
 ] as const;

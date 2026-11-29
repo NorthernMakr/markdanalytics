@@ -25,7 +25,7 @@ const pageData = {
     'Toutes les pages de markdanalytics.ca, section par section, plus la boutique et le site de nouvelles démo qui servent aux tests.')}
   pageData={pageData} jsonLd={graph(breadcrumbs([{ name: tr(lang, 'Home', 'Accueil'), path: l('/') }, { name: title, path: l('/sitemap/') }]))}>
   <article class="post">
-    <div class="blog-wrap">
+    <div class="blog-wrap" data-region="body" data-module="sitemap" data-link-by="destination">
       <header class="post-head">
         <h1>{title}</h1>
       </header>
