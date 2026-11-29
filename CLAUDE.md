@@ -164,6 +164,14 @@ Case studies, Store, Media site, About.
 - Contact form is LIVE (Nov 29): `CONTACT_TO` secret set on the Worker, destination address verified, Cloudflare
   Email Sending onboarded for markdanalytics.ca. Mark tested it and the email arrived. Confirmation promises a reply
   within 24 hours.
+- GA4 is LIVE (Nov 29): until then the published GTM container `GTM-NM7SRRNT` was an empty version 1 (tags imported a month
+  earlier were never published), so nothing reached GA4. Mark imported `gtm/markdanalytics-ga4-container.json` and published
+  version 2 (13 tags, 12 triggers, 44 variables). Checked on the live site from this workspace: page_view, page_scroll,
+  scroll_depth, link_click, file_download, outbound_click, language_switch, search arrive at `G-5D6JRL0L61` with their
+  parameters and return 204. When the container file changes, Mark must re-import AND Submit > Publish in GTM. Not checked:
+  the reports inside GA4, custom dimensions (Mark registers them), purchase events on live, whether page_view carries the
+  page parameters. GA4 Enhanced measurement also sends its own `scroll` (90%) and `view_search_results` beside ours.
+  The cloud environment "markdanalytics" allows markdanalytics.ca and Google's tag hosts, so live checks work from here.
 - Blog header is two rows: logo left with Contact button + EN/FR top right (`.blog-tools`), menu
   below (`.blog-menu`). On the store and media site the Contact link is in the demo ribbon (`Base.astro`).
 - Case studies: placeholder until Mark supplies content.
