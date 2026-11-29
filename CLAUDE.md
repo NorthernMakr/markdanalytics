@@ -178,4 +178,6 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   running (Victoria). NO town names on the map: each stop shows its icon, number, step name and links. Short opening
   + button in the top-left corner of the picture; a whale and a small tag character for fun. On phones: text, a small
   map, then the stops as a list (needs polish: the small map leaves white gaps). Mark liked the earlier plain trail
-  (v10) and asked for the trail to be put on the island; awaiting his reaction to v12. NOT applied to the real page.
+  (v10) and asked for the trail to be put on the island. He called the island version "cute" and asked for three
+  changes, now in the saved mock-up: no "Start with the approach" button (it duplicated stop 1), no mainland, and the
+  line "Follow the implementation steps down Vancouver Island, which is my home." NOT applied to the real page yet.

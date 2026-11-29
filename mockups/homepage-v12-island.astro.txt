@@ -63,8 +63,7 @@ const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
           'A map of Vancouver Island. A dotted trail runs from Port Hardy in the north to Victoria in the south, with six numbered stops, one for each step of a project.',
           'Une carte de l’île de Vancouver. Un sentier en pointillé va de Port Hardy, au nord, à Victoria, au sud, avec six arrêts numérotés : un pour chaque étape d’un projet.')}>
           <rect width="1100" height="560" fill="#E6F0F5"/>
-          <path class="waves" d="M60 330 q8 -7 16 0 t16 0 M210 420 q8 -7 16 0 t16 0 M330 500 q8 -7 16 0 t16 0 M120 500 q8 -7 16 0 t16 0 M470 470 q8 -7 16 0 t16 0 M620 520 q8 -7 16 0 t16 0 M300 300 q8 -7 16 0 t16 0 M960 500 q8 -7 16 0 t16 0" />
-          <path d={MAINLAND} fill="#DDE5DA" stroke="#B9C7B6" stroke-width="1.5"/>
+          <path class="waves" d="M930 120 q8 -7 16 0 t16 0 M1010 240 q8 -7 16 0 t16 0 M900 420 q8 -7 16 0 t16 0 M740 110 q8 -7 16 0 t16 0 M60 330 q8 -7 16 0 t16 0 M210 420 q8 -7 16 0 t16 0 M330 500 q8 -7 16 0 t16 0 M120 500 q8 -7 16 0 t16 0 M470 470 q8 -7 16 0 t16 0 M620 520 q8 -7 16 0 t16 0 M300 300 q8 -7 16 0 t16 0 M960 500 q8 -7 16 0 t16 0" />
           <path d={ISLAND} fill="#CFE3D4" stroke="#14213D" stroke-width="2.4" stroke-linejoin="round"/>
           <g aria-hidden="true">
             <path d="M470 150 l11 -20 11 20 z M488 154 l9 -16 9 16 z M560 205 l10 -18 10 18 z M520 262 l10 -18 10 18 z M445 195 l9 -16 9 16 z M690 300 l8 -14 8 14 z M770 420 l8 -14 8 14 z" fill="#9FC3AB"/>
@@ -93,8 +92,7 @@ const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
           <p>{tr(lang,
             'I’m Mark, a digital analytics practitioner. This site shows how I would run an implementation, from business requirements to tested tags.',
             'Je suis Mark, praticien de l’analytique numérique. Ce site montre comment je mènerais une mise en œuvre, des besoins d’affaires aux balises testées.')}</p>
-          <p class="hi-hint">{tr(lang, 'Follow the trail down the island, or jump to any stop.', 'Suivez le sentier le long de l’île, ou sautez à n’importe quelle étape.')}</p>
-          <p><a class="home-btn" href={l('/process/adobe-analytics-approach/')}>{tr(lang, 'Start with the approach', 'Commencer par l’approche')}</a></p>
+          <p class="hi-hint">{tr(lang, 'Follow the implementation steps down Vancouver Island, which is my home.', 'Suivez les étapes de la mise en œuvre le long de l’île de Vancouver, où j’habite.')}</p>
         </div>
         <ol class="hi-stops">
           {stops.map((s, i) => (
