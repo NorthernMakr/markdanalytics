@@ -87,3 +87,13 @@ This is a first version. It's proven on this site's demo store and news site. It
 ## What's next
 
 A hosted version where a visitor uploads an SDR and a web address and gets the report back. Scheduled runs with alerts when something that passed starts to fail. Checks of GA4 parameters against the SDR's GA4 columns.
+
+### Next step: draft an SDR from a scan
+
+Some sites have lost their SDR, or stopped maintaining it. The checker already records everything a site sends, so the next mode runs with no SDR at all and writes one from what it finds. This is planned, not built.
+
+- **What it would produce.** A draft row for each variable seen: where it is set (every hit, page views only, or certain actions), example values, the format the values follow, and the page types it appears on.
+- **The most common pattern becomes the standard.** For link names, page names and similar values, the scan finds the shape most of them follow and records it as the convention, with the share that follows it. Everything else is listed as an exception, with the pages it is on.
+- **What a scan cannot recover.** Why a variable exists; settings held inside Adobe or Google, such as expiry, allocation and classifications; anything on pages the scan did not reach. And common is not the same as correct: the convention in practice may not be what was intended.
+
+The result is a draft for a person to confirm, not a finished SDR.

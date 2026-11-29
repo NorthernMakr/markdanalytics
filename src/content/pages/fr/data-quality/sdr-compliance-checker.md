@@ -87,3 +87,13 @@ Il s’agit d’une première version. Elle est éprouvée sur la boutique et le
 ## La suite
 
 Une version hébergée où une personne téléverse une SDR et une adresse web et reçoit le rapport. Des exécutions planifiées avec des alertes quand un élément réussi se met à échouer. La vérification des paramètres GA4 par rapport aux colonnes GA4 de la SDR.
+
+### Prochaine étape : rédiger une SDR à partir d’un balayage
+
+Certains sites ont perdu leur SDR, ou ont cessé de la tenir à jour. Le vérificateur enregistre déjà tout ce qu’un site envoie; le prochain mode fonctionnera donc sans SDR et en rédigera une à partir de ce qu’il trouve. C’est prévu, pas encore construit.
+
+- **Ce qu’il produirait.** Une ligne provisoire pour chaque variable observée : où elle est définie (chaque hit, pages vues seulement ou certaines actions), des exemples de valeurs, le format que suivent les valeurs et les types de pages où elle apparaît.
+- **Le modèle le plus fréquent devient la norme.** Pour les noms de liens, les noms de pages et les valeurs semblables, le balayage trouve la forme que suivent la plupart d’entre eux et la consigne comme convention, avec la proportion qui la respecte. Tout le reste est listé comme exception, avec les pages concernées.
+- **Ce qu’un balayage ne peut pas retrouver.** La raison d’être d’une variable; les réglages conservés dans Adobe ou Google, comme l’expiration, l’attribution et les classifications; tout ce qui se trouve sur des pages que le balayage n’a pas atteintes. Et fréquent ne veut pas dire correct : la convention observée n’est peut-être pas celle qui était voulue.
+
+Le résultat est une ébauche qu’une personne doit confirmer, pas une SDR terminée.
