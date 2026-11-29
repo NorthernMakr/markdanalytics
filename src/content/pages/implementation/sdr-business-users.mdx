@@ -17,8 +17,30 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 - **Every value is English**, even on French pages. To compare languages, add **Page language** as a breakdown or segment.
 - **Revenue comes from products.** In Adobe, revenue is the sum of the products in each order; tax and shipping are recorded separately. In GA4, the purchase `value` excludes tax and shipping too.
 
+## One rule for the eVars sent on every hit
+
+**Never read the Instances or Occurrences of an eVar that is sent on every hit.** Page name (eVar1), page type (eVar2), site (eVar3), subsection (eVar4), page language (eVar6), the two page URLs (eVar9, eVar10) and browser language (eVar11) go out on page views and on every interaction, so their Instances and Occurrences count hits, not anything people did, and the numbers never represent anything meaningful. Use these eVars to break down a success event (cart additions, link clicks, orders, searches). For page views, use the matching prop.
+
+## Which page name do I use?
+
+Three places hold the page name, and each has one job.
+
+- **prop1** is for traffic: page views, paths, entries and exits.
+- **eVar1** is for actions that can happen on many pages: link clicks, cart additions, video starts, scroll milestones, promotion clicks and language switches. It isn't for orders or searches, which each happen on a single page, so a breakdown by page adds nothing. To ask which pages lead to orders, use a variable that persists to the order (link name, previous page) or a flow report.
+- **Adobe's built-in Page (`pageName`)** is filled in so Adobe's default reports show names instead of web addresses. It isn't used for analysis.
+
+All three hold the same text, so the difference is how each variable behaves: a prop counts on its own hit, an eVar is carried to the success events that follow ([Adobe: eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop)).
+
+## Most eVars never expire, on purpose
+
+The SDR keeps each definition broad and lets you narrow it in Workspace. So the last article, video, campaign or internal promotion keeps credit for later events until another one replaces it. When you want a narrower view, apply a lookback window or an attribution model in the panel ([Adobe: attribution in Analysis Workspace](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/overview)). The expiry of each variable is on the [SDR](/implementation/sdr/).
+
 ## The variables
 
+The **Don't pair it with** column lists combinations that look reasonable but give numbers that mislead. It is blank where there's nothing real to warn about.
+
 <SdrTable view="business" />
+
+The **Example on this page** column shows what each variable holds on the page you are reading; open the Event log (bottom right) to compare. Where the value depends on the visitor, or this page never sets a variable, the example comes from another page.
 
 Rows marked **Proposed** aren't collected yet; don't build reports on them until they're live.

@@ -7,7 +7,7 @@
 //   business      what each variable means, what to pair it with, eVar or prop
 // Used from MDX pages: <SdrTable view="full" />
 import sdr from '../../data/sdr.json';
-import { langFromPath, tr, type Lang } from '../../i18n';
+import { langFromPath, tr, LOCALE, type Lang } from '../../i18n';
 
 interface Props { view: 'requirements' | 'full' | 'developers' | 'business' }
 const { view } = Astro.props;
@@ -16,7 +16,31 @@ const t = (o: { en: string; fr: string }) => o[lang];
 const status = (s: string) => (s === 'live' ? tr(lang, 'Live', 'En production') : tr(lang, 'Proposed', 'Proposé'));
 const reqById = Object.fromEntries(sdr.requirements.map((r) => [r.id, r]));
 const varsFor = (id: string) => sdr.variables.filter((v) => v.reqs.includes(id)).map((v) => v.adobe);
-const purpose = (v: (typeof sdr.variables)[number]) => t(reqById[v.reqs[0]].question).replace(/^Constraint: |^Contrainte : /, '');
+type Row = (typeof sdr.variables)[number];
+type Pair = { en: string; fr: string };
+// A row may carry its own short reason ("purpose") and a "don't pair it with" note ("avoid").
+const optional = (v: Row, key: 'purpose' | 'avoid'): Pair | undefined => (v as unknown as Record<string, Pair | undefined>)[key];
+const purpose = (v: Row) => {
+  const own = optional(v, 'purpose');
+  return own ? t(own) : t(reqById[v.reqs[0]].question).replace(/^Constraint: |^Contrainte : /, '');
+};
+// Business view: what each variable holds on the page that shows the table (the
+// "SDR for business users" article), so readers can compare it with the Event log.
+// Variables this page never sets, or whose value depends on the visitor, fall back to
+// the SDR example from another page.
+const herePage = 'wiki:implementation:sdr-business-users';
+const hereUrl = new URL(Astro.url.pathname, Astro.site).href;
+const here: Record<string, string> = {
+  pageName: herePage, eVar1: herePage, prop1: herePage,
+  eVar2: 'article', prop2: 'article',
+  eVar3: 'wiki', prop3: 'wiki',
+  eVar4: 'implementation', prop4: 'implementation',
+  eVar6: LOCALE[lang],
+  eVar9: hereUrl, prop9: hereUrl, eVar10: hereUrl,
+};
+// Set on this page, but the value depends on the visitor or on what they do.
+const varies = new Set(['eVar7', 'prop7', 'eVar8', 'prop8', 'eVar11', 'eVar21', 'prop21', 'eVar22', 'prop22', 'eVar23', 'prop23',
+  'eVar24', 'prop24', 'event5', 'event9', 'event10', 'event11, event12, event13, event14']);
 const site = (s: string) => ({ all: tr(lang, 'All', 'Tous'), 'store-media': tr(lang, 'Store & Media', 'Boutique et médias'), store: tr(lang, 'Store', 'Boutique'), media: tr(lang, 'Media', 'Médias') }[s] ?? s);
 ---
 <div class="table-wrap" tabindex="0" role="region" aria-label={tr(lang, 'Scrollable table', 'Tableau défilant')}>
@@ -68,13 +92,21 @@ const site = (s: string) => ({ all: tr(lang, 'All', 'Tous'), 'store-media': tr(l
   <table class="sdr">
     <thead><tr>
       <th>{tr(lang, 'Name', 'Nom')}</th><th>{tr(lang, 'What it means', 'Ce que ça signifie')}</th>
-      <th>{tr(lang, 'Pair it with', 'À associer à')}</th><th>{tr(lang, 'Why this kind of variable', 'Pourquoi ce type de variable')}</th>
-      <th>Adobe</th><th>GA4</th><th>{tr(lang, 'Status', 'Statut')}</th>
+      <th>{tr(lang, 'Pair it with', 'À associer à')}</th><th>{tr(lang, 'Don’t pair it with', 'À ne pas associer à')}</th>
+      <th>{tr(lang, 'Why this kind of variable', 'Pourquoi ce type de variable')}</th>
+      <th>Adobe</th><th>{tr(lang, 'Example on this page', 'Exemple sur cette page')}</th><th>GA4</th><th>{tr(lang, 'Status', 'Statut')}</th>
     </tr></thead>
     <tbody>{sdr.variables.map((v) => (
       <tr>
-        <td><strong>{t(v.name)}</strong></td><td>{t(v.meaning)}</td><td>{t(v.metrics)}</td><td>{t(v.why)}</td>
-        <td><code>{v.adobe}</code></td><td><code>{v.ga4.name}</code></td><td class={`status-${v.status}`}>{status(v.status)}</td>
+        <td><strong>{t(v.name)}</strong></td><td>{t(v.meaning)}</td><td>{t(v.metrics)}</td>
+        <td>{optional(v, 'avoid') ? t(optional(v, 'avoid')!) : ''}</td><td>{t(v.why)}</td>
+        <td><code>{v.adobe}</code></td>
+        <td>{here[v.adobe]
+          ? <code>{here[v.adobe]}</code>
+          : <Fragment>{varies.has(v.adobe)
+              ? tr(lang, 'Depends on the visitor or the action, for example:', 'Dépend du visiteur ou de l’action, par exemple :')
+              : tr(lang, 'Not set on this page. Elsewhere:', 'Non définie sur cette page. Ailleurs :')} <code>{v.example}</code></Fragment>}</td>
+        <td><code>{v.ga4.name}</code></td><td class={`status-${v.status}`}>{status(v.status)}</td>
       </tr>))}</tbody>
   </table>
 )}

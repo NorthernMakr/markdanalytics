@@ -17,8 +17,30 @@ import SdrTable from '../../../../components/sdr/SdrTable.astro';
 - **Chaque valeur est en anglais**, même sur les pages françaises. Pour comparer les langues, ajoutez **Langue de la page** comme ventilation ou segment.
 - **Les revenus viennent des produits.** Dans Adobe, les revenus sont la somme des produits de chaque commande; les taxes et la livraison sont consignées à part. Dans GA4, la `value` de l’achat exclut aussi les taxes et la livraison.
 
+## Une règle pour les eVars envoyées sur chaque hit
+
+**Ne lisez jamais les Instances ni les Occurrences d’une eVar envoyée sur chaque hit.** Le nom de page (eVar1), le type de page (eVar2), le site (eVar3), la sous-section (eVar4), la langue de la page (eVar6), les deux adresses de page (eVar9, eVar10) et la langue du navigateur (eVar11) partent avec les pages vues et avec chaque interaction : leurs Instances et leurs Occurrences comptent donc des hits, pas ce que les gens ont fait, et ces chiffres ne représentent jamais rien de significatif. Servez-vous de ces eVars pour ventiler un événement de succès (ajouts au panier, clics de liens, commandes, recherches). Pour les pages vues, utilisez la prop correspondante.
+
+## Quel nom de page utiliser?
+
+Trois endroits contiennent le nom de la page, et chacun a un seul rôle.
+
+- **prop1** sert au trafic : pages vues, parcours, entrées et sorties.
+- **eVar1** sert aux actions qui peuvent se produire sur plusieurs pages : clics de liens, ajouts au panier, démarrages de vidéo, jalons de défilement, clics sur des promotions et changements de langue. Elle ne sert pas aux commandes ni aux recherches, qui se produisent chacune sur une seule page : une ventilation par page n’apporte rien. Pour savoir quelles pages mènent à des commandes, utilisez une variable qui persiste jusqu’à la commande (nom du lien, page précédente) ou un rapport de flux.
+- **La page native d’Adobe (`pageName`)** est remplie pour que les rapports par défaut d’Adobe affichent des noms plutôt que des adresses Web. Elle ne sert pas à l’analyse.
+
+Les trois contiennent le même texte; la différence tient au comportement de chaque variable : une prop compte sur son propre hit, une eVar est reportée sur les événements de succès qui suivent ([Adobe : eVars](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar), [props](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop)).
+
+## La plupart des eVars n’expirent jamais, exprès
+
+La SDR garde chaque définition large et vous laisse la restreindre dans Workspace. Le dernier article, la dernière vidéo, la dernière campagne ou la dernière promotion interne garde donc le crédit des événements suivants jusqu’à ce qu’une autre la remplace. Pour une vue plus étroite, appliquez une fenêtre de rétrospection ou un modèle d’attribution dans le panneau ([Adobe : attribution dans Analysis Workspace](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/overview)). L’expiration de chaque variable figure dans la [SDR](/fr/mise-en-oeuvre/sdr/).
+
 ## Les variables
 
+La colonne **À ne pas associer à** énumère des combinaisons qui semblent raisonnables, mais qui donnent des chiffres trompeurs. Elle est vide quand il n’y a rien de réel à signaler.
+
 <SdrTable view="business" />
+
+La colonne **Exemple sur cette page** montre ce que contient chaque variable sur la page que vous lisez; ouvrez le Journal (en bas à droite) pour comparer. Quand la valeur dépend du visiteur, ou que cette page ne définit pas la variable, l’exemple vient d’une autre page.
 
 Les lignes marquées **Proposé** ne sont pas encore recueillies : ne construisez pas de rapports dessus avant leur mise en production.

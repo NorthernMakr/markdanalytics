@@ -1,6 +1,6 @@
 {
   "_about": "Single source for the business requirements and the solution design reference (SDR). Rendered by src/components/sdr/*.astro on the Implementation pages and exported to Excel by scripts/build-sdr-xlsx.py (public/downloads/). Edit here, then run: python3 scripts/build-sdr-xlsx.py",
-  "version": "1.4",
+  "version": "1.5",
   "updated": "2026-11-29",
   "requirements": [
     {
@@ -201,16 +201,16 @@
         "fr": "Responsable de la protection des renseignements personnels"
       },
       "question": {
-        "en": "Constraint: no personal information may be collected in analytics.",
-        "fr": "Contrainte : aucun renseignement personnel ne peut être recueilli dans l’analytique."
+        "en": "Constraint: no information that directly identifies a person (name, email, phone, address, typed text) may be collected in analytics. Pseudonymous identifiers such as the ECID and a customer ID are allowed, and must not be joined to identifying data inside the analytics tools.",
+        "fr": "Contrainte : aucune information qui identifie directement une personne (nom, courriel, téléphone, adresse, texte tapé) ne peut être recueillie dans l’analytique. Les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis et ne doivent pas être associés à des données identifiantes dans les outils d’analytique."
       },
       "decision": {
         "en": "Applies to every variable below.",
         "fr": "S’applique à chaque variable ci-dessous."
       },
       "kpis": {
-        "en": "Zero personal-data keys found in automated checks",
-        "fr": "Aucune clé de données personnelles trouvée par les vérifications automatisées"
+        "en": "Zero keys that identify a person found in automated checks",
+        "fr": "Aucune clé identifiant une personne trouvée par les vérifications automatisées"
       }
     },
     {
@@ -466,8 +466,8 @@
         "fr": "Pages vues"
       },
       "meaning": {
-        "en": "Which page was viewed. Lowercase, colon-separated, English on every language version, starting with the site: wiki, shop or media (for example wiki:implementation:sdr).",
-        "fr": "La page vue. En minuscules, séparée par des deux-points, en anglais dans chaque version linguistique, et commençant par le site : wiki, shop ou media (par exemple wiki:implementation:sdr)."
+        "en": "Which page was viewed. Lowercase, colon-separated, English on every language version, starting with the site: wiki, shop or media (for example wiki:implementation:sdr). Filled in so Adobe’s default reports show names instead of web addresses; use prop1 or eVar1 for analysis (see “Which page name do I use?”).",
+        "fr": "La page vue. En minuscules, séparée par des deux-points, en anglais dans chaque version linguistique, et commençant par le site : wiki, shop ou media (par exemple wiki:implementation:sdr). Remplie pour que les rapports par défaut d’Adobe affichent des noms plutôt que des adresses Web; utilisez prop1 ou eVar1 pour l’analyse (voir « Quel nom de page utiliser? »)."
       },
       "metrics": {
         "en": "Page views, visits, entries, exits, bounce rate",
@@ -504,20 +504,24 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The page each hit happened on, so cart additions, orders and clicks can be broken down by page.",
-        "fr": "La page où chaque hit a eu lieu, pour ventiler les ajouts au panier, les commandes et les clics par page."
+        "en": "The page each hit happened on, so cart additions, link clicks and other actions that can happen on many pages can be broken down by page. Sent on every hit (page views and every interaction), so never read its Instances or Occurrences: those counts mean nothing. Pair it with a success event; for page views, use prop1.",
+        "fr": "La page où chaque hit a eu lieu, pour ventiler par page les ajouts au panier, les clics de liens et les autres actions qui peuvent se produire sur plusieurs pages. Envoyée sur chaque hit (pages vues et chaque interaction) : ne lisez jamais ses Instances ni ses Occurrences, ces chiffres ne veulent rien dire. Associez-la à un événement de succès; pour les pages vues, utilisez prop1."
       },
       "metrics": {
-        "en": "Orders, revenue, cart additions, link clicks",
-        "fr": "Commandes, revenus, ajouts au panier, clics de liens"
+        "en": "Cart additions, link clicks, video starts, scroll milestones, promotion clicks, language switches",
+        "fr": "Ajouts au panier, clics de liens, démarrages de vidéo, jalons de défilement, clics sur des promotions, changements de langue"
       },
       "why": {
-        "en": "eVar copy of the page name, sent on every hit, so it can be paired with success events (orders, cart additions, link clicks) as well as traffic. Never expires; a hit without a page name inherits the last one. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
-        "fr": "Copie du nom de page en eVar, envoyée sur chaque hit, pour l’associer aux événements de succès (commandes, ajouts au panier, clics de liens) comme aux mesures de trafic. N’expire jamais; un hit sans nom de page hérite du dernier. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+        "en": "eVar copy of the page name, sent on every hit, so it can be paired with success events that happen on many pages (cart additions, link clicks, video starts) as well as traffic. Orders and searches each happen on one page, so they gain nothing from it. Never expires; a hit without a page name inherits the last one. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "Copie du nom de page en eVar, envoyée sur chaque hit, pour l’associer aux événements de succès qui se produisent sur plusieurs pages (ajouts au panier, clics de liens, démarrages de vidéo) comme aux mesures de trafic. Les commandes et les recherches se produisent chacune sur une seule page : elle ne leur apporte rien. N’expire jamais; un hit sans nom de page hérite du dernier. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "page_name",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences; orders and searches (each happens on one page)",
+        "fr": "Instances, Occurrences; commandes et recherches (chacune se produit sur une seule page)"
       }
     },
     {
@@ -541,8 +545,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The template of the page: home, article, product detail, cart, checkout…",
-        "fr": "Le gabarit de la page : accueil, article, fiche produit, panier, caisse…"
+        "en": "The template of the page: home, article, product detail, cart, checkout… Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "Le gabarit de la page : accueil, article, fiche produit, panier, caisse… Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Page views, orders, revenue, cart additions",
@@ -555,6 +559,10 @@
       "ga4": {
         "name": "page_type",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
       }
     },
     {
@@ -577,8 +585,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "Which site the page belongs to: wiki (this site’s own pages), shop or media. The next level down is the site subsection (eVar4).",
-        "fr": "Le site auquel appartient la page : wiki (les pages de ce site), shop (boutique) ou media (site de nouvelles). Le niveau suivant est la sous-section du site (eVar4)."
+        "en": "Which site the page belongs to: wiki (this site’s own pages), shop or media. The next level down is the site subsection (eVar4). Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "Le site auquel appartient la page : wiki (les pages de ce site), shop (boutique) ou media (site de nouvelles). Le niveau suivant est la sous-section du site (eVar4). Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, page views, orders, by site",
@@ -591,6 +599,10 @@
       "ga4": {
         "name": "site_section",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
       }
     },
     {
@@ -613,8 +625,8 @@
         "fr": "Chaque hit (pages qui en ont une)"
       },
       "meaning": {
-        "en": "The next level below the site. On the wiki, the area: implementation, process, basics, data-quality, case-studies, about. In the shop, the product category (packs, apparel, camp) on product pages. On the news site, the story’s news section in English (transportation…) on article pages. Left out where a page has none.",
-        "fr": "Le niveau sous le site. Sur le wiki, la zone : implementation, process, basics, data-quality, case-studies, about. Dans la boutique, la catégorie de produits (packs, apparel, camp) sur les fiches produit. Sur le site de nouvelles, la rubrique de l’article, en anglais (transportation…), sur les pages d’article. Omise quand une page n’en a pas."
+        "en": "The next level below the site. On the wiki, the area: implementation, process, basics, data-quality, case-studies, about. In the shop, the product category (packs, apparel, camp) on product pages. On the news site, the story’s news section in English (transportation…) on article pages. Left out where a page has none. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "Le niveau sous le site. Sur le wiki, la zone : implementation, process, basics, data-quality, case-studies, about. Dans la boutique, la catégorie de produits (packs, apparel, camp) sur les fiches produit. Sur le site de nouvelles, la rubrique de l’article, en anglais (transportation…), sur les pages d’article. Omise quand une page n’en a pas. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, page views, orders, by subsection",
@@ -627,6 +639,10 @@
       "ga4": {
         "name": "site_subsection",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
       }
     },
     {
@@ -649,8 +665,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The language version of the page being read.",
-        "fr": "La version linguistique de la page lue."
+        "en": "The language version of the page being read. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "La version linguistique de la page lue. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Orders, revenue, conversion rate, articles read",
@@ -663,6 +679,10 @@
       "ga4": {
         "name": "page_language",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
       }
     },
     {
@@ -760,8 +780,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The address of the page: site and path only, with no search terms, campaign IDs or #anchors. In the page’s language. Same value as prop9.",
-        "fr": "L’adresse de la page : site et chemin seulement, sans termes de recherche, codes de campagne ni ancres (#). Dans la langue de la page. Même valeur que prop9."
+        "en": "The address of the page: site and path only, with no search terms, campaign IDs or #anchors. In the page’s language. Same value as prop9. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "L’adresse de la page : site et chemin seulement, sans termes de recherche, codes de campagne ni ancres (#). Dans la langue de la page. Même valeur que prop9. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, page views, orders, by address",
@@ -774,6 +794,10 @@
       "ga4": {
         "name": "page_url_clean",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
       }
     },
     {
@@ -797,8 +821,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The full address as the visitor has it, with search terms, campaign IDs and #anchors. A search term that looks like personal data is replaced by [redacted] in the address before any tag reads it (BR-10). eVar only: a prop holds 100 bytes, so prop10 is left blank.",
-        "fr": "L’adresse complète telle que la voit le visiteur, avec termes de recherche, codes de campagne et ancres (#). Un terme de recherche qui ressemble à une donnée personnelle est remplacé par [redacted] dans l’adresse avant que toute balise la lise (BR-10). eVar seulement : une prop contient 100 octets, donc prop10 reste vide."
+        "en": "The full address as the visitor has it, with search terms, campaign IDs and #anchors. A search term that looks like personal data is replaced by [redacted] in the address before any tag reads it (BR-10). eVar only: a prop holds 100 bytes, so prop10 is left blank. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "L’adresse complète telle que la voit le visiteur, avec termes de recherche, codes de campagne et ancres (#). Un terme de recherche qui ressemble à une donnée personnelle est remplacé par [redacted] dans l’adresse avant que toute balise la lise (BR-10). eVar seulement : une prop contient 100 octets, donc prop10 reste vide. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, page views, orders, by full address",
@@ -811,6 +835,10 @@
       "ga4": {
         "name": "page_location (built in)",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
       }
     },
     {
@@ -833,8 +861,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The language the visitor's browser asks for. Compare it with Page language (eVar6) to find visitors reading in a language their browser didn't ask for.",
-        "fr": "La langue que demande le navigateur du visiteur. Comparez-la à la langue de la page (eVar6) pour repérer les visiteurs qui lisent dans une langue que leur navigateur n’a pas demandée."
+        "en": "The language the visitor's browser asks for. Compare it with Page language (eVar6) to find visitors reading in a language their browser didn't ask for. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "La langue que demande le navigateur du visiteur. Comparez-la à la langue de la page (eVar6) pour repérer les visiteurs qui lisent dans une langue que leur navigateur n’a pas demandée. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, conversion rate",
@@ -847,6 +875,10 @@
       "ga4": {
         "name": "browser_language",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
       }
     },
     {
@@ -870,8 +902,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "Adobe’s visitor identifier, a pseudonymous number. Lets analysts check that one visitor’s session holds across the wiki, the store and the news site (or across CMSs and white-label partners). It must not be joined to identifying data inside the analytics tools. Consent category: analytics.",
-        "fr": "L’identifiant de visiteur d’Adobe, un numéro pseudonyme. Il permet de vérifier qu’une session d’un visiteur tient d’un bout à l’autre du wiki, de la boutique et du site de nouvelles (ou de CMS et de partenaires en marque blanche). Il ne doit pas être associé à des données identifiantes dans les outils d’analytique. Catégorie de consentement : analytique."
+        "en": "Adobe’s visitor identifier, a pseudonymous number. Lets analysts check that one visitor’s session holds across the wiki, the store and the news site (or across CMSs and white-label partners). It must not be joined to identifying data inside the analytics tools. Consent category: analytics. A visitor who declines analytics before the tag managers load never gets one.",
+        "fr": "L’identifiant de visiteur d’Adobe, un numéro pseudonyme. Il permet de vérifier qu’une session d’un visiteur tient d’un bout à l’autre du wiki, de la boutique et du site de nouvelles (ou de CMS et de partenaires en marque blanche). Il ne doit pas être associé à des données identifiantes dans les outils d’analytique. Catégorie de consentement : analytique. Un visiteur qui refuse l’analytique avant le chargement des gestionnaires de balises n’en reçoit jamais."
       },
       "metrics": {
         "en": "Visits, unique visitors, by site",
@@ -906,8 +938,8 @@
         "fr": "Quand un visiteur ouvre une session"
       },
       "meaning": {
-        "en": "Reserved for a pseudonymous customer ID once visitors can sign in; a mandatory-category value on the site, sent to the tools only under the analytics category. Nothing is sent today: the demo sites have no accounts. It must not be joined to identifying data inside the analytics tools.",
-        "fr": "Réservée à un identifiant client pseudonyme quand les visiteurs pourront ouvrir une session; une valeur de catégorie obligatoire sur le site, envoyée aux outils seulement sous la catégorie analytique. Rien n’est envoyé aujourd’hui : les sites de démonstration n’ont pas de comptes. Elle ne doit pas être associée à des données identifiantes dans les outils d’analytique."
+        "en": "Reserved for a pseudonymous customer ID once visitors can sign in. Consent category: mandatory on the site itself (a customer needs it to be served); its copy into the analytics tools belongs to the analytics category, so it is sent only when analytics is accepted or not declined. Nothing is sent today: the demo sites have no accounts. It must not be joined to identifying data inside the analytics tools.",
+        "fr": "Réservée à un identifiant client pseudonyme quand les visiteurs pourront ouvrir une session. Catégorie de consentement : obligatoire sur le site lui-même (un client en a besoin pour être servi); sa copie dans les outils d’analytique relève de la catégorie analytique, et n’est donc envoyée que si l’analytique est acceptée ou n’a pas été refusée. Rien n’est envoyé aujourd’hui : les sites de démonstration n’ont pas de comptes. Elle ne doit pas être associée à des données identifiantes dans les outils d’analytique."
       },
       "metrics": {
         "en": "Visits, orders, by customer",
@@ -996,6 +1028,10 @@
       "ga4": {
         "name": "link_name",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Page views",
+        "fr": "Pages vues"
       }
     },
     {
@@ -1836,8 +1872,8 @@
         "fr": "Pages vues"
       },
       "meaning": {
-        "en": "Counts page views per page, with pathing switched on.",
-        "fr": "Compte les pages vues par page, avec le cheminement activé."
+        "en": "Counts page views per page, with pathing switched on. The place for traffic questions: page views, paths, entries and exits.",
+        "fr": "Compte les pages vues par page, avec le cheminement activé. L’endroit pour les questions de trafic : pages vues, parcours, entrées et sorties."
       },
       "metrics": {
         "en": "Occurrences, page views, entries, exits",
@@ -1850,6 +1886,10 @@
       "ga4": {
         "name": "page_name",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Orders, revenue (a prop doesn’t persist to a later order)",
+        "fr": "Commandes, revenus (une prop ne persiste pas jusqu’à une commande ultérieure)"
       }
     },
     {
@@ -2092,8 +2132,8 @@
         "fr": "Pages vues"
       },
       "meaning": {
-        "en": "Adobe’s pseudonymous visitor identifier. Same value as eVar13.",
-        "fr": "L’identifiant de visiteur pseudonyme d’Adobe. Même valeur qu’eVar13."
+        "en": "Adobe’s pseudonymous visitor identifier. Same value as eVar13. Consent category: analytics.",
+        "fr": "L’identifiant de visiteur pseudonyme d’Adobe. Même valeur qu’eVar13. Catégorie de consentement : analytique."
       },
       "metrics": {
         "en": "Occurrences, page views",
@@ -2143,6 +2183,10 @@
       "ga4": {
         "name": "event_name (built in)",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Orders, revenue (a prop isn’t credited to a later order; use the matching eVar)",
+        "fr": "Commandes, revenus (une prop n’est pas créditée d’une commande ultérieure; utilisez l’eVar correspondante)"
       }
     },
     {
@@ -2181,6 +2225,10 @@
       "ga4": {
         "name": "link_name (store) · link_text (media)",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Orders, revenue (a prop isn’t credited to a later order; use the matching eVar)",
+        "fr": "Commandes, revenus (une prop n’est pas créditée d’une commande ultérieure; utilisez l’eVar correspondante)"
       }
     },
     {
@@ -2219,6 +2267,10 @@
       "ga4": {
         "name": "link_region",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Orders, revenue (a prop isn’t credited to a later order; use the matching eVar)",
+        "fr": "Commandes, revenus (une prop n’est pas créditée d’une commande ultérieure; utilisez l’eVar correspondante)"
       }
     },
     {
@@ -2255,6 +2307,10 @@
       "ga4": {
         "name": "search_term (plus search_results, search_site)",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Orders, revenue (a prop isn’t credited to a later order; use the matching eVar)",
+        "fr": "Commandes, revenus (une prop n’est pas créditée d’une commande ultérieure; utilisez l’eVar correspondante)"
       }
     },
     {
@@ -3222,6 +3278,10 @@
       "ga4": {
         "name": "video_progress (video_current_time)",
         "scope": "Event"
+      },
+      "avoid": {
+        "en": "Page views, visits (the total alone says little, except to rank videos)",
+        "fr": "Pages vues, visites (le total seul dit peu, sauf pour classer les vidéos)"
       }
     },
     {
@@ -3367,6 +3427,50 @@
       },
       "ga4": {
         "name": "video_start (video_duration)",
+        "scope": "Event"
+      },
+      "avoid": {
+        "en": "Anything except event8",
+        "fr": "Tout, sauf event8"
+      }
+    },
+    {
+      "adobe": "event16",
+      "type": "event",
+      "status": "proposed",
+      "reqs": [
+        "BR-10"
+      ],
+      "name": {
+        "en": "Consent choice",
+        "fr": "Choix de consentement"
+      },
+      "dl": "consent.choice (on accept or decline)",
+      "example": "event16",
+      "expiry": "—",
+      "allocation": "—",
+      "setOn": {
+        "en": "The page where a visitor accepts or declines; a decline goes with that page’s page view",
+        "fr": "La page où un visiteur accepte ou refuse; un refus part avec la page vue de cette page"
+      },
+      "purpose": {
+        "en": "Record where visitors accept or decline tracking. Only possible where tracking was on before the choice.",
+        "fr": "Consigner où les visiteurs acceptent ou refusent le suivi. Possible seulement là où le suivi était actif avant le choix."
+      },
+      "meaning": {
+        "en": "A visitor accepted or declined tracking on this page. A decline is sent as one analytics event with that page’s page view, then tracking stops for later events and pages. It can only be sent where tracking was on before the choice: in opt-in regions nothing is loaded, so a decline can’t be sent. The consent banner is not built yet.",
+        "fr": "Un visiteur a accepté ou refusé le suivi sur cette page. Un refus est envoyé comme un seul événement d’analytique avec la page vue de cette page, puis le suivi cesse pour les événements et pages suivants. Il ne peut être envoyé que là où le suivi était actif avant le choix : dans les régions où il faut accepter d’abord, rien n’est chargé, donc un refus ne peut pas être envoyé. Le bandeau de consentement n’est pas encore construit."
+      },
+      "metrics": {
+        "en": "Page name (eVar1) of the page where the choice was made; share of declines by page",
+        "fr": "Nom de page (eVar1) de la page où le choix a été fait; part des refus par page"
+      },
+      "why": {
+        "en": "Counter event: lets analysts see which pages draw declines. It never counts visitors who were never tracked.",
+        "fr": "Événement compteur : permet de voir quelles pages attirent des refus. Il ne compte jamais les visiteurs qui n’ont jamais été suivis."
+      },
+      "ga4": {
+        "name": "consent_choice",
         "scope": "Event"
       }
     }

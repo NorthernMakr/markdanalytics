@@ -16,7 +16,7 @@ data = json.loads((ROOT / "src/data/sdr.json").read_text())
 L = {
   "en": dict(about="About", req="Requirements", sdr="SDR", dev="Developers", biz="Business users",
     title="Solution design reference: markdanalytics.ca demo store and news site",
-    intro="Illustrative SDR for fictional demo sites (Taiga Supply Co., Balsam Daily). Every value sent to analytics is English, whatever the page language.",
+    intro="Illustrative SDR for fictional demo sites (Taiga Supply Co., Balsam Daily). Every value sent to analytics is English, whatever the page language. These are demo sites sharing one domain. In production each would be on its own domain with its own report suite, so credit crossing sites (a news story credited with a store order) and a shared ECID would not happen without cross-domain identity. This SDR is the shared standard all three sites follow: the wiki, the store and the news site.",
     version="Version", updated="Updated", owner="Owner", source="Source",
     source_v="src/data/sdr.json in the site's repository; the website renders the same data.",
     legend="How to use this workbook",
@@ -30,7 +30,7 @@ L = {
     h_req=["ID","Question","Decision it informs","KPIs","Site","Priority","Owner","Answered by"],
     h_sdr=["Variable","Name","Requirements","Data layer source","Example","Expiry","Allocation","Set on","GA4","GA4 scope","Status"],
     h_dev=["Expose in the data layer","Why (brief)","Example","Send on","Status"],
-    h_biz=["Name","What it means","Pair it with","Why this kind of variable","Adobe","GA4","Status"],
+    h_biz=["Name","What it means","Pair it with","Don’t pair it with","Why this kind of variable","Adobe","Example","GA4","Status"],
     site={"all":"All","store-media":"Store & Media","store":"Store","media":"Media"}, prio={"High":"High","Medium":"Medium"}, all="All variables",
     links="Link names", h_links=["Attribute","Put it on","Value","Example"],
     links_intro="Links are named region:element:detail by src/scripts/link-names.ts. Templates mark containers; every link inside inherits the context. Format rules: product page specification, section 4.",
@@ -45,7 +45,7 @@ L = {
     script_head="Script source: src/scripts/link-names.ts (as built into the site)"),
   "fr": dict(about="À propos", req="Besoins", sdr="SDR", dev="Développeurs", biz="Utilisateurs d’affaires",
     title="Référence de conception de la solution : boutique et site de nouvelles démo de markdanalytics.ca",
-    intro="SDR illustrative pour des sites démo fictifs (Taiga Supply Co., Balsam Daily). Chaque valeur envoyée à l’analytique est en anglais, quelle que soit la langue de la page.",
+    intro="SDR illustrative pour des sites démo fictifs (Taiga Supply Co., Balsam Daily). Chaque valeur envoyée à l’analytique est en anglais, quelle que soit la langue de la page. Ces sites de démonstration partagent un seul domaine. En production, chacun aurait son propre domaine et sa propre suite de rapports : le crédit ne passerait donc pas d’un site à l’autre (un article de nouvelles crédité d’une commande de la boutique) et l’ECID ne serait pas partagé sans identité interdomaine. Cette SDR est la norme commune que suivent les trois sites : le wiki, la boutique et le site de nouvelles.",
     version="Version", updated="Mise à jour", owner="Responsable", source="Source",
     source_v="src/data/sdr.json dans le dépôt du site; le site web affiche les mêmes données.",
     legend="Comment utiliser ce classeur",
@@ -59,7 +59,7 @@ L = {
     h_req=["ID","Question","Décision éclairée","Indicateurs","Site","Priorité","Responsable","Variables"],
     h_sdr=["Variable","Nom","Besoins","Source (couche de données)","Exemple","Expiration","Attribution","Fixée sur","GA4","Portée GA4","Statut"],
     h_dev=["À exposer dans la couche de données","Pourquoi (en bref)","Exemple","Envoyer sur","Statut"],
-    h_biz=["Nom","Ce que ça signifie","À associer à","Pourquoi ce type de variable","Adobe","GA4","Statut"],
+    h_biz=["Nom","Ce que ça signifie","À associer à","À ne pas associer à","Pourquoi ce type de variable","Adobe","Exemple","GA4","Statut"],
     site={"all":"Tous","store-media":"Boutique et médias","store":"Boutique","media":"Médias"}, prio={"High":"Haute","Medium":"Moyenne"}, all="Toutes les variables",
     links="Noms de liens", h_links=["Attribut","Où le mettre","Valeur","Exemple"],
     links_intro="Les liens sont nommés région:élément:détail par src/scripts/link-names.ts. Les gabarits balisent les conteneurs; chaque lien à l’intérieur hérite du contexte. Règles de format : spécification de la fiche produit, section 4.",
@@ -115,7 +115,7 @@ def build(lang):
     ws.title = t["about"]
     ws["A1"] = t["title"]; ws["A1"].font = Font(name=FONT, bold=True, size=14, color=NAVY)
     ws["A2"] = t["intro"]; ws["A2"].font = body_font; ws["A2"].alignment = wrap
-    ws.merge_cells("A2:D2"); ws.row_dimensions[2].height = 30
+    ws.merge_cells("A2:D2"); ws.row_dimensions[2].height = 90
     for i, (k, v) in enumerate([(t["version"], data["version"]), (t["updated"], data["updated"]),
                                 (t["owner"], "Mark Dykeman"), (t["source"], t["source_v"])], start=4):
         ws.cell(i, 1, k).font = Font(name=FONT, bold=True, size=10)
@@ -161,9 +161,10 @@ def build(lang):
 
     # Business users
     ws = wb.create_sheet(t["biz"])
-    rows = [[tx(v["name"]), tx(v["meaning"]), tx(v["metrics"]), tx(v["why"]), v["adobe"], v["ga4"]["name"], st(v["status"])]
+    rows = [[tx(v["name"]), tx(v["meaning"]), tx(v["metrics"]), tx(v["avoid"]) if "avoid" in v else None, tx(v["why"]),
+             v["adobe"], v["example"], v["ga4"]["name"], st(v["status"])]
             for v in data["variables"]]
-    table(ws, t["h_biz"], rows, [26, 44, 34, 44, 22, 30, 14], status_col=7, lang=lang)
+    table(ws, t["h_biz"], rows, [26, 44, 34, 30, 44, 22, 30, 30, 14], status_col=9, lang=lang)
 
     # Link names (developers): attribute rules, then the script itself, one line per row
     ws = wb.create_sheet(t["links"])
