@@ -106,7 +106,7 @@ J’essaie de faire trois choses avec ce site.
 
 ## Ce que je recherche
 
-Du travail en analytique numérique où je reste près des données : mise en œuvre, qualité des données et analyse, avec les outils d’Adobe ou de Google. Je suis ouvert aux postes à distance et aux postes à Victoria.
+Du travail en analytique numérique où je reste près des données : mise en œuvre, qualité des données et analyse, avec les outils d’Adobe ou de Google. Je suis ouvert aux postes à distance et aux postes à Victoria, en Colombie-Britannique, au Canada.
 
 ## Me joindre
 

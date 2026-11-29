@@ -106,7 +106,7 @@ I'm trying to do three things with it.
 
 ## What I'm looking for
 
-Digital analytics work where I stay close to the data: implementation, data quality and analysis, with Adobe or Google tools. I'm open to remote roles and to roles in Victoria.
+Digital analytics work where I stay close to the data: implementation, data quality and analysis, with Adobe or Google tools. I'm open to remote roles and to roles in Victoria, British Columbia, Canada.
 
 ## Contact
 
