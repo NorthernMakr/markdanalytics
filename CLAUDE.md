@@ -166,3 +166,13 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
 - IDEA ON HOLD (Mark said "hold this idea, don't start"): little characters for each site section, based on Mark and
   the pets he's had: a chocolate lab, a black and white husky, and three cats (two black domestic short hairs, one
   male and one female, and a gray medium-hair cat).
+  Mark sent reference photos (not stored in the repo; ask before storing). What to draw from them: the husky is mostly
+  black with tan eyebrow spots and cheeks, cream chest and legs, long feathery coat, ears tipped over, big open smile,
+  blue harness; the chocolate lab is deep brown, sturdy, standing alert at a lake's edge; the gray cat is a soft
+  gray-brown tabby, medium fur, tufted ears, pale chin, pink nose, green-gold eyes, calm stare; the two black cats
+  are sleek, all black, bright yellow eyes, lying side by side (a double act). Pet names not yet given.
+- Latest hero mock-up (v10): ONE full-width picture: trail map on the left two-thirds with six stops that carry the
+  links (1 The approach, 2 Step by step, 3 Requirements, 4 Solution design, 5 Specifications: data layer + product
+  page, 6 See it running: demo store + news site), a shortened opening and the button on the right inside the
+  picture, a small tag character walking the trail. On phones: text first, then the stops as a vertical dotted trail.
+  The three separate link blocks are replaced by the stops. Awaiting Mark's reaction.
