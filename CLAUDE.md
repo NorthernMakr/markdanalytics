@@ -172,3 +172,10 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    success event (orders, cart adds, link clicks, searches) instead; for page views use prop1. Also DECIDED: the same
    warning goes on every eVar sent on every hit (page type, section, subsection, page language, URLs, browser
    language), and once as a general rule at the top of the business user SDR.
+7. **Expiry changes (Mark):** eVar1 page name = Never expires (was Hit; it is still set on every hit, so numbers are
+   the same except that a hit without a page name inherits the last one). ECID (13) and customer ID (14) = Never
+   expires. To confirm with Mark: whether the other every-hit eVars (type, section, subsection, language, URLs) also
+   change from Hit. Update the SDR design rules, CLAUDE.md "Adobe" rule and bridge comments, which all say Hit expiry.
+   The "Pair it with / Don't pair it with" column for the business SDR is under discussion (Mark asked for it; wording
+   of each row to be reviewed by him; eVar1 pairs with actions that happen on many pages, not orders or searches).
+
