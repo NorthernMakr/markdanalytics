@@ -1,0 +1,190 @@
+{
+  "_about": "Journeys for the markdanalytics.ca demo sites (store, news site, wiki). Start URL comes from --url; every goto is relative to it.",
+  "journeys": [
+    {
+      "name": "Store purchase",
+      "description": "Product page, add to cart, cart, checkout, payment, confirmation (the demo store takes no real payment).",
+      "steps": [
+        {
+          "goto": "/shop/product/tidepool-daypack/"
+        },
+        {
+          "select": "#qty",
+          "value": "2"
+        },
+        {
+          "click": ".add-form button[type=submit]"
+        },
+        {
+          "goto": "/shop/cart/"
+        },
+        {
+          "goto": "/shop/checkout/"
+        },
+        {
+          "check": "input[name=tier][value=express]"
+        },
+        {
+          "click": ".ship-form button[type=submit]"
+        },
+        {
+          "waitForUrl": "payment"
+        },
+        {
+          "click": ".pay-form button[type=submit]"
+        },
+        {
+          "waitForUrl": "confirmation"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Remove from cart",
+      "description": "Add a product, open the cart, remove the line.",
+      "steps": [
+        {
+          "goto": "/shop/product/tidepool-daypack/"
+        },
+        {
+          "click": ".add-form button[type=submit]"
+        },
+        {
+          "goto": "/shop/cart/"
+        },
+        {
+          "click": ".line-actions .btn-link"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "News story with video",
+      "description": "Open a story, play the video through to the end, scroll.",
+      "steps": [
+        {
+          "goto": "/media/article/ferry-schedule-shakeup/"
+        },
+        {
+          "playVideo": "video",
+          "finish": true
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "scrollToBottom": true
+        }
+      ]
+    },
+    {
+      "name": "Search on the wiki",
+      "steps": [
+        {
+          "goto": "/"
+        },
+        {
+          "fill": "form.search-box input[name=q]",
+          "value": "data layer"
+        },
+        {
+          "press": "form.search-box input[name=q]",
+          "key": "Enter"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "Search on the store",
+      "steps": [
+        {
+          "goto": "/shop/"
+        },
+        {
+          "fill": "form.search-box input[name=q]",
+          "value": "tidepool"
+        },
+        {
+          "press": "form.search-box input[name=q]",
+          "key": "Enter"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "Search with no results",
+      "description": "A search that finds nothing, on the store.",
+      "steps": [
+        {
+          "goto": "/shop/"
+        },
+        {
+          "fill": "form.search-box input[name=q]",
+          "value": "zzzqqxx"
+        },
+        {
+          "press": "form.search-box input[name=q]",
+          "key": "Enter"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "Search on the news site",
+      "steps": [
+        {
+          "goto": "/media/"
+        },
+        {
+          "fill": "form.search-box input[name=q]",
+          "value": "ferry"
+        },
+        {
+          "press": "form.search-box input[name=q]",
+          "key": "Enter"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "Language switch",
+      "steps": [
+        {
+          "goto": "/shop/"
+        },
+        {
+          "click": ".lang-switch a"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "name": "Product page link clicks",
+      "steps": [
+        {
+          "goto": "/shop/product/tidepool-daypack/"
+        },
+        {
+          "click": ".shop-nav li:nth-child(2) a"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}
