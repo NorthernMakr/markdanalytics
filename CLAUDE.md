@@ -116,6 +116,12 @@ Case studies, Store, Media site, About.
   search / search performed → prop24 + eVar24 term, event9, event10 (no results); result clicks are link names in
   region `search`. The term is the visitor's words (not translated); emails/long numbers are sent as [redacted],
   and Base.astro rewrites the address to ?q=[redacted] before any tag reads it (keep both tests in step).
+- Data quality, Mark's plan for Sunday Nov 29 (said Saturday night): work on the Data quality sub-menu, and build
+  an AGENT people can use to monitor data quality on, in theory, any site. His vision: upload an SDR, the agent checks
+  a website against it for compliance, and lists the items that need fixing. Starting points already in the repo:
+  `src/data/sdr.json` (machine-readable SDR), the Excel export, the Playwright tests in `tests/` (they already crawl
+  pages and compare what is sent with what is expected), and the Event log. Scope it with him first: interview is
+  Monday, so a first version that checks the demo sites against this SDR, plus a page explaining it, is realistic.
 - Data quality: TODO: why QA matters; QA docs = spec tables + checked/date/method columns,
   quarterly cadence, automated checks listed, illustrative history; spider design page
   (build later, downloadable for visitors, possibly a Claude agent).
