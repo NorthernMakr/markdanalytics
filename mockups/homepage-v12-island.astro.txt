@@ -40,10 +40,10 @@ const ROUTE = 'M401.9 102.9 C408.8 106.5 430.7 115.0 443.6 124.3 C456.4 133.7 46
 const MAINLAND = 'M676.6 60.0 C668.6 74.6 628.5 123.2 628.5 147.4 C628.5 171.6 666.1 192.3 676.6 205.2 C687.2 218.1 684.8 217.9 691.6 225.0 C698.4 232.1 704.6 238.2 717.3 248.1 C729.9 258.0 753.8 274.2 767.5 284.4 C781.2 294.6 789.4 303.1 799.6 309.1 C809.8 315.2 819.9 317.9 828.5 320.7 C837.0 323.4 845.9 322.9 850.9 325.6 C855.9 328.4 855.7 334.7 858.4 337.2 C861.1 339.7 866.6 335.0 867.0 340.5 C867.3 346.0 860.0 362.5 860.5 370.2 C861.1 377.9 866.1 377.1 870.2 386.7 C874.3 396.3 882.6 421.1 885.1 427.9 L1100 427.9 L1100 0 L601.6 0 Z';
 const stops = [
   { town: 'Port Hardy', x: 400.8, y: 101.2, cx: 438, cy: 74, side: 'right', icon: 'M-9 8 L0 -10 L9 8 Z M0 -2 V8', title: tr(lang, 'The approach', 'L’approche'),
-    links: [[tr(lang, 'Adobe Analytics approach', 'Approche Adobe Analytics'), '/process/adobe-analytics-approach/']] },
+    links: [[tr(lang, 'Review the high-level plan', 'Voir le plan d’ensemble'), '/process/adobe-analytics-approach/']] },
   { town: 'Campbell River', x: 639.2, y: 216.7, cx: 676, cy: 190, side: 'right', icon: 'M-9 8 H-3 V2 H3 V-4 H9 V-10', title: tr(lang, 'Step by step', 'Étape par étape'),
-    links: [[tr(lang, 'Web SDK implementation workflow', 'Mise en œuvre du Web SDK'), '/process/web-sdk-implementation-workflow/']] },
-  { town: 'Tofino', x: 569.7, y: 361.9, cx: 532, cy: 340, side: 'left', icon: 'M-8 -10 H8 V10 H-8 Z M-4 -4 H4 M-4 1 H4 M-4 6 H1', title: tr(lang, 'Requirements', 'Besoins'),
+    links: [[tr(lang, 'Review the Web SDK workflow', 'Voir le déroulement du Web SDK'), '/process/web-sdk-implementation-workflow/']] },
+  { town: 'Tofino', x: 569.7, y: 361.9, cx: 532, cy: 340, side: 'left', icon: 'M-8 -10 H8 V10 H-8 Z M-4 -4 H4 M-4 1 H4 M-4 6 H1', title: tr(lang, 'Now start the work', 'Au travail, maintenant'),
     links: [[tr(lang, 'Business requirements', 'Besoins d’affaires'), '/implementation/business-requirements/']] },
   { town: 'Parksville', x: 739.7, y: 333.9, cx: 800, cy: 268, side: 'right', icon: 'M-10 -8 H10 V8 H-10 Z M-10 -2 H10 M-3 -8 V8 M4 -8 V8', title: tr(lang, 'Solution design', 'Conception'),
     links: [[tr(lang, 'Solution design reference (SDR)', 'Référence de conception (SDR)'), '/implementation/sdr/']] },
