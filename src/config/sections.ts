@@ -62,6 +62,11 @@ export interface NavItem {
 const SUBMENUS: Record<string, NavItem['children']> = {
   '/implementation/': [
     { href: '/process/adobe-analytics-approach/', label: { en: 'Adobe Analytics Approach', fr: 'Approche Adobe Analytics' } },
+    { href: '/process/web-sdk-implementation-workflow/', label: { en: 'Web SDK Implementation Workflow', fr: 'Mise en œuvre du SDK Web' } },
+    { href: '/process/implementation-map/', label: { en: 'Implementation Map', fr: 'Carte de mise en œuvre' } },
+    { href: '/process/variable-setup/', label: { en: 'Variable Setup: Adobe, CJA, GA4', fr: 'Configuration des variables : Adobe, CJA, GA4' } },
+    { href: '/process/consent-handling/', label: { en: 'Consent Handling', fr: 'Gestion du consentement' } },
+    { href: '/process/multilingual-sites/', label: { en: 'Measuring a Multilingual Site', fr: 'Mesurer un site multilingue' } },
     { href: '/implementation/', label: { en: 'Implementation Artifacts', fr: 'Livrables de mise en œuvre' }, flyoutSection: 'implementation' },
   ],
   '/data-quality/': [

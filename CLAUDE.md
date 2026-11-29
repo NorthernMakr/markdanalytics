@@ -78,8 +78,9 @@ Commit as Mark Dykeman <mark.toronto@gmail.com>.
 Structure follows Mark's site map: Basics, Process, Implementation artifacts, Data quality,
 Case studies, Store, Media site, About.
 - Home page: see "Homepage redesign" below (island banner with six steps → what's covered so far → demo sites →
-  recently updated → contact). Basics and Process are `hidden: true` in `sections.ts`: out of the menu, pages still
-  live. A site-wide "Draft" notice sits above the header in `BlogLayout.astro`; remove it when Mark says so.
+  recently updated → contact). Basics and Process are `hidden: true` in `sections.ts`: no menu item of their own, pages still
+  live. For findability (Mark, Nov 29) the Process pages are listed one by one in the Implementation drop-down, and
+  Data quality has a drop-down with its three pages: add a new page of either kind to `SUBMENUS` by hand. A site-wide "Draft" notice sits above the header in `BlogLayout.astro`; remove it when Mark says so.
 - Search engines and AI readers: the site was hidden from search Nov 25-29 (`noindex, nofollow` on every page plus an
   `X-Robots-Tag` header in `public/_headers`). Mark lifted it on Nov 29 ("it was always meant to be temporary"):
   `siteMeta.hideFromSearch = false` in `src/config/tags.ts`, `public/_headers` deleted. While hidden, OpenAI's reader
