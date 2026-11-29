@@ -1,7 +1,7 @@
 {
   "_about": "Single source for the business requirements and the solution design reference (SDR). Rendered by src/components/sdr/*.astro on the Implementation pages and exported to Excel by scripts/build-sdr-xlsx.py (public/downloads/). Edit here, then run: python3 scripts/build-sdr-xlsx.py",
-  "version": "1.3",
-  "updated": "2026-11-28",
+  "version": "1.4",
+  "updated": "2026-11-29",
   "requirements": [
     {
       "id": "BR-01",
@@ -458,7 +458,7 @@
         "fr": "Nom de page"
       },
       "dl": "page.name",
-      "example": "shop:product:tidepool-daypack",
+      "example": "wiki:implementation:sdr",
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
@@ -466,8 +466,8 @@
         "fr": "Pages vues"
       },
       "meaning": {
-        "en": "Which page was viewed. Lowercase, colon-separated, English on every language version.",
-        "fr": "La page vue. En minuscules, séparée par des deux-points, en anglais dans chaque version linguistique."
+        "en": "Which page was viewed. Lowercase, colon-separated, English on every language version, starting with the site: wiki, shop or media (for example wiki:implementation:sdr).",
+        "fr": "La page vue. En minuscules, séparée par des deux-points, en anglais dans chaque version linguistique, et commençant par le site : wiki, shop ou media (par exemple wiki:implementation:sdr)."
       },
       "metrics": {
         "en": "Page views, visits, entries, exits, bounce rate",
@@ -496,8 +496,8 @@
         "fr": "Nom de page"
       },
       "dl": "page.name",
-      "example": "shop:product:tidepool-daypack",
-      "expiry": "Hit",
+      "example": "wiki:implementation:sdr",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit",
@@ -512,8 +512,8 @@
         "fr": "Commandes, revenus, ajouts au panier, clics de liens"
       },
       "why": {
-        "en": "eVar copy of the page name, sent on every hit with explicit expiry and allocation, so it can be paired with conversion metrics as well as traffic.",
-        "fr": "Copie du nom de page en eVar, envoyée sur chaque hit avec une expiration et une attribution explicites, pour l’associer aux mesures de conversion comme aux mesures de trafic."
+        "en": "eVar copy of the page name, sent on every hit, so it can be paired with success events (orders, cart additions, link clicks) as well as traffic. Never expires; a hit without a page name inherits the last one. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "Copie du nom de page en eVar, envoyée sur chaque hit, pour l’associer aux événements de succès (commandes, ajouts au panier, clics de liens) comme aux mesures de trafic. N’expire jamais; un hit sans nom de page hérite du dernier. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "page_name",
@@ -534,7 +534,7 @@
       },
       "dl": "page.type",
       "example": "product detail",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit",
@@ -549,8 +549,8 @@
         "fr": "Pages vues, commandes, revenus, ajouts au panier"
       },
       "why": {
-        "en": "eVar: describes context, and can be paired with conversion metrics because it's sent on every hit.",
-        "fr": "eVar : décrit le contexte, et s’associe aux mesures de conversion puisqu’elle part sur chaque hit."
+        "en": "eVar: describes context, and can be paired with success events because it's sent on every hit. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : décrit le contexte, et s’associe aux événements de succès puisqu’elle part sur chaque hit. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "page_type",
@@ -570,23 +570,23 @@
       },
       "dl": "page.section",
       "example": "shop",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit",
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The top-level area of the site: shop, media, process, implementation…",
-        "fr": "La grande zone du site : boutique, médias, processus, mise en œuvre…"
+        "en": "Which site the page belongs to: wiki (this site’s own pages), shop or media. The next level down is the site subsection (eVar4).",
+        "fr": "Le site auquel appartient la page : wiki (les pages de ce site), shop (boutique) ou media (site de nouvelles). Le niveau suivant est la sous-section du site (eVar4)."
       },
       "metrics": {
-        "en": "Visits, page views, orders",
-        "fr": "Visites, pages vues, commandes"
+        "en": "Visits, page views, orders, by site",
+        "fr": "Visites, pages vues, commandes, par site"
       },
       "why": {
-        "en": "eVar: descriptive context, sent on every hit.",
-        "fr": "eVar : contexte descriptif, envoyé sur chaque hit."
+        "en": "eVar: descriptive context, sent on every hit. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : contexte descriptif, envoyé sur chaque hit. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "site_section",
@@ -598,6 +598,42 @@
       "type": "eVar",
       "status": "live",
       "reqs": [
+        "BR-01"
+      ],
+      "name": {
+        "en": "Site subsection",
+        "fr": "Sous-section du site"
+      },
+      "dl": "page.subsection",
+      "example": "implementation",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit (pages that have one)",
+        "fr": "Chaque hit (pages qui en ont une)"
+      },
+      "meaning": {
+        "en": "The next level below the site. On the wiki, the area: implementation, process, basics, data-quality, case-studies, about. In the shop, the product category (packs, apparel, camp) on product pages. On the news site, the story’s news section in English (transportation…) on article pages. Left out where a page has none.",
+        "fr": "Le niveau sous le site. Sur le wiki, la zone : implementation, process, basics, data-quality, case-studies, about. Dans la boutique, la catégorie de produits (packs, apparel, camp) sur les fiches produit. Sur le site de nouvelles, la rubrique de l’article, en anglais (transportation…), sur les pages d’article. Omise quand une page n’en a pas."
+      },
+      "metrics": {
+        "en": "Visits, page views, orders, by subsection",
+        "fr": "Visites, pages vues, commandes, par sous-section"
+      },
+      "why": {
+        "en": "eVar: descriptive context, sent on every hit where the page has one. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : contexte descriptif, envoyé sur chaque hit quand la page en a une. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "site_subsection",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar6",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
         "BR-05"
       ],
       "name": {
@@ -606,7 +642,7 @@
       },
       "dl": "page.language",
       "example": "fr-CA",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit",
@@ -621,8 +657,8 @@
         "fr": "Commandes, revenus, taux de conversion, articles lus"
       },
       "why": {
-        "en": "eVar: the main language breakdown for every report.",
-        "fr": "eVar : la ventilation par langue de tous les rapports."
+        "en": "eVar: the main language breakdown for every report. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : la ventilation par langue de tous les rapports. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "page_language",
@@ -630,7 +666,155 @@
       }
     },
     {
-      "adobe": "eVar5",
+      "adobe": "eVar7",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-06"
+      ],
+      "name": {
+        "en": "Previous page",
+        "fr": "Page précédente"
+      },
+      "dl": "previousPage.name",
+      "example": "wiki:implementation:sdr",
+      "expiry": "Hit",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Page views after the first in the visit",
+        "fr": "Pages vues après la première de la visite"
+      },
+      "meaning": {
+        "en": "The page viewed just before this one, in the same visit and tab. Same value as prop7.",
+        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur que prop7."
+      },
+      "metrics": {
+        "en": "Page views; use with Previous page percent viewed",
+        "fr": "Pages vues; à utiliser avec Pourcentage vu de la page précédente"
+      },
+      "why": {
+        "en": "eVar, Hit expiry, on page views: breaks down the previous page by conversion metrics on the page that followed it.",
+        "fr": "eVar, expiration au hit, sur les pages vues : ventile la page précédente selon les mesures de conversion de la page qui l’a suivie."
+      },
+      "ga4": {
+        "name": "previous_page_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar8",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-06"
+      ],
+      "name": {
+        "en": "Previous page percent viewed",
+        "fr": "Pourcentage vu de la page précédente"
+      },
+      "dl": "previousPage.percentViewed",
+      "example": "55",
+      "expiry": "Hit",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Page views after the first in the visit",
+        "fr": "Pages vues après la première de la visite"
+      },
+      "meaning": {
+        "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as prop8.",
+        "fr": "La part de la page précédente qui a été à l’écran à son point le plus bas, de 0 à 100 (une page qui tient à l’écran vaut 100). Notre version Web SDK du module getPercentPageViewed d’Adobe; aussi dans le XDM (_tenant.previousPage) pour AEP et CJA. Même valeur que prop8."
+      },
+      "metrics": {
+        "en": "Average or bucketed depth by Previous page; pair with Page scroll reach (event11-14)",
+        "fr": "Profondeur moyenne ou par tranche selon la Page précédente; à associer au Défilement de la page atteint (event11-14)"
+      },
+      "why": {
+        "en": "eVar, Hit expiry, on page views: breaks down the previous page by conversion metrics on the page that followed it.",
+        "fr": "eVar, expiration au hit, sur les pages vues : ventile la page précédente selon les mesures de conversion de la page qui l’a suivie."
+      },
+      "ga4": {
+        "name": "previous_page_percent_viewed",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar9",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-17"
+      ],
+      "name": {
+        "en": "Page URL without decoration",
+        "fr": "Adresse de la page sans décoration"
+      },
+      "dl": "page.urlClean",
+      "example": "https://markdanalytics.ca/implementation/sdr/",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit",
+        "fr": "Chaque hit"
+      },
+      "meaning": {
+        "en": "The address of the page: site and path only, with no search terms, campaign IDs or #anchors. In the page’s language. Same value as prop9.",
+        "fr": "L’adresse de la page : site et chemin seulement, sans termes de recherche, codes de campagne ni ancres (#). Dans la langue de la page. Même valeur que prop9."
+      },
+      "metrics": {
+        "en": "Visits, page views, orders, by address",
+        "fr": "Visites, pages vues, commandes, par adresse"
+      },
+      "why": {
+        "en": "eVar: the same page always has the same value, whatever was added to the address. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : la même page a toujours la même valeur, peu importe ce qui s’ajoute à l’adresse. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "page_url_clean",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar10",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-17"
+      ],
+      "name": {
+        "en": "Page URL (full)",
+        "fr": "Adresse complète de la page"
+      },
+      "dl": "location.href (the browser’s address)",
+      "example": "https://markdanalytics.ca/search/?q=rain+shell",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit",
+        "fr": "Chaque hit"
+      },
+      "meaning": {
+        "en": "The full address as the visitor has it, with search terms, campaign IDs and #anchors. A search term that looks like personal data is replaced by [redacted] in the address before any tag reads it (BR-10). eVar only: a prop holds 100 bytes, so prop10 is left blank.",
+        "fr": "L’adresse complète telle que la voit le visiteur, avec termes de recherche, codes de campagne et ancres (#). Un terme de recherche qui ressemble à une donnée personnelle est remplacé par [redacted] dans l’adresse avant que toute balise la lise (BR-10). eVar seulement : une prop contient 100 octets, donc prop10 reste vide."
+      },
+      "metrics": {
+        "en": "Visits, page views, orders, by full address",
+        "fr": "Visites, pages vues, commandes, par adresse complète"
+      },
+      "why": {
+        "en": "eVar only: a prop would cut a long address off at 100 bytes. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar seulement : une prop couperait une longue adresse à 100 octets. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "page_location (built in)",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar11",
       "type": "eVar",
       "status": "live",
       "reqs": [
@@ -642,23 +826,23 @@
       },
       "dl": "user.browserLanguage",
       "example": "en-US",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit",
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The language the visitor's browser asks for.",
-        "fr": "La langue que demande le navigateur du visiteur."
+        "en": "The language the visitor's browser asks for. Compare it with Page language (eVar6) to find visitors reading in a language their browser didn't ask for.",
+        "fr": "La langue que demande le navigateur du visiteur. Comparez-la à la langue de la page (eVar6) pour repérer les visiteurs qui lisent dans une langue que leur navigateur n’a pas demandée."
       },
       "metrics": {
         "en": "Visits, conversion rate",
         "fr": "Visites, taux de conversion"
       },
       "why": {
-        "en": "eVar: describes the audience; Adobe's own Language dimension uses a different format.",
-        "fr": "eVar : décrit l’auditoire; la dimension Langue d’Adobe utilise un autre format."
+        "en": "eVar: describes the audience; Adobe's own Language dimension uses a different format. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : décrit l’auditoire; la dimension Langue d’Adobe utilise un autre format. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "browser_language",
@@ -666,43 +850,268 @@
       }
     },
     {
-      "adobe": "eVar6",
+      "adobe": "eVar13",
       "type": "eVar",
-      "status": "live",
+      "status": "proposed",
       "reqs": [
-        "BR-05"
+        "BR-10",
+        "BR-01"
       ],
       "name": {
-        "en": "Language match",
-        "fr": "Concordance de langue"
+        "en": "Experience Cloud ID (ECID)",
+        "fr": "Identifiant Experience Cloud (ECID)"
       },
-      "dl": "user.languageMatch",
-      "example": "mismatch",
-      "expiry": "Hit",
+      "dl": "Web SDK identity (ECID)",
+      "example": "(a long number)",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit",
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "match / mismatch: is the visitor reading in their browser's language?",
-        "fr": "match / mismatch : le visiteur lit-il dans la langue de son navigateur?"
+        "en": "Adobe’s visitor identifier, a pseudonymous number. Lets analysts check that one visitor’s session holds across the wiki, the store and the news site (or across CMSs and white-label partners). It must not be joined to identifying data inside the analytics tools. Consent category: analytics.",
+        "fr": "L’identifiant de visiteur d’Adobe, un numéro pseudonyme. Il permet de vérifier qu’une session d’un visiteur tient d’un bout à l’autre du wiki, de la boutique et du site de nouvelles (ou de CMS et de partenaires en marque blanche). Il ne doit pas être associé à des données identifiantes dans les outils d’analytique. Catégorie de consentement : analytique."
       },
       "metrics": {
-        "en": "Visits, entries, language switches",
-        "fr": "Visites, entrées, changements de langue"
+        "en": "Visits, unique visitors, by site",
+        "fr": "Visites, visiteurs uniques, par site"
       },
       "why": {
-        "en": "eVar: a segment-ready flag on every hit.",
-        "fr": "eVar : un indicateur prêt à segmenter, sur chaque hit."
+        "en": "eVar: a quality check on identity, not a reporting dimension. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : un contrôle de qualité de l’identité, non une dimension de rapport. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
-        "name": "language_match",
+        "name": "client_id (built in; a different identifier)",
+        "scope": "User"
+      }
+    },
+    {
+      "adobe": "eVar14",
+      "type": "eVar",
+      "status": "proposed",
+      "reqs": [
+        "BR-10"
+      ],
+      "name": {
+        "en": "Customer ID (reserved)",
+        "fr": "Identifiant du client (réservé)"
+      },
+      "dl": "user.customerId (reserved)",
+      "example": "(none: the demo sites have no accounts)",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "When a visitor signs in",
+        "fr": "Quand un visiteur ouvre une session"
+      },
+      "meaning": {
+        "en": "Reserved for a pseudonymous customer ID once visitors can sign in; a mandatory-category value on the site, sent to the tools only under the analytics category. Nothing is sent today: the demo sites have no accounts. It must not be joined to identifying data inside the analytics tools.",
+        "fr": "Réservée à un identifiant client pseudonyme quand les visiteurs pourront ouvrir une session; une valeur de catégorie obligatoire sur le site, envoyée aux outils seulement sous la catégorie analytique. Rien n’est envoyé aujourd’hui : les sites de démonstration n’ont pas de comptes. Elle ne doit pas être associée à des données identifiantes dans les outils d’analytique."
+      },
+      "metrics": {
+        "en": "Visits, orders, by customer",
+        "fr": "Visites, commandes, par client"
+      },
+      "why": {
+        "en": "eVar: lets success events be credited to a returning customer. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : permet de créditer les événements de succès à un client qui revient. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "user_id",
+        "scope": "User"
+      }
+    },
+    {
+      "adobe": "eVar21",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-02",
+        "BR-08"
+      ],
+      "name": {
+        "en": "Interaction",
+        "fr": "Interaction"
+      },
+      "dl": "event (adobeDataLayer)",
+      "example": "cart add",
+      "expiry": "Hit",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit except page views",
+        "fr": "Chaque hit sauf les pages vues"
+      },
+      "meaning": {
+        "en": "What the visitor did: cart add, purchase, media start, content clicked… Same value as prop21.",
+        "fr": "Ce que le visiteur a fait : cart add, purchase, media start, content clicked… Même valeur que prop21."
+      },
+      "metrics": {
+        "en": "Orders, revenue, cart additions, link clicks, by interaction",
+        "fr": "Commandes, revenus, ajouts au panier, clics de liens, par interaction"
+      },
+      "why": {
+        "en": "eVar: lets the interaction be paired with success events. Hit expiry, because an interaction describes one hit only and shouldn’t be credited with later ones.",
+        "fr": "eVar : permet d’associer l’interaction aux événements de succès. Expiration au hit, parce qu’une interaction décrit un seul hit et ne doit pas être créditée des suivants."
+      },
+      "ga4": {
+        "name": "event_name (built in)",
         "scope": "Event"
       }
     },
     {
-      "adobe": "eVar7",
+      "adobe": "eVar22",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-08",
+        "BR-02",
+        "BR-17",
+        "BR-19"
+      ],
+      "name": {
+        "en": "Link name",
+        "fr": "Nom du lien"
+      },
+      "dl": "link.name",
+      "example": "pdp:add-to-cart:tidepool-daypack:tg-pk-101",
+      "expiry": "Visit",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Named link clicks (link clicked, plus cart add, wishlist add, product clicked and language switched when clicked)",
+        "fr": "Clics sur des liens nommés (link clicked, ainsi que cart add, wishlist add, product clicked et language switched lorsqu’ils viennent d’un clic)"
+      },
+      "meaning": {
+        "en": "The last named link clicked in the visit, same value as prop22.",
+        "fr": "Le dernier lien nommé cliqué pendant la visite, même valeur que prop22."
+      },
+      "metrics": {
+        "en": "Named link clicks (event5), cart additions, orders, revenue",
+        "fr": "Clics sur des liens nommés (event5), ajouts au panier, commandes, revenus"
+      },
+      "why": {
+        "en": "eVar with visit expiry: a link gets credit for an order later in the visit. prop22 counts the click itself.",
+        "fr": "eVar à expiration à la visite : un lien est crédité d’une commande plus tard dans la visite. prop22 compte le clic lui-même."
+      },
+      "ga4": {
+        "name": "link_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar23",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-08",
+        "BR-17",
+        "BR-19"
+      ],
+      "name": {
+        "en": "Link location",
+        "fr": "Emplacement du lien"
+      },
+      "dl": "link.region",
+      "example": "pdp",
+      "expiry": "Visit",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Named link clicks",
+        "fr": "Clics sur des liens nommés"
+      },
+      "meaning": {
+        "en": "Where on the page the last named link was (its region): header, pdp (product page body), footer or search (search results). Same value as prop23.",
+        "fr": "L’endroit de la page où se trouvait le dernier lien nommé (sa zone) : header, pdp (corps de la fiche produit), footer ou search (résultats de recherche). Même valeur que prop23."
+      },
+      "metrics": {
+        "en": "Named link clicks (event5), orders, revenue",
+        "fr": "Clics sur des liens nommés (event5), commandes, revenus"
+      },
+      "why": {
+        "en": "eVar with visit expiry, like the link name: compares how the header, page body and footer contribute to orders.",
+        "fr": "eVar à expiration à la visite, comme le nom du lien : compare la contribution de l’en-tête, du corps de page et du pied de page aux commandes."
+      },
+      "ga4": {
+        "name": "link_region",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar24",
+      "type": "eVar",
+      "status": "live",
+      "reqs": [
+        "BR-18",
+        "BR-19"
+      ],
+      "name": {
+        "en": "Internal search term",
+        "fr": "Terme de recherche interne"
+      },
+      "dl": "search.term",
+      "example": "rain shell",
+      "expiry": "Visit",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Search results pages, when a search runs",
+        "fr": "Pages de résultats de recherche, quand une recherche est lancée"
+      },
+      "meaning": {
+        "en": "What the visitor typed in the search box of the wiki, store or news site: lowercase, in the language they typed. Anything that looks like an email address or a phone or card number is sent as [redacted] (BR-10). Persists so later result clicks and orders are credited to the term. Same value as prop24.",
+        "fr": "Ce que le visiteur a tapé dans la boîte de recherche du wiki, de la boutique ou du site de nouvelles : en minuscules, dans la langue utilisée. Tout ce qui ressemble à une adresse courriel ou à un numéro de téléphone ou de carte est envoyé sous la forme [redacted] (BR-10). Persiste pour que les clics sur les résultats et les commandes qui suivent soient crédités au terme. Même valeur que prop24."
+      },
+      "metrics": {
+        "en": "Searches (event9), null searches (event10), result clicks (event5), orders, revenue",
+        "fr": "Recherches (event9), recherches sans résultat (event10), clics sur les résultats (event5), commandes, revenus"
+      },
+      "why": {
+        "en": "eVar with visit expiry: a search term gets credit for the clicks and orders that follow it.",
+        "fr": "eVar à expiration à la visite : un terme de recherche est crédité des clics et des commandes qui le suivent."
+      },
+      "ga4": {
+        "name": "search_term (plus search_results, search_site)",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar25",
+      "type": "eVar",
+      "status": "proposed",
+      "reqs": [
+        "BR-04",
+        "BR-12"
+      ],
+      "name": {
+        "en": "Internal promotion",
+        "fr": "Promotion interne"
+      },
+      "dl": "promotion.id + promotion.name",
+      "example": "P-FALL-SHIP:Free shipping on fall orders",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Promotion clicks",
+        "fr": "Clics sur une promotion"
+      },
+      "meaning": {
+        "en": "The last internal promotion clicked; it keeps credit until another promotion replaces it.",
+        "fr": "La dernière promotion interne cliquée; elle garde le crédit jusqu’à ce qu’une autre la remplace."
+      },
+      "metrics": {
+        "en": "Orders, revenue, promotion click-through",
+        "fr": "Commandes, revenus, taux de clics des promotions"
+      },
+      "why": {
+        "en": "eVar, Never expires: a promotion keeps credit for orders that follow it until another promotion replaces it. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : une promotion garde le crédit des commandes qui la suivent jusqu’à ce qu’une autre la remplace. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "promotion_name",
+        "scope": "Item"
+      }
+    },
+    {
+      "adobe": "eVar26",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -739,121 +1148,7 @@
       }
     },
     {
-      "adobe": "eVar8",
-      "type": "eVar",
-      "status": "proposed",
-      "reqs": [
-        "BR-04",
-        "BR-12"
-      ],
-      "name": {
-        "en": "Internal promotion",
-        "fr": "Promotion interne"
-      },
-      "dl": "promotion.id + promotion.name",
-      "example": "P-FALL-SHIP:Free shipping on fall orders",
-      "expiry": "Visit",
-      "allocation": "Most recent",
-      "setOn": {
-        "en": "Promotion clicks",
-        "fr": "Clics sur une promotion"
-      },
-      "meaning": {
-        "en": "The last internal promotion clicked in the visit.",
-        "fr": "La dernière promotion interne cliquée pendant la visite."
-      },
-      "metrics": {
-        "en": "Orders, revenue, promotion click-through",
-        "fr": "Commandes, revenus, taux de clics des promotions"
-      },
-      "why": {
-        "en": "eVar with visit expiry: a promotion should get credit for an order later in the same visit.",
-        "fr": "eVar à expiration à la visite : une promotion doit être créditée d’une commande plus tard dans la même visite."
-      },
-      "ga4": {
-        "name": "promotion_name",
-        "scope": "Item"
-      }
-    },
-    {
-      "adobe": "eVar9",
-      "type": "eVar",
-      "status": "live",
-      "reqs": [
-        "BR-08",
-        "BR-02",
-        "BR-17",
-        "BR-19"
-      ],
-      "name": {
-        "en": "Link name",
-        "fr": "Nom du lien"
-      },
-      "dl": "link.name",
-      "example": "pdp:add-to-cart:tidepool-daypack:tg-pk-101",
-      "expiry": "Visit",
-      "allocation": "Most recent",
-      "setOn": {
-        "en": "Named link clicks (link clicked, plus cart add, wishlist add, product clicked and language switched when clicked)",
-        "fr": "Clics sur des liens nommés (link clicked, ainsi que cart add, wishlist add, product clicked et language switched lorsqu’ils viennent d’un clic)"
-      },
-      "meaning": {
-        "en": "The last named link clicked in the visit, same value as prop4.",
-        "fr": "Le dernier lien nommé cliqué pendant la visite, même valeur que prop4."
-      },
-      "metrics": {
-        "en": "Named link clicks (event5), cart additions, orders, revenue",
-        "fr": "Clics sur des liens nommés (event5), ajouts au panier, commandes, revenus"
-      },
-      "why": {
-        "en": "eVar with visit expiry: a link gets credit for an order later in the visit. prop4 counts the click itself.",
-        "fr": "eVar à expiration à la visite : un lien est crédité d’une commande plus tard dans la visite. prop4 compte le clic lui-même."
-      },
-      "ga4": {
-        "name": "link_name",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "eVar10",
-      "type": "eVar",
-      "status": "live",
-      "reqs": [
-        "BR-08",
-        "BR-17",
-        "BR-19"
-      ],
-      "name": {
-        "en": "Link location",
-        "fr": "Emplacement du lien"
-      },
-      "dl": "link.region",
-      "example": "pdp",
-      "expiry": "Visit",
-      "allocation": "Most recent",
-      "setOn": {
-        "en": "Named link clicks",
-        "fr": "Clics sur des liens nommés"
-      },
-      "meaning": {
-        "en": "Where on the page the last named link was (its region): header, pdp (product page body), footer or search (search results). Same value as prop5.",
-        "fr": "L’endroit de la page où se trouvait le dernier lien nommé (sa zone) : header, pdp (corps de la fiche produit), footer ou search (résultats de recherche). Même valeur que prop5."
-      },
-      "metrics": {
-        "en": "Named link clicks (event5), orders, revenue",
-        "fr": "Clics sur des liens nommés (event5), commandes, revenus"
-      },
-      "why": {
-        "en": "eVar with visit expiry, like the link name: compares how the header, page body and footer contribute to orders.",
-        "fr": "eVar à expiration à la visite, comme le nom du lien : compare la contribution de l’en-tête, du corps de page et du pied de page aux commandes."
-      },
-      "ga4": {
-        "name": "link_region",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "eVar11",
+      "adobe": "eVar31",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -867,23 +1162,23 @@
       },
       "dl": "content.title",
       "example": "Island ferry schedule shakeup adds early sailings, drops late-night run",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit on a news story",
         "fr": "Chaque hit sur un article de nouvelles"
       },
       "meaning": {
-        "en": "The English headline of the story. Same value as prop8.",
-        "fr": "Le titre anglais de l’article. Même valeur que prop8."
+        "en": "The English headline of the story. Same value as prop31.",
+        "fr": "Le titre anglais de l’article. Même valeur que prop31."
       },
       "metrics": {
         "en": "Article views, articles read (event3), time spent",
         "fr": "Vues d’articles, articles lus (event3), temps passé"
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars.",
-        "fr": "eVar, expiration au hit : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte."
+        "en": "eVar, Never expires: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "content_title",
@@ -891,7 +1186,43 @@
       }
     },
     {
-      "adobe": "eVar12",
+      "adobe": "eVar32",
+      "type": "eVar",
+      "status": "proposed",
+      "reqs": [
+        "BR-20"
+      ],
+      "name": {
+        "en": "Article name",
+        "fr": "Nom de l’article"
+      },
+      "dl": "content.name (new key)",
+      "example": "Ferry schedule rewrite",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit",
+        "fr": "Chaque hit"
+      },
+      "meaning": {
+        "en": "The story’s internal working name in the CMS, optional. Differs from the title shown on the site (eVar31). Same value as prop32.",
+        "fr": "Le nom de travail interne de l’article dans le CMS, facultatif. Il diffère du titre affiché sur le site (eVar31). Même valeur que prop32."
+      },
+      "metrics": {
+        "en": "Article views, articles read (event3), time spent",
+        "fr": "Vues d’articles, articles lus (event3), temps passé"
+      },
+      "why": {
+        "en": "eVar, Never expires: breaks down article views, reads and conversions on any hit from the story. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les vues, les lectures et les conversions sur tout hit de l’article. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "content_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar33",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -905,23 +1236,23 @@
       },
       "dl": "content.id",
       "example": "ferry-schedule-shakeup",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit on a news story",
         "fr": "Chaque hit sur un article de nouvelles"
       },
       "meaning": {
-        "en": "The story’s unique ID (English slug); stays the same if the headline changes. Same value as prop9.",
-        "fr": "L’identifiant unique de l’article (slug anglais); il ne change pas si le titre change. Même valeur que prop9."
+        "en": "The story’s unique ID (English slug); stays the same if the headline changes. Same value as prop33.",
+        "fr": "L’identifiant unique de l’article (slug anglais); il ne change pas si le titre change. Même valeur que prop33."
       },
       "metrics": {
         "en": "Article views, articles read (event3), time spent",
         "fr": "Vues d’articles, articles lus (event3), temps passé"
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars.",
-        "fr": "eVar, expiration au hit : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte."
+        "en": "eVar, Never expires: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "content_id",
@@ -929,7 +1260,7 @@
       }
     },
     {
-      "adobe": "eVar13",
+      "adobe": "eVar34",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -942,23 +1273,23 @@
       },
       "dl": "content.author",
       "example": "Dana Layer",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit on a news story",
         "fr": "Chaque hit sur un article de nouvelles"
       },
       "meaning": {
-        "en": "The byline: the journalist’s public name. Same value as prop10.",
-        "fr": "La signature : le nom public du journaliste. Même valeur que prop10."
+        "en": "The byline: the journalist’s public name. Same value as prop34.",
+        "fr": "La signature : le nom public du journaliste. Même valeur que prop34."
       },
       "metrics": {
         "en": "Article views, articles read (event3), time spent",
         "fr": "Vues d’articles, articles lus (event3), temps passé"
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars.",
-        "fr": "eVar, expiration au hit : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte."
+        "en": "eVar, Never expires: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "content_author",
@@ -966,7 +1297,7 @@
       }
     },
     {
-      "adobe": "eVar14",
+      "adobe": "eVar35",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -980,23 +1311,23 @@
       },
       "dl": "content.section",
       "example": "Transportation",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit on a news story",
         "fr": "Chaque hit sur un article de nouvelles"
       },
       "meaning": {
-        "en": "The story’s subject (news section), in English. Same value as prop11.",
-        "fr": "Le sujet de l’article (rubrique), en anglais. Même valeur que prop11."
+        "en": "The story’s subject (news section), in English. Same value as prop35.",
+        "fr": "Le sujet de l’article (rubrique), en anglais. Même valeur que prop35."
       },
       "metrics": {
         "en": "Article views, articles read (event3), time spent",
         "fr": "Vues d’articles, articles lus (event3), temps passé"
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars.",
-        "fr": "eVar, expiration au hit : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte."
+        "en": "eVar, Never expires: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "content_section",
@@ -1004,7 +1335,7 @@
       }
     },
     {
-      "adobe": "eVar15",
+      "adobe": "eVar36",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1017,23 +1348,23 @@
       },
       "dl": "content.publishDate",
       "example": "2026-10-28",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit on a news story",
         "fr": "Chaque hit sur un article de nouvelles"
       },
       "meaning": {
-        "en": "First publication date, ISO format. Same value as prop12.",
-        "fr": "Date de première publication, format ISO. Même valeur que prop12."
+        "en": "First publication date, ISO format. Same value as prop36.",
+        "fr": "Date de première publication, format ISO. Même valeur que prop36."
       },
       "metrics": {
         "en": "Article views, articles read (event3), time spent",
         "fr": "Vues d’articles, articles lus (event3), temps passé"
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars.",
-        "fr": "eVar, expiration au hit : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte."
+        "en": "eVar, Never expires: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "content_publish_date",
@@ -1041,7 +1372,7 @@
       }
     },
     {
-      "adobe": "eVar16",
+      "adobe": "eVar37",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1054,23 +1385,23 @@
       },
       "dl": "content.title (characters, counted in tag management)",
       "example": "71",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit on a news story",
         "fr": "Chaque hit sur un article de nouvelles"
       },
       "meaning": {
-        "en": "Characters in the English headline. Same value as prop13.",
-        "fr": "Nombre de caractères du titre anglais. Même valeur que prop13."
+        "en": "Characters in the English headline. Same value as prop37.",
+        "fr": "Nombre de caractères du titre anglais. Même valeur que prop37."
       },
       "metrics": {
         "en": "Article views, articles read (event3), time spent",
         "fr": "Vues d’articles, articles lus (event3), temps passé"
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars.",
-        "fr": "eVar, expiration au hit : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte."
+        "en": "eVar, Never expires: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "content_title_length",
@@ -1078,7 +1409,7 @@
       }
     },
     {
-      "adobe": "eVar17",
+      "adobe": "eVar38",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1091,23 +1422,23 @@
       },
       "dl": "content.characterCount (new key)",
       "example": "771",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Every hit on a news story",
         "fr": "Chaque hit sur un article de nouvelles"
       },
       "meaning": {
-        "en": "Characters in the English story body. Same value as prop14.",
-        "fr": "Nombre de caractères du texte anglais de l’article. Même valeur que prop14."
+        "en": "Characters in the English story body. Same value as prop38.",
+        "fr": "Nombre de caractères du texte anglais de l’article. Même valeur que prop38."
       },
       "metrics": {
         "en": "Article views, articles read (event3), time spent",
         "fr": "Vues d’articles, articles lus (event3), temps passé"
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars.",
-        "fr": "eVar, expiration au hit : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte."
+        "en": "eVar, Never expires: breaks down article views, reads and conversions on any hit from the story. Sent on every hit, like the other context eVars. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les vues, les lectures et les conversions sur tout hit de l’article. Envoyée sur chaque hit, comme les autres eVars de contexte. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "content_character_count",
@@ -1115,7 +1446,7 @@
       }
     },
     {
-      "adobe": "eVar18",
+      "adobe": "eVar41",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1129,23 +1460,23 @@
       },
       "dl": "media.name",
       "example": "What the new ferry schedule means for commuters",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Video events",
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "The English video title. Same value as prop3.",
-        "fr": "Le titre anglais de la vidéo. Même valeur que prop3."
+        "en": "The English video title. Same value as prop41.",
+        "fr": "Le titre anglais de la vidéo. Même valeur que prop41."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
         "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
       },
       "why": {
-        "en": "eVar, Hit expiry: gives video events and seconds watched a title breakdown. Sent with every video event.",
-        "fr": "eVar, expiration au hit : ventile les événements vidéo et les secondes regardées par titre. Envoyée avec chaque événement vidéo."
+        "en": "eVar, Never expires: gives video events and seconds watched a title breakdown. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les événements vidéo et les secondes regardées par titre. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "video_title",
@@ -1153,7 +1484,43 @@
       }
     },
     {
-      "adobe": "eVar19",
+      "adobe": "eVar42",
+      "type": "eVar",
+      "status": "proposed",
+      "reqs": [
+        "BR-21"
+      ],
+      "name": {
+        "en": "Video name",
+        "fr": "Nom de la vidéo"
+      },
+      "dl": "media.producerName (new key)",
+      "example": "ferry-schedule-explainer-final",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every video event",
+        "fr": "Chaque événement vidéo"
+      },
+      "meaning": {
+        "en": "The producer’s metadata name for the video file, separate from the title shown on the site (eVar41). Same value as prop42.",
+        "fr": "Le nom de métadonnées de la vidéo selon le réalisateur, distinct du titre affiché sur le site (eVar41). Même valeur que prop42."
+      },
+      "metrics": {
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
+      },
+      "why": {
+        "en": "eVar, Never expires: breaks down video starts, completes and seconds watched. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "video_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "eVar43",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1166,23 +1533,23 @@
       },
       "dl": "media.id",
       "example": "vid-ferry-001",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Video events",
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "The video’s unique ID; stays the same if the title changes. Same value as prop15.",
-        "fr": "L’identifiant unique de la vidéo; il ne change pas si le titre change. Même valeur que prop15."
+        "en": "The video’s unique ID; stays the same if the title changes. Same value as prop43.",
+        "fr": "L’identifiant unique de la vidéo; il ne change pas si le titre change. Même valeur que prop43."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
         "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
-        "fr": "eVar, expiration au hit : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo."
+        "en": "eVar, Never expires: breaks down video starts, completes and seconds watched. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "video_id",
@@ -1190,7 +1557,7 @@
       }
     },
     {
-      "adobe": "eVar20",
+      "adobe": "eVar44",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1203,23 +1570,23 @@
       },
       "dl": "media.author (new key)",
       "example": "Dana Layer",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Video events",
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "The journalist or producer credited for the video. Same value as prop16.",
-        "fr": "Le journaliste ou le réalisateur crédité pour la vidéo. Même valeur que prop16."
+        "en": "The journalist or producer credited for the video. Same value as prop44.",
+        "fr": "Le journaliste ou le réalisateur crédité pour la vidéo. Même valeur que prop44."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
         "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
-        "fr": "eVar, expiration au hit : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo."
+        "en": "eVar, Never expires: breaks down video starts, completes and seconds watched. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "video_author",
@@ -1227,7 +1594,7 @@
       }
     },
     {
-      "adobe": "eVar21",
+      "adobe": "eVar45",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1241,23 +1608,23 @@
       },
       "dl": "media.subject (new key)",
       "example": "Transportation",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Video events",
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "The video’s subject, from the same list as article subjects. Same value as prop17.",
-        "fr": "Le sujet de la vidéo, tiré de la même liste que les sujets d’articles. Même valeur que prop17."
+        "en": "The video’s subject, from the same list as article subjects. Same value as prop45.",
+        "fr": "Le sujet de la vidéo, tiré de la même liste que les sujets d’articles. Même valeur que prop45."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
         "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
-        "fr": "eVar, expiration au hit : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo."
+        "en": "eVar, Never expires: breaks down video starts, completes and seconds watched. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "video_subject",
@@ -1265,7 +1632,7 @@
       }
     },
     {
-      "adobe": "eVar22",
+      "adobe": "eVar46",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1278,23 +1645,23 @@
       },
       "dl": "media.publishDate (new key)",
       "example": "2026-10-28",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Video events",
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "First publication date, ISO format. Same value as prop18.",
-        "fr": "Date de première publication, format ISO. Même valeur que prop18."
+        "en": "First publication date, ISO format. Same value as prop46.",
+        "fr": "Date de première publication, format ISO. Même valeur que prop46."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
         "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
-        "fr": "eVar, expiration au hit : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo."
+        "en": "eVar, Never expires: breaks down video starts, completes and seconds watched. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "video_publish_date",
@@ -1302,7 +1669,7 @@
       }
     },
     {
-      "adobe": "eVar23",
+      "adobe": "eVar47",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1315,23 +1682,23 @@
       },
       "dl": "media.name (characters, counted in tag management)",
       "example": "47",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Video events",
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "Characters in the English video title. Same value as prop19.",
-        "fr": "Nombre de caractères du titre anglais de la vidéo. Même valeur que prop19."
+        "en": "Characters in the English video title. Same value as prop47.",
+        "fr": "Nombre de caractères du titre anglais de la vidéo. Même valeur que prop47."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
         "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
-        "fr": "eVar, expiration au hit : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo."
+        "en": "eVar, Never expires: breaks down video starts, completes and seconds watched. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "video_title_length",
@@ -1339,7 +1706,7 @@
       }
     },
     {
-      "adobe": "eVar24",
+      "adobe": "eVar48",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1352,23 +1719,23 @@
       },
       "dl": "media.length",
       "example": "30",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Video events",
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "Video duration in seconds. Same value as prop20.",
-        "fr": "Durée de la vidéo en secondes. Même valeur que prop20."
+        "en": "Video duration in seconds. Same value as prop48.",
+        "fr": "Durée de la vidéo en secondes. Même valeur que prop48."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
         "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
-        "fr": "eVar, expiration au hit : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo."
+        "en": "eVar, Never expires: breaks down video starts, completes and seconds watched. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "video_duration",
@@ -1376,44 +1743,7 @@
       }
     },
     {
-      "adobe": "eVar25",
-      "type": "eVar",
-      "status": "live",
-      "reqs": [
-        "BR-18",
-        "BR-19"
-      ],
-      "name": {
-        "en": "Internal search term",
-        "fr": "Terme de recherche interne"
-      },
-      "dl": "search.term",
-      "example": "rain shell",
-      "expiry": "Visit",
-      "allocation": "Most recent",
-      "setOn": {
-        "en": "Search results pages, when a search runs",
-        "fr": "Pages de résultats de recherche, quand une recherche est lancée"
-      },
-      "meaning": {
-        "en": "What the visitor typed in the search box of the wiki, store or news site: lowercase, in the language they typed. Anything that looks like an email address or a phone or card number is sent as [redacted] (BR-10). Persists so later result clicks and orders are credited to the term. Same value as prop21.",
-        "fr": "Ce que le visiteur a tapé dans la boîte de recherche du wiki, de la boutique ou du site de nouvelles : en minuscules, dans la langue utilisée. Tout ce qui ressemble à une adresse courriel ou à un numéro de téléphone ou de carte est envoyé sous la forme [redacted] (BR-10). Persiste pour que les clics sur les résultats et les commandes qui suivent soient crédités au terme. Même valeur que prop21."
-      },
-      "metrics": {
-        "en": "Searches (event9), null searches (event10), result clicks (event5), orders, revenue",
-        "fr": "Recherches (event9), recherches sans résultat (event10), clics sur les résultats (event5), commandes, revenus"
-      },
-      "why": {
-        "en": "eVar with visit expiry: a search term gets credit for the clicks and orders that follow it.",
-        "fr": "eVar à expiration à la visite : un terme de recherche est crédité des clics et des commandes qui le suivent."
-      },
-      "ga4": {
-        "name": "search_term (plus search_results, search_site)",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "eVar26",
+      "adobe": "eVar49",
       "type": "eVar",
       "status": "proposed",
       "reqs": [
@@ -1427,100 +1757,26 @@
       },
       "dl": "media.length → 'short' under 360 seconds (6 minutes), otherwise 'long' (set in tag management)",
       "example": "short",
-      "expiry": "Hit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Video events",
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "Short or long, worked out from the video length when the hit is sent, so no Adobe classification is needed. Short means under 6 minutes; 6 minutes or more is long. Same value as prop22.",
-        "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. Courte signifie moins de 6 minutes; 6 minutes ou plus, c’est longue. Même valeur que prop22."
+        "en": "Short or long, worked out from the video length when the hit is sent, so no Adobe classification is needed. Short means under 6 minutes; 6 minutes or more is long. Same value as prop49.",
+        "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. Courte signifie moins de 6 minutes; 6 minutes ou plus, c’est longue. Même valeur que prop49."
       },
       "metrics": {
         "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). On its own, event8 is only for ranking videos by total time watched.",
         "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Seul, event8 sert seulement à classer les vidéos selon le temps total regardé."
       },
       "why": {
-        "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
-        "fr": "eVar, expiration au hit : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo."
+        "en": "eVar, Never expires: breaks down video starts, completes and seconds watched. Sent with every video event. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar, n’expire jamais : ventile les démarrages, les visionnements complets et les secondes regardées. Envoyée avec chaque événement vidéo. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "video_length_type",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "eVar27",
-      "type": "eVar",
-      "status": "live",
-      "reqs": [
-        "BR-01",
-        "BR-06"
-      ],
-      "name": {
-        "en": "Previous page",
-        "fr": "Page précédente"
-      },
-      "dl": "previousPage.name",
-      "example": "implementation:sdr",
-      "expiry": "Hit",
-      "allocation": "Most recent",
-      "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
-      },
-      "meaning": {
-        "en": "The page viewed just before this one, in the same visit and tab. Same value as prop23.",
-        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur que prop23."
-      },
-      "metrics": {
-        "en": "Page views; use with Previous page percent viewed",
-        "fr": "Pages vues; à utiliser avec Pourcentage vu de la page précédente"
-      },
-      "why": {
-        "en": "eVar, Hit expiry, on page views: breaks down the previous page by conversion metrics on the page that followed it.",
-        "fr": "eVar, expiration au hit, sur les pages vues : ventile la page précédente selon les mesures de conversion de la page qui l’a suivie."
-      },
-      "ga4": {
-        "name": "previous_page_name",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "eVar28",
-      "type": "eVar",
-      "status": "live",
-      "reqs": [
-        "BR-01",
-        "BR-06"
-      ],
-      "name": {
-        "en": "Previous page percent viewed",
-        "fr": "Pourcentage vu de la page précédente"
-      },
-      "dl": "previousPage.percentViewed",
-      "example": "55",
-      "expiry": "Hit",
-      "allocation": "Most recent",
-      "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
-      },
-      "meaning": {
-        "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as prop24.",
-        "fr": "La part de la page précédente qui a été à l’écran à son point le plus bas, de 0 à 100 (une page qui tient à l’écran vaut 100). Notre version Web SDK du module getPercentPageViewed d’Adobe; aussi dans le XDM (_tenant.previousPage) pour AEP et CJA. Même valeur que prop24."
-      },
-      "metrics": {
-        "en": "Average or bucketed depth by Previous page; pair with Page scroll reach (event11-14)",
-        "fr": "Profondeur moyenne ou par tranche selon la Page précédente; à associer au Défilement de la page atteint (event11-14)"
-      },
-      "why": {
-        "en": "eVar, Hit expiry, on page views: breaks down the previous page by conversion metrics on the page that followed it.",
-        "fr": "eVar, expiration au hit, sur les pages vues : ventile la page précédente selon les mesures de conversion de la page qui l’a suivie."
-      },
-      "ga4": {
-        "name": "previous_page_percent_viewed",
         "scope": "Event"
       }
     },
@@ -1537,7 +1793,7 @@
       },
       "dl": "URL parameter cid (Adobe); utm_source, utm_medium, utm_campaign, utm_term, utm_content (GA4)",
       "example": "cid=em-1234-2026-fall-sale · utm_source=newsletter, utm_medium=email, utm_campaign=1234-2026-fall-sale, utm_term=rain+shell, utm_content=hero-banner",
-      "expiry": "Visit",
+      "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
         "en": "Landing page views with a campaign parameter",
@@ -1552,8 +1808,8 @@
         "fr": "Visites, démarrages de vidéo (event1), commandes, revenus, taux de sortie"
       },
       "why": {
-        "en": "Adobe’s built-in campaign variable; expiry and allocation are report suite settings.",
-        "fr": "La variable de campagne native d’Adobe; l’expiration et l’attribution sont des réglages de la suite de rapports."
+        "en": "Adobe’s built-in campaign variable; Never expires, so the last campaign keeps credit until a new tracking code replaces it. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows. Allocation is a report suite setting.",
+        "fr": "La variable de campagne native d’Adobe; n’expire jamais : la dernière campagne garde le crédit jusqu’à ce qu’un nouveau code de suivi la remplace. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection. L’attribution est un réglage de la suite de rapports."
       },
       "ga4": {
         "name": "Session source, medium, campaign, manual term, manual ad content (automatic from the five utm_* parameters)",
@@ -1572,7 +1828,7 @@
         "fr": "Nom de page (compte)"
       },
       "dl": "page.name",
-      "example": "shop:cart",
+      "example": "wiki:implementation:sdr",
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
@@ -1601,6 +1857,262 @@
       "type": "prop",
       "status": "live",
       "reqs": [
+        "BR-01"
+      ],
+      "name": {
+        "en": "Page type",
+        "fr": "Type de page"
+      },
+      "dl": "page.type",
+      "example": "product detail",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views",
+        "fr": "Pages vues"
+      },
+      "meaning": {
+        "en": "The page template. Same value as eVar2.",
+        "fr": "Le gabarit de la page. Même valeur qu’eVar2."
+      },
+      "metrics": {
+        "en": "Page views, visits, path reports",
+        "fr": "Pages vues, visites, rapports de cheminement"
+      },
+      "why": {
+        "en": "Prop: counts page views by type and supports pathing between page types; eVar2 carries it for conversion metrics.",
+        "fr": "Prop : compte les pages vues par type et permet le cheminement entre types de pages; eVar2 la porte pour les mesures de conversion."
+      },
+      "ga4": {
+        "name": "page_type",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop3",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
+        "BR-01"
+      ],
+      "name": {
+        "en": "Site section",
+        "fr": "Section du site"
+      },
+      "dl": "page.section",
+      "example": "shop",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views",
+        "fr": "Pages vues"
+      },
+      "meaning": {
+        "en": "Which site the page belongs to: wiki, shop or media. Same value as eVar3.",
+        "fr": "Le site auquel appartient la page : wiki, shop ou media. Même valeur qu’eVar3."
+      },
+      "metrics": {
+        "en": "Page views, visits, path reports, by site",
+        "fr": "Pages vues, visites, rapports de cheminement, par site"
+      },
+      "why": {
+        "en": "Prop: counts page views by site and supports pathing between sites; eVar3 carries it for conversion metrics.",
+        "fr": "Prop : compte les pages vues par site et permet le cheminement entre sites; eVar3 la porte pour les mesures de conversion."
+      },
+      "ga4": {
+        "name": "site_section",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop4",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
+        "BR-01"
+      ],
+      "name": {
+        "en": "Site subsection",
+        "fr": "Sous-section du site"
+      },
+      "dl": "page.subsection",
+      "example": "implementation",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views (pages that have one)",
+        "fr": "Pages vues (pages qui en ont une)"
+      },
+      "meaning": {
+        "en": "The level below the site. Same value as eVar4.",
+        "fr": "Le niveau sous le site. Même valeur qu’eVar4."
+      },
+      "metrics": {
+        "en": "Page views, visits, path reports",
+        "fr": "Pages vues, visites, rapports de cheminement"
+      },
+      "why": {
+        "en": "Prop: counts page views by subsection and supports pathing between subsections; eVar4 carries it for conversion metrics.",
+        "fr": "Prop : compte les pages vues par sous-section et permet le cheminement entre sous-sections; eVar4 la porte pour les mesures de conversion."
+      },
+      "ga4": {
+        "name": "site_subsection",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop7",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-06"
+      ],
+      "name": {
+        "en": "Previous page",
+        "fr": "Page précédente"
+      },
+      "dl": "previousPage.name",
+      "example": "wiki:implementation:sdr",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views after the first in the visit",
+        "fr": "Pages vues après la première de la visite"
+      },
+      "meaning": {
+        "en": "The page viewed just before this one, in the same visit and tab. Same value as eVar7.",
+        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur qu’eVar7."
+      },
+      "metrics": {
+        "en": "Page views; use with Previous page percent viewed",
+        "fr": "Pages vues; à utiliser avec Pourcentage vu de la page précédente"
+      },
+      "why": {
+        "en": "Prop: counts page views by the previous page on the page view hit; no extra hit is sent.",
+        "fr": "Prop : compte les pages vues selon la page précédente sur le hit de page vue; aucun hit supplémentaire n’est envoyé."
+      },
+      "ga4": {
+        "name": "previous_page_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop8",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-06"
+      ],
+      "name": {
+        "en": "Previous page percent viewed",
+        "fr": "Pourcentage vu de la page précédente"
+      },
+      "dl": "previousPage.percentViewed",
+      "example": "55",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views after the first in the visit",
+        "fr": "Pages vues après la première de la visite"
+      },
+      "meaning": {
+        "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as eVar8.",
+        "fr": "La part de la page précédente qui a été à l’écran à son point le plus bas, de 0 à 100 (une page qui tient à l’écran vaut 100). Notre version Web SDK du module getPercentPageViewed d’Adobe; aussi dans le XDM (_tenant.previousPage) pour AEP et CJA. Même valeur qu’eVar8."
+      },
+      "metrics": {
+        "en": "Average or bucketed depth by Previous page; pair with Page scroll reach (event11-14)",
+        "fr": "Profondeur moyenne ou par tranche selon la Page précédente; à associer au Défilement de la page atteint (event11-14)"
+      },
+      "why": {
+        "en": "Prop: counts page views by the previous page on the page view hit; no extra hit is sent.",
+        "fr": "Prop : compte les pages vues selon la page précédente sur le hit de page vue; aucun hit supplémentaire n’est envoyé."
+      },
+      "ga4": {
+        "name": "previous_page_percent_viewed",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop9",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
+        "BR-01",
+        "BR-17"
+      ],
+      "name": {
+        "en": "Page URL without decoration",
+        "fr": "Adresse de la page sans décoration"
+      },
+      "dl": "page.urlClean",
+      "example": "https://markdanalytics.ca/implementation/sdr/",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views",
+        "fr": "Pages vues"
+      },
+      "meaning": {
+        "en": "Site and path only, no search terms, campaign IDs or #anchors. Adobe cuts a prop at 100 bytes, so a long address is shortened. Same value as eVar9.",
+        "fr": "Site et chemin seulement, sans termes de recherche, codes de campagne ni ancres (#). Adobe coupe une prop à 100 octets : une longue adresse est donc raccourcie. Même valeur qu’eVar9."
+      },
+      "metrics": {
+        "en": "Page views, visits, path reports, by address",
+        "fr": "Pages vues, visites, rapports de cheminement, par adresse"
+      },
+      "why": {
+        "en": "Prop: counts page views by address on the hit; the full address is eVar10 only, because a prop holds 100 bytes.",
+        "fr": "Prop : compte les pages vues par adresse sur le hit; l’adresse complète n’est que dans eVar10, parce qu’une prop contient 100 octets."
+      },
+      "ga4": {
+        "name": "page_url_clean",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop13",
+      "type": "prop",
+      "status": "proposed",
+      "reqs": [
+        "BR-10",
+        "BR-01"
+      ],
+      "name": {
+        "en": "Experience Cloud ID (ECID)",
+        "fr": "Identifiant Experience Cloud (ECID)"
+      },
+      "dl": "Web SDK identity (ECID)",
+      "example": "(a long number)",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views",
+        "fr": "Pages vues"
+      },
+      "meaning": {
+        "en": "Adobe’s pseudonymous visitor identifier. Same value as eVar13.",
+        "fr": "L’identifiant de visiteur pseudonyme d’Adobe. Même valeur qu’eVar13."
+      },
+      "metrics": {
+        "en": "Occurrences, page views",
+        "fr": "Occurrences, pages vues"
+      },
+      "why": {
+        "en": "Prop: lets an analyst list the identifiers behind a session when checking it holds across sites.",
+        "fr": "Prop : permet de lister les identifiants derrière une session pour vérifier qu’elle tient d’un site à l’autre."
+      },
+      "ga4": {
+        "name": "client_id (built in; a different identifier)",
+        "scope": "User"
+      }
+    },
+    {
+      "adobe": "prop21",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
         "BR-02",
         "BR-08"
       ],
@@ -1617,16 +2129,16 @@
         "fr": "Chaque hit sauf les pages vues"
       },
       "meaning": {
-        "en": "What the visitor did: cart add, purchase, media start, content clicked…",
-        "fr": "Ce que le visiteur a fait : cart add, purchase, media start, content clicked…"
+        "en": "What the visitor did: cart add, purchase, media start, content clicked… Same value as eVar21.",
+        "fr": "Ce que le visiteur a fait : cart add, purchase, media start, content clicked… Même valeur qu’eVar21."
       },
       "metrics": {
         "en": "Occurrences",
         "fr": "Occurrences"
       },
       "why": {
-        "en": "Prop: one count per action, never carried to the next hit.",
-        "fr": "Prop : un compte par action, jamais reporté au hit suivant."
+        "en": "Prop: one count per action, never carried to the next hit. eVar21 holds the same value for success events.",
+        "fr": "Prop : un compte par action, jamais reporté au hit suivant. eVar21 contient la même valeur pour les événements de succès."
       },
       "ga4": {
         "name": "event_name (built in)",
@@ -1634,45 +2146,7 @@
       }
     },
     {
-      "adobe": "prop3",
-      "type": "prop",
-      "status": "live",
-      "reqs": [
-        "BR-07",
-        "BR-13",
-        "BR-21"
-      ],
-      "name": {
-        "en": "Video name",
-        "fr": "Nom de la vidéo"
-      },
-      "dl": "media.name",
-      "example": "What the new ferry schedule means for commuters",
-      "expiry": "Hit",
-      "allocation": "—",
-      "setOn": {
-        "en": "Video events",
-        "fr": "Événements vidéo"
-      },
-      "meaning": {
-        "en": "Which video an event belongs to (English title).",
-        "fr": "La vidéo à laquelle se rattache un événement (titre anglais)."
-      },
-      "metrics": {
-        "en": "Occurrences, video starts, video completes",
-        "fr": "Occurrences, démarrages, visionnements complets"
-      },
-      "why": {
-        "en": "Prop: counts video events by title on the hit. eVar18 holds the same title for conversion metrics.",
-        "fr": "Prop : compte les événements vidéo par titre sur le hit. eVar18 contient le même titre pour les mesures de conversion."
-      },
-      "ga4": {
-        "name": "video_title",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "prop4",
+      "adobe": "prop22",
       "type": "prop",
       "status": "live",
       "reqs": [
@@ -1710,7 +2184,7 @@
       }
     },
     {
-      "adobe": "prop5",
+      "adobe": "prop23",
       "type": "prop",
       "status": "live",
       "reqs": [
@@ -1748,79 +2222,43 @@
       }
     },
     {
-      "adobe": "prop6",
+      "adobe": "prop24",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
-        "BR-01"
+        "BR-18"
       ],
       "name": {
-        "en": "Page type",
-        "fr": "Type de page"
+        "en": "Internal search term",
+        "fr": "Terme de recherche interne"
       },
-      "dl": "page.type",
-      "example": "product detail",
+      "dl": "search.term",
+      "example": "rain shell",
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Page views",
-        "fr": "Pages vues"
+        "en": "Search results pages, when a search runs",
+        "fr": "Pages de résultats de recherche, quand une recherche est lancée"
       },
       "meaning": {
-        "en": "The page template. Same value as eVar2.",
-        "fr": "Le gabarit de la page. Même valeur qu’eVar2."
+        "en": "What the visitor typed in the search box of the wiki, store or news site: lowercase, in the language they typed. Anything that looks like an email address or a phone or card number is sent as [redacted] (BR-10). Same value as eVar24.",
+        "fr": "Ce que le visiteur a tapé dans la boîte de recherche du wiki, de la boutique ou du site de nouvelles : en minuscules, dans la langue utilisée. Tout ce qui ressemble à une adresse courriel ou à un numéro de téléphone ou de carte est envoyé sous la forme [redacted] (BR-10). Même valeur qu’eVar24."
       },
       "metrics": {
-        "en": "Page views, visits, path reports",
-        "fr": "Pages vues, visites, rapports de cheminement"
+        "en": "Searches, path reports",
+        "fr": "Recherches, rapports de cheminement"
       },
       "why": {
-        "en": "Prop: counts page views by type and supports pathing between page types; eVar2 carries it for conversion metrics.",
-        "fr": "Prop : compte les pages vues par type et permet le cheminement entre types de pages; eVar2 la porte pour les mesures de conversion."
+        "en": "Prop: counts each search on its own hit.",
+        "fr": "Prop : compte chaque recherche sur son propre hit."
       },
       "ga4": {
-        "name": "page_type",
+        "name": "search_term (plus search_results, search_site)",
         "scope": "Event"
       }
     },
     {
-      "adobe": "prop7",
-      "type": "prop",
-      "status": "proposed",
-      "reqs": [
-        "BR-01"
-      ],
-      "name": {
-        "en": "Site section",
-        "fr": "Section du site"
-      },
-      "dl": "page.section",
-      "example": "shop",
-      "expiry": "Hit",
-      "allocation": "—",
-      "setOn": {
-        "en": "Page views",
-        "fr": "Pages vues"
-      },
-      "meaning": {
-        "en": "The top-level area of the site. Same value as eVar3.",
-        "fr": "La zone principale du site. Même valeur qu’eVar3."
-      },
-      "metrics": {
-        "en": "Page views, visits, path reports",
-        "fr": "Pages vues, visites, rapports de cheminement"
-      },
-      "why": {
-        "en": "Prop: counts page views by section and supports pathing between sections; eVar3 carries it for conversion metrics.",
-        "fr": "Prop : compte les pages vues par section et permet le cheminement entre sections; eVar3 la porte pour les mesures de conversion."
-      },
-      "ga4": {
-        "name": "site_section",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "prop8",
+      "adobe": "prop31",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -1841,8 +2279,8 @@
         "fr": "Pages vues des articles de nouvelles"
       },
       "meaning": {
-        "en": "The English headline of the story. Same value as eVar11.",
-        "fr": "Le titre anglais de l’article. Même valeur qu’eVar11."
+        "en": "The English headline of the story. Same value as eVar31.",
+        "fr": "Le titre anglais de l’article. Même valeur qu’eVar31."
       },
       "metrics": {
         "en": "Article views, path reports",
@@ -1858,7 +2296,43 @@
       }
     },
     {
-      "adobe": "prop9",
+      "adobe": "prop32",
+      "type": "prop",
+      "status": "proposed",
+      "reqs": [
+        "BR-20"
+      ],
+      "name": {
+        "en": "Article name",
+        "fr": "Nom de l’article"
+      },
+      "dl": "content.name (new key)",
+      "example": "Ferry schedule rewrite",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Page views of articles",
+        "fr": "Pages vues d’articles"
+      },
+      "meaning": {
+        "en": "The story’s internal working name in the CMS, optional. Same value as eVar32.",
+        "fr": "Le nom de travail interne de l’article dans le CMS, facultatif. Même valeur qu’eVar32."
+      },
+      "metrics": {
+        "en": "Article views, articles read (event3), time spent",
+        "fr": "Vues d’articles, articles lus (event3), temps passé"
+      },
+      "why": {
+        "en": "Prop: counts on the hit where it happens.",
+        "fr": "Prop : compte sur le hit où elle survient."
+      },
+      "ga4": {
+        "name": "content_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop33",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -1879,8 +2353,8 @@
         "fr": "Pages vues des articles de nouvelles"
       },
       "meaning": {
-        "en": "The story’s unique ID (English slug); stays the same if the headline changes. Same value as eVar12.",
-        "fr": "L’identifiant unique de l’article (slug anglais); il ne change pas si le titre change. Même valeur qu’eVar12."
+        "en": "The story’s unique ID (English slug); stays the same if the headline changes. Same value as eVar33.",
+        "fr": "L’identifiant unique de l’article (slug anglais); il ne change pas si le titre change. Même valeur qu’eVar33."
       },
       "metrics": {
         "en": "Article views, path reports",
@@ -1896,7 +2370,7 @@
       }
     },
     {
-      "adobe": "prop10",
+      "adobe": "prop34",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -1916,8 +2390,8 @@
         "fr": "Pages vues des articles de nouvelles"
       },
       "meaning": {
-        "en": "The byline: the journalist’s public name. Same value as eVar13.",
-        "fr": "La signature : le nom public du journaliste. Même valeur qu’eVar13."
+        "en": "The byline: the journalist’s public name. Same value as eVar34.",
+        "fr": "La signature : le nom public du journaliste. Même valeur qu’eVar34."
       },
       "metrics": {
         "en": "Article views, path reports",
@@ -1933,7 +2407,7 @@
       }
     },
     {
-      "adobe": "prop11",
+      "adobe": "prop35",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -1954,8 +2428,8 @@
         "fr": "Pages vues des articles de nouvelles"
       },
       "meaning": {
-        "en": "The story’s subject (news section), in English. Same value as eVar14.",
-        "fr": "Le sujet de l’article (rubrique), en anglais. Même valeur qu’eVar14."
+        "en": "The story’s subject (news section), in English. Same value as eVar35.",
+        "fr": "Le sujet de l’article (rubrique), en anglais. Même valeur qu’eVar35."
       },
       "metrics": {
         "en": "Article views, path reports",
@@ -1971,7 +2445,7 @@
       }
     },
     {
-      "adobe": "prop12",
+      "adobe": "prop36",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -1991,8 +2465,8 @@
         "fr": "Pages vues des articles de nouvelles"
       },
       "meaning": {
-        "en": "First publication date, ISO format. Same value as eVar15.",
-        "fr": "Date de première publication, format ISO. Même valeur qu’eVar15."
+        "en": "First publication date, ISO format. Same value as eVar36.",
+        "fr": "Date de première publication, format ISO. Même valeur qu’eVar36."
       },
       "metrics": {
         "en": "Article views, path reports",
@@ -2008,7 +2482,7 @@
       }
     },
     {
-      "adobe": "prop13",
+      "adobe": "prop37",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2028,8 +2502,8 @@
         "fr": "Pages vues des articles de nouvelles"
       },
       "meaning": {
-        "en": "Characters in the English headline. Same value as eVar16.",
-        "fr": "Nombre de caractères du titre anglais. Même valeur qu’eVar16."
+        "en": "Characters in the English headline. Same value as eVar37.",
+        "fr": "Nombre de caractères du titre anglais. Même valeur qu’eVar37."
       },
       "metrics": {
         "en": "Article views, path reports",
@@ -2045,7 +2519,7 @@
       }
     },
     {
-      "adobe": "prop14",
+      "adobe": "prop38",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2065,8 +2539,8 @@
         "fr": "Pages vues des articles de nouvelles"
       },
       "meaning": {
-        "en": "Characters in the English story body. Same value as eVar17.",
-        "fr": "Nombre de caractères du texte anglais de l’article. Même valeur qu’eVar17."
+        "en": "Characters in the English story body. Same value as eVar38.",
+        "fr": "Nombre de caractères du texte anglais de l’article. Même valeur qu’eVar38."
       },
       "metrics": {
         "en": "Article views, path reports",
@@ -2082,7 +2556,81 @@
       }
     },
     {
-      "adobe": "prop15",
+      "adobe": "prop41",
+      "type": "prop",
+      "status": "live",
+      "reqs": [
+        "BR-07",
+        "BR-13",
+        "BR-21"
+      ],
+      "name": {
+        "en": "Video title",
+        "fr": "Titre de la vidéo"
+      },
+      "dl": "media.name",
+      "example": "What the new ferry schedule means for commuters",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Video events",
+        "fr": "Événements vidéo"
+      },
+      "meaning": {
+        "en": "Which video an event belongs to (the English title shown on the site). Same value as eVar41.",
+        "fr": "La vidéo à laquelle se rattache un événement (le titre anglais affiché sur le site). Même valeur qu’eVar41."
+      },
+      "metrics": {
+        "en": "Occurrences, video starts, video completes",
+        "fr": "Occurrences, démarrages, visionnements complets"
+      },
+      "why": {
+        "en": "Prop: counts video events by title on the hit. eVar41 holds the same title for conversion metrics.",
+        "fr": "Prop : compte les événements vidéo par titre sur le hit. eVar41 contient le même titre pour les mesures de conversion."
+      },
+      "ga4": {
+        "name": "video_title",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop42",
+      "type": "prop",
+      "status": "proposed",
+      "reqs": [
+        "BR-21"
+      ],
+      "name": {
+        "en": "Video name",
+        "fr": "Nom de la vidéo"
+      },
+      "dl": "media.producerName (new key)",
+      "example": "ferry-schedule-explainer-final",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Video events",
+        "fr": "Événements vidéo"
+      },
+      "meaning": {
+        "en": "The producer’s metadata name for the video file. Same value as eVar42.",
+        "fr": "Le nom de métadonnées de la vidéo selon le réalisateur. Même valeur qu’eVar42."
+      },
+      "metrics": {
+        "en": "Occurrences, video starts, video completes",
+        "fr": "Occurrences, démarrages, visionnements complets"
+      },
+      "why": {
+        "en": "Prop: counts video events by producer name on the hit.",
+        "fr": "Prop : compte les événements vidéo par nom de réalisateur sur le hit."
+      },
+      "ga4": {
+        "name": "video_name",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "prop43",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2102,8 +2650,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "The video’s unique ID; stays the same if the title changes. Same value as eVar19.",
-        "fr": "L’identifiant unique de la vidéo; il ne change pas si le titre change. Même valeur qu’eVar19."
+        "en": "The video’s unique ID; stays the same if the title changes. Same value as eVar43.",
+        "fr": "L’identifiant unique de la vidéo; il ne change pas si le titre change. Même valeur qu’eVar43."
       },
       "metrics": {
         "en": "Occurrences of video events",
@@ -2119,7 +2667,7 @@
       }
     },
     {
-      "adobe": "prop16",
+      "adobe": "prop44",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2139,8 +2687,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "The journalist or producer credited for the video. Same value as eVar20.",
-        "fr": "Le journaliste ou le réalisateur crédité pour la vidéo. Même valeur qu’eVar20."
+        "en": "The journalist or producer credited for the video. Same value as eVar44.",
+        "fr": "Le journaliste ou le réalisateur crédité pour la vidéo. Même valeur qu’eVar44."
       },
       "metrics": {
         "en": "Occurrences of video events",
@@ -2156,7 +2704,7 @@
       }
     },
     {
-      "adobe": "prop17",
+      "adobe": "prop45",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2177,8 +2725,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "The video’s subject, from the same list as article subjects. Same value as eVar21.",
-        "fr": "Le sujet de la vidéo, tiré de la même liste que les sujets d’articles. Même valeur qu’eVar21."
+        "en": "The video’s subject, from the same list as article subjects. Same value as eVar45.",
+        "fr": "Le sujet de la vidéo, tiré de la même liste que les sujets d’articles. Même valeur qu’eVar45."
       },
       "metrics": {
         "en": "Occurrences of video events",
@@ -2194,7 +2742,7 @@
       }
     },
     {
-      "adobe": "prop18",
+      "adobe": "prop46",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2214,8 +2762,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "First publication date, ISO format. Same value as eVar22.",
-        "fr": "Date de première publication, format ISO. Même valeur qu’eVar22."
+        "en": "First publication date, ISO format. Same value as eVar46.",
+        "fr": "Date de première publication, format ISO. Même valeur qu’eVar46."
       },
       "metrics": {
         "en": "Occurrences of video events",
@@ -2231,7 +2779,7 @@
       }
     },
     {
-      "adobe": "prop19",
+      "adobe": "prop47",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2251,8 +2799,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "Characters in the English video title. Same value as eVar23.",
-        "fr": "Nombre de caractères du titre anglais de la vidéo. Même valeur qu’eVar23."
+        "en": "Characters in the English video title. Same value as eVar47.",
+        "fr": "Nombre de caractères du titre anglais de la vidéo. Même valeur qu’eVar47."
       },
       "metrics": {
         "en": "Occurrences of video events",
@@ -2268,7 +2816,7 @@
       }
     },
     {
-      "adobe": "prop20",
+      "adobe": "prop48",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2288,8 +2836,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "Video duration in seconds. Same value as eVar24.",
-        "fr": "Durée de la vidéo en secondes. Même valeur qu’eVar24."
+        "en": "Video duration in seconds. Same value as eVar48.",
+        "fr": "Durée de la vidéo en secondes. Même valeur qu’eVar48."
       },
       "metrics": {
         "en": "Occurrences of video events",
@@ -2305,43 +2853,7 @@
       }
     },
     {
-      "adobe": "prop21",
-      "type": "prop",
-      "status": "live",
-      "reqs": [
-        "BR-18"
-      ],
-      "name": {
-        "en": "Internal search term",
-        "fr": "Terme de recherche interne"
-      },
-      "dl": "search.term",
-      "example": "rain shell",
-      "expiry": "Hit",
-      "allocation": "—",
-      "setOn": {
-        "en": "Search results pages, when a search runs",
-        "fr": "Pages de résultats de recherche, quand une recherche est lancée"
-      },
-      "meaning": {
-        "en": "What the visitor typed in the search box of the wiki, store or news site: lowercase, in the language they typed. Anything that looks like an email address or a phone or card number is sent as [redacted] (BR-10). Same value as eVar25.",
-        "fr": "Ce que le visiteur a tapé dans la boîte de recherche du wiki, de la boutique ou du site de nouvelles : en minuscules, dans la langue utilisée. Tout ce qui ressemble à une adresse courriel ou à un numéro de téléphone ou de carte est envoyé sous la forme [redacted] (BR-10). Même valeur qu’eVar25."
-      },
-      "metrics": {
-        "en": "Searches, path reports",
-        "fr": "Recherches, rapports de cheminement"
-      },
-      "why": {
-        "en": "Prop: counts each search on its own hit.",
-        "fr": "Prop : compte chaque recherche sur son propre hit."
-      },
-      "ga4": {
-        "name": "search_term (plus search_results, search_site)",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "prop22",
+      "adobe": "prop49",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2362,8 +2874,8 @@
         "fr": "Événements vidéo"
       },
       "meaning": {
-        "en": "Short or long, worked out from the video length when the hit is sent, so no Adobe classification is needed. Short means under 6 minutes; 6 minutes or more is long. Same value as eVar26.",
-        "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. Courte signifie moins de 6 minutes; 6 minutes ou plus, c’est longue. Même valeur qu’eVar26."
+        "en": "Short or long, worked out from the video length when the hit is sent, so no Adobe classification is needed. Short means under 6 minutes; 6 minutes or more is long. Same value as eVar49.",
+        "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. Courte signifie moins de 6 minutes; 6 minutes ou plus, c’est longue. Même valeur qu’eVar49."
       },
       "metrics": {
         "en": "Occurrences of video events",
@@ -2379,81 +2891,7 @@
       }
     },
     {
-      "adobe": "prop23",
-      "type": "prop",
-      "status": "live",
-      "reqs": [
-        "BR-01",
-        "BR-06"
-      ],
-      "name": {
-        "en": "Previous page",
-        "fr": "Page précédente"
-      },
-      "dl": "previousPage.name",
-      "example": "implementation:sdr",
-      "expiry": "Hit",
-      "allocation": "—",
-      "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
-      },
-      "meaning": {
-        "en": "The page viewed just before this one, in the same visit and tab. Same value as eVar27.",
-        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur qu’eVar27."
-      },
-      "metrics": {
-        "en": "Page views; use with Previous page percent viewed",
-        "fr": "Pages vues; à utiliser avec Pourcentage vu de la page précédente"
-      },
-      "why": {
-        "en": "Prop: counts page views by the previous page on the page view hit; no extra hit is sent.",
-        "fr": "Prop : compte les pages vues selon la page précédente sur le hit de page vue; aucun hit supplémentaire n’est envoyé."
-      },
-      "ga4": {
-        "name": "previous_page_name",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "prop24",
-      "type": "prop",
-      "status": "live",
-      "reqs": [
-        "BR-01",
-        "BR-06"
-      ],
-      "name": {
-        "en": "Previous page percent viewed",
-        "fr": "Pourcentage vu de la page précédente"
-      },
-      "dl": "previousPage.percentViewed",
-      "example": "55",
-      "expiry": "Hit",
-      "allocation": "—",
-      "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
-      },
-      "meaning": {
-        "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as eVar28.",
-        "fr": "La part de la page précédente qui a été à l’écran à son point le plus bas, de 0 à 100 (une page qui tient à l’écran vaut 100). Notre version Web SDK du module getPercentPageViewed d’Adobe; aussi dans le XDM (_tenant.previousPage) pour AEP et CJA. Même valeur qu’eVar28."
-      },
-      "metrics": {
-        "en": "Average or bucketed depth by Previous page; pair with Page scroll reach (event11-14)",
-        "fr": "Profondeur moyenne ou par tranche selon la Page précédente; à associer au Défilement de la page atteint (event11-14)"
-      },
-      "why": {
-        "en": "Prop: counts page views by the previous page on the page view hit; no extra hit is sent.",
-        "fr": "Prop : compte les pages vues selon la page précédente sur le hit de page vue; aucun hit supplémentaire n’est envoyé."
-      },
-      "ga4": {
-        "name": "previous_page_percent_viewed",
-        "scope": "Event"
-      }
-    },
-    {
-      "adobe": "prop25",
+      "adobe": "prop50",
       "type": "prop",
       "status": "proposed",
       "reqs": [
@@ -2585,8 +3023,8 @@
         "fr": "Début et fin de la vidéo"
       },
       "meaning": {
-        "en": "Countable video metrics (today they're link calls counted through prop2).",
-        "fr": "Des mesures vidéo comptables (aujourd’hui, des appels de lien comptés par prop2)."
+        "en": "Countable video metrics (today they're link calls counted through prop21).",
+        "fr": "Des mesures vidéo comptables (aujourd’hui, des appels de lien comptés par prop21)."
       },
       "metrics": {
         "en": "Use with Video name, Page language, Site section; average time watched = event8 ÷ event1",
@@ -2701,8 +3139,8 @@
         "fr": "Un lien ou un bouton nommé a été cliqué, y compris les clics qui envoient aussi leur propre événement (ajout au panier)."
       },
       "metrics": {
-        "en": "Use with Link name and Link location (eVar9, eVar10, prop4, prop5)",
-        "fr": "À utiliser avec Nom du lien et Emplacement du lien (eVar9, eVar10, prop4, prop5)"
+        "en": "Use with Link name and Link location (eVar22, eVar23, prop22, prop23)",
+        "fr": "À utiliser avec Nom du lien et Emplacement du lien (eVar22, eVar23, prop22, prop23)"
       },
       "why": {
         "en": "Counter event: gives the link eVars and props a click metric of their own.",
@@ -2734,12 +3172,12 @@
         "fr": "Une publicité sur le site (promotion interne) est affichée, puis cliquée"
       },
       "meaning": {
-        "en": "On-site ad impressions and clicks; pair with Internal promotion (eVar8).",
-        "fr": "Affichages et clics des publicités sur le site; à associer à Promotion interne (eVar8)."
+        "en": "On-site ad impressions and clicks; pair with Internal promotion (eVar25).",
+        "fr": "Affichages et clics des publicités sur le site; à associer à Promotion interne (eVar25)."
       },
       "metrics": {
-        "en": "Use with Internal promotion (eVar8); click-through rate = event7 ÷ event6",
-        "fr": "À utiliser avec Promotion interne (eVar8); taux de clics = event7 ÷ event6"
+        "en": "Use with Internal promotion (eVar25); click-through rate = event7 ÷ event6",
+        "fr": "À utiliser avec Promotion interne (eVar25); taux de clics = event7 ÷ event6"
       },
       "why": {
         "en": "Counter events: give each ad a view and click metric for click-through rate.",
@@ -2810,8 +3248,8 @@
         "fr": "Un visiteur a fait une recherche sur le site."
       },
       "metrics": {
-        "en": "Use with Internal search term (eVar25, prop21)",
-        "fr": "À utiliser avec Terme de recherche interne (eVar25, prop21)"
+        "en": "Use with Internal search term (eVar24, prop24)",
+        "fr": "À utiliser avec Terme de recherche interne (eVar24, prop24)"
       },
       "why": {
         "en": "Counter event: searches per term and per visit.",
@@ -2846,8 +3284,8 @@
         "fr": "Une recherche n’a rien trouvé : du contenu ou des produits voulus mais introuvables."
       },
       "metrics": {
-        "en": "Use with Internal search term (eVar25); null rate = event10 ÷ event9",
-        "fr": "À utiliser avec Terme de recherche interne (eVar25); taux sans résultat = event10 ÷ event9"
+        "en": "Use with Internal search term (eVar24); null rate = event10 ÷ event9",
+        "fr": "À utiliser avec Terme de recherche interne (eVar24); taux sans résultat = event10 ÷ event9"
       },
       "why": {
         "en": "Counter event: shows how well search results work.",
