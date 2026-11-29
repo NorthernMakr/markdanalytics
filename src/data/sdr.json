@@ -1140,8 +1140,8 @@
         "fr": "Le titre anglais de la vidéo. Même valeur que prop3."
       },
       "metrics": {
-        "en": "Video starts and completes (event1, event2), seconds watched (event8)",
-        "fr": "Démarrages et visionnements complets (event1, event2), secondes regardées (event8)"
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). Don’t report event8 or event15 on their own.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Ne pas présenter event8 ou event15 seuls."
       },
       "why": {
         "en": "eVar, Hit expiry: gives video events and seconds watched a title breakdown. Sent with every video event.",
@@ -1177,8 +1177,8 @@
         "fr": "L’identifiant unique de la vidéo; il ne change pas si le titre change. Même valeur que prop15."
       },
       "metrics": {
-        "en": "Video starts and completes (event1, event2), seconds watched (event8)",
-        "fr": "Démarrages et visionnements complets (event1, event2), secondes regardées (event8)"
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). Don’t report event8 or event15 on their own.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Ne pas présenter event8 ou event15 seuls."
       },
       "why": {
         "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
@@ -1214,8 +1214,8 @@
         "fr": "Le journaliste ou le réalisateur crédité pour la vidéo. Même valeur que prop16."
       },
       "metrics": {
-        "en": "Video starts and completes (event1, event2), seconds watched (event8)",
-        "fr": "Démarrages et visionnements complets (event1, event2), secondes regardées (event8)"
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). Don’t report event8 or event15 on their own.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Ne pas présenter event8 ou event15 seuls."
       },
       "why": {
         "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
@@ -1252,8 +1252,8 @@
         "fr": "Le sujet de la vidéo, tiré de la même liste que les sujets d’articles. Même valeur que prop17."
       },
       "metrics": {
-        "en": "Video starts and completes (event1, event2), seconds watched (event8)",
-        "fr": "Démarrages et visionnements complets (event1, event2), secondes regardées (event8)"
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). Don’t report event8 or event15 on their own.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Ne pas présenter event8 ou event15 seuls."
       },
       "why": {
         "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
@@ -1289,8 +1289,8 @@
         "fr": "Date de première publication, format ISO. Même valeur que prop18."
       },
       "metrics": {
-        "en": "Video starts and completes (event1, event2), seconds watched (event8)",
-        "fr": "Démarrages et visionnements complets (event1, event2), secondes regardées (event8)"
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). Don’t report event8 or event15 on their own.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Ne pas présenter event8 ou event15 seuls."
       },
       "why": {
         "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
@@ -1326,8 +1326,8 @@
         "fr": "Nombre de caractères du titre anglais de la vidéo. Même valeur que prop19."
       },
       "metrics": {
-        "en": "Video starts and completes (event1, event2), seconds watched (event8)",
-        "fr": "Démarrages et visionnements complets (event1, event2), secondes regardées (event8)"
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). Don’t report event8 or event15 on their own.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Ne pas présenter event8 ou event15 seuls."
       },
       "why": {
         "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
@@ -1363,8 +1363,8 @@
         "fr": "Durée de la vidéo en secondes. Même valeur que prop20."
       },
       "metrics": {
-        "en": "Video starts and completes (event1, event2), seconds watched (event8)",
-        "fr": "Démarrages et visionnements complets (event1, event2), secondes regardées (event8)"
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). Don’t report event8 or event15 on their own.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Ne pas présenter event8 ou event15 seuls."
       },
       "why": {
         "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
@@ -1438,8 +1438,8 @@
         "fr": "Courte ou longue, calculée à partir de la durée de la vidéo à l’envoi du hit : aucune classification Adobe n’est nécessaire. Courte signifie moins de 6 minutes; 6 minutes ou plus, c’est longue. Même valeur que prop22."
       },
       "metrics": {
-        "en": "Video starts and completes (event1, event2), seconds watched (event8)",
-        "fr": "Démarrages et visionnements complets (event1, event2), secondes regardées (event8)"
+        "en": "Video starts and completes (event1, event2); average time watched (event8 ÷ event1) and average percent watched (event8 ÷ event15). Don’t report event8 or event15 on their own.",
+        "fr": "Démarrages et visionnements complets (event1, event2); temps moyen regardé (event8 ÷ event1) et pourcentage moyen regardé (event8 ÷ event15). Ne pas présenter event8 ou event15 seuls."
       },
       "why": {
         "en": "eVar, Hit expiry: breaks down video starts, completes and seconds watched. Sent with every video event.",
@@ -2453,6 +2453,43 @@
       }
     },
     {
+      "adobe": "prop25",
+      "type": "prop",
+      "status": "proposed",
+      "reqs": [
+        "BR-14",
+        "BR-07"
+      ],
+      "name": {
+        "en": "Video milestone reached",
+        "fr": "Jalon vidéo atteint"
+      },
+      "dl": "media.milestone",
+      "example": "10",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Video milestone events (10, 25, 50, 75, 90%) and video complete (100)",
+        "fr": "Événements de jalon vidéo (10, 25, 50, 75, 90 %) et fin de la vidéo (100)"
+      },
+      "meaning": {
+        "en": "How far into the video the viewer got: 10, 25, 50, 75, 90 or 100.",
+        "fr": "Jusqu’où le spectateur s’est rendu dans la vidéo : 10, 25, 50, 75, 90 ou 100."
+      },
+      "metrics": {
+        "en": "Occurrences. Build segments on it, for example “visits whose highest milestone was 10”, then compare exit rate between segments.",
+        "fr": "Occurrences. Sert à bâtir des segments, par exemple « visites dont le jalon le plus élevé était 10 », puis à comparer le taux de sortie entre segments."
+      },
+      "why": {
+        "en": "Prop: a value to segment on, on the hit where it happens. No eVar: persisting it has no value.",
+        "fr": "Prop : une valeur sur laquelle segmenter, sur le hit où elle survient. Pas d’eVar : la faire persister n’a aucune valeur."
+      },
+      "ga4": {
+        "name": "video_progress (video_percent)",
+        "scope": "Event"
+      }
+    },
+    {
       "adobe": "products",
       "type": "products",
       "status": "live",
@@ -2552,8 +2589,8 @@
         "fr": "Des mesures vidéo comptables (aujourd’hui, des appels de lien comptés par prop2)."
       },
       "metrics": {
-        "en": "Use with Video name, Page language, Site section",
-        "fr": "À utiliser avec Nom de la vidéo, Langue de la page, Section"
+        "en": "Use with Video name, Page language, Site section; average time watched = event8 ÷ event1",
+        "fr": "À utiliser avec Nom de la vidéo, Langue de la page, Section; temps moyen regardé = event8 ÷ event1"
       },
       "why": {
         "en": "Success events, so completion rate is a simple calculated metric.",
@@ -2721,11 +2758,11 @@
         "BR-14"
       ],
       "name": {
-        "en": "Video seconds watched",
-        "fr": "Secondes de vidéo regardées"
+        "en": "Video seconds watched (numeric; for calculated metrics only)",
+        "fr": "Secondes de vidéo regardées (numérique; pour les mesures calculées seulement)"
       },
       "dl": "media.playhead (seconds since the last video event)",
-      "example": "12",
+      "example": "event8=12",
       "expiry": "—",
       "allocation": "—",
       "setOn": {
@@ -2733,16 +2770,16 @@
         "fr": "Événements vidéo (démarrage, jalons, pause, fin)"
       },
       "meaning": {
-        "en": "Seconds of video watched, added up on each video event.",
-        "fr": "Secondes de vidéo regardées, additionnées à chaque événement vidéo."
+        "en": "A numeric event: each video event sends the seconds watched since the last one (event8=12), and Adobe adds them up. On its own the total says little, because it grows with traffic. Use it only inside a calculated metric.",
+        "fr": "Un événement numérique : chaque événement vidéo envoie les secondes regardées depuis le précédent (event8=12), et Adobe les additionne. Seul, le total dit peu de chose, puisqu’il augmente avec le trafic. À utiliser seulement dans une mesure calculée."
       },
       "metrics": {
-        "en": "Use with Video title (eVar18), Video length (eVar24); compare with built-in Return visits",
-        "fr": "À utiliser avec Titre de la vidéo (eVar18) et Durée de la vidéo (eVar24); à comparer aux visites de retour natives"
+        "en": "Average time watched = event8 ÷ video starts (event1). Average percent watched = event8 ÷ video seconds available (event15): the main video KPI.",
+        "fr": "Temps moyen regardé = event8 ÷ démarrages de vidéo (event1). Pourcentage moyen regardé = event8 ÷ secondes de vidéo disponibles (event15) : le principal indicateur vidéo."
       },
       "why": {
-        "en": "Numeric event: totals time watched, not just plays.",
-        "fr": "Événement numérique : additionne le temps regardé, pas seulement les lectures."
+        "en": "Numeric event: an event can carry a quantity that Adobe sums. A prop holds text and can’t be totalled; an eVar would persist a value that has no meaning after the hit.",
+        "fr": "Événement numérique : un événement peut porter une quantité qu’Adobe additionne. Une prop contient du texte et ne peut pas être additionnée; une eVar ferait persister une valeur qui n’a plus de sens après le hit."
       },
       "ga4": {
         "name": "video_progress (video_current_time)",
@@ -2855,6 +2892,43 @@
       },
       "ga4": {
         "name": "page_scroll (percent_scrolled)",
+        "scope": "Event"
+      }
+    },
+    {
+      "adobe": "event15",
+      "type": "event",
+      "status": "proposed",
+      "reqs": [
+        "BR-14",
+        "BR-15"
+      ],
+      "name": {
+        "en": "Video seconds available (numeric; for calculated metrics only)",
+        "fr": "Secondes de vidéo disponibles (numérique; pour les mesures calculées seulement)"
+      },
+      "dl": "media.length (on media start)",
+      "example": "event15=30",
+      "expiry": "—",
+      "allocation": "—",
+      "setOn": {
+        "en": "Video start",
+        "fr": "Démarrage de la vidéo"
+      },
+      "meaning": {
+        "en": "A numeric event: each video start sends the video’s full length in seconds (event15=30). It’s the denominator for percent watched, so videos of different lengths can be compared. Not useful on its own.",
+        "fr": "Un événement numérique : chaque démarrage envoie la durée complète de la vidéo en secondes (event15=30). C’est le dénominateur du pourcentage regardé, ce qui permet de comparer des vidéos de durées différentes. Sans utilité seul."
+      },
+      "metrics": {
+        "en": "Average percent watched = video seconds watched (event8) ÷ event15, by video, subject, author or site",
+        "fr": "Pourcentage moyen regardé = secondes de vidéo regardées (event8) ÷ event15, par vidéo, sujet, auteur ou site"
+      },
+      "why": {
+        "en": "Numeric event: a report can’t divide by a length stored as text in a variable, so the length is also sent as a number to sum.",
+        "fr": "Événement numérique : un rapport ne peut pas diviser par une durée stockée en texte dans une variable; la durée est donc aussi envoyée comme nombre à additionner."
+      },
+      "ga4": {
+        "name": "video_start (video_duration)",
         "scope": "Event"
       }
     }
