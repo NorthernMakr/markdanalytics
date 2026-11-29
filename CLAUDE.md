@@ -169,5 +169,6 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    Mark's last role it "produced unusual results"; ask him what, and word the guidance around it).
    DECIDED by Mark, must be stated clearly: eVar1 must NOT be used with Instances or Occurrences. It is set on every
    hit (page views and every interaction), so those counts never represent anything meaningful. Pair it with a
-   success event (orders, cart adds, link clicks, searches) instead; for page views use prop1. Suggested by Claude,
-   to confirm: put the same warning on every eVar that is sent on every hit (page type, section, subsection, language).
+   success event (orders, cart adds, link clicks, searches) instead; for page views use prop1. Also DECIDED: the same
+   warning goes on every eVar sent on every hit (page type, section, subsection, page language, URLs, browser
+   language), and once as a general rule at the top of the business user SDR.
