@@ -105,7 +105,7 @@ const topics = [
         const out = await res.json().catch(() => ({ ok: false, error: t('The message couldn’t be sent. Please try again.', 'Le message n’a pas pu être envoyé. Réessayez.') }));
         if (out.ok) {
           form.reset();
-          setStatus(t('Message sent. I’ll reply by email, usually within a few days.', 'Message envoyé. Je répondrai par courriel, habituellement d’ici quelques jours.'), 'ok');
+          setStatus(t('Message sent. I’ll reply by email within 24 hours.', 'Message envoyé. Je répondrai par courriel dans les 24 heures.'), 'ok');
           ga4({ event: 'generate_lead', form_name: 'contact', form_topic: data.topic });
           adobe({ event: 'form submitted', form: { name: 'contact', topic: data.topic } });
           button.textContent = t('Message sent', 'Message envoyé');

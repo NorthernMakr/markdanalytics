@@ -141,6 +141,9 @@ Case studies, Store, Media site, About.
   (build later, downloadable for visitors, possibly a Claude agent).
 - About: résumé is live in both languages (no phone or email on the page; the contact form is the
   only route). "What I'm looking for" is a short draft for Mark to confirm. No PDF download yet.
+- Contact form is LIVE (Nov 29): `CONTACT_TO` secret set on the Worker, destination address verified, Cloudflare
+  Email Sending onboarded for markdanalytics.ca. Mark tested it and the email arrived. Confirmation promises a reply
+  within 24 hours.
 - Blog header is two rows: logo left with Contact button + EN/FR top right (`.blog-tools`), menu
   below (`.blog-menu`). On the store and media site the Contact link is in the demo ribbon (`Base.astro`).
 - Case studies: placeholder until Mark supplies content.
