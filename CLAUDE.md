@@ -210,3 +210,14 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   Still to fix before live: phone layout of the map (small, white gaps), the wrapping Web SDK link at stop 2, and
   moving the three goals + "Done So Far" to the About page. Open questions: keep the status table or only the
   sentence under "What's covered so far"; keep the sentence above the demo sites; match the browser-tab tagline.
+
+## Found by the SDR checker on this site (Nov 29, NOT fixed; tell Mark and fix with him)
+
+1. A click that leaves the page can lose its hit. Confirmed by hand: clicking a store menu link on the product page
+   sent "link clicked" in only 1 of 3 tries. The bridge calls `alloy('sendEvent')` without `documentUnloading: true`,
+   so the request is cancelled when the page unloads. Affects link clicked, language switched, checkout step, and
+   scroll hits just before a navigation. The existing tests miss it because they block navigation. Likely fix:
+   pass `documentUnloading: true` (the Web SDK then uses sendBeacon) for interaction events, then re-run check:sdr.
+2. `channel` (XDM web.webPageDetails.siteSection) is sent on every hit but is not in the SDR: document it or drop it.
+3. The SDR says pageName is set on "Page views"; the bridge sends it on every hit. Decide which is intended.
+
