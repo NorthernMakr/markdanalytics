@@ -9,6 +9,10 @@ platform: Both
 
 **Une SDR dit ce qu’un site doit envoyer. Cet outil vérifie ce qu’il envoie réellement.** Vous lui donnez une SDR et une adresse web. Il ouvre le site dans un navigateur, enregistre ce que le site pousse dans ses couches de données et ce qu’il envoie à Adobe et à GA4, puis dresse la liste de ce qui reste à corriger. Il fait partie du volet 4, le plan de maintenance, de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
 
+<div class="panel warn">
+<p><strong>Testé sur ce site seulement.</strong> Le vérificateur n’a été testé sur aucun autre site que le mien. Si vous aimeriez l’essayer sur le vôtre, <a href="/fr/contact/">écrivez-moi</a>.</p>
+</div>
+
 ## Le problème qu’il règle
 
 Une [SDR](/fr/mise-en-oeuvre/sdr/) est une promesse. Quelques mois plus tard, personne ne sait si le site la tient encore. Un gabarit de page change, une balise est renommée, une variable cesse d’arriver sans bruit, ou une nouvelle apparaît sans que personne l’ait documentée. Vérifier à la main oblige à ouvrir des centaines de requêtes dans les outils de développement du navigateur, alors on le fait rarement, et la date de la dernière vérification est ce qui indique s’il faut se fier à un chiffre.

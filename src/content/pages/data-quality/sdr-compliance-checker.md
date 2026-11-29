@@ -9,6 +9,10 @@ platform: Both
 
 **An SDR says what a site should send. This tool checks what it actually sends.** You give it an SDR and a web address. It opens the site in a browser, records what the site pushes to its data layers and what it sends to Adobe and GA4, and lists the items that need fixing. It's part of stream 4, the maintenance plan, on the [implementation map](/process/implementation-map/).
 
+<div class="panel warn">
+<p><strong>Tested on this site only.</strong> The checker has not been tested against any site other than my own. If you’d like to try it on yours, <a href="/contact/">contact me</a>.</p>
+</div>
+
 ## The problem it solves
 
 An [SDR](/implementation/sdr/) is a promise. Months later nobody knows whether the site still keeps it. A page template changes, a tag is renamed, a variable quietly stops arriving, or a new one starts that nobody documented. Checking by hand means opening hundreds of hits in a browser's developer tools, so it gets done rarely, and the date of the last check is what tells you whether to trust a number.
