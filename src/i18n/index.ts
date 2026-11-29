@@ -38,6 +38,7 @@ export const FR_SEGMENTS: Record<string, string> = {
   'multilingual-sites': 'sites-multilingues',
   'implementation-map': 'carte-de-mise-en-oeuvre',
   'web-sdk-implementation-workflow': 'mise-en-oeuvre-du-sdk-web',
+  'sdr-compliance-checker': 'verificateur-de-conformite-sdr',
   'adobe-analytics-approach': 'approche-adobe-analytics',
   'variable-setup': 'configuration-des-variables',
   'consent-handling': 'gestion-du-consentement',

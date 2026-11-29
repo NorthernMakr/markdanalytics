@@ -25,6 +25,7 @@ Read this first; open other files only when the task needs them.
 | Spec wireframe (numbered, EN/FR) | `python3 scripts/build-wireframes.py` → `public/images/specs/` |
 | Implementation map (diagram + status table, EN/FR) | `src/components/ImplementationMap.astro` (edit `STREAMS`; each box has a status and a link) |
 | Old URL → new URL | `public/_redirects` |
+| SDR compliance checker (rules, journeys, report) | `tools/sdr-check/` (README there); a row's optional `check` in `src/data/sdr.json` becomes the "Check rule" column (last, after Status) in the Excel SDR; agent: `.claude/agents/sdr-auditor.md` |
 | Sitemap, RSS, llms.txt | generated from sections via `src/lib/indexable.ts`; no manual edits |
 
 Adding a page = one Markdown file per language (+ an `FR_SEGMENTS` entry). Hubs, home cards,
@@ -65,6 +66,9 @@ npm run test:adobe                   # eVars/props on every Web SDK hit (uses la
 npm run test:links                   # product page link names, EN = FR, Adobe link vars
 npm run test:scroll                  # page scroll reach 25/50/75/100 → event11-14
 npm run test:search                  # search on all three sites, EN+FR, result click names
+node --test tools/sdr-check/         # SDR checker unit tests (no site needed)
+npm run test:sdrcheck                # same, plus the checker against a deliberately wrong SDR (needs the site up)
+npm run check:sdr                    # SDR compliance checker on the local site; report in tools/sdr-check/out/
 ```
 (Playwright: `npm install --no-save playwright && npx playwright install chromium`.)
 Commit as Mark Dykeman <mark.toronto@gmail.com>.
@@ -122,6 +126,16 @@ Case studies, Store, Media site, About.
   `src/data/sdr.json` (machine-readable SDR), the Excel export, the Playwright tests in `tests/` (they already crawl
   pages and compare what is sent with what is expected), and the Event log. Scope it with him first: interview is
   Monday, so a first version that checks the demo sites against this SDR, plus a page explaining it, is realistic.
+- SDR compliance checker (Nov 29): `tools/sdr-check/` (Node + the pre-installed Playwright; read-excel-file reads the
+  Excel SDR). Reads the SDR as JSON or Excel, crawls pages and runs journeys (`journeys/markdanalytics.json`), records
+  data layer pushes and Adobe Edge / AppMeasurement / GA4 requests, writes report.json/md/html (FAIL, PRIVACY, WARN).
+  `check` rules are on the live rows of `sdr.json`, taken from `websdk-bridge.js`; keep them in step when the bridge
+  changes. PROVEN: this site's demo store, news site and wiki through the mock Edge (sample report
+  `public/downloads/sdr-check-sample-report.html`, page `/data-quality/sdr-compliance-checker/`); unit tests with
+  fixture strings for the parsers; a run against a deliberately wrong SDR. NOT proven: real Adobe or GA4 endpoints
+  (unreachable here), other sites, SDR rows vs GA4 parameters (GA4 hits are parsed and privacy-scanned only), consent
+  banners. Agent wrapper `sdr-auditor` + `tools/sdr-check/AGENT.md` convert any SDR layout; no LLM is called from code.
+  The Data quality menu item is still Mark's to do.
 - Data quality: TODO: why QA matters; QA docs = spec tables + checked/date/method columns,
   quarterly cadence, automated checks listed, illustrative history; spider design page
   (build later, downloadable for visitors, possibly a Claude agent).

@@ -1,0 +1,85 @@
+---
+title: Vérificateur de conformité à la SDR
+description: Un outil qui vérifie un site web par rapport à sa référence de conception de la solution (SDR) et dresse la liste de ce qui reste à corriger. Première version, éprouvée sur la boutique et le site de nouvelles de démonstration de ce site.
+pubDate: 2026-11-29
+category: Surveillance de la qualité des données
+tags: [assurance qualité, SDR, qualité des données, automatisation, Adobe Analytics, GA4]
+platform: Both
+---
+
+**Une SDR dit ce qu’un site doit envoyer. Cet outil vérifie ce qu’il envoie réellement.** Vous lui donnez une SDR et une adresse web. Il ouvre le site dans un navigateur, enregistre ce que le site pousse dans ses couches de données et ce qu’il envoie à Adobe et à GA4, puis dresse la liste de ce qui reste à corriger. Il fait partie du volet 4, le plan de maintenance, de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
+
+## Le problème qu’il règle
+
+Une [SDR](/fr/mise-en-oeuvre/sdr/) est une promesse. Quelques mois plus tard, personne ne sait si le site la tient encore. Un gabarit de page change, une balise est renommée, une variable cesse d’arriver sans bruit, ou une nouvelle apparaît sans que personne l’ait documentée. Vérifier à la main oblige à ouvrir des centaines de requêtes dans les outils de développement du navigateur, alors on le fait rarement, et la date de la dernière vérification est ce qui indique s’il faut se fier à un chiffre.
+
+## Comment il fonctionne
+
+1. **Charger la SDR.** Soit le fichier JSON de ce site, soit un classeur Excel. Les colonnes sont repérées par leur titre : la SDR d’une autre organisation dont les titres ressemblent à ceux-ci se charge donc aussi. Chaque variable peut porter une règle de vérification facultative, par exemple « sur chaque requête, égale à `page.name` et conforme à ce motif ».
+2. **Visiter le site.** Un navigateur ouvre la page de départ, suit les liens internes jusqu’à une limite de pages et fait défiler chaque page jusqu’en bas. Un fichier de parcours ajoute ce qu’un robot ne peut pas faire : ajouter au panier et passer à la caisse, lire une vidéo, faire une recherche, changer de langue.
+3. **Enregistrer.** Chaque ajout à `window.dataLayer` et à `window.adobeDataLayer`, ainsi que chaque requête du Web SDK d’Adobe, d’AppMeasurement d’Adobe et de GA4, est enregistré et converti dans une forme commune.
+4. **Comparer.** Chaque requête est associée à l’ajout à la couche de données qui l’a causée, puis vérifiée selon les règles.
+5. **Rapporter.** Un sommaire, les éléments à corriger par ordre de priorité, un tableau de toutes les variables, les pages et les parcours couverts, et les limites. Le rapport est offert en JSON, en Markdown et en un seul fichier HTML autonome.
+
+## Ce qu’il vérifie
+
+| Résultat | Ce que ça signifie |
+|---|---|
+| **FAIL** (échec) | Une variable qui doit être envoyée est absente. Une valeur diffère de sa source dans la couche de données ou ne respecte pas son motif. Une variable est envoyée là où elle ne doit pas l’être. Une variable documentée comme en production n’a jamais été vue. |
+| **PRIVACY** (vie privée) | Une valeur dans un ajout à la couche de données, une requête ou une adresse de page ressemble à un courriel, à un numéro de téléphone ou à une longue suite de chiffres. Le rapport indique où, et masque la valeur. |
+| **WARN** (avertissement) | Une variable est envoyée mais ne figure pas dans la SDR. Une variable marquée Proposée est envoyée. Une variable de contexte change au sein d’une même page vue. Une variable n’a pas pu être vérifiée parce qu’aucun parcours n’a déclenché son événement. Un événement de la couche de données n’a produit aucune requête. |
+| **PASS** (réussite) | La variable était présente et correcte partout où sa règle s’applique. Le rapport liste les pages et jusqu’à trois exemples de valeurs. |
+| **Observée seulement** | La SDR ne donne aucune règle pour la variable : le rapport indique seulement si elle a été vue, et où. |
+
+Tout résultat FAIL ou PRIVACY fait sortir la commande avec le code 1, ce qui peut bloquer une mise en production.
+
+## Une vraie exécution sur ce site
+
+Voici l’exécution sur une copie locale de ce site : 15 pages explorées et 9 parcours (achat en boutique, retrait du panier, article de nouvelles avec vidéo, une recherche sur chacun des trois sites, une recherche sans résultat, un changement de langue et un clic sur un lien de la fiche produit), 175 requêtes Adobe vues, aucune requête GA4 (voir les limites plus bas).
+
+| Résultat | Nombre |
+|---|---|
+| FAIL | 0 |
+| PRIVACY | 0 |
+| WARN | 5 |
+| PASS (variables) | 41 |
+| Proposées et non envoyées, comme documenté | 49 |
+
+Éléments à corriger :
+
+- **WARN : `channel` est envoyé mais ne figure pas dans la SDR.** Le script passerelle envoie la section du site dans le champ XDM standard de la page. La SDR la documente sous `eVar3` et `prop3`, mais pas le champ standard. Une lacune de la SDR : à documenter ou à retirer.
+- **WARN : quatre événements de la couche de données n’ont produit aucune requête.** `page scrolled` (sur la page de la caisse), `checkout step`, `language switched` et `link clicked`. Dans chaque cas, le clic ou le formulaire a envoyé le visiteur vers une autre page aussitôt, ce qui peut annuler une requête qui n’était pas encore partie. À confirmer dans un vrai navigateur.
+
+[Ouvrir le rapport d’exemple complet](/downloads/sdr-check-sample-report.html). Il ne contient que les données de démonstration de ce site (en anglais).
+
+## L’exécuter vous-même
+
+Il faut Node et une copie du dépôt de ce site. Avec le site de démonstration qui tourne en local sur le port 8787 :
+
+```
+npm run check:sdr
+```
+
+Pour un autre site :
+
+```
+node tools/sdr-check/cli.mjs --sdr sa-sdr.xlsx --url https://www.exemple.com --journey ses-parcours.json
+```
+
+N’exécutez l’outil que sur un site que vous avez le droit de tester. Il n’envoie rien nulle part de lui-même; les balises du site s’exécutent comme pour n’importe quel visiteur. Le fichier README de `tools/sdr-check/` (en anglais) explique les formats de SDR, la syntaxe des règles de vérification et la façon d’écrire un fichier de parcours. Le même dossier contient des tests unitaires, dont une exécution contre une SDR volontairement fautive, qui doit être détectée.
+
+Il existe aussi un agent (`sdr-auditor`) pour Claude Code. Il lit une SDR dans n’importe quelle présentation (CSV, tableau collé, autre classeur), la convertit, propose des règles de vérification en les marquant comme déduites, exécute le vérificateur et rédige un court résumé des constats pour une personne qui n’est pas développeuse. Le vérificateur lui-même est du code ordinaire, sans IA : ses résultats sont donc reproductibles. L’agent ne fait que convertir et expliquer.
+
+## État et limites
+
+Il s’agit d’une première version. Elle est éprouvée sur la boutique et le site de nouvelles de démonstration de ce site. Elle est conçue pour lire les requêtes standard d’Adobe et de GA4, mais elle n’a pas encore fait ses preuves sur d’autres sites.
+
+- Elle voit ce que le navigateur envoie, pas la façon dont Adobe ou Google traitent ensuite les données.
+- Seule la doublure de l’Edge Network de ce site a pu être exercée de bout en bout ici. Les lecteurs d’AppMeasurement d’Adobe et de GA4 sont testés avec des exemples de requêtes seulement, et les lignes de la SDR ne sont pas encore comparées aux paramètres GA4.
+- Elle ne vérifie que les pages visitées et les parcours exécutés. Une variable que rien n’a déclenchée est déclarée non vérifiée, jamais réussie.
+- Un site derrière une bannière de consentement n’affiche rien tant qu’une étape de parcours ne l’accepte pas. Les applications monopages et les connexions exigent des parcours. Une protection contre les robots peut la bloquer.
+- La partie agent lit une SDR dans n’importe quelle présentation et explique les constats. Le vérificateur lui-même est du code ordinaire : ses résultats sont reproductibles.
+
+## La suite
+
+Une version hébergée où une personne téléverse une SDR et une adresse web et reçoit le rapport. Des exécutions planifiées avec des alertes quand un élément réussi se met à échouer. La vérification des paramètres GA4 par rapport aux colonnes GA4 de la SDR.
