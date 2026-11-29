@@ -102,7 +102,7 @@ The page name is recorded where a visitor accepts or declines, so analysts can s
 
 The Web SDK has one setting for the unknown visitor and one command for the visitor's answer.
 
-**`defaultConsent`** is set when the SDK is configured, and takes three values ([Adobe: defaultConsent](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/configure/defaultconsent)):
+**`defaultConsent`** is set when the SDK is configured, and takes three values ([Adobe: defaultConsent](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/configure/defaultconsent)):
 
 | Value | Before the visitor chooses |
 |---|---|
@@ -110,7 +110,7 @@ The Web SDK has one setting for the unknown visitor and one command for the visi
 | `pending` | Events are held in the browser until the visitor opts in |
 | `out` | Events are discarded until the visitor opts in |
 
-**`setConsent`** tells the SDK the visitor's answer ([Adobe: setConsent](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/setconsent)):
+**`setConsent`** tells the SDK the visitor's answer ([Adobe: setConsent](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/setconsent)):
 
 ```js
 alloy("configure", { datastreamId: "…", orgId: "…", defaultConsent: "pending" });

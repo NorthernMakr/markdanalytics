@@ -42,7 +42,7 @@ The same Adobe page lists two older routes, Analytics processing rules and mappi
 CJA has no numbered slots. It reports on datasets in Adobe Experience Platform, and every dataset is built on an XDM schema.
 
 1. **Add the field to the schema.** Use Adobe's standard field groups first and add your own field only when no standard one fits. Fields your organisation defines sit under your tenant ID, which keeps them from colliding with Adobe's ([Adobe: namespacing in XDM](https://experienceleague.adobe.com/en/docs/experience-platform/xdm/schema/namespaces)).
-2. **Create the dataset and point the datastream at it.** The datastream gets the Adobe Experience Platform service, with your dataset as its event dataset ([Adobe: ingest data via the Web SDK](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/aepwebsdk)).
+2. **Create the dataset and point the datastream at it.** The datastream gets the Adobe Experience Platform service, with your dataset as its event dataset ([Adobe: ingest data via the Web SDK](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)).
 3. **Send the value as XDM.** The field name carries the meaning. (Illustrative: this site doesn't send this field.)
 
    ```js

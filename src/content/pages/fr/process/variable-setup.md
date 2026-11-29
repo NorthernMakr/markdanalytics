@@ -42,7 +42,7 @@ La même page d’Adobe présente deux méthodes plus anciennes, les règles de 
 CJA n’a pas d’emplacements numérotés. Il produit ses rapports à partir de jeux de données d’Adobe Experience Platform, et chaque jeu de données repose sur un schéma XDM.
 
 1. **Ajouter le champ au schéma.** On utilise d’abord les groupes de champs standards d’Adobe, et on ajoute son propre champ seulement quand aucun champ standard ne convient. Les champs définis par votre organisation sont placés sous votre identifiant de locataire (tenant ID), ce qui évite les collisions avec ceux d’Adobe ([Adobe : espaces de noms dans XDM](https://experienceleague.adobe.com/en/docs/experience-platform/xdm/schema/namespaces), en anglais).
-2. **Créer le jeu de données et y relier le flux de données.** Le flux de données reçoit le service Adobe Experience Platform, avec votre jeu de données comme jeu de données d’événements ([Adobe : ingérer des données par le Web SDK](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/aepwebsdk), en anglais).
+2. **Créer le jeu de données et y relier le flux de données.** Le flux de données reçoit le service Adobe Experience Platform, avec votre jeu de données comme jeu de données d’événements ([Adobe : ingérer des données par le Web SDK](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk), en anglais).
 3. **Envoyer la valeur en XDM.** Le nom du champ porte le sens. (À titre d’exemple : ce site n’envoie pas ce champ.)
 
    ```js

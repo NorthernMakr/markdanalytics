@@ -98,6 +98,6 @@ For those, the same bridge works unchanged in `live` mode once there's a real da
 
 ## Further reading
 
-- [Install the Web SDK using the JavaScript library](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/install/library)
-- [`edgeDomain` configuration](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/configure/edgedomain)
-- [`onBeforeEventSend` configuration](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/configure/onbeforeeventsend)
+- [Install the Web SDK using the JavaScript library](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/install/library)
+- [`edgeDomain` configuration](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/configure/edgedomain)
+- [`onBeforeEventSend` configuration](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend)

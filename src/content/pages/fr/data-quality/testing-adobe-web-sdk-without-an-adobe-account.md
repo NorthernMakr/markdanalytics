@@ -98,6 +98,6 @@ Pour tout cela, la même passerelle fonctionne telle quelle en mode `live`, dès
 
 ## Pour aller plus loin
 
-- [Installer le Web SDK avec la bibliothèque JavaScript](https://experienceleague.adobe.com/fr/docs/experience-platform/web-sdk/install/library)
-- [Configuration de `edgeDomain`](https://experienceleague.adobe.com/fr/docs/experience-platform/web-sdk/commands/configure/edgedomain)
-- [Configuration de `onBeforeEventSend`](https://experienceleague.adobe.com/fr/docs/experience-platform/web-sdk/commands/configure/onbeforeeventsend)
+- [Installer le Web SDK avec la bibliothèque JavaScript](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/js/install/library)
+- [Configuration de `edgeDomain`](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/js/commands/configure/edgedomain)
+- [Configuration de `onBeforeEventSend`](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend)

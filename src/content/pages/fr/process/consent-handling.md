@@ -102,7 +102,7 @@ Le nom de la page est consigné là où un visiteur accepte ou refuse, pour que 
 
 Le Web SDK a un réglage pour le visiteur inconnu et une commande pour la réponse du visiteur.
 
-**`defaultConsent`** se définit à la configuration du SDK et accepte trois valeurs ([Adobe : defaultConsent](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/configure/defaultconsent), en anglais) :
+**`defaultConsent`** se définit à la configuration du SDK et accepte trois valeurs ([Adobe : defaultConsent](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/configure/defaultconsent), en anglais) :
 
 | Valeur | Avant le choix du visiteur |
 |---|---|
@@ -110,7 +110,7 @@ Le Web SDK a un réglage pour le visiteur inconnu et une commande pour la répon
 | `pending` | Les événements sont retenus dans le navigateur jusqu’à ce que le visiteur accepte |
 | `out` | Les événements sont rejetés jusqu’à ce que le visiteur accepte |
 
-**`setConsent`** transmet au SDK la réponse du visiteur ([Adobe : setConsent](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/setconsent), en anglais) :
+**`setConsent`** transmet au SDK la réponse du visiteur ([Adobe : setConsent](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/setconsent), en anglais) :
 
 ```js
 alloy("configure", { datastreamId: "…", orgId: "…", defaultConsent: "pending" });
