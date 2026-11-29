@@ -14,5 +14,10 @@
   },
   // Contact form email. Where it delivers is the CONTACT_TO secret, set in the
   // Cloudflare dashboard (never in this file), and must be a verified address.
-  "send_email": [{ "name": "CONTACT_EMAIL" }]
+  "send_email": [{ "name": "CONTACT_EMAIL" }],
+  // Preview builds (every branch except main; `npx wrangler preview`) must list
+  // the bindings they may use. Same contact form email binding as production.
+  "previews": {
+    "send_email": [{ "name": "CONTACT_EMAIL" }]
+  }
 }
