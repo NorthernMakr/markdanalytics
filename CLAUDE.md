@@ -126,8 +126,13 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
      46 published date, 47 title length, 48 length in seconds, 49 length type, 50 milestone reached (prop only).
    - Fix the label slip: prop3 "Video name" and eVar18 "Video title" are today the same value (the displayed title).
    - Events keep their numbers. Live props/eVars change, so update the bridge, tests, every page (EN/FR), workbooks.
-2. **Site section on the store: UNDECIDED.** A: section stays shop/media, subsection = product category / news section.
-   B: new "site" variable (wiki/store/news, number 9), section = product category, subsection = subcategory.
+2. **Site section: option A, DECIDED.** Section says which site: shop, media, or blog (Mark's word for the wiki).
+   Subsection is the next level (4), then a sub-subsection (5, reserved). To clarify with Mark before building: wiki
+   pages today have section = implementation/process/etc.; under this rule those become the subsection and section
+   becomes "blog" (or "wiki"?), which changes live values and the page-name rule.
+   NOTE: the unmerged branch `page-name-site-prefix` (Nov 24, 5 commits) overlaps this queue: adds an "mda" site
+   prefix to page names, unassigns eVar6 (language match), puts the interaction in an eVar too, adds an "Example on
+   this page" column to the business SDR. Ask Mark whether that work is wanted before the renumbering.
 3. **BR-10 reworded:** no information that directly identifies a person (name, email, phone, address, typed text);
    pseudonymous identifiers (ECID, customer ID) are allowed and must not be joined to identifying data inside the
    analytics tools. No mention of consent in BR-10.
@@ -141,6 +146,7 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    | United Kingdom                     | on until declined         | off until accepted        |
    (UK split because the ICO's 2025 statistical-purposes exception covers analytics, not advertising. California is in
    the US row. Mark's view: GDPR reach over a Canadian site is untested in practice, but the EU stays opt-in.)
-   Suggested, not confirmed: honour the browser's Global Privacy Control signal as an opt-out everywhere.
-   Optional, UNDECIDED: a "consent accepted" event carrying the page name (accepts only; declines stay in the consent
-   tool's own reporting). Mark calls it an edge case he has never been asked for.
+   Global Privacy Control: DECIDED, not treated as a decline; collect until the visitor declines on the banner.
+   Consent choice event: DECIDED. Record the page name where the visitor accepts or declines. A decline is sent as an
+   analytics event along with that page's page view, then tracking stops for later events and pages. (Only possible
+   where tracking was on before the choice; in opt-in regions nothing is loaded, so a decline can't be sent.)
