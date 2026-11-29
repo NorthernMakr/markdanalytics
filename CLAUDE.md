@@ -183,3 +183,10 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   (v10) and asked for the trail to be put on the island. He called the island version "cute" and asked for three
   changes, now in the saved mock-up: no "Start with the approach" button (it duplicated stop 1), no mainland, and the
   line "Follow the implementation steps down Vancouver Island, which is my home." NOT applied to the real page yet.
+  Mark approved the big banner (Nov 28 evening, his time) and said the next thing to work on is THE STEPS themselves
+  (the six stop names/links). Pick up there. His interview is Monday Nov 30; Sunday is the working day. Plan for
+  Sunday: 1 the steps, then apply the homepage to the preview; 2 he reads the newly worded pages (business user SDR,
+  consent page); 3 his content edits; 4 merge to main and check the live site; 5 branch clean-up if time allows.
+  Still to fix before live: phone layout of the map (small, white gaps), the wrapping Web SDK link at stop 2, and
+  moving the three goals + "Done So Far" to the About page. Open questions: keep the status table or only the
+  sentence under "What's covered so far"; keep the sentence above the demo sites; match the browser-tab tagline.
