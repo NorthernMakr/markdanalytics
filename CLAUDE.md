@@ -178,9 +178,13 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    language) are also Never expires. DECIDED: the campaign tracking code, the article eVars and the video eVars are also
    Never expires. Mark's principle, to state in the SDR design rules: keep the implementation's definition broad and
    let the analyst narrow it in Workspace with attribution models and lookback windows (Attribution IQ). Note in the
-   business SDR that the last article/video/campaign keeps credit until replaced. To confirm: internal promotion eVar
-   (currently Visit) and link name/location, search term (currently Visit): same principle, or leave?
+   business SDR that the last article/video/campaign keeps credit until replaced. DECIDED: link name, link location and
+   search term stay Visit (on a second visit they shouldn't apply); internal promotion becomes Never expires (Mark:
+   marketers like things to get as much credit as possible; the analyst can narrow it in Workspace).
    Update the SDR design rules, CLAUDE.md "Adobe" rule and bridge comments, which all say Hit expiry.
    The "Pair it with / Don't pair it with" column for the business SDR is under discussion (Mark asked for it; wording
    of each row to be reviewed by him; eVar1 pairs with actions that happen on many pages, not orders or searches).
+8. **SDR note near the top (Mark agreed):** these are demo sites sharing one domain. In production each would be on
+   its own domain with its own report suite, so cross-site credit (a news story credited with a store order) and a
+   shared ECID would not happen without cross-domain identity. The SDR is the shared standard all three sites follow.
 
