@@ -133,4 +133,9 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    analytics tools. No mention of consent in BR-10.
 4. **Consent standard page:** three categories as in OneTrust (mandatory, analytics, marketing). Declines analytics and
    marketing → neither Launch nor GTM is loaded; analytics only → tag managers load, only analytics tags fire; both →
-   everything fires. The banner must live in page code, not in a tag manager. Before-a-choice behaviour: UNDECIDED.
+   everything fires. The banner must live in page code, not in a tag manager.
+   Before a choice, it depends on the visitor's location (Cloudflare gives the province): Quebec = opt-in, tag managers
+   NOT loaded until the visitor accepts; rest of Canada = opt-out, tag managers load by default and tracking stops on
+   decline; outside Canada or unknown location = treated like Quebec (agreed by Mark).
+   Optional, UNDECIDED: a "consent accepted" event carrying the page name (accepts only; declines stay in the consent
+   tool's own reporting). Mark calls it an edge case he has never been asked for.
