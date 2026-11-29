@@ -80,10 +80,12 @@ Case studies, Store, Media site, About.
 - Home page: see "Homepage redesign" below (island banner with six steps → what's covered so far → demo sites →
   recently updated → contact). Basics and Process are `hidden: true` in `sections.ts`: out of the menu, pages still
   live. A site-wide "Draft" notice sits above the header in `BlogLayout.astro`; remove it when Mark says so.
-- Hidden from search while a draft (Mark's request, Nov 25): `siteMeta.hideFromSearch = true` in `src/config/tags.ts`
-  makes every page `noindex, nofollow`; `public/_headers` adds the same `X-Robots-Tag` to all files. robots.txt still
-  allows crawling on purpose (a crawler must fetch a page to see noindex). To go public: set the flag to false and
-  delete `public/_headers`.
+- Search engines and AI readers: the site was hidden from search Nov 25-29 (`noindex, nofollow` on every page plus an
+  `X-Robots-Tag` header in `public/_headers`). Mark lifted it on Nov 29 ("it was always meant to be temporary"):
+  `siteMeta.hideFromSearch = false` in `src/config/tags.ts`, `public/_headers` deleted. While hidden, OpenAI's reader
+  stopped fetching the site (0 requests in Cloudflare's AI Crawl Control). The demo store, the news site and the
+  contact page stay `noindex` by design; robots.txt allows crawling. To hide again: set the flag to true and restore
+  `public/_headers` from git history.
 - Process: the implementation map (`/process/implementation-map/`) is the high-level page: requirements → SDR →
   four streams (platform setup, page and tag setup, procedure/documentation, maintenance). Every box links to its
   content and carries a status (live / partial or simulated / planned); keep the statuses honest when content lands.

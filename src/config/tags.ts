@@ -57,5 +57,5 @@ export const siteMeta = {
    * site stays out of search results while it's a draft. Set to false to go
    * public, and delete public/_headers (it does the same for non-HTML files).
    */
-  hideFromSearch: true,
+  hideFromSearch: false,
 };
