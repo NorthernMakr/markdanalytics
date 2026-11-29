@@ -69,6 +69,8 @@ npm run test:links                   # product page link names, EN = FR, Adobe l
 npm run test:scroll                  # page scroll reach 25/50/75/100 → event11-14
 npm run test:search                  # search on all three sites, EN+FR, result click names
 npm run test:wikilinks               # wiki link names (home, content page, hub; EN = FR), download and outbound events, Adobe vars
+npm run test:content                 # story article eVar31-38 / video eVar41-49 / event1-3, 8, 15, EN = FR, GA4 data layer (~25 s)
+npm run test:campaign                # cid campaign code, promotions (event6/7, eVar25), contact lead (event4; no mail is sent)
 npm run test:navhits                 # clicks that LEAVE the page still deliver their hit (needs port 443 for a local HTTPS Edge)
 node --test tools/sdr-check/         # SDR checker unit tests (no site needed)
 npm run test:sdrcheck                # same, plus the checker against a deliberately wrong SDR (needs the site up)
@@ -180,6 +182,25 @@ Case studies, Store, Media site, About.
 - Blog header is two rows: logo left with Contact button + EN/FR top right (`.blog-tools`), menu
   below (`.blog-menu`). On the store and media site the Contact link is in the demo ribbon (`Base.astro`).
 - Case studies: placeholder until Mark supplies content.
+
+## SDR 1.7 (Nov 29): proposed rows built (helper session)
+
+LIVE now, with `check` rules: article eVar31-38 + prop31-38 (news story pages only: eVars on every hit, props on the page view;
+`content.name`, `content.characterCount` are new keys from `src/data/articles.ts`), event3 (article read: first `content scrolled` at 75
+on a news story), video eVar41-49 + prop42-50 (prop41 as before), event1, event2, event8 (`media.secondsWatched`: seconds actually
+played, a seek jump does not count, left out when under 1), event15 (video length on start), prop50 (10/25/50/75/90 on milestones, 100 on
+`media complete`: video.ts now sends milestone 100 there), campaign (`?cid=` read in `Base.astro`, valid = `^[a-z0-9-]{1,100}$` with no run of 6+
+digits; sent on that page view only; a personal-looking value is also redacted from the address), eVar25 + event6 + event7 (the
+store's promotion pushes already existed; only the bridge mapping was missing), event4 (the contact page already pushed `form submitted`).
+GA4 side: the Google tag config and the video tag in `gtm/build-container.py` carry the new parameters; title length and video length
+type are custom JavaScript variables in the container (tag management). Tests: `test:content`, `test:campaign`. The checker gained
+`every-hit?path=value` style narrowing (rules.mjs, evaluate.mjs) and a `stub` journey step.
+STILL PROPOSED: eVar26 (product list, merchandising): not built because this site sends eVars in `data.__adobe.analytics`, which has no
+per-product value, and the repo has no sourced documentation for carrying a merchandising eVar in product syntax through the XDM
+`productListItems`; eVar13/prop13 (ECID), eVar14 (customer ID), event16 (consent choice) as before. Untested here: the GTM container itself
+(only the JSON and its two custom JavaScript functions are checked), and anything Adobe or Google does with the hits.
+Dev server note: `wrangler dev` answers video requests without Range support, so the seek bar does nothing there; `test:content` serves ranges
+itself, and the checker's full-length video journey simply waits 33 s.
 
 ## Applied Nov 29 (what is still open)
 

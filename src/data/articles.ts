@@ -1,28 +1,43 @@
 // Demo articles for Balsam Daily. Every person, place detail and quote is invented.
 export interface Article {
   slug: string;
+  /** Short internal name, English (analytics: content.name; the headline is content.title). */
+  name: string;
   section: string;
   headline: string;
   dek: string;
   author: string;
   published: string; // ISO date
-  video?: { id: string; title: string; src: string; poster: string; duration: number };
+  video?: Video;
   body: string[];
 }
 
-const demoVideo = (id: string, title: string) => ({
-  id, title, src: '/media/harbour-demo.mp4', poster: '/media/harbour-demo-poster.jpg', duration: 30,
+/**
+ * The story's video. title, producerName, author, subject and publishDate are English in both languages
+ * (analytics: media.name, media.producerName, media.author, media.subject, media.publishDate).
+ * producerName is the file name the producer gave the cut. The authors are invented, like the stories.
+ */
+export interface Video {
+  id: string; title: string; producerName: string; author: string; subject: string; publishDate: string;
+  src: string; poster: string; duration: number;
+}
+const demoVideo = (id: string, title: string, producerName: string, author: string, subject: string, publishDate: string): Video => ({
+  id, title, producerName, author, subject, publishDate, src: '/media/harbour-demo.mp4', poster: '/media/harbour-demo-poster.jpg', duration: 30,
 });
+
+/** Characters in the English body text (paragraphs joined by one space). Same number on the English and French page. */
+export const characterCount = (a: Article) => a.body.join(' ').length;
 
 export const articles: Article[] = [
   {
     slug: 'ferry-schedule-shakeup',
+    name: 'Ferry schedule rewrite',
     section: 'Transportation',
     headline: 'Island ferry schedule shakeup adds early sailings, drops late-night run',
     dek: 'Commuters gain a 5:40 a.m. departure, but the last boat home leaves 90 minutes earlier starting in January.',
     author: 'Dana Layer',
     published: '2026-10-28',
-    video: demoVideo('vid-ferry-001', 'What the new ferry schedule means for commuters'),
+    video: demoVideo('vid-ferry-001', 'What the new ferry schedule means for commuters', 'ferry-schedule-explainer-final', 'Dana Layer', 'Transportation', '2026-10-28'),
     body: [
       'Starting January 6, the first weekday sailing from the island terminal will leave at 5:40 a.m., twenty minutes earlier than today. The change answers years of requests from shift workers who arrive on the mainland just after their start times.',
       'The trade-off is at the other end of the day. The 11:10 p.m. return sailing is being cut, making 9:40 p.m. the last boat home on weeknights.',
@@ -33,6 +48,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'night-market-returns',
+    name: 'Night market return',
     section: 'Food',
     headline: 'Harbourfront night market returns with 60 vendors and a later closing time',
     dek: 'Organizers say this year\'s market will run until 11 p.m. on Fridays, with a new zone for local bakers.',
@@ -47,12 +63,13 @@ export const articles: Article[] = [
   },
   {
     slug: 'king-tide-warning',
+    name: 'King tide warning',
     section: 'Weather',
     headline: 'King tides expected this weekend; low-lying waterfront paths may close',
     dek: 'The highest tides of the year coincide with a Pacific storm system arriving Saturday night.',
     author: 'Evie Varr',
     published: '2026-10-26',
-    video: demoVideo('vid-tide-002', 'Watching the king tides roll in'),
+    video: demoVideo('vid-tide-002', 'Watching the king tides roll in', 'king-tides-weekend-cut-v2', 'Evie Varr', 'Weather', '2026-10-26'),
     body: [
       'The highest tides of the year arrive this weekend, and forecasters say a storm system could push water higher than usual along exposed shorelines.',
       'City crews may close sections of the waterfront walkway on Saturday and Sunday mornings, when the tide peaks.',
@@ -62,6 +79,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'library-branch-reopens',
+    name: 'Library branch reopening',
     section: 'Local',
     headline: 'Renovated north-end library branch reopens with a makerspace and longer hours',
     dek: 'The branch now opens at 9 a.m. on weekdays and adds 3D printers, sewing machines and a recording booth.',
@@ -75,6 +93,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'rowing-club-centennial',
+    name: 'Rowing club centennial',
     section: 'Sports',
     headline: 'Rowing club marks 100 years with a regatta and an open boathouse',
     dek: 'Members past and present are invited to row a heritage boat restored for the occasion.',

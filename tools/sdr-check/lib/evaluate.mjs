@@ -23,12 +23,23 @@ function resolveSource(source, ctx) {
   return undefined;
 }
 
+// A narrowed plain condition (every-hit?page.section=media) looks its values up in the page-load push, then in the hit's own push.
+function passesPageFilters(when, ctx) {
+  return (when.filters || []).every(([path, val]) => {
+    for (const obj of [ctx.pagePush && ctx.pagePush.entry, ctx.push && ctx.push.entry]) {
+      const v = obj ? getPath(obj, path) : undefined;
+      if (present(v)) return String(v) === val;
+    }
+    return false;
+  });
+}
+
 function matchesWhen(when, hit, ctx) {
   if (!when) return false;
   switch (when.type) {
-    case 'every-hit': return true;
-    case 'page-view': return hit.kind === 'page-view';
-    case 'interaction': return hit.kind === 'interaction';
+    case 'every-hit': return passesPageFilters(when, ctx);
+    case 'page-view': return hit.kind === 'page-view' && passesPageFilters(when, ctx);
+    case 'interaction': return hit.kind === 'interaction' && passesPageFilters(when, ctx);
     case 'event': {
       const name = ctx.push ? ctx.push.entry.event : hit.eventName;
       return when.events.some((e) => (e.name === name || e.name === hit.eventName)

@@ -131,6 +131,15 @@ content_category = dlv("content.category")
 content_section = dlv("content.section")
 content_author = dlv("content.author")
 content_publish = dlv("content.publishDate")
+# News story context (SDR 1.7, eVar31-38): the English title, a short internal name, the slug, and two numbers.
+# Title length is counted here, in tag management; character count of the body is computed when the page is built.
+content_title = dlv("content.title")
+content_name = dlv("content.name")
+content_id = dlv("content.id")
+content_character_count = dlv("content.characterCount")
+content_title_length = custom_js(
+    "JS - content.title length",
+    "function () { var t = {{DLV - content.title}}; return typeof t === 'string' && t ? String(t.length) : undefined; }")
 # Previous page and how much of it was viewed (src/scripts/scroll.ts; empty on the first page of a visit)
 previous_page = dlv("previousPage.name")
 previous_ppv = dlv("previousPage.percentViewed")
@@ -158,6 +167,11 @@ tags.append({
             ("content_section", content_section),
             ("content_author", content_author),
             ("content_publish_date", content_publish),
+            ("content_title", content_title),
+            ("content_name", content_name),
+            ("content_id", content_id),
+            ("content_title_length", content_title_length),
+            ("content_character_count", content_character_count),
             ("previous_page_name", previous_page),
             ("previous_page_percent_viewed", previous_ppv),
         ]),
@@ -186,6 +200,19 @@ ga4_event("GA4 - Event - Video", video_trigger, params=[
     ("video_percent", dlv("video_percent")),
     ("video_current_time", dlv("video_current_time")),
     ("video_duration", dlv("video_duration")),
+    # Descriptive fields (SDR 1.7, eVar42-49): all English
+    ("video_name", dlv("video_name")),
+    ("video_id", dlv("video_id")),
+    ("video_author", dlv("video_author")),
+    ("video_subject", dlv("video_subject")),
+    ("video_publish_date", dlv("video_publish_date")),
+    ("video_title_length", custom_js(
+        "JS - video_title length",
+        "function () { var t = {{DLV - video_title}}; return typeof t === 'string' && t ? String(t.length) : undefined; }")),
+    # "short" under 360 seconds (6 minutes), otherwise "long"
+    ("video_length_type", custom_js(
+        "JS - video length type",
+        "function () { var d = Number({{DLV - video_duration}}); return d > 0 ? (d < 360 ? 'short' : 'long') : undefined; }")),
 ])
 
 # --- Scroll depth on article bodies ---------------------------------------------------

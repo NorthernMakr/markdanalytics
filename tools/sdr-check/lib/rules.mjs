@@ -4,6 +4,8 @@
 //   when=every-hit; source=page.name; pattern=^[a-z0-9-]+$; absentOn=interaction
 // Fields are separated by "; " (semicolon and a space). Keys:
 //   when      every-hit | page-view | interaction | manual | event:<name>[,<name>...][?path=value]
+//             every-hit, page-view and interaction can be narrowed: every-hit?page.section=media&page.type=article
+//             (only hits on pages whose page-load push has those values)
 //   source    data layer path the value must equal; "a|b" means "a, or else b"
 //   pattern   regular expression the value must match
 //   absentOn  when-style condition where the variable must NOT be sent
@@ -44,11 +46,20 @@ export function checkToText(check) {
   return parts.join('; ');
 }
 
+const parseFilters = (text) => String(text).split('&').map((p) => { const k = p.indexOf('='); return [p.slice(0, k), p.slice(k + 1)]; });
+
 // "event:page scrolled?scroll.depth=25,cart add" -> a condition object
+// "every-hit?page.section=media&page.type=article" -> the plain condition, narrowed to pages whose page-load push has those values
 export function parseWhen(when) {
   const w = String(when || '').trim();
   if (!w) return null;
   if (WHEN_PLAIN.includes(w)) return { type: w };
+  const narrowed = /^(every-hit|page-view|interaction)\?(.+)$/.exec(w);
+  if (narrowed) {
+    const filters = parseFilters(narrowed[2]);
+    if (filters.some(([k, v]) => !k || v === '')) throw new Error(`Bad filter in "when" value: ${w}`);
+    return { type: narrowed[1], filters };
+  }
   const m = /^event:(.+)$/.exec(w);
   if (!m) throw new Error(`Unknown "when" value: ${w}`);
   const events = m[1].split(',').map((s) => {

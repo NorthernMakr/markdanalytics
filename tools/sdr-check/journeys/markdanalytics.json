@@ -218,6 +218,106 @@
           "wait": 1000
         }
       ]
+    },
+    {
+      "name": "News story read and video played to the end",
+      "description": "Scroll a story to the bottom (article read), then play its video for its full length so start, milestones and complete all fire. Takes about 35 seconds.",
+      "steps": [
+        {
+          "goto": "/media/article/ferry-schedule-shakeup/"
+        },
+        {
+          "scrollToBottom": true
+        },
+        {
+          "playVideo": "video"
+        },
+        {
+          "wait": 33000
+        }
+      ]
+    },
+    {
+      "name": "News story in French",
+      "description": "The French twin of a story: the article values must be the English ones.",
+      "steps": [
+        {
+          "goto": "/fr/medias/article/nouvel-horaire-du-traversier/"
+        },
+        {
+          "scrollToBottom": true
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Campaign landing",
+      "description": "Land on the home page from an email link (cid and the five utm_* parameters), then scroll: campaign is on the page view only.",
+      "steps": [
+        {
+          "goto": "/?cid=em-1234-2026-fall-sale&utm_source=newsletter&utm_medium=email&utm_campaign=1234-2026-fall-sale&utm_term=rain+shell&utm_content=hero-banner"
+        },
+        {
+          "scrollToBottom": true
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Promotion click",
+      "description": "Store home: both promotions are viewed; click the strip.",
+      "steps": [
+        {
+          "goto": "/shop/"
+        },
+        {
+          "click": ".promo-strip a"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "name": "Contact form sent (answered by the checker)",
+      "description": "Fills and sends the contact form. The checker answers the form's request itself (stub), so the site's server receives nothing and no mail is sent. The typed values are test text; none may reach a hit.",
+      "steps": [
+        {
+          "stub": "**/api/contact",
+          "json": {
+            "ok": true
+          }
+        },
+        {
+          "goto": "/contact/"
+        },
+        {
+          "fill": "#c-name",
+          "value": "Test Person"
+        },
+        {
+          "fill": "#c-email",
+          "value": "test.person@example.com"
+        },
+        {
+          "select": "#c-topic",
+          "value": "Speaking or writing"
+        },
+        {
+          "fill": "#c-message",
+          "value": "Test message, please ignore."
+        },
+        {
+          "click": ".contact-send"
+        },
+        {
+          "wait": 1200
+        }
+      ]
     }
   ]
 }

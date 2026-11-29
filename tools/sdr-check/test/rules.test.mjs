@@ -71,3 +71,14 @@ test('every check rule in sdr.json parses', () => {
   const data = JSON.parse(fs.readFileSync('src/data/sdr.json', 'utf8'));
   for (const v of data.variables) if (v.check) { parseCheckText(checkToText(v.check)); }
 });
+
+test('parseWhen: a plain condition can be narrowed to pages with given values', () => {
+  const w = parseWhen('every-hit?page.section=media&page.type=article');
+  assert.equal(w.type, 'every-hit');
+  assert.deepEqual(w.filters, [['page.section', 'media'], ['page.type', 'article']]);
+  assert.deepEqual(parseWhen('page-view?page.section=media').filters, [['page.section', 'media']]);
+  assert.throws(() => parseWhen('every-hit?page.section='));
+  // the text form survives a round trip through the Excel column
+  const text = 'when=every-hit?page.section=media&page.type=article; source=content.title';
+  assert.equal(checkToText(parseCheckText(text)), text);
+});

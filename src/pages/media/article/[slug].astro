@@ -1,6 +1,6 @@
 ---
 import MediaLayout from '../../../layouts/MediaLayout.astro';
-import { articles, articleText, newsDate, type Article } from '../../../data/articles';
+import { articles, articleText, newsDate, characterCount, type Article } from '../../../data/articles';
 import { langFromPath, localize, tr } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -17,6 +17,8 @@ const extra = {
   content: {
     id: a.slug,
     title: a.headline,
+    name: a.name, // short internal name, English
+    characterCount: characterCount(a), // characters in the English body text
     section: a.section,
     author: a.author,
     publishDate: a.published,
@@ -37,7 +39,8 @@ const extra = {
       {a.video && (
         <figure class="player">
           <video controls playsinline preload="metadata" poster={a.video.poster}
-            data-video-id={a.video.id} data-video-title={a.video.title}>
+            data-video-id={a.video.id} data-video-title={a.video.title} data-video-name={a.video.producerName}
+            data-video-author={a.video.author} data-video-subject={a.video.subject} data-video-published={a.video.publishDate}>
             <source src={a.video.src} type="video/mp4" />
             {tr(lang, 'Your browser can’t play this video.', 'Votre navigateur ne peut pas lire cette vidéo.')}
           </video>

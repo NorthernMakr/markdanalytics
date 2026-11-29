@@ -39,20 +39,23 @@ Anything with a FAIL or PRIVACY result makes the command exit with code 1, so it
 
 ## A real run on this site
 
-This is the run on a local copy of this site: 15 pages crawled plus 10 journeys (store purchase, remove from cart, news story with video, a search on each of the three sites, a search with no results, a language switch, a product page link click and a run of wiki link clicks: a menu link, a link in the text, a file download and a link to another site), 192 Adobe hits seen, no GA4 hits (see the limits below).
+This is the second of two runs I made on the same build, on a local copy of this site (29 November 2026, SDR 1.7): 15 pages crawled plus 15 journeys (store purchase, remove from cart, news story with video, a search on each of the three sites, a search with no results, a language switch, a product page link click, a run of wiki link clicks: a menu link, a link in the text, a file download and a link to another site, a news story scrolled to the end with its video played at full length, the same story in French, a landing from an email link with a campaign code, a click on a store promotion, and the contact form sent, where the checker answers the form's request itself so the site's server receives nothing and no mail is sent), 237 Adobe hits seen. 209 requests to GA4 were also seen leaving the browser; they are scanned for personal data but not compared with the SDR (see the limits below), and I did not check whether Google received them.
 
 | Result | Count |
 |---|---|
 | FAIL | 0 |
 | PRIVACY | 0 |
-| WARN | 2 |
-| PASS (variables) | 43 |
-| Proposed and not sent, as documented | 49 |
+| WARN | 1 |
+| PASS (variables) | 87 |
+| Proposed and not sent, as documented | 5 |
 
 Items that need fixing:
 
 - **WARN: `channel` is sent but is not in the SDR.** The bridge script sends the site section in the standard XDM page field. The SDR documents it as `eVar3` and `prop3` but doesn't list the standard field. A gap in the SDR, to document or remove.
-- **WARN: one data layer event produced no hit the checker could see.** `language switched`, once, on the store home page. The click sent the visitor to another page straight away. Which click this happens to changes from run to run: other runs of the same checker on the same build listed `link clicked` instead, and twice reported a page scroll milestone on the checkout page as missing (a scroll hit sent just before the visitor moved on). The checker's first run found that such hits were being lost, and the site has since been fixed: every event except the page view is now sent with `documentUnloading: true`, so the Web SDK uses `sendBeacon`, and the stand-in Edge now sets an identity cookie the SDK can read. The warning that remains is a click and a local page change that are faster than the SDK, and the browser does not always report a beacon sent while a page closes. A separate test, `npm run test:navhits`, measures arrival at a local Edge instead. With a normal 100 ms page load all clicks it tried arrived; with no delay at all some still did not. Worth confirming in a real browser.
+
+**Runs vary.** The first run on the same build gave FAIL 2, PRIVACY 0, WARN 1, PASS 85: two page scroll hits on the store home page (`event12` and `event13`) were not seen, though their data layer events were pushed. Earlier runs of the checker on earlier builds listed `language switched` or `link clicked` as pushed without a hit, a click that sent the visitor to another page at once. The checker's first run found that such hits were being lost, and the site has since been changed: every event except the page view is now sent with `documentUnloading: true`, so the Web SDK uses `sendBeacon`, and the stand-in Edge now sets an identity cookie the SDK can read. That change is not proven to have fixed the problem. A separate test, `npm run test:navhits`, measures arrival at a local Edge instead: with a normal 100 ms page load all clicks it tried arrived; with no delay at all some still did not. Worth confirming in a real browser.
+
+The checker narrows a rule to a page type when a variable is only sent on some pages (for example `every-hit?page.section=media&page.type=article` for the news story variables). The campaign rule is only really tested when a journey lands on a page that carries the parameter (without one it passes without being exercised), so a campaign journey is part of the run.
 
 [Open the full sample report](/downloads/sdr-check-sample-report.html). It holds only this site's own demo data.
 

@@ -136,12 +136,69 @@
   //   viewed. Also in XDM (_markdanalytics.previousPage; "_markdanalytics" stands
   //   for the organisation's tenant ID) so it reaches an AEP dataset and CJA.
   //
-  // Proposed, not sent yet: eVar13/prop13 ECID, eVar14 customer ID (reserved),
-  // article eVar31-38 / prop31-38 (name 32), video eVar41-49 / prop41-50 (name 42).
+  // News story pages (page.section media, page.type article) also send the article context on EVERY hit:
+  //   eVar31 title (English headline), eVar32 name (short internal name), eVar33 id (slug), eVar34 author,
+  //   eVar35 subject (the story's English news section), eVar36 published date, eVar37 title length
+  //   (characters of the English headline, counted here), eVar38 article length (characters of the body
+  //   text, counted when the page is built: content.characterCount). The same values go to props
+  //   31-38 on the story's page view only. event3 (article read) is sent once, the first time the
+  //   article body reaches 75% ("content scrolled", scrollDepth 75).
+  //
+  // Video events (media start, milestone, pause, seek, complete) send eVar41-49 and prop41-49, prop50 on
+  // milestone and complete hits (the milestone reached: 10, 25, 50, 75, 90, and 100 on complete):
+  //   41 title (media.name), 42 name (media.producerName), 43 id, 44 author, 45 subject, 46 published date,
+  //   47 title length (counted here), 48 length in seconds, 49 length type ("short" under 360 seconds, else "long").
+  //   event1 video start (with event15 = video length in seconds, a numeric event), event2 video complete,
+  //   event8 = seconds actually played since the last start, milestone, pause or complete (media.secondsWatched,
+  //   a numeric event, left out when it is under 1 second).
+  //
+  // Campaign tracking code: when the landing page address has a valid ?cid= (lowercase letters, digits
+  // and hyphens, 100 characters at most; checked in Base.astro), that page view sends it as
+  // data.__adobe.analytics.campaign. Other hits do not repeat it.
+  // Internal promotions (store home): promotion viewed -> event6; promotion clicked -> event7 and eVar25
+  // ("promotion id:promotion name", English). Lead: form submitted (contact form sent) -> event4.
+  //
+  // Proposed, not sent yet: eVar13/prop13 ECID, eVar14 customer ID (reserved), eVar26 product list
+  // (merchandising), event16 consent choice.
+  function isStory() {
+    var p = page();
+    return p.section === 'media' && p.type === 'article' && !!(window.labPage && window.labPage.content && window.labPage.content.id);
+  }
+  // Article values as [number, value] pairs: the eVar and the prop share the number
+  function articlePairs() {
+    if (!isStory()) return [];
+    var c = window.labPage.content;
+    var title = c.title ? String(c.title) : undefined;
+    return [
+      [31, title], [32, c.name], [33, c.id], [34, c.author], [35, c.section], [36, c.publishDate],
+      [37, title !== undefined ? String(title.length) : undefined],
+      [38, c.characterCount !== undefined ? String(c.characterCount) : undefined],
+    ];
+  }
+  function articleVars(withProps) {
+    var out = {};
+    articlePairs().forEach(function (pr) {
+      if (pr[1] === undefined || pr[1] === '') return;
+      out['eVar' + pr[0]] = pr[1];
+      if (withProps) out['prop' + pr[0]] = pr[1];
+    });
+    return out;
+  }
+  // Video values as [number, value] pairs (same number for the eVar and the prop, except 50 which is a prop only)
+  function videoPairs(m) {
+    var len = Number(m.length) > 0 ? Math.round(Number(m.length)) : undefined;
+    var title = m.name ? String(m.name) : undefined;
+    return [
+      [41, title], [42, m.producerName], [43, m.id], [44, m.author], [45, m.subject], [46, m.publishDate],
+      [47, title !== undefined ? String(title.length) : undefined],
+      [48, len !== undefined ? String(len) : undefined],
+      [49, len !== undefined ? (len < 360 ? 'short' : 'long') : undefined],
+    ];
+  }
   function contextVars() {
     var p = page();
     var u = (window.labPage && window.labPage.user) || {};
-    return {
+    return assign(articleVars(false), {
       eVar1: p.name,                             // e.g. shop:product:tidepool-daypack, wiki:implementation:sdr
       eVar2: p.type,
       eVar3: p.section,                          // wiki, shop or media
@@ -150,18 +207,39 @@
       eVar9: p.urlClean || (location.origin + location.pathname),
       eVar10: location.href,
       eVar11: u.browserLanguage,                 // e.g. en-US
-    };
+    });
   }
   function countVars(e) {
     var c = { prop21: e.event, eVar21: e.event };
-    if (e.media && e.media.name) c.prop41 = e.media.name;
+    var events = [];
+    if (e.media) {
+      videoPairs(e.media).forEach(function (pr) {
+        if (pr[1] === undefined || pr[1] === '') return;
+        c['eVar' + pr[0]] = pr[1];
+        c['prop' + pr[0]] = pr[1];
+      });
+      if (e.media.milestone !== undefined) c.prop50 = String(e.media.milestone);
+      if (e.event === 'media start') {
+        events.push('event1');
+        if (Number(e.media.length) > 0) events.push('event15=' + Math.round(Number(e.media.length)));
+      }
+      if (e.event === 'media complete') events.push('event2');
+      if (Number(e.media.secondsWatched) >= 1) events.push('event8=' + Math.round(Number(e.media.secondsWatched)));
+    }
     var l = e.link || {};
     if (l.name || l.text) c.prop22 = l.name || l.text;
-    var events = [];
     if (l.name) { c.eVar22 = l.name; events.push('event5'); }
     if (l.region) { c.prop23 = l.region; c.eVar23 = l.region; }
     if (e.event === 'file downloaded') events.push('event17');
     if (e.event === 'exit link clicked') events.push('event18');
+    if (e.event === 'content scrolled' && e.content && e.content.scrollDepth === 75 && isStory()) events.push('event3');
+    if (e.event === 'promotion viewed') events.push('event6');
+    if (e.event === 'promotion clicked') {
+      events.push('event7');
+      var pr = e.promotion || {};
+      if (pr.id && pr.name) c.eVar25 = pr.id + ':' + pr.name;
+    }
+    if (e.event === 'form submitted') events.push('event4');
     if (e.event === 'page scrolled' && e.scroll) {
       var scrollEvent = { 25: 'event11', 50: 'event12', 75: 'event13', 100: 'event14' }[e.scroll.depth];
       if (scrollEvent) events.push(scrollEvent);
@@ -186,7 +264,9 @@
       wp.webPageDetails.pageViews = { value: 1 };
       xdm = { eventType: 'web.webpagedetails.pageViews', web: wp };
       var pg = page();
-      var view = { prop1: pg.name, prop2: pg.type, prop3: pg.section, prop4: pg.subsection, prop9: pg.urlClean || (location.origin + location.pathname) };
+      var view = assign({ prop1: pg.name, prop2: pg.type, prop3: pg.section, prop4: pg.subsection, prop9: pg.urlClean || (location.origin + location.pathname) }, articleVars(true));
+      var cmp = window.labPage && window.labPage.campaign;
+      if (cmp && cmp.trackingCode) view.campaign = cmp.trackingCode;
       var prev = window.labPage && window.labPage.previousPage;
       if (prev && prev.name) {
         var pct = String(prev.percentViewed);

@@ -11,7 +11,7 @@ order: 6
 | Property | Value |
 |---|---|
 | **Document** | Data layer specification, markdanalytics.ca |
-| **Version** | 1.7, 29 November 2026 |
+| **Version** | 1.8, 29 November 2026 |
 | **Status** | Live |
 | **Owner** | Mark Dykeman, analytics lead |
 | **Audience** | Developers building pages; analysts mapping tags |
@@ -106,12 +106,16 @@ Added to the page object on the page types listed. Values are English on both la
 |---|---|---|---|---|
 | `content.id` | string | Yes | English slug | `ferry-schedule-shakeup` |
 | `content.title` | string | Yes | English headline | `Island ferry schedule shakeup adds early sailings, drops late-night run` |
+| `content.name` | string | Yes | Short internal name of the story, English | `Ferry schedule rewrite` |
 | `content.section` | string | Yes | `Local`, `Transportation`, `Weather`, `Food`, `Sports` | `Transportation` |
 | `content.author` | string | Yes | Byline | `Dana Layer` |
 | `content.publishDate` | string | Yes | ISO date | `2026-10-28` |
 | `content.hasVideo` | boolean | Yes | | `true` |
 | `content.videoId` | string | If video | Video ID | `vid-ferry-001` |
 | `content.wordCount` | number | Yes | English word count | `128` |
+| `content.characterCount` | number | Yes | Characters in the English body text (paragraphs joined by one space), counted when the page is built. The same on both language versions | `770` |
+
+The article length and title length variables in the SDR come from these keys. The title length (`eVar37`) is counted from `content.title` in tag management, not stored in the data layer.
 
 ### 6.3 `product` on product pages (`page.type` = `product detail`)
 
@@ -154,6 +158,48 @@ The wiki, the store and the news site each have a search page (`wiki:site:search
 A redacted term is also replaced in the page address (`?q=[redacted]`) before any tag loads, because Adobe and GA4 both record the page URL. The page still searches for what was typed.
 
 The term is the one value that isn't always English: it's the visitor's own words. `page.language` tells the languages apart. GA4's event name follows Google's [recommended `search` event](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#search).
+
+### 6.7 `campaign` on a landing page that carries a tracking code
+
+| Key | Type | Req. | Format | Example |
+|---|---|---|---|---|
+| `campaign.trackingCode` | string | No | The value of the `cid` parameter in the address, only when it is lowercase letters, digits and hyphens, 100 characters at most, with no run of 6 or more digits. Anything else is left out | `em-1234-2026-fall-sale` |
+
+It is added to the page object, so it is in both arrays on the landing page view and nowhere else. The Web SDK bridge sends it as the Adobe `campaign` variable on that page view only. The container does not use it: `utm_*` parameters stay in the address, which the page never changes. A `cid` value that looks like personal data (an @ sign, or 6 or more digits in a row) is replaced by `[redacted]` in the address before any tag loads, the same way as a search term (section 6.6).
+
+### 6.8 Video events
+
+Sent on every video event, with the same descriptive fields in both layers. All values are English.
+
+| Key (GA4 / Adobe) | Type | Format | Example |
+|---|---|---|---|
+| `video_title` / `media.name` | string | English title | `What the new ferry schedule means for commuters` |
+| `video_name` / `media.producerName` | string | The producer's name for the cut | `ferry-schedule-explainer-final` |
+| `video_id` / `media.id` | string | Video ID | `vid-ferry-001` |
+| `video_author` / `media.author` | string | Byline | `Dana Layer` |
+| `video_subject` / `media.subject` | string | The story's news section, English | `Transportation` |
+| `video_publish_date` / `media.publishDate` | string | ISO date | `2026-10-28` |
+| `video_duration` / `media.length` | number | Length in seconds | `30` |
+| `video_current_time` / `media.playhead` | number | Playhead in seconds | `12` |
+| `video_percent` / `media.milestone` | number | GA4: percent reached on every video event. Adobe: `media.milestone` is on `media milestone` (10, 25, 50, 75, 90) and `media complete` (100) only | `50` |
+| not sent / `media.secondsWatched` | number | Adobe only. Seconds actually played since the last video event that reports them (start, milestone, pause, complete). A jump with the seek bar does not count. Left out when it rounds to 0 | `12` |
+
+The title length and the length type (`short` under 360 seconds, otherwise `long`) are worked out in tag management from `media.name` and `media.length`, not stored in the data layer.
+
+### 6.9 Promotions
+
+The store home sends `view_promotion` / `promotion viewed` for each promotion shown, and `select_promotion` / `promotion clicked` when one is clicked. Values are English on both language versions.
+
+| Key (GA4 / Adobe) | Type | Example |
+|---|---|---|
+| `ecommerce.promotion_id` / `promotion.id` | string | `P-FALL-SHIP` |
+| `ecommerce.promotion_name` / `promotion.name` | string | `Free shipping on fall orders` |
+| `ecommerce.creative_name` / `promotion.creative` | string | `home_strip_text` |
+| `ecommerce.creative_slot` / `promotion.slot` | string | `home_top` |
+
+### 6.10 Contact form lead
+
+`generate_lead` / `form submitted` is pushed once, after the server accepts the message. It carries only the form name (`contact`) and the topic the visitor picked from the list: `form_name`, `form_topic` (GA4) and `form.name`, `form.topic` (Adobe). Never the name, email address or message.
 
 ## 7. Shared item formats
 
@@ -228,6 +274,7 @@ To add a value or event: add it to the allowed list first, then to this document
 
 | Version | Date | Change |
 |---|---|---|
+| 1.8 | 2026-11-29 | News stories gain `content.name` and `content.characterCount`. Video events gain `video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date` (GA4) and `media.producerName`, `media.author`, `media.subject`, `media.publishDate`, `media.secondsWatched`; `media complete` now carries `media.milestone` 100. New `campaign.trackingCode` from the `cid` address parameter. Promotions and the contact lead are described (section 6.9, 6.10); they were already pushed |
 | 1.7 | 2026-11-29 | Link names now come from the wiki too (header, footer, home page, the text of content pages; regions `home` and `body`). Added `file_download` / `file downloaded` and `outbound_click` / `exit link clicked` |
 | 1.6 | 2026-11-29 | `page.section` now says which site (`wiki`, `shop`, `media`); new `page.subsection` (on the wiki, the old section); wiki page names start with `wiki:`; new `page.urlClean`. Adobe props and eVars renumbered into subject blocks (see the SDR) |
 | 1.5 | 2026-11-28 | Added `page_scroll` / `page scrolled` on every page, `previousPage` (previous page percent viewed) and site search |

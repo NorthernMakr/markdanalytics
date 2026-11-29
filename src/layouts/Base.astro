@@ -151,6 +151,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
       /* The page address without decoration: site and path only, no query string or #anchor (SDR: page URL without decoration).
          Read in the browser because the real host is only known there. */
       window.labPage.page.urlClean = location.origin + location.pathname;
+      /* Campaign tracking code (SDR: campaign). The landing address may carry ?cid=em-1234-2026-fall-sale. A value of lowercase
+         letters, digits and hyphens (100 characters at most, no run of 6 or more digits) becomes labPage.campaign.trackingCode,
+         which the Web SDK bridge sends on this page view only. Anything else is not sent. A value that looks like personal data
+         (an @ sign, or 6 or more digits in a row) is also taken out of the ADDRESS before any tag reads it, as for ?q= above (BR-10).
+         A valid value stays in the address, so eVar10 (full URL) is unchanged; eVar9 never has a query string. GA4 reads utm_* itself. */
+      (function () {
+        try {
+          var sp = new URLSearchParams(location.search), cid = sp.get('cid');
+          if (cid === null) return;
+          var personal = /@/.test(cid) || /[0-9]{6,}/.test(cid);
+          if (!personal && /^[a-z0-9-]{1,100}$/.test(cid)) window.labPage.campaign = { trackingCode: cid };
+          if (personal) {
+            sp.set('cid', '[redacted]');
+            history.replaceState(null, '', location.pathname + '?' + sp.toString() + location.hash);
+          }
+        } catch (e) { /* old browser: no campaign value, the address is left as it is */ }
+      })();
       /* The visitor's browser language, read at run time (the page language is fixed at build time) */
       (function (u) {
         var bl = (navigator.languages && navigator.languages[0]) || navigator.language || '';
