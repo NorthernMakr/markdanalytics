@@ -11,7 +11,7 @@ order: 6
 | Property | Value |
 |---|---|
 | **Document** | Data layer specification, markdanalytics.ca |
-| **Version** | 1.6, 29 November 2026 |
+| **Version** | 1.7, 29 November 2026 |
 | **Status** | Live |
 | **Owner** | Mark Dykeman, analytics lead |
 | **Audience** | Developers building pages; analysts mapping tags |
@@ -204,13 +204,17 @@ The full list of allowed events. Payloads, triggers and timing for the product p
 | Reading | `scroll_depth` | `content scrolled` | Media |
 | Page scroll reach (25/50/75/100%) | `page_scroll` (`percent_scrolled`) | `page scrolled` (`scroll.depth`) | Every page |
 | Teaser clicks | `content_click` | `content clicked` | Media |
-| Named links | `link_click` (`link_name`, `link_region`, `link_url`) | `link clicked` (`link.name`, `link.region`, `link.url`) | [Product page](/implementation/product-page-specification/) |
+| Named links | `link_click` (`link_name`, `link_region`, `link_url`) | `link clicked` (`link.name`, `link.region`, `link.url`) | Wiki and store ([product page](/implementation/product-page-specification/)) |
+| Downloads | `file_download` (`file_name`, `file_extension`, `link_url`, `link_name`, `link_region`) | `file downloaded` (`file.name`, `file.extension`, `link.name`, `link.region`, `link.url`) | Wiki |
+| Links to other sites | `outbound_click` (`link_domain`, `link_url`, `link_name`, `link_region`) | `exit link clicked` (`link.name`, `link.region`, `link.url`) | Wiki |
 | Contact form | `form_start`, `generate_lead`, `form_error` | `form started`, `form submitted`, `form error` | Contact page |
 | Language | `language_switch` | `language switched` | Every page |
 
 Before every `dataLayer` push that contains an `ecommerce` object, push `{ ecommerce: null }` to clear the previous one, as [Google recommends](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?client_type=gtm).
 
 Elements that already send their own event (add to cart, save to wishlist, related products, language switch) add `link_name` and `link_region` (GA4) or `link: { name, region }` (Adobe) to that event instead. The names are built by `src/scripts/link-names.ts`; see the [SDR for developers](/implementation/sdr-developers/).
+
+A link to a file (an address under `/downloads/`, or ending in xlsx, pdf, json, csv or zip) sends `file_download` / `file downloaded` instead of `link_click` / `link clicked`, and a link to another site sends `outbound_click` / `exit link clicked`. Both carry the same link name and region as any named link. For another site, `link_url` has no query string or #anchor. Links to a place on the same page (#anchor) are not tracked.
 
 ## 9. How this spec is enforced
 
@@ -224,6 +228,7 @@ To add a value or event: add it to the allowed list first, then to this document
 
 | Version | Date | Change |
 |---|---|---|
+| 1.7 | 2026-11-29 | Link names now come from the wiki too (header, footer, home page, the text of content pages; regions `home` and `body`). Added `file_download` / `file downloaded` and `outbound_click` / `exit link clicked` |
 | 1.6 | 2026-11-29 | `page.section` now says which site (`wiki`, `shop`, `media`); new `page.subsection` (on the wiki, the old section); wiki page names start with `wiki:`; new `page.urlClean`. Adobe props and eVars renumbered into subject blocks (see the SDR) |
 | 1.5 | 2026-11-28 | Added `page_scroll` / `page scrolled` on every page, `previousPage` (previous page percent viewed) and site search |
 | 1.4 | 2026-11-24 | Added `link_click` / `link clicked` and the link name fields on existing events |

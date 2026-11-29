@@ -35,26 +35,26 @@ Tout résultat FAIL ou PRIVACY fait sortir la commande avec le code 1, ce qui pe
 
 ## Une vraie exécution sur ce site
 
-Voici l’exécution sur une copie locale de ce site : 15 pages explorées et 9 parcours (achat en boutique, retrait du panier, article de nouvelles avec vidéo, une recherche sur chacun des trois sites, une recherche sans résultat, un changement de langue et un clic sur un lien de la fiche produit), 175 requêtes Adobe vues, aucune requête GA4 (voir les limites plus bas).
+Voici l’exécution sur une copie locale de ce site : 15 pages explorées et 10 parcours (achat en boutique, retrait du panier, article de nouvelles avec vidéo, une recherche sur chacun des trois sites, une recherche sans résultat, un changement de langue, un clic sur un lien de la fiche produit et une série de clics sur des liens du wiki : un lien du menu, un lien dans le texte, un téléchargement de fichier et un lien vers un autre site), 192 requêtes Adobe vues, aucune requête GA4 (voir les limites plus bas).
 
 | Résultat | Nombre |
 |---|---|
 | FAIL | 0 |
 | PRIVACY | 0 |
-| WARN | 5 |
-| PASS (variables) | 41 |
+| WARN | 2 |
+| PASS (variables) | 43 |
 | Proposées et non envoyées, comme documenté | 49 |
 
 Éléments à corriger :
 
 - **WARN : `channel` est envoyé mais ne figure pas dans la SDR.** Le script passerelle envoie la section du site dans le champ XDM standard de la page. La SDR la documente sous `eVar3` et `prop3`, mais pas le champ standard. Une lacune de la SDR : à documenter ou à retirer.
-- **WARN : quatre événements de la couche de données n’ont produit aucune requête.** `page scrolled` (sur la page de la caisse), `checkout step`, `language switched` et `link clicked`. Dans chaque cas, le clic ou le formulaire a envoyé le visiteur vers une autre page aussitôt, ce qui peut annuler une requête qui n’était pas encore partie. À confirmer dans un vrai navigateur.
+- **WARN : un événement de la couche de données n’a produit aucune requête visible par le vérificateur.** `language switched`, une fois, sur la page d’accueil de la boutique. Le clic a envoyé le visiteur vers une autre page aussitôt. Le clic touché change d’une exécution à l’autre : d’autres exécutions du même vérificateur sur la même version ont plutôt listé `link clicked`, et deux fois signalé comme manquant un jalon de défilement sur la page de la caisse (une requête de défilement envoyée juste avant que le visiteur passe à autre chose). La première exécution du vérificateur avait trouvé que de telles requêtes se perdaient, et le site a depuis été corrigé : chaque événement sauf la page vue est maintenant envoyé avec `documentUnloading: true`, donc le SDK Web utilise `sendBeacon`, et l’Edge de remplacement pose maintenant un témoin d’identité que le SDK sait lire. L’avertissement restant vient d’un clic et d’un changement de page locaux plus rapides que le SDK, et le navigateur ne signale pas toujours une requête beacon envoyée pendant la fermeture d’une page. Un test distinct, `npm run test:navhits`, mesure plutôt l’arrivée à un Edge local. Avec un chargement de page normal de 100 ms, tous les clics essayés sont arrivés; sans aucun délai, certains ne sont toujours pas arrivés. À confirmer dans un vrai navigateur.
 
 [Ouvrir le rapport d’exemple complet](/downloads/sdr-check-sample-report.html). Il ne contient que les données de démonstration de ce site (en anglais).
 
 ## L’exécuter vous-même
 
-Il faut Node et une copie du dépôt de ce site. Avec le site de démonstration qui tourne en local sur le port 8787 :
+Il faut Node et une copie du dépôt de ce site. Avec le site de démonstration qui tourne en local sur le port 8787 (le vérificateur transmet les appels du SDK Web à l’Edge de remplacement du site en http, puisque rien n’écoute à l’adresse https que le SDK utilise) :
 
 ```
 npm run check:sdr

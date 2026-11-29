@@ -11,7 +11,7 @@ order: 6
 | Propriété | Valeur |
 |---|---|
 | **Document** | Spécification de la couche de données, markdanalytics.ca |
-| **Version** | 1.6, 29 novembre 2026 |
+| **Version** | 1.7, 29 novembre 2026 |
 | **Statut** | En production |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Public** | Développeurs qui construisent les pages; analystes qui configurent les balises |
@@ -204,13 +204,17 @@ La liste complète des événements permis. Les données, déclencheurs et momen
 | Lecture | `scroll_depth` | `content scrolled` | Médias |
 | Défilement de la page (25/50/75/100 %) | `page_scroll` (`percent_scrolled`) | `page scrolled` (`scroll.depth`) | Chaque page |
 | Clics sur les accroches | `content_click` | `content clicked` | Médias |
-| Liens nommés | `link_click` (`link_name`, `link_region`, `link_url`) | `link clicked` (`link.name`, `link.region`, `link.url`) | [Fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/) |
+| Liens nommés | `link_click` (`link_name`, `link_region`, `link_url`) | `link clicked` (`link.name`, `link.region`, `link.url`) | Wiki et boutique ([fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/)) |
+| Téléchargements | `file_download` (`file_name`, `file_extension`, `link_url`, `link_name`, `link_region`) | `file downloaded` (`file.name`, `file.extension`, `link.name`, `link.region`, `link.url`) | Wiki |
+| Liens vers d’autres sites | `outbound_click` (`link_domain`, `link_url`, `link_name`, `link_region`) | `exit link clicked` (`link.name`, `link.region`, `link.url`) | Wiki |
 | Formulaire de contact | `form_start`, `generate_lead`, `form_error` | `form started`, `form submitted`, `form error` | Page de contact |
 | Langue | `language_switch` | `language switched` | Chaque page |
 
 Avant chaque envoi dans `dataLayer` qui contient un objet `ecommerce`, envoyer `{ ecommerce: null }` pour vider le précédent, comme le [recommande Google](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?client_type=gtm&hl=fr).
 
 Les éléments qui envoient déjà leur propre événement (ajout au panier, ajout aux favoris, produits suggérés, changement de langue) ajoutent plutôt `link_name` et `link_region` (GA4) ou `link: { name, region }` (Adobe) à cet événement. Les noms sont construits par `src/scripts/link-names.ts`; voir la [SDR pour les développeurs](/fr/mise-en-oeuvre/sdr-developpeurs/).
+
+Un lien vers un fichier (une adresse sous `/downloads/`, ou se terminant par xlsx, pdf, json, csv ou zip) envoie `file_download` / `file downloaded` au lieu de `link_click` / `link clicked`, et un lien vers un autre site envoie `outbound_click` / `exit link clicked`. Les deux portent le même nom de lien et la même zone que tout lien nommé. Pour un autre site, `link_url` n’a ni chaîne de requête ni #ancre. Les liens vers un endroit de la même page (#ancre) ne sont pas suivis.
 
 ## 9. Comment cette spécification est appliquée
 
@@ -224,6 +228,7 @@ Pour ajouter une valeur ou un événement : l’ajouter d’abord à la liste pe
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.7 | 2026-11-29 | Les noms de liens viennent maintenant aussi du wiki (en-tête, pied de page, page d’accueil, texte des pages de contenu; zones `home` et `body`). Ajout de `file_download` / `file downloaded` et de `outbound_click` / `exit link clicked` |
 | 1.6 | 2026-11-29 | `page.section` dit maintenant de quel site il s’agit (`wiki`, `shop`, `media`); nouvelle `page.subsection` (sur le wiki, l’ancienne section); les noms de page du wiki commencent par `wiki:`; nouvelle `page.urlClean`. Props et eVars Adobe renumérotées par blocs thématiques (voir la SDR) |
 | 1.5 | 2026-11-28 | Ajout de `page_scroll` / `page scrolled` sur chaque page, de `previousPage` (pourcentage vu de la page précédente) et de la recherche sur le site |
 | 1.4 | 2026-11-24 | Ajout de `link_click` / `link clicked` et des champs de nom de lien sur les événements existants |

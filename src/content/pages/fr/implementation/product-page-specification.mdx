@@ -14,7 +14,7 @@ order: 5
 | **Billet** | TAIGA-142 (illustratif) |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Développement** | Équipe front-end de la boutique |
-| **Version** | 1.2, 29 novembre 2026 |
+| **Version** | 1.3, 29 novembre 2026 |
 | **Page** | Fiche produit : `/shop/product/{slug}/` et `/fr/boutique/produit/{slug}/` |
 | **Besoins** | [BR-02, BR-03, BR-04, BR-05, BR-08](/fr/mise-en-oeuvre/besoins-d-affaires/) |
 | **Voir aussi** | [SDR](/fr/mise-en-oeuvre/sdr/) · [SDR pour les développeurs](/fr/mise-en-oeuvre/sdr-developpeurs/) · [spécification de la couche de données](/fr/mise-en-oeuvre/specification-couche-de-donnees/) |
@@ -80,7 +80,7 @@ Les liens sont nommés automatiquement à partir de leur **texte**, pour que le 
 
 Règles :
 
-- **Les zones** viennent d’une liste fixe : `header`, `pdp` (corps de la fiche produit), `footer`, `search` (résultats de recherche, nommés `search:results:{position}:…`); les autres spécifications ajoutent les leurs.
+- **Les zones** viennent d’une liste fixe : `header`, `pdp` (corps de la fiche produit), `footer`, `search` (résultats de recherche, nommés `search:results:{position}:…`) et, sur le wiki, `home` (page d’accueil) et `body` (le texte d’une page de contenu); les autres spécifications ajoutent les leurs.
 - **En anglais dans chaque version linguistique.** Un texte traduit ou qui change porte un attribut `data-link-name` avec le texte anglais, rendu de la même façon dans les deux versions linguistiques; sinon, le texte visible sert.
 - **Produits : nom et SKU sur chaque lien qui agit sur un produit.** Ils viennent du conteneur (`data-item-name`, `data-item-id`) : le lien du titre d’une carte produit ne répète donc pas le nom.
 - **La position seulement là où les éléments se répètent** (grilles de produits, listes). Les positions changent quand la mise en page change : un nom ne dépend donc jamais de la position seule.
@@ -97,6 +97,16 @@ Personne ne tape un nom de lien. Les gabarits balisent les **conteneurs** (`data
 5. **Produit :** `data-item-name` et `data-item-id` du conteneur de produit le plus proche.
 
 Les parties vides sont retirées. Les deux liens « Tout voir » deviennent donc `header:nav:shop-all` et `pdp:breadcrumb:shop-all`, et chaque « Ajouter au panier » porte son produit. Les attributs et le script complet sont dans la [SDR pour les développeurs](/fr/mise-en-oeuvre/sdr-developpeurs/).
+
+### Le même script sur le wiki
+
+Chaque page du site principal (le wiki) utilise le même script et les mêmes règles, avec trois ajouts dans `link-names.ts` :
+
+- **En-tête et pied de page :** zone `header` (`header:logo`, `header:contact`, `header:search`, `header:nav:{élément du menu}`) et `footer` (`footer:{texte_du_lien}`). Un menu déroulant ajoute un niveau `data-group` pour chaque parent : un lien du menu volant de Mise en œuvre est donc `header:nav:implementation:implementation-artifacts:sdr`. Les boutons à flèche qui ouvrent les menus déroulants portent `data-link-skip` et n’envoient rien.
+- **Page d’accueil :** zone `home`, avec les modules `trail` (les six étapes, dont le numéro sert de position : `home:trail:1:business-requirements`), `demo-sites`, `recent` et `contact`.
+- **Texte des pages de contenu :** zone `body`. Les liens Markdown n’ont aucun attribut et leur texte est en français sur les pages françaises : un conteneur marqué `data-link-by="destination"` nomme donc ses liens d’après leur destination. Un lien interne utilise son chemin anglais (`/fr/mise-en-oeuvre/sdr/` et `/implementation/sdr/` donnent tous deux `body:link:implementation-sdr`), les listes de pages d’une section utilisent le module `hub` (`body:hub:implementation-sdr`) et le fil d’Ariane utilise `breadcrumb`. Les ancres de la même page, comme la table des matières, ne sont pas suivies.
+
+Un lien vers un fichier (`body:download:markdanalytics-sdr-xlsx`; la terminaison de langue du nom de fichier est retirée pour que les deux langues concordent) et un lien vers un autre site (`body:exit:experienceleague-adobe-com-docs` : le site, puis la première partie de son chemin, sans tenir compte d’un dossier de langue comme `/en/` ou `/fr/`) envoient leurs propres événements, `file_download` / `file downloaded` et `outbound_click` / `exit link clicked`, avec les mêmes champs de nom et de zone. Ils fixent `event17` et `event18` dans Adobe, en plus de `event5`.
 
 ## 5. Données envoyées
 
@@ -144,6 +154,7 @@ La gestion des balises associe le nom du lien à `prop22` et à `eVar22`, la zon
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.3 | 2026-11-29 | Le wiki utilise les mêmes noms de liens : zones `home` et `body`, attributs `data-group` et `data-link-by`, téléchargements de fichiers et liens vers d’autres sites (section 4) |
 | 1.2 | 2026-11-29 | Variables du nom et de la zone du lien renumérotées : `prop22`/`eVar22` et `prop23`/`eVar23` (auparavant `prop4`/`eVar9` et `prop5`/`eVar10`) |
 | 1.1 | 2026-11-28 | Boîte de recherche ajoutée à l’en-tête (#12) |
 | 1.0 | 2026-11-24 | Noms de liens construits (`src/scripts/link-names.ts`); les noms des couleurs et des produits suggérés se terminent maintenant par le nom du produit et le SKU |
