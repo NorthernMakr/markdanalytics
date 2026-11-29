@@ -203,6 +203,10 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   (v10) and asked for the trail to be put on the island. He called the island version "cute" and asked for three
   changes, now in the saved mock-up: no "Start with the approach" button (it duplicated stop 1), no mainland, and the
   line "Follow the implementation steps down Vancouver Island, which is my home." NOT applied to the real page yet.
+  STEPS as of Sunday Nov 29 morning (Mark's edit; supersedes the order above): 1 Gather requirements (Business
+  requirements), 2 The approach (Review the high-level plan), 3 Step by step (Review the Web SDK workflow), 4 Solution
+  design (SDR), 5 Specifications (Data layer, Product page), 6 See it running (Demo store, Demo news site). He also
+  floated "Now start the work" as a label; ask where it belongs. Headline "A field guide to digital analytics".
   Mark approved the big banner (Nov 28 evening, his time) and said the next thing to work on is THE STEPS themselves
   (the six stop names/links). Pick up there. His interview is Monday Nov 30; Sunday is the working day. Plan for
   Sunday: 1 the steps, then apply the homepage to the preview; 2 he reads the newly worded pages (business user SDR,
