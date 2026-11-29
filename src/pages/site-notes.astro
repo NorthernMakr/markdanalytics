@@ -17,7 +17,7 @@ const updated = fm.updatedDate ? new Date(fm.updatedDate) : undefined;
 const path = localize('/site-notes/', lang);
 
 const pageData = {
-  page: { name: 'site:development-notes', type: 'article', section: 'site', siteName: siteMeta.blogName },
+  page: { name: 'wiki:site:development-notes', type: 'article', section: 'wiki', subsection: 'site', siteName: siteMeta.blogName },
   content: {
     id: 'site-notes', title: EN.frontmatter.title, // English in both languages category: 'Site', author: siteMeta.owner,
     publishDate: isoDate(published), updatedDate: updated ? isoDate(updated) : undefined,

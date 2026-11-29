@@ -3,8 +3,8 @@
 //   - each click sends exactly one push carrying a link name (link_click, or the
 //     element's own event: add_to_cart, add_to_wishlist, select_item, language_switch)
 //   - names follow the format and are identical in English and French
-//   - the Adobe Web SDK hit carries prop4 = eVar9 = link name, prop5 = eVar10 =
-//     region, event5, and eVar1-6 as on every hit
+//   - the Adobe Web SDK hit carries prop22 = eVar22 = link name, prop23 = eVar23 =
+//     region, event5, and the context eVars (eVar1-3, 6, 9-11) as on every hit
 // Usage: node tests/check-link-names.cjs [base URL, default http://lab.test:8787]
 const { chromium } = require('playwright');
 const B = process.argv[2] || 'http://lab.test:8787';
@@ -62,10 +62,10 @@ const ELEMENTS = [
     if (named.length < ELEMENTS.length - 1) failures.push(`${lang}: only ${named.length} Adobe hits with a link name`);
     for (const h of named) {
       const v = h.v, n = h.lab.link.name;
-      if (v.prop4 !== n || v.eVar9 !== n) failures.push(`${lang} ${h.name}: prop4 ${v.prop4} / eVar9 ${v.eVar9}, expected ${n}`);
-      if (v.prop5 !== h.lab.link.region || v.eVar10 !== h.lab.link.region) failures.push(`${lang} ${h.name}: prop5/eVar10 not the region`);
+      if (v.prop22 !== n || v.eVar22 !== n) failures.push(`${lang} ${h.name}: prop22 ${v.prop22} / eVar22 ${v.eVar22}, expected ${n}`);
+      if (v.prop23 !== h.lab.link.region || v.eVar23 !== h.lab.link.region) failures.push(`${lang} ${h.name}: prop23/eVar23 not the region`);
       if (!String(v.events || '').split(',').includes('event5')) failures.push(`${lang} ${h.name}: no event5`);
-      for (const k of ['eVar1', 'eVar2', 'eVar3', 'eVar4', 'eVar5', 'eVar6']) if (!v[k]) failures.push(`${lang} ${h.name}: missing ${k}`);
+      for (const k of ['eVar1', 'eVar2', 'eVar3', 'eVar4', 'eVar6', 'eVar9', 'eVar10', 'eVar11', 'eVar21']) if (!v[k]) failures.push(`${lang} ${h.name}: missing ${k}`);
     }
     console.log(lang, '\n  ' + names[lang].join('\n  '));
     await ctx.close();

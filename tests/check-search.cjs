@@ -1,8 +1,8 @@
 // Site search check: wiki, store and news site, both languages.
 //   - the header box opens that site's search page with ?q=
 //   - results are found; one search / search performed event carries the term,
-//     result count and site; the Adobe hit has prop21 = eVar25 = term and event9
-//     (plus event10 when nothing is found) and eVar1-6
+//     result count and site; the Adobe hit has prop24 = eVar24 = term and event9
+//     (plus event10 when nothing is found) and the context eVars (eVar1-3, 6, 9-11, 21)
 //   - result clicks are named search:results:{position}:… (same name in EN and FR
 //     for the same product)
 //   - terms that look like an email address or a phone number become [redacted],
@@ -54,9 +54,11 @@ const EMAIL = ['jane', 'example.org'].join('@');
     if (r.ga4.length !== 1 || r.ga4[0].search_term !== term || r.ga4[0].search_results !== r.shown || r.ga4[0].search_site !== site)
       failures.push(`${site} ${lang}: GA4 search ${JSON.stringify(r.ga4)}`);
     const h = r.hits[0] || {};
-    if (r.hits.length !== 1 || h.prop21 !== term || h.eVar25 !== term || h.events !== 'event9') failures.push(`${site} ${lang}: Adobe ${JSON.stringify(h)}`);
-    for (const k of ['eVar1', 'eVar2', 'eVar3', 'eVar4', 'eVar5', 'eVar6']) if (!h[k]) failures.push(`${site} ${lang}: missing ${k}`);
-    if (h.eVar4 !== lang) failures.push(`${site} ${lang}: eVar4 ${h.eVar4}`);
+    if (r.hits.length !== 1 || h.prop24 !== term || h.eVar24 !== term || h.prop21 !== 'search performed' || h.eVar21 !== 'search performed' || h.events !== 'event9') failures.push(`${site} ${lang}: Adobe ${JSON.stringify(h)}`);
+    for (const k of ['eVar1', 'eVar2', 'eVar3', 'eVar6', 'eVar9', 'eVar10', 'eVar11']) if (!h[k]) failures.push(`${site} ${lang}: missing ${k}`);
+    if (h.eVar6 !== lang) failures.push(`${site} ${lang}: eVar6 ${h.eVar6}`);
+    if (h.eVar3 !== ({ wiki: 'wiki', store: 'shop', media: 'media' }[site]) || !h.eVar1.startsWith(h.eVar3 + ':')) failures.push(`${site} ${lang}: eVar3 ${h.eVar3} / eVar1 ${h.eVar1}`);
+    if (!/[?]q=/.test(h.eVar10 || '') || /[?#]/.test(h.eVar9 || '?')) failures.push(`${site} ${lang}: eVar9/eVar10 ${h.eVar9} / ${h.eVar10}`);
 
     // First result click: named in the search region
     await page.evaluate(() => document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); }, true));
@@ -71,7 +73,7 @@ const EMAIL = ['jane', 'example.org'].join('@');
     // Personal data is never sent
     for (const pd of [EMAIL, '416 555 0199']) {
       const red = await run(page, path, pd);
-      if (red.ga4[0]?.search_term !== '[redacted]' || red.hits[0]?.eVar25 !== '[redacted]') failures.push(`${site} ${lang}: "${pd}" sent as ${red.ga4[0]?.search_term}`);
+      if (red.ga4[0]?.search_term !== '[redacted]' || red.hits[0]?.eVar24 !== '[redacted]') failures.push(`${site} ${lang}: "${pd}" sent as ${red.ga4[0]?.search_term}`);
       if (red.sent.includes(pd) || red.sent.includes(encodeURIComponent(pd))) failures.push(`${site} ${lang}: "${pd}" is still in the address or a payload`);
       if (red.box !== pd) failures.push(`${site} ${lang}: search box lost what was typed`);
     }

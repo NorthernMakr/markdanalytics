@@ -9,14 +9,15 @@ interface Props {
   title: string;
   pageType: string;          // e.g. "product detail", "checkout"
   pageName: string;          // e.g. "shop:product:tidepool-daypack" (same in both languages)
+  subsection?: string;       // product category on product pages (packs, apparel, camp)
   extra?: Record<string, unknown>;
   checkoutStep?: number;     // hides the main nav during checkout, like real stores
 }
-const { title, pageType, pageName, extra = {}, checkoutStep } = Astro.props;
+const { title, pageType, pageName, subsection, extra = {}, checkoutStep } = Astro.props;
 const lang = langFromPath(Astro.url.pathname);
 const l = (p: string) => localize(p, lang);
 const pageData = {
-  page: { name: pageName, type: pageType, section: 'shop', siteName: 'Taiga Supply Co. (demo)' },
+  page: { name: pageName, type: pageType, section: 'shop', ...(subsection ? { subsection } : {}), siteName: 'Taiga Supply Co. (demo)' },
   ...extra,
 };
 const steps = tr(lang, ['Cart', 'Shipping', 'Payment', 'Done'], ['Panier', 'Livraison', 'Paiement', 'Terminé']);

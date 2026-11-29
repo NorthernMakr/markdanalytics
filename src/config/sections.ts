@@ -1,6 +1,6 @@
 // The site's content sections: ONE place that drives the main menu, section
 // addresses (English and French), hub pages, the allowed analytics
-// `page.section` values, the sitemap and llms.txt.
+// `page.subsection` values on the wiki, the sitemap and llms.txt.
 //
 // To add a section: add an entry here, then create
 //   src/content/pages/<id>/index.md        (English hub page)
@@ -12,7 +12,7 @@
 // layouts) but appear in the menu; see NAV below.
 
 export interface Section {
-  /** English URL segment and analytics page.section value. */
+  /** English URL segment and analytics page.subsection value (on the wiki). */
   id: string;
   /** French URL segment. */
   fr: string;

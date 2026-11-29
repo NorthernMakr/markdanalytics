@@ -1,6 +1,6 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-11-28 21:20:04",
+  "exportTime": "2026-11-29 04:38:54",
   "containerVersion": {
     "path": "accounts/0/containers/0/versions/0",
     "accountId": "0",
@@ -99,6 +99,36 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
+                    "value": "site_subsection"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - page.subsection}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "page_url_clean"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - page.urlClean}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
                     "value": "site_name"
                   },
                   {
@@ -165,21 +195,6 @@
                     "type": "TEMPLATE",
                     "key": "parameterValue",
                     "value": "{{DLV - user.browserLanguage}}"
-                  }
-                ]
-              },
-              {
-                "type": "MAP",
-                "map": [
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameter",
-                    "value": "language_match"
-                  },
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameterValue",
-                    "value": "{{Lookup - Language match}}"
                   }
                 ]
               },
@@ -1476,6 +1491,54 @@
         "accountId": "0",
         "containerId": "0",
         "variableId": "5",
+        "name": "DLV - page.subsection",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "page.subsection"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "6",
+        "name": "DLV - page.urlClean",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "page.urlClean"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "7",
         "name": "DLV - page.siteName",
         "type": "v",
         "parameter": [
@@ -1499,7 +1562,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "6",
+        "variableId": "8",
         "name": "DLV - page.environment",
         "type": "v",
         "parameter": [
@@ -1523,7 +1586,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "7",
+        "variableId": "9",
         "name": "DLV - user.loginStatus",
         "type": "v",
         "parameter": [
@@ -1547,7 +1610,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "8",
+        "variableId": "10",
         "name": "DLV - page.language",
         "type": "v",
         "parameter": [
@@ -1571,7 +1634,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "9",
+        "variableId": "11",
         "name": "DLV - user.browserLanguage",
         "type": "v",
         "parameter": [
@@ -1589,90 +1652,6 @@
             "type": "TEMPLATE",
             "key": "name",
             "value": "user.browserLanguage"
-          }
-        ]
-      },
-      {
-        "accountId": "0",
-        "containerId": "0",
-        "variableId": "10",
-        "name": "DLV - user.languageMatch",
-        "type": "v",
-        "parameter": [
-          {
-            "type": "INTEGER",
-            "key": "dataLayerVersion",
-            "value": "2"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "setDefaultValue",
-            "value": "false"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "name",
-            "value": "user.languageMatch"
-          }
-        ]
-      },
-      {
-        "accountId": "0",
-        "containerId": "0",
-        "variableId": "11",
-        "name": "Lookup - Language match",
-        "type": "smm",
-        "parameter": [
-          {
-            "type": "TEMPLATE",
-            "key": "input",
-            "value": "{{DLV - user.languageMatch}}"
-          },
-          {
-            "type": "LIST",
-            "key": "map",
-            "list": [
-              {
-                "type": "MAP",
-                "map": [
-                  {
-                    "type": "TEMPLATE",
-                    "key": "key",
-                    "value": "true"
-                  },
-                  {
-                    "type": "TEMPLATE",
-                    "key": "value",
-                    "value": "match"
-                  }
-                ]
-              },
-              {
-                "type": "MAP",
-                "map": [
-                  {
-                    "type": "TEMPLATE",
-                    "key": "key",
-                    "value": "false"
-                  },
-                  {
-                    "type": "TEMPLATE",
-                    "key": "value",
-                    "value": "mismatch"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "setDefaultValue",
-            "value": "true"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "defaultValue",
-            "value": "unknown"
           }
         ]
       },

@@ -33,7 +33,7 @@ const children = isHub ? (await getSectionPages(section, lang)).filter((p) => pa
 // is one row in reports, and page.language splits the versions.
 const en = lang === 'fr' ? (await getEntry('pages', englishId(section, slug)))?.data ?? d : d;
 const pageData = {
-  page: { name: `${section}:${isHub ? 'home' : slug}`, type: isHub ? 'section front' : 'article', section, siteName: siteMeta.blogName },
+  page: { name: `wiki:${section}:${isHub ? 'home' : slug}`, type: isHub ? 'section front' : 'article', section: 'wiki', subsection: section, siteName: siteMeta.blogName },
   content: {
     id: slug === 'index' ? section : slug,
     title: en.title,

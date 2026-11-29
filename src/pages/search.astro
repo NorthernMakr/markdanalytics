@@ -5,7 +5,7 @@ import SearchResults from '../components/SearchResults.astro';
 import { siteMeta } from '../config/tags';
 import { langFromPath, tr } from '../i18n';
 const lang = langFromPath(Astro.url.pathname);
-const pageData = { page: { name: 'site:search', type: 'search results', section: 'site', siteName: siteMeta.blogName } };
+const pageData = { page: { name: 'wiki:site:search', type: 'search results', section: 'wiki', subsection: 'site', siteName: siteMeta.blogName } };
 ---
 <BlogLayout title={`${tr(lang, 'Search', 'Recherche')} — ${siteMeta.blogName}`} pageData={pageData} noindex>
   <SearchResults site="wiki" />

@@ -19,6 +19,7 @@ export interface PageData {
     name: string;
     type: string;
     section: string;
+    subsection?: string;
     siteName: string;
     [key: string]: unknown;
   };
@@ -147,6 +148,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
         } catch (e) { /* old browser: the address is left as it is */ }
       })();
       window.labPage = ${pageJson};
+      /* The page address without decoration: site and path only, no query string or #anchor (SDR: page URL without decoration).
+         Read in the browser because the real host is only known there. */
+      window.labPage.page.urlClean = location.origin + location.pathname;
       /* The visitor's browser language, read at run time (the page language is fixed at build time) */
       (function (u) {
         var bl = (navigator.languages && navigator.languages[0]) || navigator.language || '';

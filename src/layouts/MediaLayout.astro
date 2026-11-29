@@ -4,12 +4,12 @@ import SearchBox from '../components/SearchBox.astro';
 import { langFromPath, localize, tr, LOCALE } from '../i18n';
 import '../styles/media.css';
 
-interface Props { title: string; pageType: string; pageName: string; extra?: Record<string, unknown>; }
-const { title, pageType, pageName, extra = {} } = Astro.props;
+interface Props { title: string; pageType: string; pageName: string; subsection?: string; extra?: Record<string, unknown>; }
+const { title, pageType, pageName, subsection, extra = {} } = Astro.props;
 const lang = langFromPath(Astro.url.pathname);
 const l = (p: string) => localize(p, lang);
 const pageData = {
-  page: { name: pageName, type: pageType, section: 'media', siteName: 'Balsam Daily (demo)' },
+  page: { name: pageName, type: pageType, section: 'media', ...(subsection ? { subsection } : {}), siteName: 'Balsam Daily (demo)' },
   ...extra,
 };
 // en = what analytics receives (data-link-name); label = what's shown.

@@ -9,7 +9,7 @@ import { langFromPath, localize, tr } from '../i18n';
 const lang = langFromPath(Astro.url.pathname);
 const l = (p: string) => localize(p, lang);
 const pageData = {
-  page: { name: 'error:404', type: 'error', section: 'error', siteName: siteMeta.blogName },
+  page: { name: 'wiki:error:404', type: 'error', section: 'wiki', subsection: 'error', siteName: siteMeta.blogName },
 };
 ---
 <BlogLayout title={`${tr(lang, 'Page not found', 'Page introuvable')} — ${siteMeta.blogName}`} pageData={pageData} noindex>

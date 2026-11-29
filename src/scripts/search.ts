@@ -3,7 +3,7 @@
 // results, then sends one search event:
 //   dataLayer:      { event: 'search', search_term, search_results, search_site }
 //   adobeDataLayer: { event: 'search performed', search: { term, results, site } }
-// Adobe: prop21 + eVar25 search term, event9 search, event10 when nothing is found.
+// Adobe: prop24 + eVar24 search term, event9 search, event10 when nothing is found.
 // Result clicks are named by link-names.ts (search:results:{position}:…).
 import { ga4, adobe } from './lab';
 import { trackLinkNames } from './link-names';

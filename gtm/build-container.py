@@ -109,12 +109,16 @@ def ga4_event(name, trigger_id, params=(), ecommerce=False):
 MID = const("GA4 - Measurement ID", MEASUREMENT_ID)
 page_name = dlv("page.name")
 page_type = dlv("page.type")
+# page.section says which SITE (wiki, shop, media); page.subsection is the level below it
 page_section = dlv("page.section")
+page_subsection = dlv("page.subsection")
+# Page address without query string or #anchor, built in the browser (page.urlClean); the full address is GA4's page_location
+page_url_clean = dlv("page.urlClean")
 site_name = dlv("page.siteName")
 environment = dlv("page.environment")
 login = dlv("user.loginStatus")
 # Language: the page's language (built into the page) and the visitor's browser
-# language (read as the page loads). Every other value is English in both
+# language (read as the page loads). (user.languageMatch stays in the data layer only: a segment on the two finds matches.) Every other value is English in both
 # languages, so analysts segment on these rather than seeing pages split in two.
 page_language = dlv("page.language")
 browser_language = dlv("user.browserLanguage")
@@ -123,8 +127,6 @@ browser_language = dlv("user.browserLanguage")
 # page name as page_title makes that report work like Adobe's Pages report:
 # one row per page, whatever the language. page_location stays the real URL
 # (French addresses on French pages), like Adobe's Page URL.
-language_match = lookup("Lookup - Language match", dlv("user.languageMatch"),
-                        [("true", "match"), ("false", "mismatch")], default="unknown")
 content_category = dlv("content.category")
 content_section = dlv("content.section")
 content_author = dlv("content.author")
@@ -145,12 +147,13 @@ tags.append({
             ("page_name", page_name),
             ("page_type", page_type),
             ("site_section", page_section),
+            ("site_subsection", page_subsection),
+            ("page_url_clean", page_url_clean),
             ("site_name", site_name),
             ("site_environment", environment),
             ("login_status", login),
             ("page_language", page_language),
             ("browser_language", browser_language),
-            ("language_match", language_match),
             ("content_category", content_category),
             ("content_section", content_section),
             ("content_author", content_author),

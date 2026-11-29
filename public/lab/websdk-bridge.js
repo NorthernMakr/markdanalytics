@@ -66,7 +66,7 @@
   var webPage = function () {
     var p = page();
     // name (pageName) is English on every version; URL is the real address,
-    // in the page's language. Page language is in eVar4.
+    // in the page's language. Page language is in eVar6.
     return { webPageDetails: { name: p.name, URL: location.href, siteSection: p.section } };
   };
   var items = function (e) { return e.productListItems ? clone(e.productListItems) : undefined; };
@@ -83,62 +83,87 @@
 
   // Adobe Analytics variables, set directly in data.__adobe.analytics (no
   // Adobe-side mapping needed). Values are English whatever the page language.
+  // A prop and its eVar share a number where both exist. Numbers are grouped by
+  // subject: 1-10 page, 11-20 visitor, 21-30 actions and finding things,
+  // 31-40 articles, 41-50 video (see the SDR, src/data/sdr.json).
   //
   // eVars DESCRIBE the context. They're sent on EVERY request (the page view
-  // and every interaction), so each hit carries its own context and no report
-  // depends on persistence. Intended report suite settings: eVar1-6 expire on
-  // Hit, allocation Most recent (last).
-  //   eVar1 page name, eVar2 page type, eVar3 site section, eVar4 page language,
-  //   eVar5 browser language, eVar6 language match
+  // and every interaction), so each hit carries its own context.
+  // Intended report suite settings, which are Adobe-side and only documented
+  // here: the implementation's definition is kept BROAD and the analyst narrows
+  // it in Workspace with attribution models and lookback windows. So:
+  //   Never expires, Most recent: eVar1-4, eVar6, eVar9-11 (every-hit context),
+  //     the article eVars (31-38), the video eVars (41-49), the campaign variable
+  //     and eVar25 internal promotion
+  //   Visit: eVar22 link name, eVar23 link location, eVar24 search term
+  //   Hit: eVar7/eVar8 previous page, eVar21 interaction
+  //   Purchase: eVar26 product list
+  // Sent on every hit:
+  //   eVar1 page name, eVar2 page type, eVar3 site section (wiki, shop or media),
+  //   eVar4 site subsection (only when the page has one), eVar6 page language,
+  //   eVar9 page URL without decoration (site + path, no query string or #anchor),
+  //   eVar10 full page URL (location.href; the page rewrites a ?q= that looks like
+  //   personal data to [redacted] before any tag reads it), eVar11 browser language.
+  //   eVar5 and eVar12 are blank on purpose. The language match flag
+  //   (user.languageMatch) stays in the data layer only: a segment on eVar6 and
+  //   eVar11 finds matches and mismatches just as easily.
   //
   // Props COUNT things, on the hit where they happen (props never persist):
-  //   prop1 page name (page views), prop2 interaction (every non-page-view hit,
-  //   e.g. "cart add", "purchase", "content clicked"), prop3 video name (media
-  //   events), prop4 link name, prop5 link region
+  //   page views: prop1 page name, prop2 page type, prop3 site section, prop4 site
+  //   subsection (when present), prop9 page URL without decoration. prop10 is
+  //   blank on purpose: the full URL is eVar10 only, because a prop holds 100 bytes.
+  //   every non-page-view hit: prop21 AND eVar21 interaction, e.g. "cart add",
+  //   "purchase", "content clicked"
+  //   media events: prop41 video title; prop22 link name, prop23 link location
   //
   // Named links (src/scripts/link-names.ts, region:element:detail) also set
   // matching eVars and a click event, on the hit where the click happens:
-  //   eVar9 link name, eVar10 link region (intended: Visit expiry, Most recent,
-  //   so an order later in the visit is credited to the last named link)
-  //   event5 named link click (counter)
-  // Media teasers still send link.text (the English headline) to prop4 only.
+  //   prop22 + eVar22 link name, prop23 + eVar23 link location (intended: Visit
+  //   expiry, Most recent, so an order later in the visit is credited to the last
+  //   named link), event5 named link click (counter)
+  // Media teasers still send link.text (the English headline) to prop22 only.
   //
   // Page scroll reach (page scrolled, every page): one counter event per
-  // milestone, 25/50/75/100% → event11/event12/event13/event14.
+  // milestone, 25/50/75/100% -> event11/event12/event13/event14.
   //
-  // Site search (search performed, wiki/store/news search pages): prop21 + eVar25
+  // Site search (search performed, wiki/store/news search pages): prop24 + eVar24
   // search term, event9 every search, event10 when nothing was found.
   //
   // Previous page percent viewed (window.labPage.previousPage, page views only):
-  //   prop23 + eVar27 previous page name, prop24 + eVar28 its highest percent
+  //   prop7 + eVar7 previous page name, prop8 + eVar8 its highest percent
   //   viewed. Also in XDM (_markdanalytics.previousPage; "_markdanalytics" stands
   //   for the organisation's tenant ID) so it reaches an AEP dataset and CJA.
+  //
+  // Proposed, not sent yet: eVar13/prop13 ECID, eVar14 customer ID (reserved),
+  // article eVar31-38 / prop31-38 (name 32), video eVar41-49 / prop41-50 (name 42).
   function contextVars() {
     var p = page();
     var u = (window.labPage && window.labPage.user) || {};
     return {
-      eVar1: p.name,                             // e.g. shop:product:tidepool-daypack
+      eVar1: p.name,                             // e.g. shop:product:tidepool-daypack, wiki:implementation:sdr
       eVar2: p.type,
-      eVar3: p.section,
-      eVar4: p.language,                         // e.g. fr-CA
-      eVar5: u.browserLanguage,                  // e.g. en-US
-      eVar6: u.languageMatch ? 'match' : 'mismatch',
+      eVar3: p.section,                          // wiki, shop or media
+      eVar4: p.subsection,                       // e.g. implementation, packs; left out when the page has none
+      eVar6: p.language,                         // e.g. fr-CA
+      eVar9: p.urlClean || (location.origin + location.pathname),
+      eVar10: location.href,
+      eVar11: u.browserLanguage,                 // e.g. en-US
     };
   }
   function countVars(e) {
-    var c = { prop2: e.event };
-    if (e.media && e.media.name) c.prop3 = e.media.name;
+    var c = { prop21: e.event, eVar21: e.event };
+    if (e.media && e.media.name) c.prop41 = e.media.name;
     var l = e.link || {};
-    if (l.name || l.text) c.prop4 = l.name || l.text;
+    if (l.name || l.text) c.prop22 = l.name || l.text;
     var events = [];
-    if (l.name) { c.eVar9 = l.name; events.push('event5'); }
-    if (l.region) { c.prop5 = l.region; c.eVar10 = l.region; }
+    if (l.name) { c.eVar22 = l.name; events.push('event5'); }
+    if (l.region) { c.prop23 = l.region; c.eVar23 = l.region; }
     if (e.event === 'page scrolled' && e.scroll) {
       var scrollEvent = { 25: 'event11', 50: 'event12', 75: 'event13', 100: 'event14' }[e.scroll.depth];
       if (scrollEvent) events.push(scrollEvent);
     }
     if (e.event === 'search performed' && e.search) {
-      c.prop21 = e.search.term; c.eVar25 = e.search.term;
+      c.prop24 = e.search.term; c.eVar24 = e.search.term;
       events.push('event9');
       if (e.search.results === 0) events.push('event10');
     }
@@ -156,11 +181,12 @@
       var wp = webPage();
       wp.webPageDetails.pageViews = { value: 1 };
       xdm = { eventType: 'web.webpagedetails.pageViews', web: wp };
-      var view = { prop1: page().name };
+      var pg = page();
+      var view = { prop1: pg.name, prop2: pg.type, prop3: pg.section, prop4: pg.subsection, prop9: pg.urlClean || (location.origin + location.pathname) };
       var prev = window.labPage && window.labPage.previousPage;
       if (prev && prev.name) {
         var pct = String(prev.percentViewed);
-        assign(view, { prop23: prev.name, eVar27: prev.name, prop24: pct, eVar28: pct });
+        assign(view, { prop7: prev.name, eVar7: prev.name, prop8: pct, eVar8: pct });
         xdm._markdanalytics = { previousPage: clone(prev) };
       }
       data.__adobe = { analytics: assign(contextVars(), view) };

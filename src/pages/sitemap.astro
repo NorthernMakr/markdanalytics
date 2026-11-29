@@ -16,7 +16,7 @@ const pages = (await getIndexablePages()).filter((p) => p.lang === lang);
 const title = tr(lang, 'Sitemap', 'Plan du site');
 
 const pageData = {
-  page: { name: 'site:sitemap', type: 'article list', section: 'site', siteName: siteMeta.blogName },
+  page: { name: 'wiki:site:sitemap', type: 'article list', section: 'wiki', subsection: 'site', siteName: siteMeta.blogName },
 };
 ---
 <BlogLayout title={`${title} — ${siteMeta.blogName}`}

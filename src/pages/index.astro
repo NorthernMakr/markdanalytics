@@ -14,7 +14,7 @@ const recent = pages.filter((p) => parseId(p.id).slug !== 'index')
   .slice(0, 5);
 
 const pageData = {
-  page: { name: 'home', type: 'home', section: 'home', siteName: siteMeta.blogName },
+  page: { name: 'wiki:home', type: 'home', section: 'wiki', subsection: 'home', siteName: siteMeta.blogName },
 };
 
 // The hero shows this page's own data object, as the tag managers receive it.
@@ -22,7 +22,7 @@ const pageData = {
 // and the script below swaps in the visitor's real value.
 const specimen = {
   event: 'page_data_ready',
-  page: { ...pageData.page, path: l('/'), language: LOCALE[lang] },
+  page: { ...pageData.page, path: l('/'), language: LOCALE[lang], urlClean: new URL(l('/'), Astro.site).toString() },
   user: { loginStatus: 'guest', browserLanguage: '…', languageMatch: true },
 };
 const highlighted = JSON.stringify(specimen, null, 2)

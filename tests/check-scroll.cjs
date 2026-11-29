@@ -2,11 +2,11 @@
 //   - nothing is sent on load
 //   - scrolling to the bottom sends page_scroll at 25, 50, 75 and 100, once each
 //     (scrolling up and down again sends nothing more)
-//   - each Adobe hit carries event11/12/13/14 for its milestone, prop2
-//     "page scrolled", and eVar1-6 like every hit
+//   - each Adobe hit carries event11/12/13/14 for its milestone, prop21 and eVar21
+//     "page scrolled", and the context eVars (eVar1-3, 6, 9-11) like every hit
 //   - previous page percent viewed: the first page of a visit has none; the next
 //     page view carries the previous page's name and highest percent viewed in
-//     the data layer (previousPage), prop23/eVar27, prop24/eVar28 and XDM
+//     the data layer (previousPage), prop7/eVar7, prop8/eVar8 and XDM
 // Usage: node tests/check-scroll.cjs [base URL, default http://lab.test:8787]
 const { chromium } = require('playwright');
 const B = process.argv[2] || 'http://lab.test:8787';
@@ -48,9 +48,9 @@ const PAGES = [
     if (hits.length !== 4) failures.push(`${path}: ${hits.length} Adobe page scrolled hits, expected 4`);
     for (const h of hits) {
       if (h.v.events !== EVENT[h.depth]) failures.push(`${path} ${h.depth}%: events ${h.v.events}, expected ${EVENT[h.depth]}`);
-      if (h.v.prop2 !== 'page scrolled') failures.push(`${path} ${h.depth}%: prop2 ${h.v.prop2}`);
-      for (const k of ['eVar1', 'eVar2', 'eVar3', 'eVar4', 'eVar5', 'eVar6']) if (!h.v[k]) failures.push(`${path} ${h.depth}%: missing ${k}`);
-      if (h.v.eVar4 !== lang) failures.push(`${path}: eVar4 ${h.v.eVar4}, expected ${lang}`);
+      if (h.v.prop21 !== 'page scrolled' || h.v.eVar21 !== 'page scrolled') failures.push(`${path} ${h.depth}%: prop21/eVar21 ${h.v.prop21}/${h.v.eVar21}`);
+      for (const k of ['eVar1', 'eVar2', 'eVar3', 'eVar6', 'eVar9', 'eVar10', 'eVar11']) if (!h.v[k]) failures.push(`${path} ${h.depth}%: missing ${k}`);
+      if (h.v.eVar6 !== lang) failures.push(`${path}: eVar6 ${h.v.eVar6}, expected ${lang}`);
     }
     console.log(lang, path, JSON.stringify(got), hits.map((h) => h.v.events).join(' '));
     await ctx.close();
@@ -65,7 +65,7 @@ const PAGES = [
     const first = await page.evaluate(() => ({ prev: window.labPage.previousPage, name: window.labPage.page.name,
       view: (window.labEdgeLog || []).find((e) => e.xdm && e.xdm.eventType === 'web.webpagedetails.pageViews') }));
     if (first.prev) failures.push(`${lang}: first page of the visit has previousPage`);
-    if (!first.view || first.view.data.__adobe.analytics.prop23) failures.push(`${lang}: first page view has prop23, or no page view`);
+    if (!first.view || first.view.data.__adobe.analytics.prop7) failures.push(`${lang}: first page view has prop7, or no page view`);
     // Scroll about halfway, then a bit back up: the highest value must be kept
     await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2));
     await page.waitForTimeout(300);
@@ -83,10 +83,10 @@ const PAGES = [
     const pct = String(saved && saved.percentViewed);
     if (!next.prev || next.prev.name !== first.name || next.prev.percentViewed !== saved.percentViewed) failures.push(`${lang}: previousPage ${JSON.stringify(next.prev)}`);
     if (!next.ga4 || !next.ga4.previousPage || next.ga4.previousPage.name !== first.name) failures.push(`${lang}: page_data_ready without previousPage`);
-    if (v.prop23 !== first.name || v.eVar27 !== first.name || v.prop24 !== pct || v.eVar28 !== pct) failures.push(`${lang}: page view prop23/eVar27/prop24/eVar28 = ${v.prop23}/${v.eVar27}/${v.prop24}/${v.eVar28}`);
+    if (v.prop7 !== first.name || v.eVar7 !== first.name || v.prop8 !== pct || v.eVar8 !== pct) failures.push(`${lang}: page view prop7/eVar7/prop8/eVar8 = ${v.prop7}/${v.eVar7}/${v.prop8}/${v.eVar8}`);
     if (!next.view || !next.view.xdm._markdanalytics || next.view.xdm._markdanalytics.previousPage.percentViewed !== saved.percentViewed) failures.push(`${lang}: XDM previousPage missing`);
-    for (const k of ['eVar1', 'eVar2', 'eVar3', 'eVar4', 'eVar5', 'eVar6']) if (!v[k]) failures.push(`${lang} previous-page view: missing ${k}`);
-    console.log(lang, 'previous page', JSON.stringify(next.prev), `prop24 ${v.prop24}`);
+    for (const k of ['eVar1', 'eVar2', 'eVar3', 'eVar6', 'eVar9', 'eVar10', 'eVar11']) if (!v[k]) failures.push(`${lang} previous-page view: missing ${k}`);
+    console.log(lang, 'previous page', JSON.stringify(next.prev), `prop8 ${v.prop8}`);
     await ctx.close();
   }
   await browser.close();

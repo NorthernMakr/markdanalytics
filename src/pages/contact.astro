@@ -6,7 +6,7 @@ import { langFromPath, tr } from '../i18n';
 const lang = langFromPath(Astro.url.pathname);
 
 const pageData = {
-  page: { name: 'contact', type: 'contact', section: 'contact', siteName: siteMeta.blogName },
+  page: { name: 'wiki:contact', type: 'contact', section: 'wiki', subsection: 'contact', siteName: siteMeta.blogName },
 };
 // value = what analytics and the email receive (English in both languages); label = what's shown
 const topics = [

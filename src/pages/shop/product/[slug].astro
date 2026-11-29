@@ -22,7 +22,7 @@ const extra = {
   product: { sku: p.sku, name: p.name, category: p.category, subcategory: p.subcategory, price: p.price, currency: 'CAD' },
 };
 ---
-<ShopLayout title={text.name} pageType="product detail" pageName={`shop:product:${p.slug}`} extra={extra}>
+<ShopLayout title={text.name} pageType="product detail" pageName={`shop:product:${p.slug}`} subsection={p.category} extra={extra}>
   <div class="shop-wrap" data-region="pdp">
     <div class="pdp" data-sku={p.sku} data-display-name={text.name}>
       <div class="pdp-art">

@@ -26,15 +26,35 @@ export const PAGE_TYPES = [
   'search results',     // site search page on the wiki, store and news site
 ] as const;
 
-/** page.section: the top-level area of the site. Lowercase, from this list only. */
-export const SECTIONS = [
-  'home',
-  ...CONTENT_SECTIONS.map((s) => s.id), // content sections, from src/config/sections.ts
-  'contact', 'error', 'shop', 'media',
-  'site', // pages about the site itself (development notes, sitemap)
-];
+/**
+ * page.section: which SITE the page belongs to. Lowercase, from this list only.
+ *   wiki  the main site (markdanalytics.ca's own pages; Mark: "it's not really a blog")
+ *   shop  the demo store
+ *   media the demo news site
+ */
+export const SECTIONS = ['wiki', 'shop', 'media'] as const;
 
-/** page.name: lowercase, colon-separated hierarchy, e.g. "shop:product:tidepool-daypack". */
+/**
+ * page.subsection: the next level down, optional. Lowercase, from the list for the page's section.
+ *   wiki   the area of the site (what used to be the section); from src/config/sections.ts plus the fixed areas
+ *   shop   the product category, on product pages only (catalog filters are chosen in the browser, so not known here)
+ *   media  the story's news section in English, on article pages only
+ */
+export const SUBSECTIONS: Record<(typeof SECTIONS)[number], readonly string[]> = {
+  wiki: [
+    'home',
+    ...CONTENT_SECTIONS.map((s) => s.id), // content sections, from src/config/sections.ts
+    'contact', 'error',
+    'site', // pages about the site itself (development notes, sitemap, search)
+  ],
+  shop: ['packs', 'apparel', 'camp'],
+  media: ['local', 'transportation', 'weather', 'food', 'sports'],
+};
+
+/**
+ * page.name: lowercase, colon-separated breadcrumb that starts with the section (the site),
+ * e.g. "wiki:implementation:sdr", "wiki:home", "shop:product:tidepool-daypack".
+ */
 export const PAGE_NAME_PATTERN = /^[a-z0-9-]+(:[a-z0-9-]+)*$/;
 
 /** GA4 events pushed to dataLayer. snake_case; Google's recommended names first. */
@@ -86,12 +106,19 @@ export function checkPage(page: Record<string, unknown>, where: string) {
   const problems: string[] = [];
   const t = String(page.type ?? '');
   const s = String(page.section ?? '');
+  const sub = page.subsection === undefined ? '' : String(page.subsection);
   const n = String(page.name ?? '');
   if (!(PAGE_TYPES as readonly string[]).includes(t)) problems.push(`page.type "${t}" isn't in PAGE_TYPES`);
-  if (!(SECTIONS as readonly string[]).includes(s)) problems.push(`page.section "${s}" isn't in SECTIONS`);
+  if (!(SECTIONS as readonly string[]).includes(s)) problems.push(`page.section "${s}" isn't in SECTIONS (wiki, shop or media)`);
+  else {
+    if (s === 'wiki' && !sub) problems.push('page.subsection is required on the wiki');
+    if (sub && !SUBSECTIONS[s as keyof typeof SUBSECTIONS].includes(sub)) problems.push(`page.subsection "${sub}" isn't in SUBSECTIONS for "${s}"`);
+  }
   if (!PAGE_NAME_PATTERN.test(n)) problems.push(`page.name "${n}" must be lowercase and colon-separated`);
-  if (n && s && n !== s && !n.startsWith(s + ':') && !(s === 'home' && n === 'home')) {
-    problems.push(`page.name "${n}" must start with its section "${s}:"`);
+  if (n && s && !n.startsWith(s + ':')) problems.push(`page.name "${n}" must start with its section "${s}:"`);
+  // On the wiki the next part of the name is the subsection: "wiki:implementation:sdr", "wiki:contact".
+  if (s === 'wiki' && sub && n !== `wiki:${sub}` && !n.startsWith(`wiki:${sub}:`)) {
+    problems.push(`page.name "${n}" must be "wiki:${sub}" or start with "wiki:${sub}:"`);
   }
   if (!page.siteName) problems.push('page.siteName is missing');
   if (!(PAGE_LANGUAGES as readonly string[]).includes(String(page.language ?? ''))) {
