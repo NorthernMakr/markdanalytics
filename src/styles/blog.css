@@ -258,3 +258,10 @@
   .fly-caret { display: none; }
   .blog-nav ul.nav-sub { min-width: min(320px, calc(100vw - 32px)); }
 }
+/* Phones: a drop-down spans the menu's width, so long page titles wrap and nothing runs off the edge. */
+@media (max-width: 600px) {
+  .blog-menu { position: relative; }
+  .blog-menu .has-sub { position: static; }
+  .blog-nav ul.nav-sub { left: 0; right: 0; min-width: 0; }
+  .blog-nav ul.nav-sub a { white-space: normal; }
+}
