@@ -174,8 +174,10 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    language), and once as a general rule at the top of the business user SDR.
 7. **Expiry changes (Mark):** eVar1 page name = Never expires (was Hit; it is still set on every hit, so numbers are
    the same except that a hit without a page name inherits the last one). ECID (13) and customer ID (14) = Never
-   expires. To confirm with Mark: whether the other every-hit eVars (type, section, subsection, language, URLs) also
-   change from Hit. Update the SDR design rules, CLAUDE.md "Adobe" rule and bridge comments, which all say Hit expiry.
+   expires. DECIDED: the other every-hit eVars (type, section, subsection, page language, URLs, browser
+   language) are also Never expires. Mark also wants campaign-related eVars to never expire; Claude flagged the
+   attribution effect (orders months later credited to an old campaign) and asked him to confirm, and whether
+   "campaign-related" includes the internal promotion eVar. PENDING his answer. Update the SDR design rules, CLAUDE.md "Adobe" rule and bridge comments, which all say Hit expiry.
    The "Pair it with / Don't pair it with" column for the business SDR is under discussion (Mark asked for it; wording
    of each row to be reviewed by him; eVar1 pairs with actions that happen on many pages, not orders or searches).
 
