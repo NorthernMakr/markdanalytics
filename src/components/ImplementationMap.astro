@@ -77,8 +77,8 @@ const STREAMS: Stream[] = [
   { title: { en: '4. Maintenance plan', fr: '4. Plan de maintenance' }, ordered: false, boxes: [
     { label: { en: 'QA procedures', fr: 'Procédures d’AQ' }, status: 'partial', href: '/process/', hash: { en: 'qa-standards', fr: 'normes-dassurance-qualité' },
       note: { en: 'Standards are written and an automated SDR check exists; sample QA documents are in progress', fr: 'Les normes sont rédigées et une vérification automatisée de la SDR existe; les documents d’AQ types sont en cours' } },
-    { label: { en: 'Data monitoring', fr: 'Surveillance des données' }, status: 'planned',
-      note: { en: 'Daily volumes, nulls and unexpected values per key variable', fr: 'Volumes quotidiens, valeurs nulles et valeurs inattendues par variable clé' } },
+    { label: { en: 'Data monitoring', fr: 'Surveillance des données' }, status: 'partial', href: '/data-quality/sdr-compliance-checker/',
+      note: { en: 'The SDR compliance checker checks what each page sends, run by hand; scheduled runs and daily checks of collected data (volumes, nulls, unexpected values) are not built', fr: 'Le vérificateur de conformité SDR vérifie ce que chaque page envoie, lancé à la main; les exécutions planifiées et les vérifications quotidiennes des données recueillies (volumes, valeurs nulles, valeurs inattendues) ne sont pas construites' } },
     { label: { en: 'Data alerts', fr: 'Alertes de données' }, status: 'planned',
       note: { en: 'Alerts when a key metric or variable breaks', fr: 'Alertes quand une mesure ou une variable clé se brise' } },
     { label: { en: 'Release validation', fr: 'Validation des versions' }, status: 'live', href: '/data-quality/',
