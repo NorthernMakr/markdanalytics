@@ -12,7 +12,7 @@ import SdrTable from '../../../../components/sdr/SdrTable.astro';
 | Propriété | Valeur |
 |---|---|
 | **Document** | Besoins d’affaires : Taiga Supply Co. (boutique) et Balsam Daily (nouvelles) |
-| **Version** | 1.1, 28 novembre 2026 |
+| **Version** | 1.2, 29 novembre 2026 |
 | **Statut** | Approuvé (illustratif : les deux organisations sont fictives) |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Étape suivante** | [Référence de conception de la solution](/fr/mise-en-oeuvre/sdr/) |
@@ -25,7 +25,7 @@ Les besoins proviennent de trois groupes de parties prenantes, à qui on a posé
 
 - **Dirigeants d’affaires et responsables de produit** (parfois la même personne). Un court sondage d’abord, puis une rencontre en personne pour approfondir. Les questions : leurs indicateurs et leurs cibles, les mesures qui se sont avérées utiles par le passé et pourquoi, ce que montrerait leur tableau de bord idéal, et les feuilles de route ou énoncés de mission que la mesure devrait appuyer.
 - **Responsables des technologies.** Une entrevue pour faire ressortir les contraintes techniques et les changements prévus à court et à moyen terme. C’est aussi l’occasion de voir ce que l’analytique numérique peut leur apporter : des questions sur la façon dont les gens accèdent au site (Web ou mobile, Apple ou Android), les temps de chargement des écrans, etc.
-- **Autres parties prenantes, comme le service juridique et la protection des renseignements personnels.** Une discussion sur ce qui peut être recueilli, et à quelles conditions. C’est de là que vient la contrainte consignée avec les besoins : aucun renseignement personnel dans l’analytique.
+- **Autres parties prenantes, comme le service juridique et la protection des renseignements personnels.** Une discussion sur ce qui peut être recueilli, et à quelles conditions. C’est de là que vient la contrainte consignée avec les besoins : aucune information qui identifie directement une personne dans l’analytique. Les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis.
 
 La personne qui mène ces échanges doit garder en tête que les responsables d’affaires et les responsables techniques ne connaissent pas forcément tout ce que l’analytique permet de faire. Recueillir les besoins, c’est aussi une conversation : elle informe et explore les possibilités.
 
@@ -43,11 +43,12 @@ La dernière colonne est remplie à partir de la [référence de conception de l
 
 - Le comportement des utilisateurs connectés (aucun des deux sites n’a de comptes).
 - Les modèles d’attribution (les codes de campagne sont recueillis pour BR-11; le choix du modèle qui accorde le crédit relève de l’analyse, pas de la mise en œuvre).
-- Tout renseignement personnel (BR-10).
+- Les informations qui identifient directement une personne : nom, courriel, téléphone, adresse ou texte tapé (BR-10). Les identifiants pseudonymes, comme l’ECID et un identifiant client, font partie de la portée, et ne doivent pas être associés à des données identifiantes dans les outils d’analytique.
 
 ## Historique des modifications
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.2 | 2026-11-29 | BR-10 reformulé : aucune information qui identifie directement une personne (nom, courriel, téléphone, adresse, texte tapé); les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis et ne doivent pas être associés à des données identifiantes dans les outils d’analytique |
 | 1.1 | 2026-11-28 | Ajout de BR-11 à BR-21 (campagnes, publicités sur le site, vidéo, sujets, découverte du contenu, recherche, métadonnées des articles et des vidéos); les sites sont maintenant Tous, Boutique et médias, Boutique ou Médias |
 | 1.0 | 2026-11-02 | Première version approuvée |

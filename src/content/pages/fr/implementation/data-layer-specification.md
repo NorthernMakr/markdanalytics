@@ -44,7 +44,7 @@ L’objet de page doit être en place avant l’étape 3, pour qu’aucune balis
 - **Types :** les nombres sont des nombres (`129`, pas `"129"`); les dates suivent ISO 8601 (`2026-10-29`); les booléens valent `true` ou `false`.
 - **Langue :** chaque valeur est en anglais, quelle que soit la langue de la page, sauf `page.path`, qui est la vraie adresse. Ne jamais utiliser un texte affiché traduit comme valeur.
 - **Casse :** les valeurs tirées de listes fixes sont en minuscules (`product detail`, `shop`).
-- **Aucune donnée personnelle :** ni nom, ni adresse courriel, ni numéro de téléphone, ni adresse postale, ni texte libre tapé par un visiteur. Les clés nommées `email`, `phone`, `address`, `message`, `firstName`, `lastName`, `fullName` ou `password` sont rejetées (section 9).
+- **Rien qui identifie directement une personne :** ni nom, ni adresse courriel, ni numéro de téléphone, ni adresse postale, ni texte libre tapé par un visiteur. Les identifiants pseudonymes (l’ECID, un identifiant client) sont permis dans les outils d’analytique, et ne doivent pas y être associés à des données identifiantes (BR-10). Les clés nommées `email`, `phone`, `address`, `message`, `firstName`, `lastName`, `fullName` ou `password` sont rejetées (section 9).
 - **Absente plutôt que vide :** omettre une clé qui ne s’applique pas. Ne pas envoyer `""` ni `null` comme valeur de remplissage.
 
 ## 5. Objet de page (chaque page)

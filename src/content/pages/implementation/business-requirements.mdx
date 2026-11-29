@@ -12,7 +12,7 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 | Property | Value |
 |---|---|
 | **Document** | Business requirements: Taiga Supply Co. (store) and Balsam Daily (news) |
-| **Version** | 1.1, 28 November 2026 |
+| **Version** | 1.2, 29 November 2026 |
 | **Status** | Approved (illustrative: both organisations are fictional) |
 | **Owner** | Mark Dykeman, analytics lead |
 | **Next step** | [Solution design reference](/implementation/sdr/) |
@@ -25,7 +25,7 @@ Requirements came from three groups of stakeholders, each asked different questi
 
 - **Business leaders and product owners** (sometimes the same person). A short survey first, then a face-to-face meeting to follow up. The questions: their KPIs and targets, which metrics have proven valuable in the past and why, what their ideal dashboard would show, and any roadmaps or mission statements the measurement should support.
 - **Technology leaders.** An interview to bring out technical constraints and the changes planned for the near to medium term. It's also a chance to find out what digital analytics could do for them: questions about how people reach the site (web or mobile, Apple or Android), screen load times and so on.
-- **Other stakeholders, such as legal and privacy.** A conversation about what may be collected, and on what conditions. This is where the one constraint recorded with the requirements comes from: no personal information in analytics.
+- **Other stakeholders, such as legal and privacy.** A conversation about what may be collected, and on what conditions. This is where the one constraint recorded with the requirements comes from: no information that directly identifies a person in analytics. Pseudonymous identifiers, such as the ECID and a customer ID, are allowed.
 
 The person leading these conversations should keep in mind that business owners and technical leads may not know everything analytics can do. Requirements gathering is also a conversation: it educates and explores what is possible.
 
@@ -43,11 +43,12 @@ The last column is filled in from the [solution design reference](/implementatio
 
 - Logged-in behaviour (neither site has accounts).
 - Attribution models (campaign codes are captured for BR-11; which model gives credit is an analysis question, not an implementation one).
-- Personal information of any kind (BR-10).
+- Information that directly identifies a person: name, email, phone, address or typed text (BR-10). Pseudonymous identifiers such as the ECID and a customer ID are in scope, and must not be joined to identifying data inside the analytics tools.
 
 ## Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2 | 2026-11-29 | BR-10 reworded: no information that directly identifies a person (name, email, phone, address, typed text); pseudonymous identifiers such as the ECID and a customer ID are allowed, and must not be joined to identifying data inside the analytics tools |
 | 1.1 | 2026-11-28 | Added BR-11 to BR-21 (campaigns, on-site ads, video, subjects, content discovery, search, article and video metadata); sites are now All, Store & Media, Store or Media |
 | 1.0 | 2026-11-02 | First approved version |

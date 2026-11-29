@@ -44,7 +44,7 @@ The page object must be in place before step 3, so no tag can fire before the da
 - **Types:** numbers are numbers (`129`, not `"129"`); dates are ISO 8601 (`2026-10-29`); booleans are `true`/`false`.
 - **Language:** every value is in English, whatever the page language, except `page.path`, which is the real address. Never use translated display text as a value.
 - **Case:** values from fixed lists are lowercase (`product detail`, `shop`).
-- **No personal data:** no names, email addresses, phone numbers, street addresses or free text typed by visitors. Keys named `email`, `phone`, `address`, `message`, `firstName`, `lastName`, `fullName` or `password` are rejected (section 9).
+- **Nothing that directly identifies a person:** no names, email addresses, phone numbers, street addresses or free text typed by visitors. Pseudonymous identifiers (the ECID, a customer ID) are allowed in the analytics tools, and must not be joined to identifying data there (BR-10). Keys named `email`, `phone`, `address`, `message`, `firstName`, `lastName`, `fullName` or `password` are rejected (section 9).
 - **Absent, not empty:** leave out a key that doesn't apply. Don't send `""` or `null` placeholders.
 
 ## 5. Page object (every page)
