@@ -134,13 +134,13 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
 4. **Consent standard page:** three categories as in OneTrust (mandatory, analytics, marketing). Declines analytics and
    marketing → neither Launch nor GTM is loaded; analytics only → tag managers load, only analytics tags fire; both →
    everything fires. The banner must live in page code, not in a tag manager.
-   Before a choice, it depends on the visitor's location (Cloudflare gives the province): Quebec = opt-in, tag managers
-   NOT loaded until the visitor accepts; rest of Canada = opt-out, tag managers load by default and tracking stops on
-   decline; United States (California included) and United Kingdom = like the rest of Canada (Mark's instruction);
-   EU, everywhere else and unknown locations = like Quebec (agreed by Mark; his view is that GDPR reach over a
-   Canadian site is untested in practice, but he keeps the EU opt-in).
-   UNDECIDED: whether the UK is split (analytics on by default, marketing off until accepted, since the ICO's 2025
-   statistical-purposes exception doesn't cover advertising or individual-level data such as the ECID variable).
+   Before a choice, it depends on the visitor's location (Cloudflare gives the province) and the category. DECIDED by Mark:
+   | Location                           | Analytics before a choice | Marketing before a choice |
+   | Quebec, EU, elsewhere or unknown   | off until accepted        | off until accepted        |
+   | Rest of Canada, United States      | on until declined         | on until declined         |
+   | United Kingdom                     | on until declined         | off until accepted        |
+   (UK split because the ICO's 2025 statistical-purposes exception covers analytics, not advertising. California is in
+   the US row. Mark's view: GDPR reach over a Canadian site is untested in practice, but the EU stays opt-in.)
    Suggested, not confirmed: honour the browser's Global Privacy Control signal as an opt-out everywhere.
    Optional, UNDECIDED: a "consent accepted" event carrying the page name (accepts only; declines stay in the consent
    tool's own reporting). Mark calls it an edge case he has never been asked for.
