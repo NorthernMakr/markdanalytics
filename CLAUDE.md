@@ -134,7 +134,8 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    The unmerged branch `page-name-site-prefix` (Nov 24, 5 commits) overlaps this queue. DECIDED by Mark: use the new
    `wiki` standard, not its `mda` prefix; remove language match as that branch did; interaction in a prop and an eVar
    as that branch did. Its link click proposal is superseded (built). Reuse its wording where useful, but don't merge
-   it as is. UNDECIDED: its "Example on this page" column for the business SDR.
+   it as is. Also DECIDED: carry over its
+   "Example on this page" column for the business SDR (commit d13fc4b on that branch; Mark finds it useful).
 3. **BR-10 reworded:** no information that directly identifies a person (name, email, phone, address, typed text);
    pseudonymous identifiers (ECID, customer ID) are allowed and must not be joined to identifying data inside the
    analytics tools. No mention of consent in BR-10.
