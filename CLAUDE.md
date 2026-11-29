@@ -107,3 +107,30 @@ Case studies, Store, Media site, About.
 - Blog header is two rows: logo left with Contact button + EN/FR top right (`.blog-tools`), menu
   below (`.blog-menu`). On the store and media site the Contact link is in the demo ribbon (`Base.astro`).
 - Case studies: placeholder until Mark supplies content.
+
+## Queued by Mark, NOT applied yet (wait for his "go ahead"; a Sonnet helper does the mechanical work, the main session reviews)
+
+Mark is still reviewing the SDR on the branch preview and adding to this list. Remove this section once it's applied.
+
+1. **Renumber props and eVars into subject blocks; a prop and its eVar share a number** (blanks are fine):
+   - Page 1-10: 1 page name, 2 page type, 3 site section, 4 site subsection (new), 5 reserved for a sub-subsection,
+     6 page language, 7 previous page, 8 previous page percent viewed, 9-10 blank.
+   - Visitor 11-20: 11 browser language, 12 language match, 13 ECID (new, Proposed: lets analysts check a session holds
+     across sites/CMSs/white-label partners; consent category analytics), 14 reserved for a customer ID (mandatory on
+     the site, analytics category when sent to the tools), 15-20 blank.
+   - Actions and finding things 21-30: 21 interaction (prop only), 22 link name, 23 link location, 24 search term,
+     25 internal promotion, 26 product list, 27-30 blank.
+   - Articles 31-40: 31 title (shown on the site), 32 name (internal working name, Proposed, optional), 33 ID, 34 author,
+     35 subject, 36 published date, 37 title length, 38 article length, 39-40 blank.
+   - Video 41-50: 41 title, 42 name (producer's metadata name, Proposed), 43 ID, 44 author, 45 subject,
+     46 published date, 47 title length, 48 length in seconds, 49 length type, 50 milestone reached (prop only).
+   - Fix the label slip: prop3 "Video name" and eVar18 "Video title" are today the same value (the displayed title).
+   - Events keep their numbers. Live props/eVars change, so update the bridge, tests, every page (EN/FR), workbooks.
+2. **Site section on the store: UNDECIDED.** A: section stays shop/media, subsection = product category / news section.
+   B: new "site" variable (wiki/store/news, number 9), section = product category, subsection = subcategory.
+3. **BR-10 reworded:** no information that directly identifies a person (name, email, phone, address, typed text);
+   pseudonymous identifiers (ECID, customer ID) are allowed and must not be joined to identifying data inside the
+   analytics tools. No mention of consent in BR-10.
+4. **Consent standard page:** three categories as in OneTrust (mandatory, analytics, marketing). Declines analytics and
+   marketing → neither Launch nor GTM is loaded; analytics only → tag managers load, only analytics tags fire; both →
+   everything fires. The banner must live in page code, not in a tag manager. Before-a-choice behaviour: UNDECIDED.
