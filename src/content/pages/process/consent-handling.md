@@ -12,7 +12,7 @@ order: 3
 
 <div class="panel info">
 
-I'm an analytics practitioner, not a lawyer. Which consent rule applies to a site is a decision for whoever is accountable for privacy, with legal advice. This page starts from that decision and shows how to build it.
+I'm an analytics practitioner, not a lawyer. Which consent rule applies to a site is a decision for whoever is accountable for privacy, with legal advice. This page starts from that decision and shows how to build it. The decision for this site is in [the rule this site will follow](#the-rule-this-site-will-follow); the mechanics after it work for any rule.
 
 </div>
 
@@ -34,6 +34,69 @@ The tags can do whatever the organisation decides. The decision itself comes fro
 For Canadian federal law, the Office of the Privacy Commissioner's guidance gives the questions to answer. Consent has to be meaningful, which means people understand what is collected, who it's shared with, for what purposes, and the risk of harm. Any collection that isn't necessary to provide the service needs a clear and easily accessible choice. Express consent is generally required when the information is sensitive, when the collection is outside what a person would reasonably expect, or when it creates a meaningful risk of significant harm. People must be able to withdraw consent ([OPC: guidelines for obtaining meaningful consent](https://www.priv.gc.ca/en/privacy-topics/collecting-personal-information/consent/gl_omc_201805/)).
 
 Provincial and foreign laws can add requirements, so the register should record the rule for each place the site operates. The output the implementation needs is small: for each purpose (analytics, advertising), is the default before a choice **collect**, **hold** or **don't collect**?
+
+## The rule this site will follow
+
+<div class="panel warn">
+
+**Designed, not built.** There is no consent banner yet. This section is the rule the banner will be built to. [What this site does today](#what-this-site-does-today) says what happens now.
+
+</div>
+
+### Three categories
+
+Consent tools such as OneTrust sort a site's tags into categories that a visitor can accept or decline. This site uses three.
+
+| Category | What it covers | Can the visitor decline it? |
+|---|---|---|
+| Mandatory (strictly necessary) | What the site needs to work, including a customer ID on the site itself once visitors can sign in | No |
+| Analytics | Adobe Analytics through the Web SDK, GA4, the ECID, and the copy of a customer ID sent to those tools | Yes |
+| Marketing | Advertising and personalisation tags | Yes |
+
+### What loads
+
+- **The visitor declines analytics and marketing:** neither Adobe Tags (Launch) nor Google Tag Manager (GTM) is loaded.
+- **The visitor accepts analytics only:** the tag managers load, and only the analytics tags fire.
+- **The visitor accepts both:** everything fires.
+
+Because the tag managers may never load, the banner can't live inside one. It lives in the page's own code, which keeps the one stored choice and decides whether to load the tag managers at all.
+
+### Before a visitor chooses
+
+What happens before a choice depends on where the visitor is and on the category.
+
+| Visitor's location | Analytics before a choice | Marketing before a choice |
+|---|---|---|
+| Quebec, EU, elsewhere or unknown | Off until accepted | Off until accepted |
+| Rest of Canada, United States | On until declined | On until declined |
+| United Kingdom | On until declined | Off until accepted |
+
+- **The location comes from the hosting platform.** Cloudflare, which hosts this site, provides the visitor's region to the site with each request. Nothing is asked of the visitor.
+- **This is the site owner's policy choice, not legal advice.** Whether a rule satisfies the law that applies to a visitor is for whoever is accountable for privacy to decide, with legal advice. The rows can change without changing the mechanics below.
+- **Where the answer is unknown, the strictest row applies,** so a visitor whose location can't be read is treated as opt-in.
+
+### Global Privacy Control
+
+A Global Privacy Control signal from the visitor's browser is **not treated as a decline.** The site collects, where the table above says collection is on, until the visitor declines on the banner.
+
+### The consent choice event
+
+The page name is recorded where a visitor accepts or declines, so analysts can see which pages draw declines.
+
+- **A decline is sent as one analytics event with that page's page view,** and then tracking stops for later events and pages.
+- **That is only possible where tracking was on before the choice.** In the opt-in regions of the table nothing is loaded before the visitor accepts, so a visitor who declines there can't be counted.
+- The event is proposed as `event16` ("Consent choice") on the [SDR](/implementation/sdr/). It isn't sent yet.
+
+### Identifiers
+
+- **The ECID is in the analytics category.** A visitor who declines analytics before any tag manager has loaded never gets one. Where tracking is on until declined, an ECID can exist from the first page; after a decline, nothing more is sent.
+- **A customer ID is mandatory on the site itself,** and its copy into the analytics tools belongs to the analytics category. It is sent to the tools only while analytics is on.
+- Neither may be joined to identifying data inside the analytics tools ([BR-10](/implementation/business-requirements/)).
+
+### How this fits the two tools
+
+- **Adobe Web SDK.** Where analytics is on until declined, the SDK starts with `defaultConsent: "in"` and the banner calls `setConsent` with `out` on a decline. Where analytics is off until accepted, the SDK isn't loaded until the visitor accepts.
+- **Google tags.** On a decline, this site's rule matches **basic** consent mode: nothing more is sent after the choice, and in the opt-in regions nothing was sent before it. Where tracking is on until declined, the tags have already loaded and sent before the choice, as they would in advanced mode, so a decline stops them from that point on. The mechanics below say what each setting does.
 
 ## Adobe Web SDK
 
@@ -84,7 +147,7 @@ gtag("consent", "update", { analytics_storage: "granted" });
 
 - **Order is everything.** The default has to run before the tag manager loads. Google's own example warns that if the consent code is called out of order, the defaults won't work (same Google page).
 - **Four consent types cover measurement and ads.** `analytics_storage` is the one GA4 depends on: when it's denied, Google Analytics won't read or write first-party analytics cookies ([Google: consent mode overview](https://developers.google.com/tag-platform/security/concepts/consent-mode)).
-- **Basic or advanced is a policy choice.** In basic consent mode, Google tags don't load until the visitor interacts with the banner, and nothing is sent before consent. In advanced consent mode, tags load with the defaults, and while consent is denied they send measurements without cookies (same overview page). The register should say which one the organisation has chosen, because "nothing is sent" and "cookieless measurements are sent" are different promises to a visitor.
+- **Basic or advanced is a policy choice.** In basic consent mode, Google tags don't load until the visitor interacts with the banner, and nothing is sent before consent. In advanced consent mode, tags load with the defaults, and while consent is denied they send measurements without cookies (same overview page). The register should say which one the organisation has chosen, because "nothing is sent" and "cookieless measurements are sent" are different promises to a visitor. For this site, the rule above corresponds to basic mode on a decline.
 
 ## Rules for the implementation
 
@@ -112,14 +175,15 @@ For Google, Tag Assistant shows the default and the update as consent events, an
 
 <div class="panel warn">
 
-**This site doesn't have a consent banner yet, and it should.** The design above is what it will be built to. Until then, this is exactly what happens.
+**This site doesn't have a consent banner yet, and it should.** The design above is what it will be built to, and none of the rule in the previous section is built. Until then, this is exactly what happens.
 
 </div>
 
 | Tool | Today | What the design changes |
 |---|---|---|
-| Adobe Web SDK | Configured with `defaultConsent: "in"`. Requests go to a stand-in Edge Network on this domain and never reach Adobe. The SDK's identity cookie holds a made-up ID | `pending` by default, and `setConsent` from the banner |
-| Google Tag Manager and GA4 | The container loads on every page with no consent defaults set, and sends to a real GA4 property | Consent defaults before the container, and an update from the banner |
-| Data layers | No personal data in any field, enforced at build time | Unchanged, plus a consent state per purpose |
+| Adobe Web SDK | Configured with `defaultConsent: "in"` for every visitor. Requests go to a stand-in Edge Network on this domain and never reach Adobe. The SDK's identity cookie holds a made-up ID | `in` until declined or not loaded until accepted, by the visitor's location, and `setConsent` from the banner |
+| Google Tag Manager and GA4 | The container loads on every page for every visitor, with no consent defaults set, and sends to a real GA4 property | Loaded or not by the visitor's location and choice, consent defaults before the container, and an update from the banner |
+| Data layers | Nothing that directly identifies a person in any field, enforced at build time | Unchanged, plus a consent state per purpose |
+| Location, Global Privacy Control, the consent choice event | None of it exists. Every visitor is treated alike | The rule above |
 
 So the Adobe side collects nothing real, but the Google side does, without asking first. That gap is why this page is marked "partial" on the map: the standard is written, and the build is next.
