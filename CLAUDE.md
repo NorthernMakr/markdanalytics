@@ -152,3 +152,11 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    Consent choice event: DECIDED. Record the page name where the visitor accepts or declines. A decline is sent as an
    analytics event along with that page's page view, then tracking stops for later events and pages. (Only possible
    where tracking was on before the choice; in opt-in regions nothing is loaded, so a decline can't be sent.)
+5. **Branch clean-up (task set by Mark; do it AFTER the batch is merged to main, and confirm the list with him before
+   deleting anything).** As of Nov 29:
+   - Already fully in main, safe to delete: `claude/contact-link-resume`, `homepage-map`, `implementation-map`,
+     `restructure`, `wip/sample-specs`.
+   - `page-name-site-prefix` (5 commits not in main): superseded once the batch lands; delete then.
+   - `feature/bilingual-web-sdk-workflow` (1 commit, open PR #3 "paired Web SDK guides"): Mark's own; NOT superseded.
+     Ask him whether to merge PR #3 or close it. Don't delete.
+   - `claude/modest-wright-453lyh`: this session's branch; delete after its PR is merged.
