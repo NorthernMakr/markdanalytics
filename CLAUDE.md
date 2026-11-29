@@ -167,3 +167,7 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    Proposed, wording NOT yet confirmed by Mark: prop1 for traffic (page views, paths, entries, exits); eVar1 for
    conversions and actions; built-in Page is populated so default reports are readable but not used for analysis (in
    Mark's last role it "produced unusual results"; ask him what, and word the guidance around it).
+   DECIDED by Mark, must be stated clearly: eVar1 must NOT be used with Instances or Occurrences. It is set on every
+   hit (page views and every interaction), so those counts never represent anything meaningful. Pair it with a
+   success event (orders, cart adds, link clicks, searches) instead; for page views use prop1. Suggested by Claude,
+   to confirm: put the same warning on every eVar that is sent on every hit (page type, section, subsection, language).
