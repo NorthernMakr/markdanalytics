@@ -1,5 +1,5 @@
 ---
-title: Running an enterprise digital analytics practice
+title: Running an Enterprise Digital Analytics Practice
 description: What to document when running an enterprise analytics practice, from QA standards and variable records to developer specs and a base Adobe and GA4 setup.
 pubDate: 2026-10-29
 updatedDate: 2026-10-29

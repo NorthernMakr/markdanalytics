@@ -1,5 +1,5 @@
 ---
-title: Implementation artifacts
+title: Implementation Artifacts
 description: "The documents that turn a business question into working tags: requirements, the solution design reference (SDR), versions for developers and business users, specifications, and the data layer."
 pubDate: 2026-11-02
 category: Implementation artifacts

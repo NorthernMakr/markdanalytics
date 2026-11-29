@@ -1,5 +1,5 @@
 ---
-title: About me
+title: About Me
 description: "Mark Dykeman, digital analytics implementation and analysis, Victoria, BC: background, résumé and the kind of work I'm looking for."
 pubDate: 2026-11-02
 updatedDate: 2026-11-17

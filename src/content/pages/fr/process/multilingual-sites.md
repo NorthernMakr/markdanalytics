@@ -22,7 +22,7 @@ Tout ce qu’un analyste pourrait voir comme valeur de dimension :
 | Valeur | Page anglaise | Page française |
 |---|---|---|
 | Nom de page | `shop:product:tidepool-daypack` | `shop:product:tidepool-daypack` |
-| Titre du contenu | How this site's data layer works | How this site's data layer works |
+| Titre du contenu | How This Site's Data Layer Works | How This Site's Data Layer Works |
 | Produit, couleur | Tidepool daypack, Buoy | Tidepool daypack, Buoy (affiché « Bouée ») |
 | Noms de listes et de promotions | Home: featured | Home: featured |
 | Titre de vidéo | What the new ferry schedule means for commuters | le même |

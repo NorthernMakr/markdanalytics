@@ -1,5 +1,5 @@
 ---
-title: "Setting up variables in Adobe Analytics, CJA and GA4"
+title: "Setting Up Variables in Adobe Analytics, CJA and GA4"
 description: "The same value, page type, set up three ways: as an eVar in Adobe Analytics, a schema field and data view component in Customer Journey Analytics, and a custom dimension in GA4. What you configure, what you send, and where the reporting behaviour lives."
 updatedDate: 2026-11-17
 pubDate: 2026-11-15

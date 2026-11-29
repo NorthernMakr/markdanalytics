@@ -1,5 +1,5 @@
 ---
-title: SDR compliance checker
+title: SDR Compliance Checker
 description: A tool that checks a website against its solution design reference (SDR) and lists what needs fixing. First version, proven on this site's demo store and news site.
 pubDate: 2026-11-29
 category: Data quality monitoring

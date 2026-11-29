@@ -1,5 +1,5 @@
 ---
-title: "Sample spec: data layer specification"
+title: "Sample Spec: Data Layer Specification"
 description: "The data layer specification for markdanalytics.ca and its demo sites: every object, key, type and allowed value, with load order, naming rules and how the spec is enforced."
 pubDate: 2026-11-02
 category: Implementation artifacts
@@ -91,7 +91,7 @@ Added to the page object on the page types listed. Values are English on both la
 | Key | Type | Req. | Format | Example |
 |---|---|---|---|---|
 | `content.id` | string | Yes | English slug | `how-this-sites-data-layer-works` |
-| `content.title` | string | Yes | English title | `How this site's data layer works` |
+| `content.title` | string | Yes | English title | `How This Site's Data Layer Works` |
 | `content.category` | string | Yes | Free text from the post's frontmatter | `Data layer design` |
 | `content.tags` | array of strings | No | English tags | `["dataLayer", "GA4"]` |
 | `content.platform` | string | Yes | `Adobe`, `Google`, `Both`, `Other` | `Both` |

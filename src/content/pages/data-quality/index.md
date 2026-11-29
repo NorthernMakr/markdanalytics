@@ -1,5 +1,5 @@
 ---
-title: Data quality monitoring
+title: Data Quality Monitoring
 description: "How to keep analytics data trustworthy after launch: why QA matters, QA documents that mirror the specification, automated checks, and a crawler that tests every clickable element."
 pubDate: 2026-11-02
 category: Data quality monitoring

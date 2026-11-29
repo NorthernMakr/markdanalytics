@@ -1,5 +1,5 @@
 ---
-title: Analysis case studies
+title: Analysis Case Studies
 description: "How analysis turns tracked data into decisions: the question, the data, the method, what was found and what changed."
 pubDate: 2026-11-02
 category: Analysis case studies

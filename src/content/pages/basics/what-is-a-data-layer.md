@@ -1,5 +1,5 @@
 ---
-title: What a data layer is, and why this site has two
+title: What a Data Layer Is, and Why This Site Has Two
 description: "A plain-language explanation of data layers: how they're created, the two main styles, how Google's dataLayer and Adobe's Client Data Layer differ, and why this site runs both, with the JavaScript that builds them."
 pubDate: 2026-11-02
 category: Data layer design
@@ -154,7 +154,7 @@ window.lab.adobe({
 });
 ```
 
-You can watch this happen: every page has an **Event log** button in the bottom-right corner that shows both arrays filling in real time. [How this site's data layer works](/implementation/how-this-sites-data-layer-works/) goes through every field.
+You can watch this happen: every page has an **Event log** button in the bottom-right corner that shows both arrays filling in real time. [How This Site's Data Layer Works](/implementation/how-this-sites-data-layer-works/) goes through every field.
 
 ## Why two data layers?
 

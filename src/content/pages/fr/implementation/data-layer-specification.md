@@ -91,7 +91,7 @@ Ajoutés à l’objet de page sur les types de pages indiqués. Les valeurs sont
 | Clé | Type | Oblig. | Format | Exemple |
 |---|---|---|---|---|
 | `content.id` | chaîne | Oui | Slug anglais | `how-this-sites-data-layer-works` |
-| `content.title` | chaîne | Oui | Titre anglais | `How this site's data layer works` |
+| `content.title` | chaîne | Oui | Titre anglais | `How This Site's Data Layer Works` |
 | `content.category` | chaîne | Oui | Texte libre tiré de l’en-tête de la page | `Data layer design` |
 | `content.tags` | tableau de chaînes | Non | Mots-clés anglais | `["dataLayer", "GA4"]` |
 | `content.platform` | chaîne | Oui | `Adobe`, `Google`, `Both`, `Other` | `Both` |

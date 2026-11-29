@@ -1,5 +1,5 @@
 ---
-title: Notes on this site's development
+title: Notes on This Site's Development
 description: How markdanalytics.ca was built, and what was done for mobile, accessibility, SEO, AI answer engines, privacy and analytics, including what's still open.
 pubDate: 2026-10-29
 updatedDate: 2026-10-29
@@ -33,7 +33,7 @@ The whole site is available in English and French. The French follows Quebec usa
 
 Analytics is the point of this site, so the implementation follows the standards on the [analytics practice](/process/) page:
 
-- Every page describes itself in one data object, pushed to both `dataLayer` (Google) and `adobeDataLayer` (Adobe) before any tag manager loads. [How this site's data layer works](/implementation/how-this-sites-data-layer-works/) explains it.
+- Every page describes itself in one data object, pushed to both `dataLayer` (Google) and `adobeDataLayer` (Adobe) before any tag manager loads. [How This Site's Data Layer Works](/implementation/how-this-sites-data-layer-works/) explains it.
 - The conventions are enforced, not just documented. Allowed page types, sections, page-name formats and event names live in one file, and the build fails if any page breaks them. Outside production, every data layer push is also checked for unregistered events and for keys that suggest personal data.
 - The Adobe Web SDK runs for real against a stand-in Edge Network on this domain. [Testing the Adobe Web SDK without an Adobe account](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/) explains how.
 - GA4 is set up through Google Tag Manager, with the container configuration kept in the site's repository so changes are versioned too.

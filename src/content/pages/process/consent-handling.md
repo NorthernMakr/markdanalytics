@@ -1,5 +1,5 @@
 ---
-title: "Consent handling: what the tags do before and after a visitor chooses"
+title: "Consent Handling: What the Tags Do Before and After a Visitor Chooses"
 description: "The mechanics of consent in an analytics implementation: one stored choice, a default set before any tag loads, and what the Adobe Web SDK and Google tags each do when a visitor accepts, declines or hasn't chosen yet. Plus what this site does today."
 pubDate: 2026-11-15
 category: Analytics practice

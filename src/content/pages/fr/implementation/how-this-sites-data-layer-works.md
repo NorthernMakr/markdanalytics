@@ -27,7 +27,7 @@ Au moment de la construction du site, chaque page reçoit un petit objet qui la 
     "environment": "production"
   },
   "content": {
-    "title": "How this site's data layer works",
+    "title": "How This Site's Data Layer Works",
     "category": "Data layer design",
     "platform": "Both",
     "publishDate": "2026-10-29",

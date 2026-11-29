@@ -1,5 +1,5 @@
 ---
-title: Testing the Adobe Web SDK without an Adobe account
+title: Testing the Adobe Web SDK Without an Adobe Account
 description: How this site runs Adobe's real Web SDK against a stand-in Edge Network, so every XDM request can be built, sent and inspected without any data reaching Adobe.
 pubDate: 2026-10-29
 category: Web SDK
