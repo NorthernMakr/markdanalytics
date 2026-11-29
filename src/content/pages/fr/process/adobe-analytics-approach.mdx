@@ -2,6 +2,7 @@
 title: "Approche Adobe Analytics"
 description: "Comment s’assemble une mise en œuvre d’analytique numérique : les besoins deviennent un seul document de conception, et quatre volets de travail en découlent."
 pubDate: 2026-11-17
+updatedDate: 2026-11-29
 category: Pratique d’analytique
 tags: [mise en œuvre, SDR, Adobe Analytics, Web SDK, GA4]
 platform: Adobe
@@ -32,3 +33,13 @@ Sélectionnez une case pour voir cette étape réalisée sur ce site.
 Voyez comment la spécification de la fiche produit se traduit en un événement de la couche de données, puis en une requête du SDK Web. Comparez ce que vous pouvez vérifier dans la boutique de démonstration aux étapes de validation dans Adobe Analytics et CJA.
 
 [Suivre la mise en œuvre du SDK Web](/fr/processus/mise-en-oeuvre-du-sdk-web/).
+
+## Les principes que je suis
+
+- **Partir des questions.** Chaque variable remonte à un [besoin d’affaires](/fr/mise-en-oeuvre/besoins-d-affaires/), et chaque besoin nomme la décision qu’il éclaire.
+- **Une seule source pour la conception.** La [SDR](/fr/mise-en-oeuvre/sdr/) est un seul fichier de données. Les pages Web, les classeurs Excel et les vérifications automatisées en sont tous générés : ils ne peuvent donc pas diverger.
+- **Regrouper les variables par sujet.** La page, le visiteur, les actions, les articles et la vidéo ont chacun leur bloc de numéros, et une prop et son eVar partagent le même numéro. On retient facilement qu’eVar22 et prop22 sont toutes deux le nom du lien.
+- **Garder des définitions larges, et les resserrer dans le rapport.** La plupart des eVars n’expirent jamais. L’analyste applique un [modèle d’attribution ou une période de recherche en amont dans Analysis Workspace](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/overview) quand une question exige une vue plus étroite. Un réglage étroit dans la mise en œuvre ne peut pas être élargi après coup.
+- **Des valeurs en anglais dans chaque version linguistique.** Une page française envoie le même nom de page, de produit et de lien que sa jumelle anglaise : les rapports ne se divisent donc pas selon la langue. La langue de la page a sa propre variable.
+- **Rien qui identifie une personne.** Ni nom, ni adresse courriel, ni texte tapé. Ce qui se charge avant le choix du visiteur dépend de l’endroit où il se trouve et de la catégorie de consentement, comme le décrit la [norme de consentement](/fr/processus/gestion-du-consentement/).
+- **Vérifier le site par rapport à la conception, automatiquement.** Le [vérificateur de conformité SDR](/fr/qualite-des-donnees/verificateur-de-conformite-sdr/) charge le site dans un navigateur, compare ce qu’il envoie à la SDR et dresse la liste de ce qu’il faut corriger. Sa première exécution sur ce site a trouvé un bogue que les tests écrits à la main n’avaient pas vu.
