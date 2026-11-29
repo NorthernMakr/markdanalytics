@@ -57,5 +57,5 @@ export const siteMeta = {
    * site stays out of search results while it's a draft. Set to false to go
    * public, and delete public/_headers (it does the same for non-HTML files).
    */
-  hideFromSearch: false, // TEMPORARY TEST on the preview branch only (Nov 29): does ChatGPT read the site without noindex? Revert before merging to main.
+  hideFromSearch: true,
 };
