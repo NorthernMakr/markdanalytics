@@ -81,7 +81,7 @@ September 2008 to March 2012
 ### Certifications
 
 - Adobe Certified Professional, Adobe Analytics Business Practitioner ([verify with Adobe](https://certification.adobe.com/credential/verify/683dbecd-c4e1-11f1-bdd6-42010a400002))
-- Adobe Certified Professional, Adobe Analytics Developer
+- Adobe Certified Professional, Adobe Analytics Developer ([verify with Adobe](https://certification.adobe.com/credential/verify/eaa2c0ab-e3d6-11f1-bdd6-42010a400002))
 
 ### Education
 
