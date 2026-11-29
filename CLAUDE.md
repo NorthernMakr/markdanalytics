@@ -136,6 +136,11 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    everything fires. The banner must live in page code, not in a tag manager.
    Before a choice, it depends on the visitor's location (Cloudflare gives the province): Quebec = opt-in, tag managers
    NOT loaded until the visitor accepts; rest of Canada = opt-out, tag managers load by default and tracking stops on
-   decline; outside Canada or unknown location = treated like Quebec (agreed by Mark).
+   decline; United States (California included) and United Kingdom = like the rest of Canada (Mark's instruction);
+   EU, everywhere else and unknown locations = like Quebec (agreed by Mark; his view is that GDPR reach over a
+   Canadian site is untested in practice, but he keeps the EU opt-in).
+   UNDECIDED: whether the UK is split (analytics on by default, marketing off until accepted, since the ICO's 2025
+   statistical-purposes exception doesn't cover advertising or individual-level data such as the ECID variable).
+   Suggested, not confirmed: honour the browser's Global Privacy Control signal as an opt-out everywhere.
    Optional, UNDECIDED: a "consent accepted" event carrying the page name (accepts only; declines stay in the consent
    tool's own reporting). Mark calls it an edge case he has never been asked for.
