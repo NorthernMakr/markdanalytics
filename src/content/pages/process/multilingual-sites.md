@@ -49,18 +49,18 @@ Two different languages are worth recording, and they answer different questions
 
 Page language segments everything: French-version conversion rate, French video completion, which posts are read in French. Browser language describes the audience. When they disagree, it's a useful signal: someone whose browser prefers French is reading the English page, maybe because a link sent them there or because the French version is missing.
 
-Both platforms already collect a browser language of their own. GA4's [Language dimension](https://support.google.com/analytics/answer/9268042?hl=en) is "the language setting of the device OS", and Adobe has a [Language dimension](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/language) of its own. Sending `browser_language` explicitly still helps: it uses the same format on both platforms, it sits next to `page_language` on every event, and it makes the match flag possible. Neither platform knows the page language unless you send it.
+Both platforms already collect a browser language of their own. GA4's [Language dimension](https://support.google.com/analytics/answer/9268042?hl=en) is "the language setting of the device OS", and Adobe has a [Language dimension](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/language) of its own. Sending `browser_language` explicitly still helps: it uses the same format on both platforms, it sits next to `page_language` on every event, and the two can be compared to find visitors reading in a language their browser didn't ask for. Neither platform knows the page language unless you send it.
 
 ### Mapping on this site
 
 | Data layer | Adobe Analytics (Web SDK) | GA4 |
 |---|---|---|
-| `page.language` | `eVar4`, on every hit | `page_language` |
-| `user.browserLanguage` | `eVar5`, on every hit | `browser_language` |
-| `user.languageMatch` | `eVar6` (`match` / `mismatch`), on every hit | `language_match` (`match` / `mismatch`) |
+| `page.language` | `eVar6`, on every hit | `page_language` |
+| `user.browserLanguage` | `eVar11`, on every hit | `browser_language` |
+| `user.languageMatch` | Not sent | Not sent |
 | Language switch click | `language switched` | `language_switch` with `language_from`, `language_to` |
 
-The match flag is sent as a word rather than `true`/`false`, so it reads clearly in a report. In GTM, a lookup table variable does the conversion.
+The match flag stays in the data layer, where a language switch prompt could read it, but it isn't sent to either platform. It's easy to write a segment in Analysis Workspace or GA4 that finds matches and mismatches from the page language and the browser language, so a third variable would only repeat the other two. It was `eVar6` and `language_match` until the renumbering of 29 November 2026; `eVar6` is now the page language.
 
 ## Making GA4 work like Adobe
 
@@ -72,10 +72,10 @@ The fix is to choose what GA4's page title means. This site's Google tag sends t
 |---|---|---|
 | `pageName` | `page_title` (overridden with the page name), plus `page_name` as a custom dimension | English on every version |
 | Page URL | `page_location` and page path (left as collected) | The page's language |
-| `eVar4` page language | `page_language` | `en-CA`, `fr-CA` |
-| `eVar5` browser language | `browser_language` | as the browser reports it |
+| `eVar6` page language | `page_language` | `en-CA`, `fr-CA` |
+| `eVar11` browser language | `browser_language` | as the browser reports it |
 
-The tab title visitors see is still French; only the value sent to GA4 changes. The trade-off is that GA4's "Page title" no longer shows the human-written title, which is why the page names on this site are readable (`shop:product:tidepool-daypack`) rather than codes.
+The tab title visitors see is still French; only the value sent to GA4 changes. The trade-off is that GA4's "Page title" no longer shows the human-written title, which is why the page names on this site are readable (`shop:product:tidepool-daypack`, `wiki:implementation:sdr`) rather than codes.
 
 ## Values the platforms collect by themselves
 
@@ -100,7 +100,7 @@ That last point is the real test of the rule. With a language in a different scr
 ## Reports to build
 
 - **Top pages, broken down by page language.** One row per page, with the language split one click away.
-- **Language mismatch rate by entry page.** High mismatch on a page suggests the other language version is missing or hard to find.
+- **Language mismatch rate by entry page.** Build a mismatch segment: French page with a browser language that doesn't start with `fr`, or English page with one that doesn't start with `en`. The opposite conditions give the match segment. High mismatch on a page suggests the other language version is missing or hard to find.
 - **Conversion rate by page language.** The checkout is the same; a gap points to translation or content problems, not the store.
 - **Language switch usage.** Which pages people leave for the other language, and in which direction.
 
@@ -117,7 +117,7 @@ Add these to the implementation spec for any multilingual site:
 ## Testing it
 
 - Load each page in both languages and compare the data layer: everything except `page.language` and `page.path` should match.
-- Set the browser to another language and confirm `user.browserLanguage` and the match flag change.
+- Set the browser to another language and confirm `user.browserLanguage` changes.
 - In GA4 DebugView, check that `page_title` is the English page name on French pages, and in the Adobe Experience Platform Debugger that `web.webPageDetails.name` is too. Both URLs should be the French address.
 - Run a full purchase in each language and compare the `purchase` events: item names, variants, shipping tier and payment type should be identical.
 

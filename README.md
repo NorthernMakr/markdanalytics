@@ -114,11 +114,15 @@ XDM mapping: `page loaded` → `web.webpagedetails.pageViews`; `product viewed` 
 `web.webinteraction.linkClicks` named after the event.
 
 Every request also sets `data.__adobe.analytics`. **eVars describe context and go on
-every hit** (eVar1 page name, eVar2 page type, eVar3 section, eVar4 page language, eVar5 browser
-language, eVar6 language match; intended settings: Hit expiry, Most recent
-allocation). **Props count things on their hit** (prop1 page name on page views,
-prop2 interaction, prop3 video name, prop4 link name). Adobe-side settings can't
-be checked against the mock; verify them in a real report suite.
+every hit** (eVar1 page name, eVar2 page type, eVar3 site section: wiki, shop or media,
+eVar4 site subsection, eVar6 page language, eVar9 page URL without decoration, eVar10
+full page URL, eVar11 browser language; intended settings: Never expires, Most recent
+allocation, so the analyst narrows them in Workspace). **Props count things on their
+hit** (page views: prop1 page name, prop2 page type, prop3 section, prop4 subsection,
+prop9 clean URL; other hits: prop21 interaction, with eVar21 the same value; prop22 link
+name; prop41 video title). Props and eVars share a number where both exist; the full
+list is the SDR. Adobe-side settings can't be checked against the mock; verify them in a
+real report suite.
 
 ### Load order (in every page's `<head>`)
 
@@ -139,7 +143,7 @@ So both tag managers start with page data already waiting. See
 ```json
 {
   "page": { "name": "shop:product:tidepool-daypack", "type": "product detail", "section": "shop",
-            "siteName": "Taiga Supply Co. (demo)", "path": "/shop/product/tidepool-daypack/",
+            "subsection": "packs", "siteName": "Taiga Supply Co. (demo)", "path": "/shop/product/tidepool-daypack/",
             "language": "en-CA", "environment": "production" },
   "user": { "loginStatus": "guest", "browserLanguage": "fr-CA", "languageMatch": false }
 }
@@ -148,6 +152,12 @@ So both tag managers start with page data already waiting. See
 `page.language` is the language of the page (set at build time);
 `user.browserLanguage` and `user.languageMatch` are filled in by the browser as
 the page loads. `page.path` is the real address (French on French pages).
+`page.section` says which site: `wiki` (this site's own pages), `shop` or `media`;
+`page.subsection` is the level below it (on the wiki the old section, such as
+`implementation`; in the shop the product category; on the news site the story's news
+section) and is left out where a page has none. On the wiki, page names start with
+`wiki:` (`wiki:implementation:sdr`, `wiki:home`). `page.urlClean` (address without
+query string or `#anchor`) is added in the browser.
 
 Blog posts and media articles add a `content` object (title, category or
 section, author, publish date, word count; media articles also `hasVideo` and
@@ -201,7 +211,7 @@ the scroll-depth events.
 
 ## Analytics conventions (enforced)
 
-`src/config/analytics.ts` lists the allowed page types, sections, page-name
+`src/config/analytics.ts` lists the allowed page types, sections and subsections, page-name
 format, GA4 event names and Adobe event names. Every page is checked at build
 time: a page that breaks a convention **fails the build** with a message saying
 what to fix. Outside production, every push to either data layer is also checked
@@ -241,9 +251,9 @@ top-pages report. The language variables are how you split them:
 
 | Data layer | GA4 parameter | Adobe (Web SDK) |
 |---|---|---|
-| `page.language` | `page_language` | `eVar4` |
-| `user.browserLanguage` | `browser_language` | `eVar5` |
-| `user.languageMatch` | `language_match` (`match` / `mismatch`) | `eVar6` |
+| `page.language` | `page_language` | `eVar6` |
+| `user.browserLanguage` | `browser_language` | `eVar11` |
+| `user.languageMatch` | not sent | not sent (a segment on page and browser language finds matches) |
 | language switch click | `language_switch` (`language_from`, `language_to`) | `language switched` |
 
 GA4 has no `pageName`, so the GTM container sends the English page name as
@@ -264,8 +274,9 @@ page name, path or title from its English twin.
 GA4 `value` is the item subtotal (no tax or shipping, per Google), while Adobe's
 XDM `order.priceTotal` is the full total including tax and shipping.
 
-`npm run test:adobe` checks every Web SDK request in both languages: eVar1–6 on
-every hit, prop1 only on page views, prop2–4 on the interactions they count.
+`npm run test:adobe` checks every Web SDK request in both languages: eVar1–3, 6, 9–11 on
+every hit (eVar4 where the page has a subsection), prop1–4 and prop9 only on page views,
+prop21 = eVar21 on every other request.
 
 To add a language (say `zh-CN` under `/zh/`): add it to `LANGS` and `LOCALE`
 in `src/i18n/index.ts` and `PAGE_LANGUAGES` in `src/config/analytics.ts`, then

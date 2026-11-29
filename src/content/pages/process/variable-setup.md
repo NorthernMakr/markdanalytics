@@ -24,7 +24,7 @@ order: 2
 ## Adobe Analytics
 
 1. **Choose the variable type.** An eVar persists and takes credit for later events; a prop applies only to the hit it's set on; a success event counts something ([Adobe: eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop), [success events](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/success-event)).
-2. **Configure it in the report suite.** Give the slot its name and, for an eVar, its expiration and allocation. These are report suite settings, not page code, so they're recorded in the [SDR](/implementation/sdr/). For page type on this site: `eVar2`, expires on the hit, most recent allocation.
+2. **Configure it in the report suite.** Give the slot its name and, for an eVar, its expiration and allocation. These are report suite settings, not page code, so they're recorded in the [SDR](/implementation/sdr/). For page type on this site: `eVar2`, never expires, most recent allocation (the analyst narrows it in Workspace).
 3. **Send the value from the tags.** With the Web SDK, Adobe's recommended way to set eVars, props and events is the `data` object ([Adobe: set up Analytics with the Web SDK](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)):
 
    ```js

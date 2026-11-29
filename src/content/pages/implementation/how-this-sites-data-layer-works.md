@@ -17,9 +17,10 @@ When the site is built, each page gets a small object describing it:
 ```json
 {
   "page": {
-    "name": "implementation:how-this-sites-data-layer-works",
+    "name": "wiki:implementation:how-this-sites-data-layer-works",
     "type": "article",
-    "section": "implementation",
+    "section": "wiki",
+    "subsection": "implementation",
     "siteName": "Mark D. Analytics",
     "path": "/implementation/how-this-sites-data-layer-works/",
     "language": "en-CA",
@@ -68,6 +69,6 @@ Every page has an **Event log** button in the bottom-right corner. It mirrors bo
 
 ## What to try
 
-- Map `page.type` and `page.section` to eVars or custom dimensions and compare reports.
+- Map `page.type`, `page.section` and `page.subsection` to eVars or custom dimensions and compare reports.
 - Build a GTM trigger on `add_to_cart` and an Adobe rule on `cart add`, and confirm both fire once per click.
 - Reload the order confirmation page and check whether your purchase tag fires again (it shouldn't: the page pushes `purchase` once per order ID).

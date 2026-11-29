@@ -17,9 +17,10 @@ Au moment de la construction du site, chaque page reçoit un petit objet qui la 
 ```json
 {
   "page": {
-    "name": "implementation:how-this-sites-data-layer-works",
+    "name": "wiki:implementation:how-this-sites-data-layer-works",
     "type": "article",
-    "section": "implementation",
+    "section": "wiki",
+    "subsection": "implementation",
     "siteName": "Mark D. Analytics",
     "path": "/fr/mise-en-oeuvre/comment-fonctionne-la-couche-de-donnees/",
     "language": "fr-CA",
@@ -68,6 +69,6 @@ Chaque page a un bouton **Journal** dans le coin inférieur droit. Il reflète l
 
 ## À essayer
 
-- Associez `page.type` et `page.section` à des eVars ou à des dimensions personnalisées, puis comparez les rapports.
+- Associez `page.type`, `page.section` et `page.subsection` à des eVars ou à des dimensions personnalisées, puis comparez les rapports.
 - Créez un déclencheur GTM sur `add_to_cart` et une règle Adobe sur `cart add`, et vérifiez que les deux se déclenchent une seule fois par clic.
 - Rechargez la page de confirmation de commande et vérifiez si votre balise d’achat se déclenche de nouveau (elle ne devrait pas : la page envoie `purchase` une seule fois par numéro de commande).

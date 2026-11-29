@@ -14,7 +14,7 @@ order: 5
 | **Ticket** | TAIGA-142 (illustrative) |
 | **Owner** | Mark Dykeman, analytics lead |
 | **Developer** | Store front-end team |
-| **Version** | 1.1, 28 November 2026 |
+| **Version** | 1.2, 29 November 2026 |
 | **Page** | Product detail: `/shop/product/{slug}/` and `/fr/boutique/produit/{slug}/` |
 | **Requirements** | [BR-02, BR-03, BR-04, BR-05, BR-08](/implementation/business-requirements/) |
 | **Related** | [SDR](/implementation/sdr/) · [SDR for developers](/implementation/sdr-developers/) · [data layer specification](/implementation/data-layer-specification/) |
@@ -84,7 +84,7 @@ Rules:
 - **English on every language version.** Translated or changing text carries a `data-link-name` attribute with the English text, rendered the same on both language versions; otherwise the visible text is used.
 - **Products: name and SKU on every link that acts on one.** They come from the container (`data-item-name`, `data-item-id`), so a product card's title link doesn't repeat the name.
 - **Position only where items repeat** (product grids, lists). Positions shift when layouts change, so a name never depends on position alone.
-- **Lowercase, hyphens, colons between parts, 100 characters at most.** Adobe truncates props at [100 bytes](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/prop); the name goes in `prop4`.
+- **Lowercase, hyphens, colons between parts, 100 characters at most.** Adobe truncates props at [100 bytes](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/prop); the name goes in `prop22`.
 
 ### How the names are built
 
@@ -122,7 +122,7 @@ window.lab.adobe({ event: 'cart add', link: { name: 'pdp:add-to-cart:tidepool-da
   productListItems: [{ SKU: 'TG-PK-101', name: 'Tidepool daypack', quantity: 1, priceTotal: 129 }] });
 ```
 
-Tag management maps the link name to `prop4` and `eVar9`, the region to `prop5` and `eVar10`, and sets `event5` on every hit with a link name; GA4 receives `link_name` and `link_region`. Details are in the [SDR](/implementation/sdr/). `link_click` and `link clicked` are registered in the site's list of allowed events.
+Tag management maps the link name to `prop22` and `eVar22`, the region to `prop23` and `eVar23`, and sets `event5` on every hit with a link name; GA4 receives `link_name` and `link_region`. Details are in the [SDR](/implementation/sdr/). `link_click` and `link clicked` are registered in the site's list of allowed events.
 
 ## 6. Acceptance criteria
 
@@ -144,6 +144,7 @@ Tag management maps the link name to `prop4` and `eVar9`, the region to `prop5` 
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2 | 2026-11-29 | Link name and region variables renumbered: `prop22`/`eVar22` and `prop23`/`eVar23` (were `prop4`/`eVar9` and `prop5`/`eVar10`) |
 | 1.1 | 2026-11-28 | Search box added to the header (#12) |
 | 1.0 | 2026-11-24 | Link names built (`src/scripts/link-names.ts`); colour and related-product names now end with the product name and SKU |
 | 0.9 | 2026-11-02 | First draft for development review |

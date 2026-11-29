@@ -35,9 +35,14 @@ sitemap, RSS and llms.txt update themselves. Template: `src/content/pages/_page-
 - **Every analytics value is English**, whatever the page language (page names, titles,
   products, link names, video titles). Only the address is in the page's language.
   `page.language` / `user.browserLanguage` let analysts split languages.
-- **Adobe:** eVars describe context and go on EVERY hit (eVar1 page name, eVar2 type, eVar3 section, eVar4 page
-  language, eVar5 browser language, eVar6 match; Hit expiry). Props count things on their own
-  hit (prop1 page name, prop2 interaction, prop3 video name, prop4 link name).
+- **Adobe:** eVars describe context and go on EVERY hit (eVar1 page name, eVar2 type, eVar3 site section = wiki/shop/media,
+  eVar4 subsection when the page has one, eVar6 page language, eVar9 URL without decoration, eVar10 full URL, eVar11 browser
+  language; Never expires, Most recent: keep the definition broad, the analyst narrows it in Workspace). A prop and its eVar
+  share a number (blocks: 1-10 page, 11-20 visitor, 21-30 actions/finding things, 31-40 articles, 41-50 video). Props count things
+  on their own hit: page views prop1 name, prop2 type, prop3 section, prop4 subsection, prop9 clean URL; other hits prop21 +
+  eVar21 interaction (Hit expiry), prop22/eVar22 link name, prop23/eVar23 link location, prop41 video title. There is NO language
+  match variable: it stays in the data layer only (a segment on eVar6 + eVar11 finds matches and mismatches). Page names start with
+  the site: `wiki:implementation:sdr`, `wiki:home`, `shop:cart`, `media:article:<slug>`; `page.subsection` is the next level.
 - **GA4 purchase `value`** = sum of price × quantity (no tax/shipping). Adobe XDM
   `order.priceTotal` includes tax and shipping.
 - No personal data in data layers. Contact address lives only in the `CONTACT_TO` secret.
@@ -86,21 +91,22 @@ Case studies, Store, Media site, About.
   product-page spec with wireframe + link naming convention, data layer spec). Link names
   (`link_click` / `link clicked`, region:element:detail) are BUILT on the product page by
   `src/scripts/link-names.ts` (templates mark containers: data-region/-module/-position/-item-id;
-  prop4+eVar9 name, prop5+eVar10 region, event5). The dev SDR page renders the script's source;
+  prop22+eVar22 name, prop23+eVar23 region, event5). The dev SDR page renders the script's source;
   `npm run test:links` checks EN = FR. Other store pages and the media site aren't named yet.
-- SDR 1.3 (Nov 28): Mark's requirements BR-11..BR-21 imported from his Excel; new variables (article/video
-  metadata as eVar11-24 + prop8-20, prop6/7 page type/section, campaign, event6-8) are
+- SDR 1.4 (Nov 29): numbering renumbered into subject blocks (see the Adobe rule above and the Part A note below).
+  SDR 1.3 (Nov 28): Mark's requirements BR-11..BR-21 imported from his Excel; new variables (article/video
+  metadata as eVar31-49 + prop31-50, campaign, event6-8) are
   PROPOSED: designed, not sent. Building them needs data layer keys (media.author/subject/publishDate,
   content.characterCount) + bridge + GTM + tests. Sites are all / store-media / store / media.
 - Page scroll reach is LIVE on every page (`trackPageScroll` in `src/scripts/scroll.ts`, loaded from Base.astro):
   page_scroll / page scrolled at 25/50/75/100% of the scrollable page → event11-14. Article body reading
   (`trackScrollDepth`, content scrolled, event3 proposed) is separate. Previous page percent viewed (our Web SDK
   version of getPercentPageViewed) is LIVE: scroll.ts saves {name, percentViewed, initialPercentViewed} in
-  sessionStorage `lab-ppv`; Base.astro reads it into labPage.previousPage; bridge → prop23/eVar27 name,
-  prop24/eVar28 percent, XDM `_markdanalytics.previousPage` (stands for the tenant ID). No extra hits.
+  sessionStorage `lab-ppv`; Base.astro reads it into labPage.previousPage; bridge → prop7/eVar7 name,
+  prop8/eVar8 percent, XDM `_markdanalytics.previousPage` (stands for the tenant ID). No extra hits.
 - Site search is LIVE on all three sites (Mark calls the main site his "wiki"; site = all means wiki + store + media):
   `/search/`, `/shop/search/`, `/media/search/` (FR `/recherche/`). Index built at build time, searched in the browser.
-  search / search performed → prop21 + eVar25 term, event9, event10 (no results); result clicks are link names in
+  search / search performed → prop24 + eVar24 term, event9, event10 (no results); result clicks are link names in
   region `search`. The term is the visitor's words (not translated); emails/long numbers are sent as [redacted],
   and Base.astro rewrites the address to ?q=[redacted] before any tag reads it (keep both tests in step).
 - Data quality: TODO: why QA matters; QA docs = spec tables + checked/date/method columns,
@@ -115,6 +121,15 @@ Case studies, Store, Media site, About.
 ## Queued by Mark, NOT applied yet (wait for his "go ahead"; a Sonnet helper does the mechanical work, the main session reviews)
 
 Mark is still reviewing the SDR on the branch preview and adding to this list. Remove this section once it's applied.
+
+**Part A applied (Nov 29, branch `claude/modest-wright-453lyh`):** items 1 (renumbering), 2 (section = wiki/shop/media, new
+`page.subsection`, `wiki:` page names, `SUBSECTIONS` build check), the expiry values of item 7 (documented in the SDR; the
+bridge comments and design rules updated) and the live new variables (eVar4, eVar9 via new `page.urlClean`, eVar10, eVar21/prop21,
+prop4, prop9) are done, in the bridge, GTM container (`site_subsection`, `page_url_clean`; `language_match` removed), tests, SDR 1.4,
+both workbooks and the EN/FR docs. The language match variable is removed as on `page-name-site-prefix` (flag stays in the data
+layer). Still proposed, NOT sent: ECID (eVar13/prop13), customer ID (eVar14), article name (32), video name (42) and the
+article/video metadata. NOT done (Part B): items 3, 4, 5, 6, 8, the "Pair it with" column and the "Example on this page" column,
+and the "Pair it with" / instances warnings. In the list below, the numbers are the NEW numbers.
 
 1. **Renumber props and eVars into subject blocks; a prop and its eVar share a number** (blanks are fine):
    - Page 1-10: 1 page name, 2 page type, 3 site section, 4 site subsection (new), 5 reserved for a sub-subsection,

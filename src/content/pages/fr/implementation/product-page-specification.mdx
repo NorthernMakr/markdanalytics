@@ -14,7 +14,7 @@ order: 5
 | **Billet** | TAIGA-142 (illustratif) |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Développement** | Équipe front-end de la boutique |
-| **Version** | 1.1, 28 novembre 2026 |
+| **Version** | 1.2, 29 novembre 2026 |
 | **Page** | Fiche produit : `/shop/product/{slug}/` et `/fr/boutique/produit/{slug}/` |
 | **Besoins** | [BR-02, BR-03, BR-04, BR-05, BR-08](/fr/mise-en-oeuvre/besoins-d-affaires/) |
 | **Voir aussi** | [SDR](/fr/mise-en-oeuvre/sdr/) · [SDR pour les développeurs](/fr/mise-en-oeuvre/sdr-developpeurs/) · [spécification de la couche de données](/fr/mise-en-oeuvre/specification-couche-de-donnees/) |
@@ -84,7 +84,7 @@ Règles :
 - **En anglais dans chaque version linguistique.** Un texte traduit ou qui change porte un attribut `data-link-name` avec le texte anglais, rendu de la même façon dans les deux versions linguistiques; sinon, le texte visible sert.
 - **Produits : nom et SKU sur chaque lien qui agit sur un produit.** Ils viennent du conteneur (`data-item-name`, `data-item-id`) : le lien du titre d’une carte produit ne répète donc pas le nom.
 - **La position seulement là où les éléments se répètent** (grilles de produits, listes). Les positions changent quand la mise en page change : un nom ne dépend donc jamais de la position seule.
-- **Minuscules, traits d’union, deux-points entre les parties, 100 caractères au plus.** Adobe tronque les props à [100 octets](https://experienceleague.adobe.com/fr/docs/analytics/implementation/vars/page-vars/prop); le nom va dans `prop4`.
+- **Minuscules, traits d’union, deux-points entre les parties, 100 caractères au plus.** Adobe tronque les props à [100 octets](https://experienceleague.adobe.com/fr/docs/analytics/implementation/vars/page-vars/prop); le nom va dans `prop22`.
 
 ### Comment les noms sont construits
 
@@ -122,7 +122,7 @@ window.lab.adobe({ event: 'cart add', link: { name: 'pdp:add-to-cart:tidepool-da
   productListItems: [{ SKU: 'TG-PK-101', name: 'Tidepool daypack', quantity: 1, priceTotal: 129 }] });
 ```
 
-La gestion des balises associe le nom du lien à `prop4` et à `eVar9`, la zone à `prop5` et à `eVar10`, et fixe `event5` sur chaque hit qui porte un nom de lien; GA4 reçoit `link_name` et `link_region`. Les détails sont dans la [SDR](/fr/mise-en-oeuvre/sdr/). `link_click` et `link clicked` sont inscrits dans la liste des événements permis du site.
+La gestion des balises associe le nom du lien à `prop22` et à `eVar22`, la zone à `prop23` et à `eVar23`, et fixe `event5` sur chaque hit qui porte un nom de lien; GA4 reçoit `link_name` et `link_region`. Les détails sont dans la [SDR](/fr/mise-en-oeuvre/sdr/). `link_click` et `link clicked` sont inscrits dans la liste des événements permis du site.
 
 ## 6. Critères d’acceptation
 
@@ -144,6 +144,7 @@ La gestion des balises associe le nom du lien à `prop4` et à `eVar9`, la zone 
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.2 | 2026-11-29 | Variables du nom et de la zone du lien renumérotées : `prop22`/`eVar22` et `prop23`/`eVar23` (auparavant `prop4`/`eVar9` et `prop5`/`eVar10`) |
 | 1.1 | 2026-11-28 | Boîte de recherche ajoutée à l’en-tête (#12) |
 | 1.0 | 2026-11-24 | Noms de liens construits (`src/scripts/link-names.ts`); les noms des couleurs et des produits suggérés se terminent maintenant par le nom du produit et le SKU |
 | 0.9 | 2026-11-02 | Première ébauche pour la revue de développement |

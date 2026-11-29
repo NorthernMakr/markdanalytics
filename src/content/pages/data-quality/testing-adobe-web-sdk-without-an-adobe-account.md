@@ -63,7 +63,7 @@ Commerce events use the standard XDM `commerce` fields, which Adobe Analytics ma
 | `wishlist add` | `commerce.saveForLaters` | (custom event) |
 | everything else | `web.webinteraction.linkClicks` | link call named after the event |
 
-Products travel in `productListItems` (`SKU`, `name`, `quantity`, `priceTotal`, `productCategories`). Every request also sets Analytics variables directly through `data.__adobe.analytics`, to show that path. The eVars describe the context and go on **every** request, page views and interactions alike: `eVar1` page name, `eVar2` page type, `eVar3` site section, `eVar4` page language, `eVar5` browser language, `eVar6` whether they match. The props count things on the hit where they happen: `prop1` page name on page views, `prop2` the interaction on every other request (`cart add`, `media start`…), `prop3` the video name, `prop4` the link name. Because each request carries its own context, no report depends on how long an eVar persists.
+Products travel in `productListItems` (`SKU`, `name`, `quantity`, `priceTotal`, `productCategories`). Every request also sets Analytics variables directly through `data.__adobe.analytics`, to show that path. The eVars describe the context and go on **every** request, page views and interactions alike: `eVar1` page name, `eVar2` page type, `eVar3` site section (`wiki`, `shop` or `media`), `eVar4` site subsection (when the page has one), `eVar6` page language, `eVar9` page URL without decoration, `eVar10` the full page URL, `eVar11` browser language. The props count things on the hit where they happen: on page views `prop1` page name, `prop2` page type, `prop3` site section, `prop4` site subsection and `prop9` page URL; on every other request `prop21` (and `eVar21`) the interaction (`cart add`, `media start`…), `prop41` the video title, `prop22` the link name. A prop and its eVar share a number wherever both exist. Because each request carries its own context, no report depends on a value carried over from an earlier hit.
 
 ## Seeing it work
 
@@ -91,7 +91,7 @@ A mock Edge validates the client side of an implementation: payload shape, event
 - **No reports.** Nothing reaches Analytics, Customer Journey Analytics or Platform.
 - **No personalization.** Target and Journey Optimizer decisions need the real Edge.
 - **Fake identity.** The ECID is random and only meaningful to this site.
-- **Variable settings.** eVar expiration and allocation, prop pathing and classifications are report suite settings. The mock shows what each request carries, not how Adobe credits or reports it. The intended settings (eVar1–6: Hit expiry, Most recent allocation) still need checking in a real report suite.
+- **Variable settings.** eVar expiration and allocation, prop pathing and classifications are report suite settings. The mock shows what each request carries, not how Adobe credits or reports it. The intended settings (the context eVars: Never expires, Most recent allocation; the previous page, interaction and link eVars have their own settings in the SDR) still need checking in a real report suite.
 - **Video is simplified.** Media events go as link calls, not through Adobe's Streaming Media collection.
 
 For those, the same bridge works unchanged in `live` mode once there's a real datastream to send to.

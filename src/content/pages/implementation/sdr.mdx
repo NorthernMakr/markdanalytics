@@ -12,8 +12,8 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 | Property | Value |
 |---|---|
 | **Document** | Solution design reference, markdanalytics.ca demo sites |
-| **Version** | 1.3, 28 November 2026 (requirements BR-11 to BR-21: article and video metadata in eVars and props, page type and section props, campaigns, promotions, search; all proposed) |
-| **Status** | Live, with 5 variables proposed |
+| **Version** | 1.4, 29 November 2026 (variables renumbered into subject blocks, a prop and its eVar sharing a number; site section now says which site, with a new subsection; page URL, interaction, ECID, customer ID, article name and video name added; expiry changes; the language match variable is dropped) |
+| **Status** | 33 rows live, 46 proposed |
 | **Owner** | Mark Dykeman, analytics lead |
 | **Download** | [Excel workbook (English)](/downloads/markdanalytics-sdr-en.xlsx) · [Excel (français)](/downloads/markdanalytics-sdr-fr.xlsx) |
 | **Built from** | [Business requirements](/implementation/business-requirements/) |
@@ -22,8 +22,12 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 
 ## Design rules
 
-- **eVars describe context; props count things.** Descriptive values (page type, section, language) are eVars sent on every hit with Hit expiry, so no report depends on persistence. Props count actions on their own hit: page name, interaction, video name, link name.
-- **Merchandising and promotions persist on purpose.** The proposed product-list eVar keeps credit with each product until purchase; the promotion eVar lasts the visit. The link name and link location eVars, the internal search term and the campaign tracking code also last the visit, so an order can be credited to the last link clicked, the search that preceded it, or the campaign that brought the visit. Those are the only variables where persistence is the point.
+- **eVars describe context; props count things.** Descriptive values (page type, site section, subsection, language, page URLs) are eVars sent on every hit, so no report depends on a value carried over from an earlier hit. Props count actions on their own hit: page name, interaction, video title, link name.
+- **Numbers are grouped by subject, and a prop and its eVar share a number.** Page 1 to 10, visitor 11 to 20, actions and finding things 21 to 30, articles 31 to 40, video 41 to 50. Blanks are fine and are kept free for later (eVar5 and eVar12 are blank on purpose; prop10 is blank because the full page URL is eVar10 only, as a prop holds 100 bytes). Events keep their numbers.
+- **Site section says which site; subsection is the next level.** Section is `wiki` (this site's own pages), `shop` or `media`; on the wiki the old sections (implementation, process…) are the subsection, and page names start with the site (`wiki:implementation:sdr`).
+- **Keep the definition broad and let the analyst narrow it.** Most eVars never expire and use Most recent allocation. In Workspace the analyst narrows credit with [attribution models and lookback windows](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/overview) instead of the implementation deciding for them. Never expires: the context eVars sent on every hit, the campaign tracking code, internal promotion, and the article and video eVars (the last article, video or campaign keeps credit until another replaces it). Visit: link name, link location and search term, which shouldn't apply on a second visit. Hit: previous page, previous page percent viewed and interaction. Purchase: the product list. Those are report suite settings, which the mock Edge Network can't prove.
+- **Merchandising keeps credit on purpose.** The proposed product-list eVar keeps credit with each product until purchase. Link name, link location and search term last the visit, so an order can be credited to the last link clicked or the search that preceded it.
+- **No language match variable.** The flag stays in the data layer only: a segment on page language (eVar6) and browser language (eVar11) finds matches and mismatches just as easily, so a third variable would only repeat the other two. It was eVar6 until this version.
 - **Every value is English**, whatever the page language. Page language is its own variable.
 - **Expiry and allocation are part of the design.** They're report suite settings, not page code, so the SDR is where they're recorded ([Adobe: eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop)).
 

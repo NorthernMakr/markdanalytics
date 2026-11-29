@@ -11,7 +11,7 @@ order: 6
 | Property | Value |
 |---|---|
 | **Document** | Data layer specification, markdanalytics.ca |
-| **Version** | 1.5, 28 November 2026 |
+| **Version** | 1.6, 29 November 2026 |
 | **Status** | Live |
 | **Owner** | Mark Dykeman, analytics lead |
 | **Audience** | Developers building pages; analysts mapping tags |
@@ -53,18 +53,20 @@ Pushed once per page, before tag managers load.
 
 | Key | Type | Req. | Allowed values / format | Example | Source |
 |---|---|---|---|---|---|
-| `page.name` | string | Yes | Lowercase, colon-separated, starts with the section | `shop:product:tidepool-daypack` | Template + slug |
+| `page.name` | string | Yes | Lowercase, colon-separated, starts with the section (the site), so wiki pages start with `wiki:` | `shop:product:tidepool-daypack`, `wiki:implementation:sdr` | Template + slug |
 | `page.type` | string | Yes | `home`, `article list`, `article`, `section front`, `contact`, `error`, `product listing`, `product detail`, `cart`, `checkout`, `order confirmation`, `search results` | `product detail` | Template |
-| `page.section` | string | Yes | `home`, `basics`, `process`, `implementation`, `data-quality`, `case-studies`, `about`, `contact`, `error`, `shop`, `media`, `site` | `shop` | Template |
+| `page.section` | string | Yes | Which site the page belongs to: `wiki` (markdanalytics.ca's own pages), `shop`, `media` | `shop` | Template |
+| `page.subsection` | string | On the wiki | The level below the site. Wiki: `home`, `basics`, `process`, `implementation`, `data-quality`, `case-studies`, `about`, `contact`, `error`, `site`. Shop: the product category (`packs`, `apparel`, `camp`), on product pages only. Media: the story's news section in English lowercase (`local`, `transportation`, `weather`, `food`, `sports`), on article pages only. Left out where a page has none | `packs` | Template |
 | `page.siteName` | string | Yes | One per site | `Taiga Supply Co. (demo)` | Site config |
 | `page.path` | string | Yes | The real path, in the page's language | `/fr/boutique/produit/sac-de-jour-tidepool/` | URL |
 | `page.language` | string | Yes | `en-CA`, `fr-CA` | `fr-CA` | URL (`/fr/` = French) |
 | `page.environment` | string | Yes | `production`, `development` | `production` | Build |
+| `page.urlClean` | string | Yes | The address without query string or `#anchor`: site and path only | `https://markdanalytics.ca/implementation/sdr/` | `location.origin + location.pathname`, at page load |
 | `user.loginStatus` | string | Yes | `guest` (no logins on this site) | `guest` | Fixed |
 | `user.browserLanguage` | string | Yes | As the browser reports it (BCP 47) | `en-US` | `navigator.languages[0]`, at page load |
 | `user.languageMatch` | boolean | Yes | Do page and browser language share a primary language? | `false` | Computed at page load |
 
-`page.name` is the reporting key: both language versions of a page send the same name.
+`page.name` is the reporting key: both language versions of a page send the same name. The section is the site (`wiki`, `shop`, `media`) and on the wiki the subsection follows it, so what used to be the section (`implementation:sdr`) is now `wiki:implementation:sdr`. The full address, with search terms and campaign IDs, isn't a data layer key: tags read it from the browser (`location.href`; GA4 `page_location`).
 
 Example, French product page:
 
@@ -72,7 +74,7 @@ Example, French product page:
 {
   "event": "page_data_ready",
   "page": { "name": "shop:product:tidepool-daypack", "type": "product detail", "section": "shop",
-            "siteName": "Taiga Supply Co. (demo)", "path": "/fr/boutique/produit/sac-de-jour-tidepool/",
+            "subsection": "packs", "siteName": "Taiga Supply Co. (demo)", "path": "/fr/boutique/produit/sac-de-jour-tidepool/",
             "language": "fr-CA", "environment": "production" },
   "user": { "loginStatus": "guest", "browserLanguage": "en-US", "languageMatch": false },
   "product": { "sku": "TG-PK-101", "name": "Tidepool daypack", "category": "packs",
@@ -135,13 +137,13 @@ Our Web SDK version of Adobe's [getPercentPageViewed](https://experienceleague.a
 
 | Key | Type | Req. | Format | Example |
 |---|---|---|---|---|
-| `previousPage.name` | string | Yes | The previous page's `page.name` | `implementation:sdr` |
+| `previousPage.name` | string | Yes | The previous page's `page.name` | `wiki:implementation:sdr` |
 | `previousPage.percentViewed` | number | Yes | Highest percent of the page on screen, 0–100 | `55` |
 | `previousPage.initialPercentViewed` | number | Yes | Percent on screen when it loaded, 0–100 | `11` |
 
 ### 6.6 Site search (`page.type` = `search results`)
 
-The wiki, the store and the news site each have a search page (`site:search`, `shop:search`, `media:search`). Each search sends one event, `search` / `search performed`, after the results are listed.
+The wiki, the store and the news site each have a search page (`wiki:site:search`, `shop:search`, `media:search`). Each search sends one event, `search` / `search performed`, after the results are listed.
 
 | Key (GA4 / Adobe) | Type | Format | Example |
 |---|---|---|---|
@@ -212,7 +214,7 @@ Elements that already send their own event (add to cart, save to wishlist, relat
 
 ## 9. How this spec is enforced
 
-- **At build time,** every page's `page.type`, `page.section`, `page.name` and `page.language` are checked against the allowed lists in `src/config/analytics.ts`. A page that breaks a rule fails the build.
+- **At build time,** every page's `page.type`, `page.section`, `page.subsection`, `page.name` and `page.language` are checked against the allowed lists in `src/config/analytics.ts`. A page that breaks a rule fails the build.
 - **In the browser, outside production,** every push is checked: an event name not listed in section 8, or a forbidden key from section 4, logs a warning in the console.
 - **Site-wide,** a test loads every page in both languages and checks that each French page sends the same `page.name` and `content.title` as its English twin.
 
@@ -222,6 +224,7 @@ To add a value or event: add it to the allowed list first, then to this document
 
 | Version | Date | Change |
 |---|---|---|
+| 1.6 | 2026-11-29 | `page.section` now says which site (`wiki`, `shop`, `media`); new `page.subsection` (on the wiki, the old section); wiki page names start with `wiki:`; new `page.urlClean`. Adobe props and eVars renumbered into subject blocks (see the SDR) |
 | 1.5 | 2026-11-28 | Added `page_scroll` / `page scrolled` on every page, `previousPage` (previous page percent viewed) and site search |
 | 1.4 | 2026-11-24 | Added `link_click` / `link clicked` and the link name fields on existing events |
 | 1.3 | 2026-11-02 | Sections renamed (basics, process, implementation, data-quality, case-studies, about) |

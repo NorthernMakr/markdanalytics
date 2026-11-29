@@ -8,7 +8,7 @@ tags: [gouvernance, assurance qualité, documentation, couche de données, Adobe
 platform: Both
 ---
 
-Dans les grandes organisations, la plupart des problèmes d’analytique ne sont pas des problèmes de balisage. Ce sont des problèmes de mémoire. Personne ne se souvient pourquoi l’eVar37 existe, quelle équipe l’a demandée, si l’événement d’étape de paiement se déclenche encore dans la nouvelle application, ou laquelle des trois dimensions « type de page » est la bonne. Les balises fonctionnent; le savoir qui les entoure s’est évaporé.
+Dans les grandes organisations, la plupart des problèmes d’analytique ne sont pas des problèmes de balisage. Ce sont des problèmes de mémoire. Personne ne se souvient pourquoi l’eVar57 existe, quelle équipe l’a demandée, si l’événement d’étape de paiement se déclenche encore dans la nouvelle application, ou laquelle des trois dimensions « type de page » est la bonne. Les balises fonctionnent; le savoir qui les entoure s’est évaporé.
 
 Une pratique règle ce problème en consignant les choses de façon cohérente, et en faisant de la version écrite celle que les gens utilisent vraiment. Cette page présente ce que je documenterais si je dirigeais une pratique d’analytique numérique en entreprise, et pourquoi chaque élément mérite sa place. Les pages suivantes de cette section approfondiront chacun d’eux, avec la [boutique démo](/fr/boutique/) et le [site média](/fr/medias/) de ce domaine comme exemples concrets. La [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/) montre comment les pièces s’assemblent et lesquelles ce site a construites.
 
@@ -49,14 +49,14 @@ Chaque variable a une fiche dans le plan de marquage, toujours avec les mêmes c
 | Définition | Le gabarit de la page : accueil, article, fiche produit, panier, caisse, confirmation de commande |
 | Source dans la couche de données | `page.type` |
 | Valeurs permises et format | En minuscules, tirées d’une liste fixe; aucun texte libre |
-| Adobe Analytics | `eVar2`, expiration au hit, attribution à la plus récente; avec le Web SDK, `data.__adobe.analytics` |
+| Adobe Analytics | `eVar2`, n’expire jamais, attribution à la plus récente; avec le Web SDK, `data.__adobe.analytics` |
 | GA4 | Paramètre d’événement `page_type`, dimension personnalisée de portée événement « Page type » |
 | Définie sur | Chaque hit de la page : la page vue et chaque interaction. Chaque hit porte sa propre valeur; rien ne dépend de la persistance |
 | Classification de confidentialité | Pas une donnée personnelle |
 | Responsable | Responsable de l’analytique |
 | Statut | En production depuis le 2026-10-29 |
 | Vérifiée | Envois côté client dans l’Edge Network simulé; traitement côté Adobe pas encore vérifié dans une suite de rapports |
-| Notes et historique | 2026-11-02 : passage de `prop1` + `eVar1` sur les pages vues seulement à `eVar2` sur chaque hit (eVar1 est maintenant le nom de page) |
+| Notes et historique | 2026-11-02 : passage de `prop1` + `eVar1` sur les pages vues seulement à `eVar2` sur chaque hit (eVar1 est maintenant le nom de page); 2026-11-29 : l’expiration passe du hit à « n’expire jamais », et l’emplacement reste eVar2 (le type de page est aussi `prop2`) |
 
 Deux champs font l’essentiel du travail. La **question d’affaires** empêche de créer des variables « au cas où ». La **source dans la couche de données** sépare ce que le site expose de la façon dont chaque outil le stocke : une migration d’outil ne change donc pas le site.
 
@@ -99,7 +99,7 @@ Les emplacements sont limités. Une propriété GA4 standard permet [50 dimensio
 
 ### Modifier ou retirer une variable
 
-- **Ne jamais réaffecter en silence.** Réutiliser l’eVar37 pour autre chose sans rupture dans les données corrompt chaque tendance historique qui l’utilise. Si un emplacement doit être réutilisé, retirez l’ancien sens, effacez les libellés des anciennes données et annotez la date.
+- **Ne jamais réaffecter en silence.** Réutiliser l’eVar57 pour autre chose sans rupture dans les données corrompt chaque tendance historique qui l’utilise. Si un emplacement doit être réutilisé, retirez l’ancien sens, effacez les libellés des anciennes données et annotez la date.
 - **Modifier les définitions, pas les noms, par le même processus** que l’ajout d’une variable, en gardant l’ancienne définition dans l’historique de la fiche.
 - **Retirer en deux temps :** marquer comme dépréciée (toujours recueillie, signalée dans les rapports) pendant un cycle de rapports, puis cesser la collecte et archiver.
 - **Annoter les rapports** dans les deux outils à la date de tout changement qui touche les tendances.
@@ -159,21 +159,24 @@ Elles sont recueillies sur chaque propriété dès le premier jour. Les deux var
 | Couche de données | Adobe Analytics | GA4 |
 |---|---|---|
 | `page.name` | `pageName` (`web.webPageDetails.name`), `eVar1`, `prop1` | `page_name` |
-| `page.type` | `eVar2` | `page_type` |
-| `page.section` | `eVar3`, canal | `site_section` |
+| `page.type` | `eVar2`, `prop2` | `page_type` |
+| `page.section` (le site : `wiki`, `shop` ou `media`) | `eVar3`, `prop3`, canal | `site_section` |
+| `page.subsection` (le niveau sous le site) | `eVar4`, `prop4` | `site_subsection` |
+| `page.urlClean` (adresse sans chaîne de requête ni ancre `#`) | `eVar9`, `prop9` | `page_url_clean` |
+| L’adresse complète | `eVar10` (une prop contient 100 octets) | `page_location` (native) |
 | `page.siteName` | suite de rapports ou `eVar` | `site_name` |
 | `page.environment` | `eVar` | `site_environment` |
-| `page.language` | `eVar4` | `page_language` |
-| `user.browserLanguage` | `eVar5` | `browser_language` |
-| `user.languageMatch` | `eVar6` (`match` / `mismatch`) | `language_match` |
+| `page.language` | `eVar6` | `page_language` |
+| `user.browserLanguage` | `eVar11` | `browser_language` |
+| `user.languageMatch` | Non envoyé (un segment sur `eVar6` et `eVar11` repère les concordances et les non-concordances; le numéro qui la portait n’est pas attribué) | Non envoyé |
 | `user.loginStatus` | `eVar` (expiration à la visite) | `login_status` (portée utilisateur) |
 | `content.*` | des `eVar` par champ de contenu | paramètres `content_*` |
 
 **Comment les variables Adobe sont réparties.** Les eVars *décrivent* le contexte; les props *comptent* des choses.
 
-- **Les eVars** portent les valeurs descriptives ci-dessus et sont envoyées sur **chaque hit de la page** : la page vue et chaque interaction (événements de produit, de panier, de vidéo et de clic). Elles expirent au hit : chaque hit porte donc son propre contexte, et aucun rapport ne dépend de la durée de persistance d’une valeur. L’expiration et l’attribution des eVars sont des réglages de la suite de rapports, pas du code de page; elles font donc partie de la spécification : ici, expiration au hit et attribution à la plus récente.
-- **Les props** comptent des choses sur le hit où elles surviennent, sans jamais persister : `prop1` nom de page (pages vues), `prop2` interaction (tous les autres hits, comme `cart add`, `purchase` ou `media start`), `prop3` nom de la vidéo, `prop4` nom du lien, `prop5` zone du lien.
-- **Les clics de liens** suivent l’habitude d’associer une prop à une eVar et à un événement compteur : le nom et la zone du lien vont aussi dans `eVar9` et `eVar10` (expiration à la visite, pour qu’une commande puisse être créditée au dernier lien cliqué), et `event5` compte les clics. Voir la [SDR](/fr/mise-en-oeuvre/sdr/).
+- **Les eVars** portent les valeurs descriptives ci-dessus et sont envoyées sur **chaque hit de la page** : la page vue et chaque interaction (événements de produit, de panier, de vidéo et de clic). Chaque hit porte son propre contexte : aucun rapport ne dépend d’une valeur reportée d’un hit précédent. L’expiration et l’attribution des eVars sont des réglages de la suite de rapports, pas du code de page; elles font donc partie de la spécification : ici, n’expire jamais et attribution à la plus récente. La définition reste large dans l’implémentation, et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection.
+- **Les props** comptent des choses sur le hit où elles surviennent, sans jamais persister : `prop1` nom de page, `prop2` type de page, `prop3` section du site, `prop4` sous-section du site et `prop9` adresse de la page (pages vues), `prop21` interaction (tous les autres hits, comme `cart add`, `purchase` ou `media start`; `eVar21` contient la même valeur), `prop22` nom du lien, `prop23` emplacement du lien, `prop41` titre de la vidéo. Une prop et son eVar partagent un numéro partout où les deux existent.
+- **Les clics de liens** suivent l’habitude d’associer une prop à une eVar et à un événement compteur : le nom et la zone du lien vont aussi dans `eVar22` et `eVar23` (expiration à la visite, pour qu’une commande puisse être créditée au dernier lien cliqué), et `event5` compte les clics. Voir la [SDR](/fr/mise-en-oeuvre/sdr/).
 
 GA4 n’a pas besoin d’une règle équivalente : les paramètres communs de la balise Google accompagnent chaque événement qu’elle envoie.
 

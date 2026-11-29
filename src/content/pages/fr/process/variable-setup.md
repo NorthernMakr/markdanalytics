@@ -24,7 +24,7 @@ order: 2
 ## Adobe Analytics
 
 1. **Choisir le type de variable.** Une eVar persiste et reçoit le crédit d’événements ultérieurs; une prop ne s’applique qu’à l’appel où elle est définie; un événement de succès compte quelque chose ([Adobe : eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop), [événements de succès](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/success-event), en anglais).
-2. **La configurer dans la suite de rapports.** On donne un nom à l’emplacement et, pour une eVar, une expiration et une attribution. Ce sont des réglages de la suite de rapports, pas du code de page; on les consigne donc dans la [SDR](/fr/mise-en-oeuvre/sdr/). Pour le type de page sur ce site : `eVar2`, expiration à l’appel, attribution à la valeur la plus récente.
+2. **La configurer dans la suite de rapports.** On donne un nom à l’emplacement et, pour une eVar, une expiration et une attribution. Ce sont des réglages de la suite de rapports, pas du code de page; on les consigne donc dans la [SDR](/fr/mise-en-oeuvre/sdr/). Pour le type de page sur ce site : `eVar2`, n’expire jamais, attribution à la valeur la plus récente (l’analyste la restreint dans Workspace).
 3. **Envoyer la valeur à partir des balises.** Avec le Web SDK, la façon recommandée par Adobe de définir les eVars, les props et les événements est l’objet `data` ([Adobe : configurer Analytics avec le Web SDK](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics), en anglais) :
 
    ```js

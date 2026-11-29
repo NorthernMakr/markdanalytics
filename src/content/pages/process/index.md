@@ -8,7 +8,7 @@ tags: [governance, QA, documentation, data layer, Adobe Analytics, GA4]
 platform: Both
 ---
 
-Most analytics problems in large organisations aren't tagging problems. They're memory problems. Nobody remembers why eVar37 exists, which team asked for it, whether the checkout step event still fires on the new app, or which of three "page type" dimensions is the right one. The tags work; the knowledge around them has evaporated.
+Most analytics problems in large organisations aren't tagging problems. They're memory problems. Nobody remembers why eVar57 exists, which team asked for it, whether the checkout step event still fires on the new app, or which of three "page type" dimensions is the right one. The tags work; the knowledge around them has evaporated.
 
 A practice fixes that by writing things down in a consistent way, and by making the written version the thing people actually use. This page sets out what I'd document if I were running an enterprise digital analytics practice, and why each piece earns its place. Later pages in this section go deeper on each one, using the [demo store](/shop/) and [media site](/media/) on this domain as worked examples. The [implementation map](/process/implementation-map/) shows how the pieces fit together and which of them this site has built.
 
@@ -49,14 +49,14 @@ Every variable gets one record in the tracking plan, with the same fields every 
 | Definition | The template of the page: home, article, product detail, cart, checkout, order confirmation |
 | Data layer source | `page.type` |
 | Allowed values and format | Lowercase, from a fixed list; no free text |
-| Adobe Analytics | `eVar2`, expiration Hit, allocation Most recent; via Web SDK, `data.__adobe.analytics` |
+| Adobe Analytics | `eVar2`, expiration Never, allocation Most recent; via Web SDK, `data.__adobe.analytics` |
 | GA4 | Event parameter `page_type`, event-scoped custom dimension "Page type" |
 | Set on | Every hit from the page: the page view and every interaction on it. Each hit carries its own value; nothing relies on persistence |
 | Privacy classification | Not personal data |
 | Owner | Analytics lead |
 | Status | Live since 2026-10-29 |
 | Verified | Client payloads in the mock Edge Network; Adobe-side processing not yet verified in a report suite |
-| Notes and history | 2026-11-02: moved from `prop1` + `eVar1` on page views only to `eVar2` on every hit (eVar1 is now the page name) |
+| Notes and history | 2026-11-02: moved from `prop1` + `eVar1` on page views only to `eVar2` on every hit (eVar1 is now the page name); 2026-11-29: expiration changed from Hit to Never, and the slot kept as eVar2 (page type is also `prop2`) |
 
 Two fields do most of the work. **Business question** stops variables being created "just in case". **Data layer source** separates what the site exposes from how each tool stores it, so a tool migration doesn't change the site.
 
@@ -99,7 +99,7 @@ Slots are finite. A standard GA4 property allows [50 event-scoped and 25 user-sc
 
 ### Changing or retiring a variable
 
-- **Never repurpose silently.** Reusing eVar37 for something new without a break in the data corrupts every historical trend that uses it. If a slot must be reused, retire the old meaning, clear the old data's labels, and annotate the date.
+- **Never repurpose silently.** Reusing eVar57 for something new without a break in the data corrupts every historical trend that uses it. If a slot must be reused, retire the old meaning, clear the old data's labels, and annotate the date.
 - **Change definitions, not names, through the same process** as adding a variable, with the old definition kept in the record's history.
 - **Retire in two steps:** mark as deprecated (still collected, flagged in reports) for one reporting cycle, then stop collecting and archive.
 - **Annotate reports** in both tools on the date of any change that affects trends.
@@ -159,21 +159,24 @@ These are collected on every property from day one. The two language variables a
 | Data layer | Adobe Analytics | GA4 |
 |---|---|---|
 | `page.name` | `pageName` (`web.webPageDetails.name`), `eVar1`, `prop1` | `page_name` |
-| `page.type` | `eVar2` | `page_type` |
-| `page.section` | `eVar3`, channel | `site_section` |
+| `page.type` | `eVar2`, `prop2` | `page_type` |
+| `page.section` (which site: `wiki`, `shop` or `media`) | `eVar3`, `prop3`, channel | `site_section` |
+| `page.subsection` (the level below the site) | `eVar4`, `prop4` | `site_subsection` |
+| `page.urlClean` (address without query string or `#anchor`) | `eVar9`, `prop9` | `page_url_clean` |
+| The full address | `eVar10` (a prop holds 100 bytes) | `page_location` (built in) |
 | `page.siteName` | report suite or `eVar` | `site_name` |
 | `page.environment` | `eVar` | `site_environment` |
-| `page.language` | `eVar4` | `page_language` |
-| `user.browserLanguage` | `eVar5` | `browser_language` |
-| `user.languageMatch` | `eVar6` (`match` / `mismatch`) | `language_match` |
+| `page.language` | `eVar6` | `page_language` |
+| `user.browserLanguage` | `eVar11` | `browser_language` |
+| `user.languageMatch` | Not sent (a segment on `eVar6` and `eVar11` finds matches and mismatches; the number that held it is unassigned) | Not sent |
 | `user.loginStatus` | `eVar` (visit expiry) | `login_status` (user-scoped) |
 | `content.*` | `eVar`s per content field | `content_*` parameters |
 
 **How the Adobe variables are laid out.** eVars *describe* the context; props *count* things.
 
-- **eVars** hold the descriptive values above and are sent on **every hit from the page**: the page view and every interaction (product, cart, video and click events). They're set to expire on the hit, so each hit carries its own context and no report depends on how long a value persists. eVar expiration and allocation are report suite settings, not page code, so they're part of the spec: here, Hit expiry and Most recent allocation.
-- **Props** count things on the hit where they happen, and never persist: `prop1` page name (page views), `prop2` interaction (every other hit, such as `cart add`, `purchase` or `media start`), `prop3` video name, `prop4` link name, `prop5` link region.
-- **Link clicks** follow the habit of pairing a prop with an eVar and a counter event: the link name and region also go in `eVar9` and `eVar10` (Visit expiry, so an order can be credited to the last link clicked), with `event5` counting the clicks. See the [SDR](/implementation/sdr/).
+- **eVars** hold the descriptive values above and are sent on **every hit from the page**: the page view and every interaction (product, cart, video and click events). Each hit carries its own context, so no report depends on a value being carried over from an earlier hit. eVar expiration and allocation are report suite settings, not page code, so they're part of the spec: here, Never expires and Most recent allocation. The definition is kept broad in the implementation, and the analyst narrows it in Workspace with attribution models and lookback windows.
+- **Props** count things on the hit where they happen, and never persist: `prop1` page name, `prop2` page type, `prop3` site section, `prop4` site subsection and `prop9` page URL (page views), `prop21` interaction (every other hit, such as `cart add`, `purchase` or `media start`; `eVar21` holds the same value), `prop22` link name, `prop23` link location, `prop41` video title. A prop and its eVar share a number wherever both exist.
+- **Link clicks** follow the habit of pairing a prop with an eVar and a counter event: the link name and region also go in `eVar22` and `eVar23` (Visit expiry, so an order can be credited to the last link clicked), with `event5` counting the clicks. See the [SDR](/implementation/sdr/).
 
 GA4 needs no equivalent rule: the Google tag's shared parameters go on every event it sends.
 

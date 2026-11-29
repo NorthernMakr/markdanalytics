@@ -11,7 +11,7 @@ order: 6
 | Propriété | Valeur |
 |---|---|
 | **Document** | Spécification de la couche de données, markdanalytics.ca |
-| **Version** | 1.5, 28 novembre 2026 |
+| **Version** | 1.6, 29 novembre 2026 |
 | **Statut** | En production |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Public** | Développeurs qui construisent les pages; analystes qui configurent les balises |
@@ -53,18 +53,20 @@ Envoyé une fois par page, avant le chargement des gestionnaires de balises.
 
 | Clé | Type | Oblig. | Valeurs permises / format | Exemple | Source |
 |---|---|---|---|---|---|
-| `page.name` | chaîne | Oui | Minuscules, séparées par des deux-points, commence par la section | `shop:product:tidepool-daypack` | Gabarit + slug |
+| `page.name` | chaîne | Oui | Minuscules, séparées par des deux-points, commence par la section (le site), donc les pages du wiki commencent par `wiki:` | `shop:product:tidepool-daypack`, `wiki:implementation:sdr` | Gabarit + slug |
 | `page.type` | chaîne | Oui | `home`, `article list`, `article`, `section front`, `contact`, `error`, `product listing`, `product detail`, `cart`, `checkout`, `order confirmation`, `search results` | `product detail` | Gabarit |
-| `page.section` | chaîne | Oui | `home`, `basics`, `process`, `implementation`, `data-quality`, `case-studies`, `about`, `contact`, `error`, `shop`, `media`, `site` | `shop` | Gabarit |
+| `page.section` | chaîne | Oui | Le site auquel appartient la page : `wiki` (les pages de markdanalytics.ca), `shop`, `media` | `shop` | Gabarit |
+| `page.subsection` | chaîne | Sur le wiki | Le niveau sous le site. Wiki : `home`, `basics`, `process`, `implementation`, `data-quality`, `case-studies`, `about`, `contact`, `error`, `site`. Boutique : la catégorie de produits (`packs`, `apparel`, `camp`), sur les fiches produit seulement. Médias : la rubrique de l’article en anglais, en minuscules (`local`, `transportation`, `weather`, `food`, `sports`), sur les pages d’article seulement. Omise quand une page n’en a pas | `packs` | Gabarit |
 | `page.siteName` | chaîne | Oui | Une valeur par site | `Taiga Supply Co. (demo)` | Configuration du site |
 | `page.path` | chaîne | Oui | Le vrai chemin, dans la langue de la page | `/fr/boutique/produit/sac-de-jour-tidepool/` | URL |
 | `page.language` | chaîne | Oui | `en-CA`, `fr-CA` | `fr-CA` | URL (`/fr/` = français) |
 | `page.environment` | chaîne | Oui | `production`, `development` | `production` | Construction |
+| `page.urlClean` | chaîne | Oui | L’adresse sans chaîne de requête ni ancre `#` : site et chemin seulement | `https://markdanalytics.ca/mise-en-oeuvre/sdr/` | `location.origin + location.pathname`, au chargement |
 | `user.loginStatus` | chaîne | Oui | `guest` (aucune connexion sur ce site) | `guest` | Fixe |
 | `user.browserLanguage` | chaîne | Oui | Telle que le navigateur la donne (BCP 47) | `en-US` | `navigator.languages[0]`, au chargement |
 | `user.languageMatch` | booléen | Oui | La langue de la page et celle du navigateur partagent-elles la même langue principale? | `false` | Calculé au chargement |
 
-`page.name` est la clé de rapport : les deux versions linguistiques d’une page envoient le même nom.
+`page.name` est la clé de rapport : les deux versions linguistiques d’une page envoient le même nom. La section est le site (`wiki`, `shop`, `media`) et, sur le wiki, la sous-section la suit : ce qui était la section (`implementation:sdr`) devient `wiki:implementation:sdr`. L’adresse complète, avec termes de recherche et codes de campagne, n’est pas une clé de la couche de données : les balises la lisent dans le navigateur (`location.href`; `page_location` dans GA4).
 
 Exemple, fiche produit française :
 
@@ -72,7 +74,7 @@ Exemple, fiche produit française :
 {
   "event": "page_data_ready",
   "page": { "name": "shop:product:tidepool-daypack", "type": "product detail", "section": "shop",
-            "siteName": "Taiga Supply Co. (demo)", "path": "/fr/boutique/produit/sac-de-jour-tidepool/",
+            "subsection": "packs", "siteName": "Taiga Supply Co. (demo)", "path": "/fr/boutique/produit/sac-de-jour-tidepool/",
             "language": "fr-CA", "environment": "production" },
   "user": { "loginStatus": "guest", "browserLanguage": "en-US", "languageMatch": false },
   "product": { "sku": "TG-PK-101", "name": "Tidepool daypack", "category": "packs",
@@ -135,13 +137,13 @@ Notre version Web SDK du module [getPercentPageViewed](https://experienceleague.
 
 | Clé | Type | Requis | Format | Exemple |
 |---|---|---|---|---|
-| `previousPage.name` | chaîne | Oui | Le `page.name` de la page précédente | `implementation:sdr` |
+| `previousPage.name` | chaîne | Oui | Le `page.name` de la page précédente | `wiki:implementation:sdr` |
 | `previousPage.percentViewed` | nombre | Oui | Pourcentage le plus élevé de la page à l’écran, de 0 à 100 | `55` |
 | `previousPage.initialPercentViewed` | nombre | Oui | Pourcentage à l’écran au chargement, de 0 à 100 | `11` |
 
 ### 6.6 Recherche sur le site (`page.type` = `search results`)
 
-Le wiki, la boutique et le site de nouvelles ont chacun une page de recherche (`site:search`, `shop:search`, `media:search`). Chaque recherche envoie un événement, `search` / `search performed`, une fois les résultats affichés.
+Le wiki, la boutique et le site de nouvelles ont chacun une page de recherche (`wiki:site:search`, `shop:search`, `media:search`). Chaque recherche envoie un événement, `search` / `search performed`, une fois les résultats affichés.
 
 | Clé (GA4 / Adobe) | Type | Format | Exemple |
 |---|---|---|---|
@@ -212,7 +214,7 @@ Les éléments qui envoient déjà leur propre événement (ajout au panier, ajo
 
 ## 9. Comment cette spécification est appliquée
 
-- **À la construction,** le `page.type`, le `page.section`, le `page.name` et le `page.language` de chaque page sont vérifiés par rapport aux listes permises de `src/config/analytics.ts`. Une page qui enfreint une règle fait échouer la construction.
+- **À la construction,** le `page.type`, le `page.section`, le `page.subsection`, le `page.name` et le `page.language` de chaque page sont vérifiés par rapport aux listes permises de `src/config/analytics.ts`. Une page qui enfreint une règle fait échouer la construction.
 - **Dans le navigateur, hors production,** chaque envoi est vérifié : un nom d’événement absent de la section 8, ou une clé interdite de la section 4, affiche un avertissement dans la console.
 - **Sur tout le site,** un test charge chaque page dans les deux langues et vérifie que chaque page française envoie le même `page.name` et le même `content.title` que sa jumelle anglaise.
 
@@ -222,6 +224,7 @@ Pour ajouter une valeur ou un événement : l’ajouter d’abord à la liste pe
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.6 | 2026-11-29 | `page.section` dit maintenant de quel site il s’agit (`wiki`, `shop`, `media`); nouvelle `page.subsection` (sur le wiki, l’ancienne section); les noms de page du wiki commencent par `wiki:`; nouvelle `page.urlClean`. Props et eVars Adobe renumérotées par blocs thématiques (voir la SDR) |
 | 1.5 | 2026-11-28 | Ajout de `page_scroll` / `page scrolled` sur chaque page, de `previousPage` (pourcentage vu de la page précédente) et de la recherche sur le site |
 | 1.4 | 2026-11-24 | Ajout de `link_click` / `link clicked` et des champs de nom de lien sur les événements existants |
 | 1.3 | 2026-11-02 | Sections renommées (basics, process, implementation, data-quality, case-studies, about) |
