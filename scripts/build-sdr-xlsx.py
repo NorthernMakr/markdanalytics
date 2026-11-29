@@ -28,7 +28,7 @@ L = {
                  ("Status", "Live = collected and checked in the browser; Proposed = designed, not built.")],
     summary="Summary", live="Live", proposed="Proposed", total="Variables",
     h_req=["ID","Question","Decision it informs","KPIs","Site","Priority","Owner","Answered by"],
-    h_sdr=["Variable","Name","Requirements","Data layer source","Example","Expiry","Allocation","Set on","GA4","GA4 scope","Status"],
+    h_sdr=["Variable","Name","Requirements","Data layer source","Example","Expiry","Allocation","Set on","GA4","GA4 scope","Status","Check rule"],
     h_dev=["Expose in the data layer","Why (brief)","Example","Send on","Status"],
     h_biz=["Name","What it means","Pair it with","Don’t pair it with","Why this kind of variable","Adobe","Example","GA4","Status"],
     site={"all":"All","store-media":"Store & Media","store":"Store","media":"Media"}, prio={"High":"High","Medium":"Medium"}, all="All variables",
@@ -57,7 +57,7 @@ L = {
                  ("Statut", "En production = recueillie et vérifiée dans le navigateur; Proposé = conçue, pas construite.")],
     summary="Résumé", live="En production", proposed="Proposé", total="Variables",
     h_req=["ID","Question","Décision éclairée","Indicateurs","Site","Priorité","Responsable","Variables"],
-    h_sdr=["Variable","Nom","Besoins","Source (couche de données)","Exemple","Expiration","Attribution","Fixée sur","GA4","Portée GA4","Statut"],
+    h_sdr=["Variable","Nom","Besoins","Source (couche de données)","Exemple","Expiration","Attribution","Fixée sur","GA4","Portée GA4","Statut","Règle de vérification"],
     h_dev=["À exposer dans la couche de données","Pourquoi (en bref)","Exemple","Envoyer sur","Statut"],
     h_biz=["Nom","Ce que ça signifie","À associer à","À ne pas associer à","Pourquoi ce type de variable","Adobe","Exemple","GA4","Statut"],
     site={"all":"Tous","store-media":"Boutique et médias","store":"Boutique","media":"Médias"}, prio={"High":"Haute","Medium":"Moyenne"}, all="Toutes les variables",
@@ -82,6 +82,18 @@ body_font = Font(name=FONT, size=10)
 thin = Side(style="thin", color="D5DAE1")
 border = Border(left=thin, right=thin, top=thin, bottom=thin)
 wrap = Alignment(wrap_text=True, vertical="top")
+
+def check_text(v):
+    """Compact text form of a row's optional check rule (read by tools/sdr-check; syntax in its README)."""
+    c = v.get("check")
+    if not c:
+        return None
+    parts = [f"{k}={c[k]}" for k in ("when", "source", "pattern", "absentOn") if c.get(k)]
+    if c.get("events"):
+        parts.append("events=" + "|".join(f"{k}:{x}" for k, x in c["events"].items()))
+    if c.get("optional"):
+        parts.append("optional=true")
+    return "; ".join(parts)
 
 def table(ws, headers, rows, widths, status_col=None, lang="en"):
     ws.append(headers)
@@ -150,8 +162,9 @@ def build(lang):
     # SDR
     ws = wb.create_sheet(t["sdr"])
     rows = [[v["adobe"], tx(v["name"]), ", ".join(v["reqs"]), v["dl"], v["example"], v["expiry"], v["allocation"],
-             tx(v["setOn"]), v["ga4"]["name"], v["ga4"]["scope"], st(v["status"])] for v in data["variables"]]
-    table(ws, t["h_sdr"], rows, [22, 26, 13, 34, 28, 11, 13, 26, 30, 10, 14], status_col=11, lang=lang)
+             tx(v["setOn"]), v["ga4"]["name"], v["ga4"]["scope"], st(v["status"]), check_text(v)] for v in data["variables"]]
+    # Column K stays Status (the About sheet's summary formulas read it); Check rule is last (column L)
+    table(ws, t["h_sdr"], rows, [22, 26, 13, 34, 28, 11, 13, 26, 30, 10, 14, 60], status_col=11, lang=lang)
 
     # Developers
     ws = wb.create_sheet(t["dev"])

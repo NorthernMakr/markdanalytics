@@ -480,6 +480,11 @@
       "ga4": {
         "name": "page_title (overridden) + page_name",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "page.name",
+        "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
       }
     },
     {
@@ -522,6 +527,11 @@
       "avoid": {
         "en": "Instances, Occurrences; orders and searches (each happens on one page)",
         "fr": "Instances, Occurrences; commandes et recherches (chacune se produit sur une seule page)"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "page.name",
+        "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
       }
     },
     {
@@ -563,6 +573,10 @@
       "avoid": {
         "en": "Instances, Occurrences",
         "fr": "Instances, Occurrences"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "page.type"
       }
     },
     {
@@ -603,6 +617,11 @@
       "avoid": {
         "en": "Instances, Occurrences",
         "fr": "Instances, Occurrences"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "page.section",
+        "pattern": "^(wiki|shop|media)$"
       }
     },
     {
@@ -643,6 +662,11 @@
       "avoid": {
         "en": "Instances, Occurrences",
         "fr": "Instances, Occurrences"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "page.subsection",
+        "pattern": "^[a-z0-9-]+$"
       }
     },
     {
@@ -683,6 +707,11 @@
       "avoid": {
         "en": "Instances, Occurrences",
         "fr": "Instances, Occurrences"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "page.language",
+        "pattern": "^[a-z]{2}-[A-Z]{2}$"
       }
     },
     {
@@ -720,6 +749,11 @@
       "ga4": {
         "name": "previous_page_name",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "previousPage.name",
+        "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
       }
     },
     {
@@ -757,6 +791,11 @@
       "ga4": {
         "name": "previous_page_percent_viewed",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "previousPage.percentViewed",
+        "pattern": "^\\d{1,3}$"
       }
     },
     {
@@ -798,6 +837,11 @@
       "avoid": {
         "en": "Instances, Occurrences",
         "fr": "Instances, Occurrences"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "page.urlClean",
+        "pattern": "^https?://[^?#]+$"
       }
     },
     {
@@ -839,6 +883,10 @@
       "avoid": {
         "en": "Instances, Occurrences",
         "fr": "Instances, Occurrences"
+      },
+      "check": {
+        "when": "every-hit",
+        "pattern": "^https?://"
       }
     },
     {
@@ -879,6 +927,10 @@
       "avoid": {
         "en": "Instances, Occurrences",
         "fr": "Instances, Occurrences"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "user.browserLanguage"
       }
     },
     {
@@ -989,6 +1041,11 @@
       "ga4": {
         "name": "event_name (built in)",
         "scope": "Event"
+      },
+      "check": {
+        "when": "interaction",
+        "source": "event",
+        "absentOn": "page-view"
       }
     },
     {
@@ -1032,6 +1089,11 @@
       "avoid": {
         "en": "Page views",
         "fr": "Pages vues"
+      },
+      "check": {
+        "when": "interaction",
+        "source": "link.name",
+        "absentOn": "page-view"
       }
     },
     {
@@ -1070,6 +1132,11 @@
       "ga4": {
         "name": "link_region",
         "scope": "Event"
+      },
+      "check": {
+        "when": "interaction",
+        "source": "link.region",
+        "absentOn": "page-view"
       }
     },
     {
@@ -1107,6 +1174,10 @@
       "ga4": {
         "name": "search_term (plus search_results, search_site)",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:search performed",
+        "source": "search.term"
       }
     },
     {
@@ -1890,6 +1961,12 @@
       "avoid": {
         "en": "Orders, revenue (a prop doesn’t persist to a later order)",
         "fr": "Commandes, revenus (une prop ne persiste pas jusqu’à une commande ultérieure)"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "page.name",
+        "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$",
+        "absentOn": "interaction"
       }
     },
     {
@@ -1926,6 +2003,11 @@
       "ga4": {
         "name": "page_type",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "page.type",
+        "absentOn": "interaction"
       }
     },
     {
@@ -1962,6 +2044,12 @@
       "ga4": {
         "name": "site_section",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "page.section",
+        "pattern": "^(wiki|shop|media)$",
+        "absentOn": "interaction"
       }
     },
     {
@@ -1998,6 +2086,12 @@
       "ga4": {
         "name": "site_subsection",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "page.subsection",
+        "pattern": "^[a-z0-9-]+$",
+        "absentOn": "interaction"
       }
     },
     {
@@ -2035,6 +2129,11 @@
       "ga4": {
         "name": "previous_page_name",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "previousPage.name",
+        "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
       }
     },
     {
@@ -2072,6 +2171,11 @@
       "ga4": {
         "name": "previous_page_percent_viewed",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "previousPage.percentViewed",
+        "pattern": "^\\d{1,3}$"
       }
     },
     {
@@ -2109,6 +2213,12 @@
       "ga4": {
         "name": "page_url_clean",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "page.urlClean",
+        "pattern": "^https?://[^?#]+$",
+        "absentOn": "interaction"
       }
     },
     {
@@ -2187,6 +2297,11 @@
       "avoid": {
         "en": "Orders, revenue (a prop isn’t credited to a later order; use the matching eVar)",
         "fr": "Commandes, revenus (une prop n’est pas créditée d’une commande ultérieure; utilisez l’eVar correspondante)"
+      },
+      "check": {
+        "when": "interaction",
+        "source": "event",
+        "absentOn": "page-view"
       }
     },
     {
@@ -2229,6 +2344,11 @@
       "avoid": {
         "en": "Orders, revenue (a prop isn’t credited to a later order; use the matching eVar)",
         "fr": "Commandes, revenus (une prop n’est pas créditée d’une commande ultérieure; utilisez l’eVar correspondante)"
+      },
+      "check": {
+        "when": "interaction",
+        "source": "link.name|link.text",
+        "absentOn": "page-view"
       }
     },
     {
@@ -2271,6 +2391,11 @@
       "avoid": {
         "en": "Orders, revenue (a prop isn’t credited to a later order; use the matching eVar)",
         "fr": "Commandes, revenus (une prop n’est pas créditée d’une commande ultérieure; utilisez l’eVar correspondante)"
+      },
+      "check": {
+        "when": "interaction",
+        "source": "link.region",
+        "absentOn": "page-view"
       }
     },
     {
@@ -2311,6 +2436,10 @@
       "avoid": {
         "en": "Orders, revenue (a prop isn’t credited to a later order; use the matching eVar)",
         "fr": "Commandes, revenus (une prop n’est pas créditée d’une commande ultérieure; utilisez l’eVar correspondante)"
+      },
+      "check": {
+        "when": "event:search performed",
+        "source": "search.term"
       }
     },
     {
@@ -2647,6 +2776,10 @@
       "ga4": {
         "name": "video_title",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.name"
       }
     },
     {
@@ -3018,6 +3151,10 @@
       "ga4": {
         "name": "items[]",
         "scope": "Item"
+      },
+      "check": {
+        "when": "event:product viewed,cart add,cart remove,cart viewed,checkout started,purchase",
+        "source": "productListItems"
       }
     },
     {
@@ -3054,6 +3191,16 @@
       "ga4": {
         "name": "view_item, add_to_cart, remove_from_cart, view_cart, begin_checkout, purchase",
         "scope": "Event"
+      },
+      "check": {
+        "events": {
+          "prodView": "product viewed",
+          "scAdd": "cart add",
+          "scRemove": "cart remove",
+          "scView": "cart viewed",
+          "scCheckout": "checkout started",
+          "purchase": "purchase"
+        }
       }
     },
     {
@@ -3205,6 +3352,10 @@
       "ga4": {
         "name": "link_click (plus link_name on the element's own event)",
         "scope": "Event"
+      },
+      "check": {
+        "when": "interaction",
+        "source": "link.name"
       }
     },
     {
@@ -3318,6 +3469,9 @@
       "ga4": {
         "name": "search",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:search performed"
       }
     },
     {
@@ -3354,6 +3508,9 @@
       "ga4": {
         "name": "search (search_results = 0)",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:search performed?search.results=0"
       }
     },
     {
@@ -3391,6 +3548,14 @@
       "ga4": {
         "name": "page_scroll (percent_scrolled)",
         "scope": "Event"
+      },
+      "check": {
+        "events": {
+          "event11": "page scrolled?scroll.depth=25",
+          "event12": "page scrolled?scroll.depth=50",
+          "event13": "page scrolled?scroll.depth=75",
+          "event14": "page scrolled?scroll.depth=100"
+        }
       }
     },
     {
