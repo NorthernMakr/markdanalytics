@@ -55,6 +55,8 @@ export interface NavItem {
     href: string; label: { en: string; fr: string };
     /** Show a fly-out listing every page in this content section (kept up to date from the content files). */
     flyoutSection?: string;
+    /** Or a fly-out with a fixed list of links (a file under /downloads/ is linked as is, in both languages). */
+    flyout?: { href: string; label: { en: string; fr: string } }[];
   }[];
 }
 
@@ -72,7 +74,8 @@ const SUBMENUS: Record<string, NavItem['children']> = {
   '/data-quality/': [
     { href: '/data-quality/', label: { en: 'Data Quality Monitoring', fr: 'Surveillance de la qualité des données' } },
     { href: '/data-quality/testing-adobe-web-sdk-without-an-adobe-account/', label: { en: 'Testing the Adobe Web SDK Without an Adobe Account', fr: 'Tester l’Adobe Web SDK sans compte Adobe' } },
-    { href: '/data-quality/sdr-compliance-checker/', label: { en: 'SDR Compliance Checker', fr: 'Vérificateur de conformité à la SDR' } },
+    { href: '/data-quality/sdr-compliance-checker/', label: { en: 'SDR Compliance Checker', fr: 'Vérificateur de conformité à la SDR' },
+      flyout: [{ href: '/downloads/sdr-check-sample-report.html', label: { en: 'Sample Report', fr: 'Exemple de rapport (en anglais)' } }] },
   ],
 };
 

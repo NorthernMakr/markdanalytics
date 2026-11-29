@@ -27,7 +27,7 @@ const nav = await Promise.all(NAV.map(async (n) => ({
       ? (await getSectionPages(c.flyoutSection, lang))
           .filter((p) => parseId(p.id).slug !== 'index')
           .map((p) => ({ href: pagePath(c.flyoutSection!, parseId(p.id).slug), label: p.data.title, en: parseId(p.id).slug }))
-      : undefined,
+      : c.flyout?.map((f) => ({ href: f.href, label: tr(lang, f.label.en, f.label.fr), en: f.label.en })),
   }))),
 })));
 const isCurrent = (href: string) => base.startsWith(href);
@@ -68,7 +68,7 @@ const isExact = (href: string) => base === href;
                     {c.pages?.length && (
                       <ul class="nav-fly" data-group={c.en}>
                         {c.pages.map((pg) => (
-                          <li><a href={l(pg.href)} data-link-name={pg.en} aria-current={isExact(pg.href) ? 'page' : undefined}>{pg.label}</a></li>
+                          <li><a href={pg.href.startsWith('/downloads/') ? pg.href : l(pg.href)} data-link-name={pg.en} aria-current={isExact(pg.href) ? 'page' : undefined}>{pg.label}</a></li>
                         ))}
                       </ul>
                     )}
