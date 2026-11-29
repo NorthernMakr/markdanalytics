@@ -78,9 +78,10 @@ De septembre 2008 à mars 2012
 - Direction de la recherche sur les auditoires numériques et de l’analytique, et création de la pratique Adobe Analytics.
 - Lancement du programme de mesure des médias sociaux de CBC.
 
-### Certification
+### Certifications
 
-Adobe Certified Professional, Adobe Analytics Business Practitioner
+- Adobe Certified Professional, Adobe Analytics Business Practitioner
+- Adobe Certified Professional, Adobe Analytics Developer
 
 ### Formation
 

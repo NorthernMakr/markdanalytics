@@ -78,9 +78,10 @@ September 2008 to March 2012
 - Led digital audience research and analytics and built the Adobe Analytics practice.
 - Launched CBC's social media measurement program.
 
-### Certification
+### Certifications
 
-Adobe Certified Professional, Adobe Analytics Business Practitioner
+- Adobe Certified Professional, Adobe Analytics Business Practitioner
+- Adobe Certified Professional, Adobe Analytics Developer
 
 ### Education
 
