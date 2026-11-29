@@ -121,6 +121,8 @@
   //   prop22 + eVar22 link name, prop23 + eVar23 link location (intended: Visit
   //   expiry, Most recent, so an order later in the visit is credited to the last
   //   named link), event5 named link click (counter)
+  // Links to a file ("file downloaded", XDM web interaction type download) and to another site ("exit link
+  // clicked", type exit) also set event17 / event18, plus the same link name and location variables.
   // Media teasers still send link.text (the English headline) to prop22 only.
   //
   // Page scroll reach (page scrolled, every page): one counter event per
@@ -158,6 +160,8 @@
     var events = [];
     if (l.name) { c.eVar22 = l.name; events.push('event5'); }
     if (l.region) { c.prop23 = l.region; c.eVar23 = l.region; }
+    if (e.event === 'file downloaded') events.push('event17');
+    if (e.event === 'exit link clicked') events.push('event18');
     if (e.event === 'page scrolled' && e.scroll) {
       var scrollEvent = { 25: 'event11', 50: 'event12', 75: 'event13', 100: 'event14' }[e.scroll.depth];
       if (scrollEvent) events.push(scrollEvent);
@@ -207,13 +211,16 @@
       return { xdm: xdm, data: data };
     }
 
-    // Everything else is a non-page-view interaction (Analytics link call)
+    // Everything else is a non-page-view interaction (Analytics link call). The interaction type says
+    // what kind of link it was: download (a file), exit (another site) or other.
+    var interactionType = name === 'file downloaded' ? 'download' : name === 'exit link clicked' ? 'exit' : 'other';
     xdm = {
       eventType: 'web.webinteraction.linkClicks',
       web: Object.assign(webPage(), {
-        webInteraction: { name: name, type: 'other', linkClicks: { value: 1 } },
+        webInteraction: { name: name, type: interactionType, linkClicks: { value: 1 } },
       }),
     };
+    if (interactionType !== 'other' && e.link && e.link.url) xdm.web.webInteraction.URL = e.link.url;
     if (items(e)) xdm.productListItems = items(e);
     data.__adobe = { analytics: assign(contextVars(), countVars(e)) };
     return { xdm: xdm, data: data };
@@ -222,6 +229,11 @@
   window.labWebSdk = function (e) {
     if (!e || !e.event) return;
     var payload = toXdm(e);
+    // Every event except the page view is sent with documentUnloading: true. A click that leaves the
+    // page (a menu link, the language switch, an outbound link) would otherwise cancel its own request
+    // as the page unloads; with this flag the Web SDK uses navigator.sendBeacon, which the browser
+    // finishes after the page is gone. Page views stay as they were (the page is not unloading).
+    if (e.event !== 'page loaded') payload.documentUnloading = true;
     window.alloy('sendEvent', payload).catch(function (err) {
       window.labEdgeLog.push({ event: 'error: ' + e.event, error: String(err && err.message || err) });
     });

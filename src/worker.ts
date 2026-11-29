@@ -23,6 +23,26 @@ function fakeEcid(): string {
   return s;
 }
 
+// The identity cookie is encoded in the format the Web SDK expects: URL-safe base64 of a small protobuf
+// message (field 1, length-delimited) that holds the ECID. The Web SDK decodes it (alloy "getEcidFromCookie").
+// If it can't, the SDK thinks the visitor has no identity yet and fetches an ECID before EVERY event,
+// which also stops it from using sendBeacon (so a click that leaves the page loses its hit).
+function encodeIdentityCookie(ecid: string): string {
+  const bytes = new TextEncoder().encode(ecid);
+  const msg = new Uint8Array(2 + bytes.length); // ECIDs are 38 characters, so the length fits in one byte
+  msg[0] = 0x0a; msg[1] = bytes.length; msg.set(bytes, 2);
+  return btoa(String.fromCharCode(...msg)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeIdentityCookie(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  try {
+    const bin = atob(value.replace(/-/g, '+').replace(/_/g, '/'));
+    if (bin.charCodeAt(0) !== 0x0a) return undefined;
+    return bin.slice(2, 2 + bin.charCodeAt(1));
+  } catch { return undefined; }
+}
+
 function readCookie(req: Request, name: string): string | undefined {
   const raw = req.headers.get('cookie') ?? '';
   const hit = raw.split(/;\s*/).find((c) => c.startsWith(name + '='));
@@ -50,14 +70,14 @@ async function mockEdge(req: Request, url: URL): Promise<Response> {
   const cookieName = ORG_COOKIE(orgId);
   // Reuse the visitor's fake ECID if the SDK already stored one, else mint one
   const existing = readCookie(req, cookieName);
-  const ecid = existing?.startsWith('lab-ecid-') ? existing.slice(9) : fakeEcid();
+  const ecid = decodeIdentityCookie(existing) ?? fakeEcid();
 
   const response = {
     requestId: url.searchParams.get('requestId') ?? crypto.randomUUID(),
     handle: [
       {
         type: 'state:store',
-        payload: [{ key: cookieName, value: 'lab-ecid-' + ecid, maxAge: 34128000 }],
+        payload: [{ key: cookieName, value: encodeIdentityCookie(ecid), maxAge: 34128000 }],
       },
       {
         type: 'identity:result',
