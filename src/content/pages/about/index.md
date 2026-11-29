@@ -88,6 +88,21 @@ Adobe Certified Professional, Adobe Analytics Business Practitioner
 - Master of Arts, Political Science, University of Toronto
 - Bachelor of Arts, Political Science and French, Queen's University
 
+## Why I built this site
+
+I'm trying to do three things with it.
+
+- **Pull what I know into one place.** Organize my digital analytics knowledge and my preferred implementation approach into a coherent whole.
+- **Build a site that's measured from day one.** Analytics is usually added after a website is built. What happens when the two aren't separated? I'm not sure it makes a difference, but I'd like to see if there are unanticipated benefits.
+- **Indulge my love of AI.** I'm using it to build, manage and write much of this site. I expect bumps and pitfalls, and I'm looking forward to learning from them. You get good by doing.
+
+### Done so far
+
+- Built the site in English and French, to demonstrate and test [how I handle multilingual sites](/process/multilingual-sites/).
+- Built two demo sites, a [media site](/media/) and an [e-commerce store](/shop/), as a canvas for analytics implementation and experimentation.
+- Built the whole site to work well on phones, be accessible, and be friendly to search engines and AI answer engines (SEO and AEO).
+- Started building out my [Adobe Analytics implementation approach](/process/adobe-analytics-approach/), including several important [artifacts](/implementation/).
+
 ## What I'm looking for
 
 Digital analytics work where I stay close to the data: implementation, data quality and analysis, with Adobe or Google tools. I'm open to remote roles and to roles in Victoria.

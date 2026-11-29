@@ -77,11 +77,9 @@ Commit as Mark Dykeman <mark.toronto@gmail.com>.
 
 Structure follows Mark's site map: Basics, Process, Implementation artifacts, Data quality,
 Case studies, Store, Media site, About.
-- Home page: short intro → the implementation map (`<ImplementationMap colorBy="stream" table={false} />`, coloured
-  by stream, dashed = not on the site yet, a linked list on phones) → "What the map shows" → demo sites → recently
-  updated. Basics and Process are `hidden: true` in `sections.ts`: out of the menu and home page, pages still live
-  (Process pages are reached from the map). A site-wide "Draft" notice sits above the header in `BlogLayout.astro`;
-  remove it when Mark says the site is ready.
+- Home page: see "Homepage redesign" below (island banner with six steps → what's covered so far → demo sites →
+  recently updated → contact). Basics and Process are `hidden: true` in `sections.ts`: out of the menu, pages still
+  live. A site-wide "Draft" notice sits above the header in `BlogLayout.astro`; remove it when Mark says so.
 - Hidden from search while a draft (Mark's request, Nov 25): `siteMeta.hideFromSearch = true` in `src/config/tags.ts`
   makes every page `noindex, nofollow`; `public/_headers` adds the same `X-Robots-Tag` to all files. robots.txt still
   allows crawling on purpose (a crawler must fetch a page to see noindex). To go public: set the flag to false and
@@ -167,7 +165,14 @@ Mark's queue (renumbering, wiki/shop/media sections, expiry values, BR-10, conse
     Ask him whether to merge PR #3 or close it. Don't delete.
   - `claude/modest-wright-453lyh`: this session's branch; delete after its PR is merged.
 
-## Homepage redesign (in progress with Mark, Nov 29; mock-up only, NOT applied)
+## Homepage redesign (APPLIED to `src/pages/index.astro` on the branch, Nov 29; history of the decisions below)
+
+Applied: headline "A field guide to digital analytics"; the Vancouver Island banner with six steps (1 Gather
+requirements, 2 The approach, 3 Step by step, 4 Solution design, 5 Specifications, 6 See it running), no button, no
+mainland, no data layer panel; "What's covered so far" above the demo sites; closing Contact line. The three goals and
+"Done So Far" moved to the About page ("Why I built this site"). Island outline/route come from
+`scripts/build-island-map.py` (paste its JSON output into the constants at the top of index.astro). Still open: the
+pet characters idea (on hold), the status table vs sentence, the browser-tab tagline, the sentence above the demo sites.
 
 Mark finds the homepage clunky, wordy, and unclear about what to do. Audience: a hiring manager who is a fellow
 practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it from this list if the session is lost):

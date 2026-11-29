@@ -88,6 +88,21 @@ Adobe Certified Professional, Adobe Analytics Business Practitioner
 - Maîtrise ès arts, science politique, Université de Toronto
 - Baccalauréat ès arts, science politique et français, Université Queen’s
 
+## Pourquoi j’ai bâti ce site
+
+J’essaie de faire trois choses avec ce site.
+
+- **Rassembler ce que je sais.** Organiser mes connaissances en analytique numérique et mon approche de mise en œuvre préférée en un tout cohérent.
+- **Bâtir un site mesuré dès le premier jour.** D’habitude, l’analytique s’ajoute une fois le site Web construit. Qu’arrive-t-il quand les deux ne sont pas séparés? Je ne suis pas certain que ça change quelque chose, mais j’aimerais voir s’il y a des avantages imprévus.
+- **Me faire plaisir avec l’IA.** Je m’en sers pour construire, gérer et rédiger une bonne partie de ce site. Je m’attends à des embûches et j’ai hâte d’en tirer des leçons. C’est en forgeant qu’on devient forgeron.
+
+### Réalisé jusqu’ici
+
+- Construit le site en anglais et en français, pour montrer et tester [ma façon de gérer les sites multilingues](/fr/processus/sites-multilingues/).
+- Construit deux sites démo, un [site média](/fr/medias/) et une [boutique en ligne](/fr/boutique/), comme terrain d’essai pour la mise en œuvre et l’expérimentation en analytique.
+- Conçu l’ensemble pour bien fonctionner sur mobile, être accessible et bien se présenter aux moteurs de recherche et aux moteurs de réponse IA (SEO et AEO).
+- Commencé à bâtir mon [approche de mise en œuvre d’Adobe Analytics](/fr/processus/approche-adobe-analytics/), y compris plusieurs [livrables importants](/fr/mise-en-oeuvre/).
+
 ## Ce que je recherche
 
 Du travail en analytique numérique où je reste près des données : mise en œuvre, qualité des données et analyse, avec les outils d’Adobe ou de Google. Je suis ouvert aux postes à distance et aux postes à Victoria.
