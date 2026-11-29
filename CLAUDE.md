@@ -167,7 +167,8 @@ Mark's queue (renumbering, wiki/shop/media sections, expiry values, BR-10, conse
 
 ## Homepage redesign (APPLIED to `src/pages/index.astro` on the branch, Nov 29; history of the decisions below)
 
-Applied: headline "A field guide to digital analytics"; the Vancouver Island banner with six steps (1 Gather
+Applied: headline "A Field Guide to Digital Analytics" (Title Case in English, at Mark's request; French keeps
+sentence case, as French titles do); the Vancouver Island banner with six steps (1 Gather
 requirements, 2 The approach, 3 Step by step, 4 Solution design, 5 Specifications, 6 See it running), no button, no
 mainland, no data layer panel; "What's covered so far" above the demo sites; closing Contact line. The three goals and
 "Done So Far" moved to the About page ("Why I built this site"). Island outline/route come from
