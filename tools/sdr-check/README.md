@@ -132,7 +132,7 @@ A journey file lists named journeys. Each one runs in a fresh browser session (n
 
 Steps: `stub` (an address pattern, with optional `json` answer and `status`: the browser answers requests to it itself, so a form can be sent without the site's server receiving anything), `goto`, `click`, `fill` (+`value`), `select` (+`value`), `check`, `press` (+`key`), `waitForUrl` (a regular expression), `playVideo` (a selector; `finish: true` jumps near the end so milestones and completion fire), `scrollToBottom`, `wait` (milliseconds). Selectors are CSS selectors. After each step the tool waits until the page goes quiet. If a step fails, the journey stops and the report says where. Journeys must not submit real orders or forms on a live site; they run exactly what you write.
 
-`journeys/markdanalytics.json` has the journeys for this site: store purchase, remove from cart, news story with video, search on each of the three sites, a search with no results, a language switch and a product page link click.
+`journeys/markdanalytics.json` has the journeys for this site: store purchase, remove from cart, news story with video, search on each of the three sites, a search with no results, a language switch, a product page link click, wiki link clicks, a story read to the end with its video played at full length (about 35 seconds), the same story in French, a landing with a campaign code, a store promotion click, and the contact form sent with the form's request answered by the checker (a `stub` step), so no mail is sent.
 
 ## What it can see
 
