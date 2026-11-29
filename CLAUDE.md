@@ -114,7 +114,9 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
 
 1. **Renumber props and eVars into subject blocks; a prop and its eVar share a number** (blanks are fine):
    - Page 1-10: 1 page name, 2 page type, 3 site section, 4 site subsection (new), 5 reserved for a sub-subsection,
-     6 page language, 7 previous page, 8 previous page percent viewed, 9-10 blank.
+     6 page language, 7 previous page, 8 previous page percent viewed, 9 page URL without decoration (prop and
+     eVar), 10 full page URL with decoration such as search terms and campaign IDs (eVar ONLY: a prop's 100 bytes would
+     cut it short; prop10 stays blank). The built-in pageName stays the English page name, NOT the URL (Mark agreed).
    - Visitor 11-20: 11 browser language, 12 blank (language match is REMOVED as redundant: Mark's decision, as on
      the `page-name-site-prefix` branch; say why in the docs), 13 ECID (new, Proposed: lets analysts check a session holds
      across sites/CMSs/white-label partners; consent category analytics), 14 reserved for a customer ID (mandatory on
@@ -161,3 +163,7 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    - `feature/bilingual-web-sdk-workflow` (1 commit, open PR #3 "paired Web SDK guides"): Mark's own; NOT superseded.
      Ask him whether to merge PR #3 or close it. Don't delete.
    - `claude/modest-wright-453lyh`: this session's branch; delete after its PR is merged.
+6. **Business user SDR: "Which page name do I use?" guidance** (three page names: built-in pageName, prop1, eVar1).
+   Proposed, wording NOT yet confirmed by Mark: prop1 for traffic (page views, paths, entries, exits); eVar1 for
+   conversions and actions; built-in Page is populated so default reports are readable but not used for analysis (in
+   Mark's last role it "produced unusual results"; ask him what, and word the guidance around it).
