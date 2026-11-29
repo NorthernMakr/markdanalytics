@@ -171,8 +171,11 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   blue harness; the chocolate lab is deep brown, sturdy, standing alert at a lake's edge; the gray cat is a soft
   gray-brown tabby, medium fur, tufted ears, pale chin, pink nose, green-gold eyes, calm stare; the two black cats
   are sleek, all black, bright yellow eyes, lying side by side (a double act). Pet names not yet given.
-- Latest hero mock-up (v10): ONE full-width picture: trail map on the left two-thirds with six stops that carry the
-  links (1 The approach, 2 Step by step, 3 Requirements, 4 Solution design, 5 Specifications: data layer + product
-  page, 6 See it running: demo store + news site), a shortened opening and the button on the right inside the
-  picture, a small tag character walking the trail. On phones: text first, then the stops as a vertical dotted trail.
-  The three separate link blocks are replaced by the stops. Awaiting Mark's reaction.
+- Latest hero mock-up (v12, saved in `mockups/homepage-v12-island.astro.txt`; generator `scripts/build-island-map.py`):
+  ONE full-width picture of Vancouver Island (Mark lives there; his interviewer on Monday Nov 30 lives in Vancouver).
+  The six steps are a dotted trail from Port Hardy to Victoria: 1 The approach (Port Hardy), 2 Step by step
+  (Campbell River), 3 Requirements (Tofino), 4 Solution design (Parksville), 5 Specifications (Nanaimo), 6 See it
+  running (Victoria). NO town names on the map: each stop shows its icon, number, step name and links. Short opening
+  + button in the top-left corner of the picture; a whale and a small tag character for fun. On phones: text, a small
+  map, then the stops as a list (needs polish: the small map leaves white gaps). Mark liked the earlier plain trail
+  (v10) and asked for the trail to be put on the island; awaiting his reaction to v12. NOT applied to the real page.
