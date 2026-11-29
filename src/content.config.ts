@@ -9,6 +9,8 @@ const articleSchema = z.object({
   description: z.string(),
   pubDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),
+  /** Hide the date under the title: for documents that carry their own version and date in a table. */
+  hideDate: z.boolean().default(false),
   category: z.string().default('General'),
   tags: z.array(z.string()).default([]),
   platform: z.enum(['Adobe', 'Google', 'Both', 'Other']).default('Both'),
