@@ -146,3 +146,23 @@ Mark's queue (renumbering, wiki/shop/media sections, expiry values, BR-10, conse
   - `feature/bilingual-web-sdk-workflow` (1 commit, open PR #3 "paired Web SDK guides"): Mark's own; NOT superseded.
     Ask him whether to merge PR #3 or close it. Don't delete.
   - `claude/modest-wright-453lyh`: this session's branch; delete after its PR is merged.
+
+## Homepage redesign (in progress with Mark, Nov 29; mock-up only, NOT applied)
+
+Mark finds the homepage clunky, wordy, and unclear about what to do. Audience: a hiring manager who is a fellow
+practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it from this list if the session is lost):
+- Headline stays "Digital Analytics: Practices & Approaches". Opening: "I'm Mark, a digital analytics practitioner.
+  This site shows how I would run an implementation, from business requirements to tested tags, on two demo sites
+  you can inspect." (no last name, no "Adobe"). One button: "Start with the approach".
+- Three side-by-side link blocks (Mark prefers these to tiles and to stacked rows): Approaches (Adobe Analytics
+  approach = high level; Web SDK implementation workflow = detailed), Main artifacts (business requirements, SDR),
+  Sample specifications (data layer spec, product page spec). Spelling: "artifacts".
+- "What's covered so far" ABOVE the demo sites, with Mark's line: "The work so far has largely focused on Adobe
+  Analytics. GA4 variables are included in the SDR. Detailed build-outs and step-by-step approaches for GA4 and CJA
+  are to come." Demo sites and Recently updated keep their content. Closing "Looking to talk?" + Contact.
+- The three personal goals and "Done So Far" move to the About page.
+- Hero image: Mark wants it whimsical, appealing and fun (he has a sense of humour). Chosen direction: an illustrated
+  journey through the site (trail map, stops link to pages). Layout of the top is still being worked out.
+- IDEA ON HOLD (Mark said "hold this idea, don't start"): little characters for each site section, based on Mark and
+  the pets he's had: a chocolate lab, a black and white husky, and three cats (two black domestic short hairs, one
+  male and one female, and a gray medium-hair cat).
