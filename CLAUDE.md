@@ -151,7 +151,9 @@ Mark's queue (renumbering, wiki/shop/media sections, expiry values, BR-10, conse
 
 Mark finds the homepage clunky, wordy, and unclear about what to do. Audience: a hiring manager who is a fellow
 practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it from this list if the session is lost):
-- Headline stays "Digital Analytics: Practices & Approaches". Opening: "I'm Mark, a digital analytics practitioner.
+- Headline: "A field guide to digital analytics" (Mark's choice, Nov 29; replaces "Digital Analytics: Practices &
+  Approaches"; FR "Guide de terrain de l’analytique numérique"). The browser-tab tagline in `src/config/tags.ts` still
+  has the old wording; ask Mark whether it should match. Opening: "I'm Mark, a digital analytics practitioner.
   This site shows how I would run an implementation, from business requirements to tested tags, on two demo sites
   you can inspect." (no last name, no "Adobe"). One button: "Start with the approach".
 - Three side-by-side link blocks (Mark prefers these to tiles and to stacked rows): Approaches (Adobe Analytics
