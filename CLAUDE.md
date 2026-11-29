@@ -115,10 +115,11 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
 1. **Renumber props and eVars into subject blocks; a prop and its eVar share a number** (blanks are fine):
    - Page 1-10: 1 page name, 2 page type, 3 site section, 4 site subsection (new), 5 reserved for a sub-subsection,
      6 page language, 7 previous page, 8 previous page percent viewed, 9-10 blank.
-   - Visitor 11-20: 11 browser language, 12 language match, 13 ECID (new, Proposed: lets analysts check a session holds
+   - Visitor 11-20: 11 browser language, 12 blank (language match is REMOVED as redundant: Mark's decision, as on
+     the `page-name-site-prefix` branch; say why in the docs), 13 ECID (new, Proposed: lets analysts check a session holds
      across sites/CMSs/white-label partners; consent category analytics), 14 reserved for a customer ID (mandatory on
      the site, analytics category when sent to the tools), 15-20 blank.
-   - Actions and finding things 21-30: 21 interaction (prop only), 22 link name, 23 link location, 24 search term,
+   - Actions and finding things 21-30: 21 interaction (prop AND eVar: Mark says this is important), 22 link name, 23 link location, 24 search term,
      25 internal promotion, 26 product list, 27-30 blank.
    - Articles 31-40: 31 title (shown on the site), 32 name (internal working name, Proposed, optional), 33 ID, 34 author,
      35 subject, 36 published date, 37 title length, 38 article length, 39-40 blank.
@@ -130,9 +131,10 @@ Mark is still reviewing the SDR on the branch preview and adding to this list. R
    blog"). Subsection (4) is the next level, then a sub-subsection (5, reserved). On the main site the current sections
    (implementation, process, about...) move down to the subsection, and page names gain the site:
    `implementation:sdr` → `wiki:implementation:sdr`. This changes live values, the page-name rule and tests.
-   NOTE: the unmerged branch `page-name-site-prefix` (Nov 24, 5 commits) overlaps this queue: adds an "mda" site
-   prefix to page names, unassigns eVar6 (language match), puts the interaction in an eVar too, adds an "Example on
-   this page" column to the business SDR. Ask Mark whether that work is wanted before the renumbering.
+   The unmerged branch `page-name-site-prefix` (Nov 24, 5 commits) overlaps this queue. DECIDED by Mark: use the new
+   `wiki` standard, not its `mda` prefix; remove language match as that branch did; interaction in a prop and an eVar
+   as that branch did. Its link click proposal is superseded (built). Reuse its wording where useful, but don't merge
+   it as is. UNDECIDED: its "Example on this page" column for the business SDR.
 3. **BR-10 reworded:** no information that directly identifies a person (name, email, phone, address, typed text);
    pseudonymous identifiers (ECID, customer ID) are allowed and must not be joined to identifying data inside the
    analytics tools. No mention of consent in BR-10.
