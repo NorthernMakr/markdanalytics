@@ -78,7 +78,14 @@ Ce qui se passe avant un choix dépend de l’endroit où se trouve le visiteur 
 
 ### Global Privacy Control
 
-Un signal Global Privacy Control envoyé par le navigateur du visiteur **n’est pas traité comme un refus.** Le site recueille, là où le tableau ci-dessus dit que la collecte est activée, jusqu’à ce que le visiteur refuse dans le bandeau.
+Un signal Global Privacy Control (GPC) est un réglage du navigateur qui indique à tous les sites que le visiteur ne veut pas que ses données soient vendues ou partagées ([globalprivacycontrol.org](https://globalprivacycontrol.org/)). Sur ce site, il **l’emporte sur tout le reste.**
+
+- **Un visiteur dont le navigateur envoie le signal est traité comme ayant refusé l’analytique et le marketing,** où qu’il se trouve. Le tableau par lieu ne s’applique pas à lui.
+- **Il l’emporte aussi sur le bandeau.** Tant que le signal est actif, un clic sur Accepter n’active pas le suivi. Le bandeau indique au visiteur que le suivi est désactivé parce que son navigateur l’a demandé.
+- **Aucun gestionnaire de balises ne se charge;** rien n’est donc envoyé et le refus ne peut pas être compté, exactement comme dans les régions où il faut accepter d’abord.
+- **La catégorie obligatoire n’est pas touchée.** Le site fonctionne quand même.
+- **C’est plus strict que ce que le signal exige.** Le GPC porte sur la vente et le partage de données personnelles, soit la catégorie marketing. L’appliquer aussi à l’analytique est le choix de ce site : une seule règle, facile à expliquer et facile à tester.
+- **Comment le tester :** quand le signal est actif, `navigator.globalPrivacyControl` vaut `true` dans le navigateur et chaque requête porte l’en-tête `Sec-GPC: 1` ([MDN : globalPrivacyControl](https://developer.mozilla.org/fr/docs/Web/API/Navigator/globalPrivacyControl)). Chargez une page avec le signal actif et confirmez qu’aucun gestionnaire de balises ne se charge et qu’aucune requête d’analytique ne part; refaites le test sans le signal.
 
 ### L’événement de choix de consentement
 

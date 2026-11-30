@@ -210,7 +210,7 @@ Mark's queue (renumbering, wiki/shop/media sections, expiry values, BR-10, conse
 (SDR 1.5, business requirements 1.2). Open items only:
 
 - **Consent banner: designed, not built.** `/process/consent-handling/` now holds the rule (three categories, what loads,
-  defaults by location, Global Privacy Control not a decline, consent choice event, identifiers). Nothing in it is built: the site
+  defaults by location, Global Privacy Control overrides everything (see the audit section), consent choice event, identifiers). Nothing in it is built: the site
   still runs `defaultConsent: "in"` and loads GTM with no consent defaults. ECID (13), customer ID (14) and the consent choice
   event (event16, "Consent choice") are PROPOSED rows in the SDR, not sent.
 - **Mark has not yet confirmed the wording** of the "Which page name do I use?" guidance and the "Don't pair it with" column
@@ -294,7 +294,7 @@ were checked against Adobe's pages and are correct. Rules that came out of it, n
 - Products with no event count a Product View: hits with products and no event send `products: ''` in the data object.
 - Purchase XDM: payment values mapped to XDM's list (`ADOBE_PAYMENT_TYPE` in commerce.ts); shipping charge at
   `commerce.shipping.shippingAmount`, not on the order.
-FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). DECIDED by Mark: 04 (keep sending the search term; BR-10 now states it as an exception with the remaining risk). 05 (Mark chose A: keep "nothing more is sent after a decline"; the consent page now says a decline after tags loaded needs the tags BLOCKED, not just a consent update; still a design). OPEN, Mark decides: 06 (Global Privacy Control rule),
+FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). DECIDED by Mark: 04 (keep sending the search term; BR-10 now states it as an exception with the remaining risk). 05 (Mark chose A: keep "nothing more is sent after a decline"; the consent page now says a decline after tags loaded needs the tags BLOCKED, not just a consent update; still a design). 06 (Mark, Nov 29: GPC OVERRIDES EVERYTHING: a visitor sending the signal is treated as declining analytics AND marketing, whatever the location and even if they click Accept; no tag manager loads; reverses his earlier "not a decline"; design only, banner not built). OPEN, Mark decides:
 09 (eVar4 subsection omitted on pages without one can carry over: send `none` or use Hit expiry). Wording corrections APPLIED
 (08, 10, 11, 12, 14, 17, 18, 19, 21-29, 31; Google links in them were not reachable from here, so unverified). OPEN, code:
 13 (promotions sent to GA4 with no item), 15 (a link name can carry over to a later ecommerce event in GTM), 30 (100-character

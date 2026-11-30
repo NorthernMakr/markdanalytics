@@ -78,7 +78,14 @@ What happens before a choice depends on where the visitor is and on the category
 
 ### Global Privacy Control
 
-A Global Privacy Control signal from the visitor's browser is **not treated as a decline.** The site collects, where the table above says collection is on, until the visitor declines on the banner.
+A Global Privacy Control (GPC) signal is a browser setting that tells every site the visitor does not want their data sold or shared ([globalprivacycontrol.org](https://globalprivacycontrol.org/)). On this site it **overrides everything else.**
+
+- **A visitor whose browser sends the signal is treated as having declined analytics and marketing,** wherever they are. The location table does not apply to them.
+- **It also overrides the banner.** While the signal is on, an Accept on the banner does not switch tracking on. The banner tells the visitor that tracking is off because their browser asked for that.
+- **Neither tag manager loads,** so nothing is sent and the decline can't be counted, exactly as in the opt-in regions.
+- **The mandatory category is unaffected.** The site still works.
+- **This is stricter than the signal requires.** GPC is about the sale and sharing of personal data, which is the marketing category. Applying it to analytics as well is this site's choice: one rule, easy to explain and easy to test.
+- **How to test it:** with the signal on, `navigator.globalPrivacyControl` is `true` in the browser and each request carries a `Sec-GPC: 1` header ([MDN: globalPrivacyControl](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl)). Load a page with the signal on and confirm no tag manager loads and no analytics request leaves; repeat with it off.
 
 ### The consent choice event
 
