@@ -2,6 +2,7 @@
 title: What a Data Layer Is, and Why This Site Has Two
 description: "A plain-language explanation of data layers: how they're created, the two main styles, how Google's dataLayer and Adobe's Client Data Layer differ, and why this site runs both, with the JavaScript that builds them."
 pubDate: 2026-11-02
+updatedDate: 2026-11-29
 category: Data layer design
 tags: [dataLayer, ACDL, data layer, GTM, Adobe Tags, JavaScript]
 platform: Both
@@ -38,7 +39,7 @@ The values come from wherever the site knows them:
 
 ### A static object
 
-The older approach is one object that describes the page, which tags read when they load. The best-known version is the W3C's `digitalData` standard from 2013 ([Customer Experience Digital Data Layer 1.0](https://www.w3.org/community/custexpdata/2013/12/16/final-report-customer-experience-digital-data-layer-v1-0-ready)):
+The older approach is one object that describes the page, which tags read when they load. The best-known version is `digitalData`, a 2013 specification from a W3C Community Group (it is not a W3C standard) ([Customer Experience Digital Data Layer 1.0](https://www.w3.org/community/custexpdata/2013/12/16/final-report-customer-experience-digital-data-layer-v1-0-ready)):
 
 ```js
 window.digitalData = {
@@ -158,7 +159,7 @@ You can watch this happen: every page has an **Event log** button in the bottom-
 
 ## Why two data layers?
 
-Each tag manager listens to its own array by default: GTM to `dataLayer`, Adobe Tags to `adobeDataLayer`. And each analytics tool expects its own shapes: GA4 wants its recommended events with an `items` array, and Adobe's Web SDK wants XDM. Pushing both from one page object gives each tool exactly what it expects, with no translation inside the tag manager.
+Each tag manager listens to its own array by default: GTM to `dataLayer`, and Adobe Tags, through its Client Data Layer extension, to `adobeDataLayer`, which is that extension's default name ([Adobe: configure the Client Data Layer extension](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/client-data-layer/configure)). And each analytics tool expects its own shapes: GA4 wants its recommended events with an `items` array, and Adobe's Web SDK wants XDM (or, for Adobe Analytics alone, fields in its `data` object). Pushing both from one page object gives each tool exactly what it expects, with no translation inside the tag manager.
 
 **You don't actually need two.** Many companies that run both tools keep one tool-neutral data layer and map it in each tag manager. Adobe even makes a [Google Data Layer extension](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/google-data-layer/overview) so Adobe Tags can read GTM's `dataLayer` directly:
 

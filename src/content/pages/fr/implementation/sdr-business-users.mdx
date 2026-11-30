@@ -2,6 +2,7 @@
 title: "SDR pour les utilisateurs d’affaires"
 description: "La vue de l’utilisateur des rapports : ce que signifie chaque variable en langage clair, à quelles mesures l’associer, et pourquoi c’est une eVar ou une prop, pour les utilisateurs d’Adobe et de GA4."
 pubDate: 2026-11-02
+updatedDate: 2026-11-29
 category: Livrables de mise en œuvre
 tags: [SDR, utilisateurs d’affaires, Analysis Workspace, rapports GA4]
 platform: Both
@@ -19,21 +20,21 @@ import SdrTable from '../../../../components/sdr/SdrTable.astro';
 
 ## Une règle pour les eVars envoyées sur chaque hit
 
-**Ne lisez jamais les Instances ni les Occurrences d’une eVar envoyée sur chaque hit.** Le nom de page (eVar1), le type de page (eVar2), le site (eVar3), la sous-section (eVar4), la langue de la page (eVar6), les deux adresses de page (eVar9, eVar10) et la langue du navigateur (eVar11) partent avec les pages vues et avec chaque interaction : leurs Instances et leurs Occurrences comptent donc des hits, pas ce que les gens ont fait, et ces chiffres ne représentent jamais rien de significatif. Servez-vous de ces eVars pour ventiler un événement de succès (ajouts au panier, clics de liens, commandes, recherches). Pour les pages vues, utilisez la prop correspondante.
+**Ne lisez jamais les Instances ni les Occurrences d’une eVar envoyée sur chaque hit.** Le nom de page (eVar1), le type de page (eVar2), le site (eVar3), la sous-section (eVar4), la langue de la page (eVar6), les deux adresses de page (eVar9, eVar10) et la langue du navigateur (eVar11) partent avec les pages vues et avec chaque interaction : leurs Instances et leurs Occurrences comptent donc des hits, pas ce que les gens ont fait, et aucun des deux chiffres ne dit combien de pages ont été vues ni combien de liens ont été cliqués. Comparer les deux reste toutefois un bon contrôle de qualité : les [Instances](https://experienceleague.adobe.com/fr/docs/analytics/components/metrics/instances) comptent les hits où la valeur a été définie, et les [Occurrences](https://experienceleague.adobe.com/fr/docs/analytics/components/metrics/occurrences) comptent aussi ceux où elle a persisté; un écart sur une eVar censée partir à chaque hit signifie que certains hits ne l’ont pas envoyée. Servez-vous de ces eVars pour ventiler un événement de succès (ajouts au panier, clics de liens, commandes, recherches). Pour les pages vues, utilisez la prop correspondante.
 
 ## Quel nom de page utiliser?
 
 Trois endroits contiennent le nom de la page, et chacun a un seul rôle.
 
 - **prop1** sert au trafic : pages vues, parcours, entrées et sorties.
-- **eVar1** sert aux actions qui peuvent se produire sur plusieurs pages : clics de liens, ajouts au panier, démarrages de vidéo, jalons de défilement, clics sur des promotions et changements de langue. Elle ne sert pas aux commandes ni aux recherches, qui se produisent chacune sur une seule page : une ventilation par page n’apporte rien. Pour savoir quelles pages mènent à des commandes, utilisez une variable qui persiste jusqu’à la commande (nom du lien, page précédente) ou un rapport de flux.
+- **eVar1** sert aux actions qui peuvent se produire sur plusieurs pages : clics de liens, ajouts au panier, démarrages de vidéo, jalons de défilement, clics sur des promotions et changements de langue. Elle ne sert pas aux commandes ni aux recherches, qui se produisent chacune sur une seule page : une ventilation par page n’apporte rien. Pour savoir quelles pages mènent à des commandes, utilisez une variable qui persiste jusqu’à la commande (nom du lien, qui a une expiration à la visite) ou un rapport de flux. La page précédente ne le permet pas : son expiration est au hit ([Adobe : variables de conversion](https://experienceleague.adobe.com/fr/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)) et elle n’est envoyée qu’avec la page vue, donc elle n’est pas sur la commande.
 - **La page native d’Adobe (`pageName`)** est remplie pour que les rapports par défaut d’Adobe affichent des noms plutôt que des adresses Web. Elle ne sert pas à l’analyse.
 
 Les trois contiennent le même texte; la différence tient au comportement de chaque variable : une prop compte sur son propre hit, une eVar est reportée sur les événements de succès qui suivent ([Adobe : eVars](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar), [props](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop)).
 
 ## La plupart des eVars n’expirent jamais, exprès
 
-La SDR garde chaque définition large et vous laisse la restreindre dans Workspace. Le dernier article, la dernière vidéo, la dernière campagne ou la dernière promotion interne garde donc le crédit des événements suivants jusqu’à ce qu’une autre la remplace. Pour une vue plus étroite, appliquez une fenêtre de rétrospection ou un modèle d’attribution dans le panneau ([Adobe : attribution dans Analysis Workspace](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/overview)). L’expiration de chaque variable figure dans la [SDR](/fr/mise-en-oeuvre/sdr/).
+La SDR garde chaque définition large et vous laisse la restreindre dans Workspace. Le dernier article, la dernière vidéo, la dernière campagne ou la dernière promotion interne garde donc le crédit des événements suivants jusqu’à ce qu’une autre la remplace. Pour une vue plus étroite, appliquez une fenêtre de rétrospection ou un modèle d’attribution dans le panneau ([Adobe : attribution dans Analysis Workspace](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/overview)). Un modèle autre que celui par défaut ignore l’expiration propre à l’eVar ([Adobe : FAQ sur l’attribution](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/faq)); les rapports d’eVar ordinaires suivent toujours les réglages de la suite de rapports, et aucun modèle ne peut créditer ce qui n’a jamais été recueilli. L’expiration de chaque variable figure dans la [SDR](/fr/mise-en-oeuvre/sdr/).
 
 ## Les variables
 

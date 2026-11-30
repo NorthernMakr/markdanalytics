@@ -2,6 +2,7 @@
 title: "Gestion du consentement : ce que font les balises avant et après le choix du visiteur"
 description: "La mécanique du consentement dans une mise en œuvre d’analytique : un seul choix enregistré, une valeur par défaut définie avant le chargement de toute balise, et ce que font le Web SDK d’Adobe et les balises Google quand un visiteur accepte, refuse ou n’a pas encore choisi. Et ce que fait ce site aujourd’hui."
 pubDate: 2026-11-15
+updatedDate: 2026-11-29
 category: Pratique d’analytique
 tags: [consentement, confidentialité, Web SDK, mode Consentement, Google Tag Manager, GA4, AQ]
 platform: Both
@@ -129,7 +130,7 @@ Trois détails comptent en pratique :
 
 ## Balises Google
 
-La version de Google s’appelle le mode Consentement. Elle comporte les deux mêmes étapes : définir un état de consentement par défaut avant que le visiteur donne son consentement, puis le mettre à jour quand il interagit avec le bandeau ([Google : configurer le mode Consentement sur les sites Web](https://developers.google.com/tag-platform/security/guides/consent?hl=fr)).
+La version de Google s’appelle le mode Consentement. Elle comporte les deux mêmes étapes : définir un état de consentement par défaut avant que le visiteur donne son consentement, puis le mettre à jour quand il interagit avec le bandeau ([Google : configurer le mode Consentement sur les sites Web](https://developers.google.com/tag-platform/security/guides/consent?hl=fr)). L’exemple ci-dessous est au niveau de la page (gtag.js). Dans Google Tag Manager, l’état du consentement se définit avec un modèle de consentement sur le déclencheur Initialisation du consentement (même page de Google).
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -145,7 +146,7 @@ gtag("consent", "default", {
 gtag("consent", "update", { analytics_storage: "granted" });
 ```
 
-- **L’ordre est capital.** La valeur par défaut doit s’exécuter avant le chargement du gestionnaire de balises. L’exemple de Google prévient que si le code de consentement est appelé dans le désordre, les valeurs par défaut ne fonctionneront pas (même page de Google).
+- **L’ordre est capital.** Dans l’exemple au niveau de la page, la valeur par défaut doit s’exécuter avant le chargement du gestionnaire de balises. L’exemple de Google prévient que si le code de consentement est appelé dans le désordre, les valeurs par défaut ne fonctionneront pas (même page de Google).
 - **Quatre types de consentement couvrent la mesure et la publicité.** GA4 dépend d’`analytics_storage` : quand il est refusé, Google Analytics ne lit ni n’écrit de témoins d’analytique propriétaires ([Google : aperçu du mode Consentement](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=fr)).
 - **De base ou avancé, c’est un choix de politique.** En mode Consentement de base, les balises Google ne se chargent pas tant que le visiteur n’a pas interagi avec le bandeau, et rien n’est envoyé avant le consentement. En mode avancé, les balises se chargent avec les valeurs par défaut et, tant que le consentement est refusé, elles envoient des mesures sans témoins (même page d’aperçu). Le registre devrait préciser lequel l’organisation a choisi, parce que « rien n’est envoyé » et « des mesures sans témoins sont envoyées » sont deux promesses différentes faites au visiteur. Pour ce site, la règle ci-dessus correspond au mode de base en cas de refus.
 

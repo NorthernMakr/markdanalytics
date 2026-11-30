@@ -50,7 +50,7 @@ sitemap, RSS and llms.txt update themselves. Template: `src/content/pages/_page-
   prose links are named by destination; files and other sites send their own events (event17, event18). Never name a link from French text.
 - **GA4 purchase `value`** = sum of price × quantity (no tax/shipping). Adobe XDM
   `order.priceTotal` includes tax and shipping.
-- Nothing that directly identifies a person in data layers or analytics (BR-10: no name, email, phone, address, typed text);
+- Nothing that directly identifies a person in data layers or analytics (BR-10: no name, email, phone, address, text typed into a form; the site search term is the one stated exception, filtered first: Mark's decision Nov 29);
   pseudonymous IDs (ECID, customer ID) are allowed and must not be joined to identifying data in the tools. Contact address lives only in the `CONTACT_TO` secret.
 - French is Quebec usage (courriel, magasiner, fin de semaine; no space before ? ! ;).
 - Every claim about Adobe/Google behaviour links an official source; docs must match what the
@@ -294,10 +294,15 @@ were checked against Adobe's pages and are correct. Rules that came out of it, n
 - Products with no event count a Product View: hits with products and no event send `products: ''` in the data object.
 - Purchase XDM: payment values mapped to XDM's list (`ADOBE_PAYMENT_TYPE` in commerce.ts); shipping charge at
   `commerce.shipping.shippingAmount`, not on the order.
-FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). OPEN, Mark decides: 04 (BR-10
-says no typed text, but the search term is typed text), 05 and 06 (consent decline flow; Global Privacy Control rule),
-09 (eVar4 subsection omitted on pages without one can carry over: send `none` or use Hit expiry). OPEN, wording: 08, 10, 11,
-12, 13, 14, 15, 17, 18, 19. Lesson: the browser tests and the mock Edge prove what is sent, never how Adobe counts it;
+FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). DECIDED by Mark: 04 (keep sending the search term; BR-10 now states it as an exception with the remaining risk). OPEN, Mark decides: 05 and 06 (consent decline flow; Global Privacy Control rule),
+09 (eVar4 subsection omitted on pages without one can carry over: send `none` or use Hit expiry). Wording corrections APPLIED
+(08, 10, 11, 12, 14, 17, 18, 19, 21-29, 31; Google links in them were not reachable from here, so unverified). OPEN, code:
+13 (promotions sent to GA4 with no item), 15 (a link name can carry over to a later ecommerce event in GTM), 30 (100-character
+limit should be bytes). ALSO FOUND Nov 29 on the live site, FIX IN THE CONTAINER FILE (Mark must re-import and publish; then confirm live): the GA4
+page_view carried none of the Google tag's parameters and the browser tab title, because the Google tag fired on the built-in
+Initialization trigger, which runs BEFORE Tag Manager reads what is already in the data layer, so every `page.*` variable was
+empty. It now fires on the custom event `page_data_ready`. Proven by serving the published container to a test browser both
+ways (GA4 requests stubbed). Rule: never read data layer variables in a tag on Initialization. Lesson: the browser tests and the mock Edge prove what is sent, never how Adobe counts it;
 check every mapping decision against Adobe's hit-type, events and products pages.
 
 ## Found by the SDR checker on this site (Nov 29)

@@ -145,6 +145,7 @@ previous_page = dlv("previousPage.name")
 previous_ppv = dlv("previousPage.percentViewed")
 
 # --- Google tag (GA4), fires first on every page ------------------------------
+PAGE_DATA_READY = event_trigger("CE - page_data_ready", "^page_data_ready$")
 tags.append({
     "accountId": "0", "containerId": "0", "tagId": str(next(ids)),
     "name": "GA4 - Google tag", "type": "googtag",
@@ -176,7 +177,12 @@ tags.append({
             ("previous_page_percent_viewed", previous_ppv),
         ]),
     ],
-    "firingTriggerId": [INITIALIZATION], "tagFiringOption": "ONCE_PER_EVENT",
+    # Fires on the site's own page_data_ready push, NOT on the built-in Initialization trigger.
+    # Initialization runs before Tag Manager has read anything already in the data layer, so every
+    # {{DLV - page.*}} variable was still empty and the page view went out with no page details and the
+    # browser tab title (found on the live site Nov 29; proven by serving the container both ways).
+    # page_data_ready is the first thing the page pushes, so this tag still fires before any event tag.
+    "firingTriggerId": [PAGE_DATA_READY], "tagFiringOption": "ONCE_PER_EVENT",
     "monitoringMetadata": {"type": "MAP"}, "consentSettings": {"consentStatus": "NOT_SET"},
 })
 

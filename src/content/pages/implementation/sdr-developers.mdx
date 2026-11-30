@@ -17,7 +17,7 @@ import linkScript from '../../../scripts/link-names.ts?raw';
 
 - Push the page object **before** any tag manager loads; push events **when the action happens**, not on a timer.
 - **English values on every language version.** Use the stable English source (SKU, slug, English title), never translated display text.
-- **Nothing that directly identifies a person**, ever: no names, emails, phone numbers, addresses or typed text. Pseudonymous identifiers (the ECID, a customer ID) are allowed; they must not be joined to identifying data inside the analytics tools.
+- **Nothing that directly identifies a person**, ever: no names, emails, phone numbers, addresses or text typed into a form. The one exception is the site search term, which is filtered first (see the [data layer specification](/implementation/data-layer-specification/)). Pseudonymous identifiers (the ECID, a customer ID) are allowed; they must not be joined to identifying data inside the analytics tools.
 - Numbers as numbers (`129`, not `"129"`); prices are unit prices.
 - Exact names, types and examples for every key are in the [data layer specification](/implementation/data-layer-specification/).
 

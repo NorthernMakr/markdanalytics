@@ -13,7 +13,7 @@ import SdrTable from '../../../../components/sdr/SdrTable.astro';
 | Propriété | Valeur |
 |---|---|
 | **Document** | Besoins d’affaires : Taiga Supply Co. (boutique) et Balsam Daily (nouvelles) |
-| **Version** | 1.3, 29 novembre 2026 |
+| **Version** | 1.4, 29 novembre 2026 |
 | **Statut** | Approuvé (illustratif : les deux organisations sont fictives) |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Étape suivante** | [Référence de conception de la solution](/fr/mise-en-oeuvre/sdr/) |
@@ -56,12 +56,13 @@ La dernière colonne est remplie à partir de la [référence de conception de l
 
 - Le comportement des utilisateurs connectés (aucun des deux sites n’a de comptes).
 - Les modèles d’attribution (les codes de campagne sont recueillis pour BR-11; le choix du modèle qui accorde le crédit relève de l’analyse, pas de la mise en œuvre).
-- Les informations qui identifient directement une personne : nom, courriel, téléphone, adresse ou texte tapé (BR-10). Les identifiants pseudonymes, comme l’ECID et un identifiant client, font partie de la portée, et ne doivent pas être associés à des données identifiantes dans les outils d’analytique.
+- Les informations qui identifient directement une personne : nom, courriel, téléphone, adresse ou texte tapé dans un formulaire (BR-10). La seule exception est le terme de recherche sur le site (BR-17) : on le recueille parce qu’il montre ce que les visiteurs cherchent. Tout ce qui ressemble à une adresse courriel ou à un long numéro est remplacé par [redacted] avant l’envoi; un nom ou une adresse municipale tapés dans la boîte de recherche pourraient quand même passer, et ce risque est accepté. Les identifiants pseudonymes, comme l’ECID et un identifiant client, font partie de la portée, et ne doivent pas être associés à des données identifiantes dans les outils d’analytique.
 
 ## Historique des modifications
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.4 | 2026-11-29 | BR-10 : le terme de recherche sur le site est une exception déclarée à la règle contre le texte tapé; il est filtré avant l’envoi, et le risque qui reste est consigné |
 | 1.3 | 2026-11-29 | « Comment les besoins seraient recueillis » reformulé : les organisations sont fictives; la section décrit donc la méthode, et non des entrevues qui ont eu lieu |
 | 1.2 | 2026-11-29 | BR-10 reformulé : aucune information qui identifie directement une personne (nom, courriel, téléphone, adresse, texte tapé); les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis et ne doivent pas être associés à des données identifiantes dans les outils d’analytique |
 | 1.1 | 2026-11-28 | Ajout de BR-11 à BR-21 (campagnes, publicités sur le site, vidéo, sujets, découverte du contenu, recherche, métadonnées des articles et des vidéos); les sites sont maintenant Tous, Boutique et médias, Boutique ou Médias |

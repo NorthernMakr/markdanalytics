@@ -2,6 +2,7 @@
 title: "Réglages du côté d’Adobe : ce qui se passe après l’envoi du hit"
 description: "Les réglages qui vivent dans Adobe Analytics et n’apparaissent jamais dans le navigateur : règles de traitement, canaux marketing, classifications, règles relatives aux robots et plus, avec la décision pour chacun et sa raison."
 pubDate: 2026-11-29
+updatedDate: 2026-11-29
 category: Livrables de mise en œuvre
 tags: [SDR, Adobe Analytics, règles de traitement, canaux marketing, classifications, robots, gouvernance]
 platform: Adobe
@@ -63,7 +64,7 @@ GA4 a ses propres réglages, en dehors du site et du conteneur :
 
 - **Dimensions personnalisées.** Un paramètre d’événement comme `link_name` apparaît dans les rapports seulement après avoir été enregistré comme dimension personnalisée ([Google : dimensions et métriques personnalisées](https://support.google.com/analytics/answer/14240153?hl=fr)).
 - **Dimensions personnalisées à enregistrer pour les paramètres d’article, de vidéo et de promotion.** Toutes ont la portée événement, sauf `promotion_name`, qui a la portée article (la SDR donne chaque portée). Article : `content_title`, `content_name`, `content_id`, `content_title_length`, `content_character_count` (`content_author`, `content_section` et `content_publish_date` étaient déjà envoyés). Vidéo : `video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date`, `video_title_length`, `video_length_type` (`video_title`, `video_duration`, `video_current_time` et `video_percent` étaient déjà envoyés). Promotions : `promotion_name` (portée article). Demande : `form_topic`. Noms de liens : `link_name`, `link_region`. L’enregistrement se fait dans les écrans d’administration de GA4, pas dans le site.
-- **Mesure améliorée.** GA4 peut envoyer certains événements de lui-même. Sur ce site, il envoie ses propres `scroll` et `view_search_results` à côté des `page_scroll` et `search` du site ([Google : événements de mesure améliorée](https://support.google.com/analytics/answer/9216061?hl=fr)). Les désactiver ou non reste à décider.
+- **Mesure améliorée.** GA4 peut envoyer certains événements de lui-même. Sur ce site, il envoie ses propres `scroll` et `view_search_results` à côté des `page_scroll` et `search` du site ([Google : événements de mesure améliorée](https://support.google.com/analytics/answer/9216061?hl=fr)). Le conteneur envoie aussi des événements nommés `file_download` et `form_start`, et la mesure améliorée peut envoyer ces deux mêmes noms : une même action pourrait donc être comptée deux fois, selon les réglages du flux. Les désactiver ou non reste à décider.
 
 ## Comment cette page reste exacte
 
