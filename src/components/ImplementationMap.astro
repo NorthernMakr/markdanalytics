@@ -39,14 +39,14 @@ const STREAMS: Stream[] = [
   { title: { en: '1. Analytics platform setup', fr: '1. Configuration de la plateforme' }, ordered: true, boxes: [
     { label: { en: 'Permissions', fr: 'Autorisations' }, status: 'planned',
       note: { en: 'Who can change variables, tags and report settings', fr: 'Qui peut modifier les variables, les balises et les réglages de rapports' } },
-    { label: { en: 'Report suites', fr: 'Suites de rapports' }, status: 'partial', href: VARS, hash: { en: 'adobe-analytics', fr: 'adobe-analytics' },
-      note: { en: 'Designed and documented; no Adobe account to configure it in', fr: 'Conçues et documentées; aucun compte Adobe pour les configurer' } },
+    { label: { en: 'Report suites', fr: 'Suites de rapports' }, status: 'planned',
+      note: { en: 'No page of its own yet; no Adobe account to configure report suites in', fr: 'Pas encore de page; aucun compte Adobe pour configurer les suites de rapports' } },
     { label: { en: 'Variable settings', fr: 'Réglages des variables' }, status: 'live', href: VARS,
       note: { en: 'How variables are set up in Adobe Analytics, CJA and GA4', fr: 'Comment configurer les variables dans Adobe Analytics, CJA et GA4' } },
     { label: { en: 'XDM schema (if CJA)', fr: 'Schéma XDM (si CJA)' }, status: 'partial', href: VARS, hash: { en: 'customer-journey-analytics', fr: 'customer-journey-analytics' },
       note: { en: 'Standard XDM fields are sent; no custom schema yet', fr: 'Les champs XDM standards sont envoyés; pas encore de schéma personnalisé' } },
-    { label: { en: 'Datastreams', fr: 'Flux de données' }, status: 'partial', href: WEBSDK,
-      note: { en: 'Simulated by a stand-in Edge Network on this domain', fr: 'Simulés par une doublure de l’Edge Network sur ce domaine' } },
+    { label: { en: 'Datastreams', fr: 'Flux de données' }, status: 'planned',
+      note: { en: 'No page of its own yet; the stand-in Edge Network on this domain simulates the datastream', fr: 'Pas encore de page; la doublure de l’Edge Network sur ce domaine simule le flux de données' } },
   ] },
   { title: { en: '2. Page and tag setup', fr: '2. Configuration des pages et des balises' }, ordered: true, boxes: [
     { label: { en: 'Data layer', fr: 'Couche de données' }, status: 'live', href: '/implementation/data-layer-specification/',
