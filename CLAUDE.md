@@ -37,7 +37,7 @@ sitemap, RSS and llms.txt update themselves. Template: `src/content/pages/_page-
   products, link names, video titles). Only the address is in the page's language.
   `page.language` / `user.browserLanguage` let analysts split languages.
 - **Adobe:** eVars describe context and go on EVERY hit (eVar1 page name, eVar2 type, eVar3 site section = wiki/shop/media,
-  eVar4 subsection when the page has one, eVar6 page language, eVar9 URL without decoration, eVar10 full URL, eVar11 browser
+  eVar4 subsection (`none` when the page has none, so nothing carries over: Mark's decision Nov 29), eVar6 page language, eVar9 URL without decoration, eVar10 full URL, eVar11 browser
   language; Never expires, Most recent: keep the definition broad, the analyst narrows it in Workspace with attribution models and lookback
   windows). Never read Instances or Occurrences of an every-hit eVar (the business SDR says so); eVar1 is for actions that happen on many
   pages, prop1 for traffic. A prop and its eVar
@@ -294,8 +294,7 @@ were checked against Adobe's pages and are correct. Rules that came out of it, n
 - Products with no event count a Product View: hits with products and no event send `products: ''` in the data object.
 - Purchase XDM: payment values mapped to XDM's list (`ADOBE_PAYMENT_TYPE` in commerce.ts); shipping charge at
   `commerce.shipping.shippingAmount`, not on the order.
-FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). DECIDED by Mark: 04 (keep sending the search term; BR-10 now states it as an exception with the remaining risk). 05 (Mark chose A: keep "nothing more is sent after a decline"; the consent page now says a decline after tags loaded needs the tags BLOCKED, not just a consent update; still a design). 06 (Mark, final choice Nov 29 after trying "overrides everything": GPC is a decline of MARKETING only, everywhere, and for marketing it overrides the location table and the banner; analytics is unaffected and follows the table and the banner; honoured in every region although only some US state laws give it force; design only, banner not built). OPEN, Mark decides:
-09 (eVar4 subsection omitted on pages without one can carry over: send `none` or use Hit expiry). Wording corrections APPLIED
+FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). DECIDED by Mark: 04 (keep sending the search term; BR-10 now states it as an exception with the remaining risk). 05 (Mark chose A: keep "nothing more is sent after a decline"; the consent page now says a decline after tags loaded needs the tags BLOCKED, not just a consent update; still a design). 06 (Mark, final choice Nov 29 after trying "overrides everything": GPC is a decline of MARKETING only, everywhere, and for marketing it overrides the location table and the banner; analytics is unaffected and follows the table and the banner; honoured in every region although only some US state laws give it force; design only, banner not built). 09 (Mark chose A: a page with no subsection sends `none` in eVar4 and prop4; Adobe side only, GA4 parameters do not persist; SDR 1.8). Wording corrections APPLIED
 (08, 10, 11, 12, 14, 17, 18, 19, 21-29, 31; Google links in them were not reachable from here, so unverified). OPEN, code:
 13 (promotions sent to GA4 with no item), 15 (a link name can carry over to a later ecommerce event in GTM), 30 (100-character
 limit should be bytes). ALSO FOUND Nov 29 on the live site, FIX IN THE CONTAINER FILE (Mark must re-import and publish; then confirm live): the GA4

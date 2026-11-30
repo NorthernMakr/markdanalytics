@@ -115,7 +115,7 @@
   //   Purchase: eVar26 product list
   // Sent on every hit:
   //   eVar1 page name, eVar2 page type, eVar3 site section (wiki, shop or media),
-  //   eVar4 site subsection (only when the page has one), eVar6 page language,
+  //   eVar4 site subsection ("none" when the page has none), eVar6 page language,
   //   eVar9 page URL without decoration (site + path, no query string or #anchor),
   //   eVar10 full page URL (location.href; the page rewrites a ?q= that looks like
   //   personal data to [redacted] before any tag reads it), eVar11 browser language.
@@ -125,7 +125,7 @@
   //
   // Props COUNT things, on the hit where they happen (props never persist):
   //   page views: prop1 page name, prop2 page type, prop3 site section, prop4 site
-  //   subsection (when present), prop9 page URL without decoration. prop10 is
+  //   subsection ("none" when the page has none), prop9 page URL without decoration. prop10 is
   //   blank on purpose: the full URL is eVar10 only, because a prop holds 100 bytes.
   //   every non-page-view hit: prop21 AND eVar21 interaction, e.g. "cart add",
   //   "purchase", "content clicked"
@@ -217,7 +217,9 @@
       eVar1: p.name,                             // e.g. shop:product:tidepool-daypack, wiki:implementation:sdr
       eVar2: p.type,
       eVar3: p.section,                          // wiki, shop or media
-      eVar4: p.subsection,                       // e.g. implementation, packs; left out when the page has none
+      // e.g. implementation, packs. A page with no subsection sends "none": eVar4 never expires, so a hit that
+      // sent nothing would keep the previous page's subsection (a cart credited to the last product category seen).
+      eVar4: p.subsection || 'none',
       eVar6: p.language,                         // e.g. fr-CA
       eVar9: p.urlClean || (location.origin + location.pathname),
       eVar10: location.href,
@@ -288,7 +290,7 @@
       wp.webPageDetails.pageViews = { value: 1 };
       xdm = { eventType: 'web.webpagedetails.pageViews', web: wp };
       var pg = page();
-      var view = assign({ prop1: pg.name, prop2: pg.type, prop3: pg.section, prop4: pg.subsection, prop9: pg.urlClean || (location.origin + location.pathname) }, articleVars(true));
+      var view = assign({ prop1: pg.name, prop2: pg.type, prop3: pg.section, prop4: pg.subsection || 'none', prop9: pg.urlClean || (location.origin + location.pathname) }, articleVars(true));
       var cmp = window.labPage && window.labPage.campaign;
       if (cmp && cmp.trackingCode) view.campaign = cmp.trackingCode;
       var prev = window.labPage && window.labPage.previousPage;

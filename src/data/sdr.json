@@ -1,6 +1,6 @@
 {
   "_about": "Single source for the business requirements and the solution design reference (SDR). Rendered by src/components/sdr/*.astro on the Implementation pages and exported to Excel by scripts/build-sdr-xlsx.py (public/downloads/). Edit here, then run: python3 scripts/build-sdr-xlsx.py",
-  "version": "1.7",
+  "version": "1.8",
   "updated": "2026-11-29",
   "requirements": [
     {
@@ -640,12 +640,12 @@
       "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Every hit (pages that have one)",
-        "fr": "Chaque hit (pages qui en ont une)"
+        "en": "Every hit",
+        "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The next level below the site. On the wiki, the area: implementation, process, basics, data-quality, case-studies, about. In the shop, the product category (packs, apparel, camp) on product pages. On the news site, the story’s news section in English (transportation…) on article pages. Left out where a page has none. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
-        "fr": "Le niveau sous le site. Sur le wiki, la zone : implementation, process, basics, data-quality, case-studies, about. Dans la boutique, la catégorie de produits (packs, apparel, camp) sur les fiches produit. Sur le site de nouvelles, la rubrique de l’article, en anglais (transportation…), sur les pages d’article. Omise quand une page n’en a pas. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
+        "en": "The next level below the site. On the wiki, the area: implementation, process, basics, data-quality, case-studies, about. In the shop, the product category (packs, apparel, camp) on product pages. On the news site, the story’s news section in English (transportation…) on article pages. A page with no subsection (the store home, catalog, cart, checkout and search; the news home and search) sends “none”, so a hit never keeps the subsection of an earlier page. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "Le niveau sous le site. Sur le wiki, la zone : implementation, process, basics, data-quality, case-studies, about. Dans la boutique, la catégorie de produits (packs, apparel, camp) sur les fiches produit. Sur le site de nouvelles, la rubrique de l’article, en anglais (transportation…), sur les pages d’article. Une page sans sous-section (l’accueil, le catalogue, le panier, la caisse et la recherche de la boutique; l’accueil et la recherche du site de nouvelles) envoie « none »; un hit ne garde donc jamais la sous-section d’une page précédente. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, page views, orders, by subsection",
@@ -2149,12 +2149,12 @@
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Page views (pages that have one)",
-        "fr": "Pages vues (pages qui en ont une)"
+        "en": "Page views",
+        "fr": "Pages vues"
       },
       "meaning": {
-        "en": "The level below the site. Same value as eVar4.",
-        "fr": "Le niveau sous le site. Même valeur qu’eVar4."
+        "en": "The level below the site. Same value as eVar4, “none” included.",
+        "fr": "Le niveau sous le site. Même valeur qu’eVar4, « none » compris."
       },
       "metrics": {
         "en": "Page views, visits, path reports",
