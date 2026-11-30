@@ -78,15 +78,15 @@ Ce qui se passe avant un choix dépend de l’endroit où se trouve le visiteur 
 
 ### Global Privacy Control
 
-Un signal Global Privacy Control (GPC) est un réglage du navigateur qui indique à tous les sites que le visiteur ne veut pas que ses données soient vendues ou partagées ([globalprivacycontrol.org](https://globalprivacycontrol.org/)). Sur ce site, il **l’emporte sur tout le reste.**
+Un signal Global Privacy Control (GPC) est un réglage du navigateur qui indique à tous les sites que le visiteur ne veut pas que ses données soient vendues ou partagées ([globalprivacycontrol.org](https://globalprivacycontrol.org/)). Ce site le traite comme un refus de la catégorie **marketing**, partout.
 
-- **Un visiteur dont le navigateur envoie le signal est traité comme ayant refusé l’analytique et le marketing,** où qu’il se trouve. Le tableau par lieu ne s’applique pas à lui.
-- **Il l’emporte aussi sur le bandeau.** Tant que le signal est actif, un clic sur Accepter n’active pas le suivi. Le bandeau indique au visiteur que le suivi est désactivé parce que son navigateur l’a demandé.
-- **Aucun gestionnaire de balises ne se charge;** rien n’est donc envoyé et le refus ne peut pas être compté, exactement comme dans les régions où il faut accepter d’abord.
+- **Le marketing est désactivé pour un visiteur dont le navigateur envoie le signal,** où qu’il se trouve. Pour le marketing, le tableau par lieu ne s’applique pas à lui.
+- **Pour le marketing, il l’emporte aussi sur le bandeau.** Tant que le signal est actif, un clic sur Accepter n’active pas le marketing. Le bandeau indique au visiteur que le marketing est désactivé parce que son navigateur l’a demandé.
+- **L’analytique n’est pas touchée.** Le GPC porte sur la vente et le partage de données personnelles, ce que couvre la catégorie marketing. L’analytique suit le tableau par lieu et le choix du visiteur dans le bandeau, avec ou sans le signal.
 - **La catégorie obligatoire n’est pas touchée.** Le site fonctionne quand même.
+- **Il est respecté partout, pas seulement là où une loi l’exige.** Sa force juridique vient de lois de certains États américains, dont la Californie; à ma connaissance, aucune loi canadienne ne l’exige. Le respecter dans toutes les régions permet de garder une seule règle.
 - **Tous les navigateurs ne peuvent pas l’envoyer.** Safari, par exemple, ne prend pas en charge le GPC au moment d’écrire ces lignes (le tableau des navigateurs de la page MDN ci-dessous indique lesquels le font). L’absence de signal n’est pas un consentement : ces visiteurs voient le tableau par lieu et le bandeau, comme tout le monde.
-- **C’est plus strict que ce que le signal exige.** Le GPC porte sur la vente et le partage de données personnelles, soit la catégorie marketing. L’appliquer aussi à l’analytique est le choix de ce site : une seule règle, facile à expliquer et facile à tester.
-- **Comment le tester :** quand le signal est actif, `navigator.globalPrivacyControl` vaut `true` dans le navigateur et chaque requête porte l’en-tête `Sec-GPC: 1` ([MDN : globalPrivacyControl](https://developer.mozilla.org/fr/docs/Web/API/Navigator/globalPrivacyControl)). Chargez une page avec le signal actif et confirmez qu’aucun gestionnaire de balises ne se charge et qu’aucune requête d’analytique ne part; refaites le test sans le signal.
+- **Comment le tester :** quand le signal est actif, `navigator.globalPrivacyControl` vaut `true` dans le navigateur et chaque requête porte l’en-tête `Sec-GPC: 1` ([MDN : globalPrivacyControl](https://developer.mozilla.org/fr/docs/Web/API/Navigator/globalPrivacyControl)). Chargez une page avec le signal actif et confirmez qu’aucune balise marketing ne se déclenche pendant que l’analytique se comporte comme le dit le tableau; refaites le test sans le signal.
 
 ### L’événement de choix de consentement
 

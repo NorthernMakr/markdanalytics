@@ -78,15 +78,15 @@ What happens before a choice depends on where the visitor is and on the category
 
 ### Global Privacy Control
 
-A Global Privacy Control (GPC) signal is a browser setting that tells every site the visitor does not want their data sold or shared ([globalprivacycontrol.org](https://globalprivacycontrol.org/)). On this site it **overrides everything else.**
+A Global Privacy Control (GPC) signal is a browser setting that tells every site the visitor does not want their data sold or shared ([globalprivacycontrol.org](https://globalprivacycontrol.org/)). This site treats it as a decline of the **marketing** category, everywhere.
 
-- **A visitor whose browser sends the signal is treated as having declined analytics and marketing,** wherever they are. The location table does not apply to them.
-- **It also overrides the banner.** While the signal is on, an Accept on the banner does not switch tracking on. The banner tells the visitor that tracking is off because their browser asked for that.
-- **Neither tag manager loads,** so nothing is sent and the decline can't be counted, exactly as in the opt-in regions.
+- **Marketing is off for a visitor whose browser sends the signal,** wherever they are. For marketing, the location table does not apply to them.
+- **For marketing, it also overrides the banner.** While the signal is on, an Accept on the banner does not switch marketing on. The banner tells the visitor that marketing is off because their browser asked for that.
+- **Analytics is not affected.** GPC is about the sale and sharing of personal data, which is what the marketing category covers. Analytics follows the location table and the visitor's choice on the banner, with or without the signal.
 - **The mandatory category is unaffected.** The site still works.
+- **It is honoured everywhere, not only where a law requires it.** Its legal force comes from some US state laws, California's among them; no Canadian law I know of requires it. Honouring it in every region keeps one rule.
 - **Not every browser can send it.** Safari, for one, does not support GPC at the time of writing (the browser table on the MDN page below lists who does). A missing signal is not consent: those visitors get the location table and the banner, like anyone else.
-- **This is stricter than the signal requires.** GPC is about the sale and sharing of personal data, which is the marketing category. Applying it to analytics as well is this site's choice: one rule, easy to explain and easy to test.
-- **How to test it:** with the signal on, `navigator.globalPrivacyControl` is `true` in the browser and each request carries a `Sec-GPC: 1` header ([MDN: globalPrivacyControl](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl)). Load a page with the signal on and confirm no tag manager loads and no analytics request leaves; repeat with it off.
+- **How to test it:** with the signal on, `navigator.globalPrivacyControl` is `true` in the browser and each request carries a `Sec-GPC: 1` header ([MDN: globalPrivacyControl](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl)). Load a page with the signal on and confirm that no marketing tag fires while analytics behaves as the table says; repeat with it off.
 
 ### The consent choice event
 
