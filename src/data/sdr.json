@@ -670,6 +670,47 @@
       }
     },
     {
+      "adobe": "channel",
+      "type": "page",
+      "status": "live",
+      "reqs": [
+        "BR-01"
+      ],
+      "name": {
+        "en": "Channel (site section)",
+        "fr": "Canal (section du site)"
+      },
+      "dl": "page.section",
+      "example": "shop",
+      "expiry": "Hit",
+      "allocation": "—",
+      "setOn": {
+        "en": "Every hit",
+        "fr": "Chaque hit"
+      },
+      "meaning": {
+        "en": "Adobe’s built-in Site Section dimension (the variable is called channel). Same value as eVar3: wiki, shop or media. It is sent in the XDM field web.webPageDetails.siteSection, which Adobe Analytics maps to channel, so it travels on every hit with the page details. Use eVar3 or prop3 for analysis; channel is documented so the hit matches the SDR.",
+        "fr": "La dimension native Section du site d’Adobe (la variable s’appelle channel). Même valeur que eVar3 : wiki, shop ou media. Elle est envoyée dans le champ XDM web.webPageDetails.siteSection, qu’Adobe Analytics associe à channel; elle voyage donc sur chaque hit avec les détails de la page. Utilisez eVar3 ou prop3 pour l’analyse; channel est documenté pour que le hit corresponde à la SDR."
+      },
+      "metrics": {
+        "en": "Page views and visits, by site (use eVar3 or prop3)",
+        "fr": "Pages vues et visites, par site (utilisez eVar3 ou prop3)"
+      },
+      "why": {
+        "en": "Built into the XDM page details, so it is sent whether or not it is used. Listed so that every variable on a hit is in the SDR.",
+        "fr": "Intégrée aux détails de page XDM : elle est donc envoyée qu’on l’utilise ou non. Inscrite pour que chaque variable d’un hit figure dans la SDR."
+      },
+      "ga4": {
+        "name": "site_section",
+        "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit",
+        "source": "page.section",
+        "pattern": "^(wiki|shop|media)$"
+      }
+    },
+    {
       "adobe": "eVar6",
       "type": "eVar",
       "status": "live",

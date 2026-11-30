@@ -13,7 +13,7 @@
     "test:links": "node tests/check-link-names.cjs",
     "test:scroll": "node tests/check-scroll.cjs",
     "test:search": "node tests/check-search.cjs",
-    "check:sdr": "node tools/sdr-check/cli.mjs --sdr src/data/sdr.json --url http://lab.test:8787 --host-map lab.test=127.0.0.1 --journey tools/sdr-check/journeys/markdanalytics.json",
+    "check:sdr": "node tools/sdr-check/cli.mjs --block-collection --sdr src/data/sdr.json --url http://lab.test:8787 --host-map lab.test=127.0.0.1 --journey tools/sdr-check/journeys/markdanalytics.json",
     "test:sdrcheck": "SDR_CHECK_E2E=1 node --test tools/sdr-check/"
   },
   "dependencies": {

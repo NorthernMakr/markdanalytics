@@ -66,7 +66,8 @@
   var webPage = function () {
     var p = page();
     // name (pageName) is English on every version; URL is the real address,
-    // in the page's language. Page language is in eVar6.
+    // in the page's language. Page language is in eVar6. siteSection reaches
+    // Adobe Analytics as the built-in "channel" variable (a row in the SDR).
     return { webPageDetails: { name: p.name, URL: location.href, siteSection: p.section } };
   };
   var items = function (e) { return e.productListItems ? clone(e.productListItems) : undefined; };
@@ -222,10 +223,44 @@
   window.labWebSdk = function (e) {
     if (!e || !e.event) return;
     var payload = toXdm(e);
-    window.alloy('sendEvent', payload).catch(function (err) {
+    // Interactions (link clicks, language switch, checkout step, scroll) can happen
+    // just before the page unloads. documentUnloading makes the Web SDK send the
+    // request in a way the browser does not cancel on navigation. The page view
+    // itself is not sent while unloading, so it keeps the normal request.
+    if (e.event !== 'page loaded') payload.documentUnloading = true;
+    var sent = window.alloy('sendEvent', payload).catch(function (err) {
       window.labEdgeLog.push({ event: 'error: ' + e.event, error: String(err && err.message || err) });
     });
+    if (e.event !== 'page loaded') window.labPendingHit = { at: Date.now(), done: sent };
+    return sent;
   };
+
+  // A plain click on a link that opens in this tab starts the navigation at once,
+  // and the page can be gone before the Web SDK has even built the request for the
+  // click's own hit. documentUnloading alone does not close that gap. So: if this
+  // click produced a hit, hold the navigation until the SDK has handed the request
+  // to the browser, or 400 ms at most, then go. Anything else is left alone: new
+  // tab or window, modifier keys, downloads, other sites, same-page anchors, and
+  // clicks that another script already handled with preventDefault.
+  var HOLD_MS = 400;
+  // On window, not document: the page's own click handlers (which push the hit) are
+  // on document, and a window listener runs after all of them.
+  window.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (!/^https?:$/.test(url.protocol) || url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+    var hit = window.labPendingHit;
+    if (!hit || Date.now() - hit.at > 50) return; // this click produced no hit
+    ev.preventDefault();
+    var went = false;
+    var go = function () { if (!went) { went = true; location.assign(url.href); } };
+    var timer = setTimeout(go, HOLD_MS);
+    hit.done.then(function () { clearTimeout(timer); go(); }, go);
+  });
 
   // Load the SDK itself (self-hosted copy of Adobe's alloy.min.js)
   var s = document.createElement('script');

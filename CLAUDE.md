@@ -221,13 +221,19 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   moving the three goals + "Done So Far" to the About page. Open questions: keep the status table or only the
   sentence under "What's covered so far"; keep the sentence above the demo sites; match the browser-tab tagline.
 
-## Found by the SDR checker on this site (Nov 29, NOT fixed; tell Mark and fix with him)
+## Found by the SDR checker on this site (Nov 29; 1 and 2 fixed Nov 30, awaiting Mark's review)
 
-1. A click that leaves the page can lose its hit. Confirmed by hand: clicking a store menu link on the product page
-   sent "link clicked" in only 1 of 3 tries. The bridge calls `alloy('sendEvent')` without `documentUnloading: true`,
-   so the request is cancelled when the page unloads. Affects link clicked, language switched, checkout step, and
-   scroll hits just before a navigation. The existing tests miss it because they block navigation. Likely fix:
-   pass `documentUnloading: true` (the Web SDK then uses sendBeacon) for interaction events, then re-run check:sdr.
-2. `channel` (XDM web.webPageDetails.siteSection) is sent on every hit but is not in the SDR: document it or drop it.
-3. The SDR says pageName is set on "Page views"; the bridge sends it on every hit. Decide which is intended.
+1. FIXED (Nov 30). A click that leaves the page lost its hit. Measured with a local HTTPS fake Edge that counts what it
+   receives (20 clicks on a store menu link): 0 of 12 arrived before the fix. Passing `documentUnloading: true` alone
+   raised that only to 2-4 of 12, because the page is gone before the SDK has built the request. The bridge
+   (`public/lab/websdk-bridge.js`) now does both: interaction events are sent with `documentUnloading: true`, and a plain
+   same-tab link click that produced a hit is held (400 ms at most, usually a few ms) until the SDK hands the request over.
+   The handler is on `window` so it runs after the page's own click handlers. New tab, modifier keys, downloads, other
+   sites, same-page anchors and clicks already handled with preventDefault are not touched. Result: 20 of 20 arrived.
+   NOT covered: navigations that are not link clicks (form submits, script redirects), e.g. checkout step.
+   `npm run check:sdr` now passes `--block-collection`: without it the Edge calls to https://lab.test fail (nothing
+   serves them locally), the SDK retries them, and the checker sees duplicate hits and reports false FAILs.
+2. FIXED (Nov 30). `channel` (XDM web.webPageDetails.siteSection, built into every hit's page details) is now a row in
+   the SDR (Adobe `channel`, same value as eVar3, with a check rule). Workbooks regenerated and recalculated.
+3. OPEN. The SDR says pageName is set on "Page views"; the bridge sends it on every hit. Decide which is intended.
 
