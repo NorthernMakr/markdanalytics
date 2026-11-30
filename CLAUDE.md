@@ -294,7 +294,7 @@ were checked against Adobe's pages and are correct. Rules that came out of it, n
 - Products with no event count a Product View: hits with products and no event send `products: ''` in the data object.
 - Purchase XDM: payment values mapped to XDM's list (`ADOBE_PAYMENT_TYPE` in commerce.ts); shipping charge at
   `commerce.shipping.shippingAmount`, not on the order.
-FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). DECIDED by Mark: 04 (keep sending the search term; BR-10 now states it as an exception with the remaining risk). OPEN, Mark decides: 05 and 06 (consent decline flow; Global Privacy Control rule),
+FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). DECIDED by Mark: 04 (keep sending the search term; BR-10 now states it as an exception with the remaining risk). 05 (Mark chose A: keep "nothing more is sent after a decline"; the consent page now says a decline after tags loaded needs the tags BLOCKED, not just a consent update; still a design). OPEN, Mark decides: 06 (Global Privacy Control rule),
 09 (eVar4 subsection omitted on pages without one can carry over: send `none` or use Hit expiry). Wording corrections APPLIED
 (08, 10, 11, 12, 14, 17, 18, 19, 21-29, 31; Google links in them were not reachable from here, so unverified). OPEN, code:
 13 (promotions sent to GA4 with no item), 15 (a link name can carry over to a later ecommerce event in GTM), 30 (100-character

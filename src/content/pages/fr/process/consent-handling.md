@@ -90,14 +90,19 @@ Le nom de la page est consigné là où un visiteur accepte ou refuse, pour que 
 
 ### Identifiants
 
-- **L’ECID relève de la catégorie analytique.** Un visiteur qui refuse l’analytique avant le chargement de tout gestionnaire de balises n’en reçoit jamais. Là où le suivi est actif jusqu’au refus, un ECID peut exister dès la première page; après un refus, plus rien n’est envoyé.
+- **L’ECID relève de la catégorie analytique.** Un visiteur qui refuse l’analytique avant le chargement de tout gestionnaire de balises n’en reçoit jamais. Là où le suivi est actif jusqu’au refus, un ECID peut exister dès la première page; après un refus, plus rien n’est envoyé, ce qui veut dire que les balises sont bloquées, comme décrit plus bas.
 - **Un identifiant client est obligatoire sur le site lui-même,** et sa copie dans les outils d’analytique relève de la catégorie analytique. Il n’est envoyé aux outils que tant que l’analytique est activée.
 - Aucun des deux ne doit être associé à des données identifiantes dans les outils d’analytique ([BR-10](/fr/mise-en-oeuvre/besoins-d-affaires/)).
 
 ### Comment cela s’applique aux deux outils
 
 - **Web SDK d’Adobe.** Là où l’analytique est activée jusqu’au refus, le SDK démarre avec `defaultConsent: "in"` et le bandeau appelle `setConsent` avec `out` en cas de refus. Là où elle est désactivée jusqu’à l’acceptation, le SDK n’est pas chargé avant que le visiteur accepte.
-- **Balises Google.** En cas de refus, la règle de ce site correspond au mode Consentement **de base** : plus rien n’est envoyé après le choix, et dans les régions où il faut accepter d’abord, rien n’a été envoyé avant. Là où le suivi est actif jusqu’au refus, les balises se sont déjà chargées et ont déjà envoyé des données avant le choix, comme en mode avancé; un refus les arrête donc à partir de ce moment. La mécanique ci-dessous précise ce que fait chaque réglage.
+- **Balises Google.** La règle : plus rien n’est envoyé après un refus. Ce que cela demande dépend du moment où le visiteur refuse :
+  - **Refus avant tout chargement** (les régions où l’analytique est inactive jusqu’à l’acceptation). Les balises ne se chargent jamais; rien n’est donc envoyé. C’est le mode Consentement de base de Google.
+  - **Refus après le chargement des balises** (les régions où l’analytique est active jusqu’au refus). Le seul événement de choix de consentement est envoyé, puis il faut empêcher les balises de se déclencher, pour le reste de cette page et sur toutes les pages suivantes. Mettre à jour l’état du consentement ne suffit pas : Google indique qu’une fois le consentement refusé, une balise déjà en marche peut encore envoyer des mesures sans témoins ([Google : mode Consentement](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=fr)).
+  - **C’est une conception qui reste à prouver.** Le test consiste à observer le réseau avant le choix, après le choix et sur la page suivante.
+
+  La mécanique ci-dessous précise ce que fait chaque réglage.
 
 ## Web SDK d’Adobe
 

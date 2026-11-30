@@ -90,14 +90,19 @@ The page name is recorded where a visitor accepts or declines, so analysts can s
 
 ### Identifiers
 
-- **The ECID is in the analytics category.** A visitor who declines analytics before any tag manager has loaded never gets one. Where tracking is on until declined, an ECID can exist from the first page; after a decline, nothing more is sent.
+- **The ECID is in the analytics category.** A visitor who declines analytics before any tag manager has loaded never gets one. Where tracking is on until declined, an ECID can exist from the first page; after a decline, nothing more is sent, which means the tags are blocked, as described below.
 - **A customer ID is mandatory on the site itself,** and its copy into the analytics tools belongs to the analytics category. It is sent to the tools only while analytics is on.
 - Neither may be joined to identifying data inside the analytics tools ([BR-10](/implementation/business-requirements/)).
 
 ### How this fits the two tools
 
 - **Adobe Web SDK.** Where analytics is on until declined, the SDK starts with `defaultConsent: "in"` and the banner calls `setConsent` with `out` on a decline. Where analytics is off until accepted, the SDK isn't loaded until the visitor accepts.
-- **Google tags.** On a decline, this site's rule matches **basic** consent mode: nothing more is sent after the choice, and in the opt-in regions nothing was sent before it. Where tracking is on until declined, the tags have already loaded and sent before the choice, as they would in advanced mode, so a decline stops them from that point on. The mechanics below say what each setting does.
+- **Google tags.** The rule is that nothing more is sent after a decline. What that takes depends on when the visitor declines:
+  - **Declined before anything loaded** (the regions where analytics is off until accepted). The tags never load, so nothing is sent. This is Google's basic consent mode.
+  - **Declined after the tags loaded** (the regions where analytics is on until declined). The one consent choice event is sent, and then the tags must be blocked from firing, for the rest of that page and on every later page. Updating the consent state is not enough: Google says that with consent denied, a tag that is already running can still send measurements without cookies ([Google: consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode)).
+  - **This is a design that still has to be proven.** The test is to watch the network before the choice, after it, and on the next page.
+
+  The mechanics below say what each setting does.
 
 ## Adobe Web SDK
 
