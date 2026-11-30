@@ -731,12 +731,12 @@
       "expiry": "Hit",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
+        "en": "Page views after the first in the tab",
+        "fr": "Pages vues après la première de l’onglet"
       },
       "meaning": {
-        "en": "The page viewed just before this one, in the same visit and tab. Same value as prop7.",
-        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur que prop7."
+        "en": "The page viewed just before this one, in the same browser tab. There is no visit timeout, so after a long idle it can be a page from an earlier visit. Same value as prop7.",
+        "fr": "La page vue juste avant celle-ci, dans le même onglet du navigateur. Il n’y a pas de délai de visite : après une longue inactivité, ce peut être une page d’une visite antérieure. Même valeur que prop7."
       },
       "metrics": {
         "en": "Page views; use with Previous page percent viewed",
@@ -773,8 +773,8 @@
       "expiry": "Hit",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
+        "en": "Page views after the first in the tab",
+        "fr": "Pages vues après la première de l’onglet"
       },
       "meaning": {
         "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as prop8.",
@@ -865,8 +865,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The full address as the visitor has it, with search terms, campaign IDs and #anchors. A search term that looks like personal data is replaced by [redacted] in the address before any tag reads it (BR-10). eVar only: a prop holds 100 bytes, so prop10 is left blank. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
-        "fr": "L’adresse complète telle que la voit le visiteur, avec termes de recherche, codes de campagne et ancres (#). Un terme de recherche qui ressemble à une donnée personnelle est remplacé par [redacted] dans l’adresse avant que toute balise la lise (BR-10). eVar seulement : une prop contient 100 octets, donc prop10 reste vide. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
+        "en": "The full address as the visitor has it, with search terms, campaign IDs and #anchors. A search term that looks like personal data is replaced by [redacted] in the address before any tag reads it (BR-10). eVar only: a prop holds 100 bytes, so prop10 is left blank. GA4’s built-in page_location leaves out the #anchor and this value keeps it, so the two can differ; the clean address (eVar9) is the shared key. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "L’adresse complète telle que la voit le visiteur, avec termes de recherche, codes de campagne et ancres (#). Un terme de recherche qui ressemble à une donnée personnelle est remplacé par [redacted] dans l’adresse avant que toute balise la lise (BR-10). eVar seulement : une prop contient 100 octets, donc prop10 reste vide. Le page_location natif de GA4 omet l’ancre (#) et cette valeur la conserve : les deux peuvent donc différer; l’adresse nette (eVar9) est la clé commune. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, page views, orders, by full address",
@@ -2192,12 +2192,12 @@
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
+        "en": "Page views after the first in the tab",
+        "fr": "Pages vues après la première de l’onglet"
       },
       "meaning": {
-        "en": "The page viewed just before this one, in the same visit and tab. Same value as eVar7.",
-        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur qu’eVar7."
+        "en": "The page viewed just before this one, in the same browser tab. There is no visit timeout, so after a long idle it can be a page from an earlier visit. Same value as eVar7.",
+        "fr": "La page vue juste avant celle-ci, dans le même onglet du navigateur. Il n’y a pas de délai de visite : après une longue inactivité, ce peut être une page d’une visite antérieure. Même valeur qu’eVar7."
       },
       "metrics": {
         "en": "Page views; use with Previous page percent viewed",
@@ -2234,8 +2234,8 @@
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
+        "en": "Page views after the first in the tab",
+        "fr": "Pages vues après la première de l’onglet"
       },
       "meaning": {
         "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as eVar8.",

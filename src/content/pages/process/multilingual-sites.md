@@ -2,6 +2,7 @@
 title: Measuring a Multilingual Site
 description: "How to track a site that exists in more than one language: one reporting language for every value, language as a variable to segment on, and the page-language versus browser-language distinction."
 pubDate: 2026-10-29
+updatedDate: 2026-11-29
 category: Analytics practice
 tags: [multilingual, language, data layer, Adobe Analytics, GA4, governance]
 platform: Both

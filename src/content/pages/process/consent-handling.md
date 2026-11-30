@@ -2,6 +2,7 @@
 title: "Consent Handling: What the Tags Do Before and After a Visitor Chooses"
 description: "The mechanics of consent in an analytics implementation: one stored choice, a default set before any tag loads, and what the Adobe Web SDK and Google tags each do when a visitor accepts, declines or hasn't chosen yet. Plus what this site does today."
 pubDate: 2026-11-15
+updatedDate: 2026-11-29
 category: Analytics practice
 tags: [consent, privacy, Web SDK, consent mode, Google Tag Manager, GA4, QA]
 platform: Both
@@ -129,7 +130,7 @@ Three details matter in practice:
 
 ## Google tags
 
-Google's version is consent mode. It has the same two steps: set a default consent state before the visitor grants consent, then update it when they interact with the banner ([Google: set up consent mode on websites](https://developers.google.com/tag-platform/security/guides/consent)).
+Google's version is consent mode. It has the same two steps: set a default consent state before the visitor grants consent, then update it when they interact with the banner ([Google: set up consent mode on websites](https://developers.google.com/tag-platform/security/guides/consent)). The example below is page-level (gtag.js). Inside Google Tag Manager, the consent state is set with a consent template on the Consent Initialization trigger (same Google page).
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -145,7 +146,7 @@ gtag("consent", "default", {
 gtag("consent", "update", { analytics_storage: "granted" });
 ```
 
-- **Order is everything.** The default has to run before the tag manager loads. Google's own example warns that if the consent code is called out of order, the defaults won't work (same Google page).
+- **Order is everything.** In the page-level example, the default has to run before the tag manager loads. Google's own example warns that if the consent code is called out of order, the defaults won't work (same Google page).
 - **Four consent types cover measurement and ads.** `analytics_storage` is the one GA4 depends on: when it's denied, Google Analytics won't read or write first-party analytics cookies ([Google: consent mode overview](https://developers.google.com/tag-platform/security/concepts/consent-mode)).
 - **Basic or advanced is a policy choice.** In basic consent mode, Google tags don't load until the visitor interacts with the banner, and nothing is sent before consent. In advanced consent mode, tags load with the defaults, and while consent is denied they send measurements without cookies (same overview page). The register should say which one the organisation has chosen, because "nothing is sent" and "cookieless measurements are sent" are different promises to a visitor. For this site, the rule above corresponds to basic mode on a decline.
 

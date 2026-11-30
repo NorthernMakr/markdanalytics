@@ -2,6 +2,7 @@
 title: "Spécification type : couche de données"
 description: "La spécification de la couche de données de markdanalytics.ca et de ses sites démo : chaque objet, clé, type et valeur permise, avec l’ordre de chargement, les règles de nommage et la façon dont la spécification est appliquée."
 pubDate: 2026-11-02
+updatedDate: 2026-11-29
 category: Livrables de mise en œuvre
 tags: [spécifications, couche de données, dataLayer, ACDL, développeurs]
 platform: Both
@@ -135,9 +136,9 @@ Les variables de longueur d’article et de longueur du titre de la SDR viennent
 | `checkout.step` | nombre | Oui | `1` livraison, `2` paiement, `3` confirmation |
 | `checkout.stepName` | chaîne | Oui | `shipping`, `payment`, `confirmation` |
 
-### 6.5 `previousPage` sur chaque page après la première d’une visite
+### 6.5 `previousPage` sur chaque page après la première d’un onglet
 
-Notre version Web SDK du module [getPercentPageViewed](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/plugins/getpercentpageviewed) d’Adobe, qui, selon Adobe, n’est pas pris en charge dans le Web SDK. `src/scripts/scroll.ts` consigne la part de chaque page qui a été à l’écran; la page suivante la lit au chargement. Absent sur la première page d’une visite, dans un nouvel onglet ou quand le stockage est bloqué.
+Notre version Web SDK du module [getPercentPageViewed](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/plugins/getpercentpageviewed) d’Adobe, qui, selon Adobe, n’est pas pris en charge dans le Web SDK. `src/scripts/scroll.ts` consigne la part de chaque page qui a été à l’écran; la page suivante la lit au chargement. C’est la page précédente dans cet onglet du navigateur. Elle n’a pas de délai de visite : après une longue inactivité, elle peut donc être une page d’une visite antérieure (Adobe : [une visite ne coïncide pas nécessairement avec une session de navigateur](https://experienceleague.adobe.com/fr/docs/analytics/components/metrics/visits)). Absent sur la première page d’un onglet ou quand le stockage est bloqué.
 
 | Clé | Type | Requis | Format | Exemple |
 |---|---|---|---|---|

@@ -2,6 +2,7 @@
 title: Mesurer un site multilingue
 description: "Comment suivre un site offert en plusieurs langues : une seule langue de rapport pour toutes les valeurs, la langue comme variable de segmentation, et la distinction entre langue de la page et langue du navigateur."
 pubDate: 2026-10-29
+updatedDate: 2026-11-29
 category: Pratique d’analytique
 tags: [multilingue, langue, couche de données, Adobe Analytics, GA4, gouvernance]
 platform: Both

@@ -2,6 +2,7 @@
 title: Qu’est-ce qu’une couche de données, et pourquoi ce site en a deux
 description: "Une explication en langage clair des couches de données : comment on les crée, les deux grands styles, ce qui distingue le dataLayer de Google de l’Adobe Client Data Layer, et pourquoi ce site utilise les deux, avec le JavaScript qui les construit."
 pubDate: 2026-11-02
+updatedDate: 2026-11-29
 category: Conception de couche de données
 tags: [dataLayer, ACDL, couche de données, GTM, Adobe Tags, JavaScript]
 platform: Both
@@ -38,7 +39,7 @@ Les valeurs viennent de là où le site les connaît :
 
 ### Un objet statique
 
-L’approche plus ancienne est un seul objet qui décrit la page, que les balises lisent au chargement. La version la plus connue est la norme `digitalData` du W3C, de 2013 ([Customer Experience Digital Data Layer 1.0](https://www.w3.org/community/custexpdata/2013/12/16/final-report-customer-experience-digital-data-layer-v1-0-ready)) :
+L’approche plus ancienne est un seul objet qui décrit la page, que les balises lisent au chargement. La version la plus connue est `digitalData`, une spécification de 2013 d’un groupe communautaire du W3C (ce n’est pas une norme du W3C) ([Customer Experience Digital Data Layer 1.0](https://www.w3.org/community/custexpdata/2013/12/16/final-report-customer-experience-digital-data-layer-v1-0-ready)) :
 
 ```js
 window.digitalData = {
@@ -158,7 +159,7 @@ Vous pouvez le voir en direct : chaque page a un bouton **Journal** dans le coin
 
 ## Pourquoi deux couches de données?
 
-Chaque gestionnaire de balises écoute son propre tableau par défaut : GTM écoute `dataLayer`, Adobe Tags écoute `adobeDataLayer`. Et chaque outil d’analytique attend ses propres formes : GA4 veut ses événements recommandés avec un tableau `items`, et le Web SDK d’Adobe veut du XDM. Envoyer les deux à partir d’un seul objet de page donne à chaque outil exactement ce qu’il attend, sans traduction dans le gestionnaire de balises.
+Chaque gestionnaire de balises écoute son propre tableau par défaut : GTM écoute `dataLayer`, et Adobe Tags, par son extension Client Data Layer, écoute `adobeDataLayer`, le nom par défaut de cette extension ([Adobe : configurer l’extension Client Data Layer](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/client-data-layer/configure)). Et chaque outil d’analytique attend ses propres formes : GA4 veut ses événements recommandés avec un tableau `items`, et le Web SDK d’Adobe veut du XDM (ou, pour Adobe Analytics seulement, des champs de son objet `data`). Envoyer les deux à partir d’un seul objet de page donne à chaque outil exactement ce qu’il attend, sans traduction dans le gestionnaire de balises.
 
 **En réalité, deux ne sont pas nécessaires.** Bien des entreprises qui utilisent les deux outils gardent une seule couche de données neutre et la convertissent dans chaque gestionnaire de balises. Adobe offre même une [extension Google Data Layer](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/google-data-layer/overview) pour qu’Adobe Tags lise directement le `dataLayer` de GTM :
 

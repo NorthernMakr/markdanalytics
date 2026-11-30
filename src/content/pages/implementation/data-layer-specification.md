@@ -2,6 +2,7 @@
 title: "Sample Spec: Data Layer Specification"
 description: "The data layer specification for markdanalytics.ca and its demo sites: every object, key, type and allowed value, with load order, naming rules and how the spec is enforced."
 pubDate: 2026-11-02
+updatedDate: 2026-11-29
 category: Implementation artifacts
 tags: [specifications, data layer, dataLayer, ACDL, developers]
 platform: Both
@@ -135,9 +136,9 @@ The article length and title length variables in the SDR come from these keys. T
 | `checkout.step` | number | Yes | `1` shipping, `2` payment, `3` confirmation |
 | `checkout.stepName` | string | Yes | `shipping`, `payment`, `confirmation` |
 
-### 6.5 `previousPage` on every page after the first in a visit
+### 6.5 `previousPage` on every page after the first in a tab
 
-Our Web SDK version of Adobe's [getPercentPageViewed](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/plugins/getpercentpageviewed) plugin, which Adobe says isn't supported in the Web SDK. `src/scripts/scroll.ts` records how much of each page was on screen; the next page reads it as it loads. Missing on the first page of a visit, in a new tab, or when storage is blocked.
+Our Web SDK version of Adobe's [getPercentPageViewed](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/plugins/getpercentpageviewed) plugin, which Adobe says isn't supported in the Web SDK. `src/scripts/scroll.ts` records how much of each page was on screen; the next page reads it as it loads. It is the previous page in this browser tab. It has no visit timeout, so after a long idle it can carry a page from an earlier visit (Adobe: [a visit does not necessarily coincide with a browser session](https://experienceleague.adobe.com/en/docs/analytics/components/metrics/visits)). Missing on the first page in a tab, or when storage is blocked.
 
 | Key | Type | Req. | Format | Example |
 |---|---|---|---|---|

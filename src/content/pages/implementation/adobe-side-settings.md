@@ -2,6 +2,7 @@
 title: "Adobe-Side Settings: What Happens After the Hit Is Sent"
 description: "The settings that live inside Adobe Analytics and never appear in the browser: processing rules, marketing channels, classifications, bot rules and more, with the decision for each and the reason."
 pubDate: 2026-11-29
+updatedDate: 2026-11-29
 category: Implementation artifacts
 tags: [SDR, Adobe Analytics, processing rules, marketing channels, classifications, bot rules, governance]
 platform: Adobe
@@ -62,7 +63,7 @@ It gets a row on this page first: what it changes, why the site can't send the v
 GA4 has its own settings that sit outside the site and the container:
 
 - **Custom dimensions.** An event parameter such as `link_name` appears in reports only after it is registered as a custom dimension ([Google: custom dimensions and metrics](https://support.google.com/analytics/answer/14240153)).
-- **Enhanced measurement.** GA4 can send some events by itself. On this site it sends its own `scroll` and `view_search_results` beside the site's `page_scroll` and `search` ([Google: enhanced measurement events](https://support.google.com/analytics/answer/9216061)). Whether to switch those off is still to decide.
+- **Enhanced measurement.** GA4 can send some events by itself. On this site it sends its own `scroll` and `view_search_results` beside the site's `page_scroll` and `search` ([Google: enhanced measurement events](https://support.google.com/analytics/answer/9216061)). The container also sends events named `file_download` and `form_start`, and Enhanced measurement can send both of those names too, so one action could count twice, depending on the stream's switches. Whether to switch those off is still to decide.
 - **Custom dimensions to register for the article, video and promotion parameters.** All are event-scoped except `promotion_name`, which is item-scoped (the SDR gives each scope). Article: `content_title`, `content_name`, `content_id`, `content_title_length`, `content_character_count` (`content_author`, `content_section` and `content_publish_date` were already sent). Video: `video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date`, `video_title_length`, `video_length_type` (`video_title`, `video_duration`, `video_current_time` and `video_percent` were already sent). Promotions: `promotion_name` (item-scoped). Lead: `form_topic`. Link names: `link_name`, `link_region`. Registering is a change in GA4's admin screens, not in the site.
 
 ## How this page is kept honest
