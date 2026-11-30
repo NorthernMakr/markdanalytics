@@ -2,6 +2,7 @@
 title: "Spécification type : couche de données"
 description: "La spécification de la couche de données de markdanalytics.ca et de ses sites démo : chaque objet, clé, type et valeur permise, avec l’ordre de chargement, les règles de nommage et la façon dont la spécification est appliquée."
 pubDate: 2026-11-02
+updatedDate: 2026-11-29
 category: Livrables de mise en œuvre
 tags: [spécifications, couche de données, dataLayer, ACDL, développeurs]
 platform: Both
@@ -11,7 +12,7 @@ order: 6
 | Propriété | Valeur |
 |---|---|
 | **Document** | Spécification de la couche de données, markdanalytics.ca |
-| **Version** | 1.6, 29 novembre 2026 |
+| **Version** | 1.8, 29 novembre 2026 |
 | **Statut** | En production |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Public** | Développeurs qui construisent les pages; analystes qui configurent les balises |
@@ -91,7 +92,7 @@ Ajoutés à l’objet de page sur les types de pages indiqués. Les valeurs sont
 | Clé | Type | Oblig. | Format | Exemple |
 |---|---|---|---|---|
 | `content.id` | chaîne | Oui | Slug anglais | `how-this-sites-data-layer-works` |
-| `content.title` | chaîne | Oui | Titre anglais | `How this site's data layer works` |
+| `content.title` | chaîne | Oui | Titre anglais | `How This Site's Data Layer Works` |
 | `content.category` | chaîne | Oui | Texte libre tiré de l’en-tête de la page | `Data layer design` |
 | `content.tags` | tableau de chaînes | Non | Mots-clés anglais | `["dataLayer", "GA4"]` |
 | `content.platform` | chaîne | Oui | `Adobe`, `Google`, `Both`, `Other` | `Both` |
@@ -106,12 +107,16 @@ Ajoutés à l’objet de page sur les types de pages indiqués. Les valeurs sont
 |---|---|---|---|---|
 | `content.id` | chaîne | Oui | Slug anglais | `ferry-schedule-shakeup` |
 | `content.title` | chaîne | Oui | Titre anglais | `Island ferry schedule shakeup adds early sailings, drops late-night run` |
+| `content.name` | chaîne | Oui | Nom interne court de l’article, en anglais | `Ferry schedule rewrite` |
 | `content.section` | chaîne | Oui | `Local`, `Transportation`, `Weather`, `Food`, `Sports` | `Transportation` |
 | `content.author` | chaîne | Oui | Signature | `Dana Layer` |
 | `content.publishDate` | chaîne | Oui | Date ISO | `2026-10-28` |
 | `content.hasVideo` | booléen | Oui | | `true` |
 | `content.videoId` | chaîne | Si vidéo | Identifiant de la vidéo | `vid-ferry-001` |
 | `content.wordCount` | nombre | Oui | Nombre de mots en anglais | `128` |
+| `content.characterCount` | nombre | Oui | Caractères du texte du corps de l’article en anglais (paragraphes joints par une espace), comptés à la construction de la page. Le même nombre dans les deux langues | `770` |
+
+Les variables de longueur d’article et de longueur du titre de la SDR viennent de ces clés. La longueur du titre (`eVar37`) est comptée à partir de `content.title` dans la gestion des balises; elle n’est pas stockée dans la couche de données.
 
 ### 6.3 `product` sur les fiches produits (`page.type` = `product detail`)
 
@@ -131,9 +136,9 @@ Ajoutés à l’objet de page sur les types de pages indiqués. Les valeurs sont
 | `checkout.step` | nombre | Oui | `1` livraison, `2` paiement, `3` confirmation |
 | `checkout.stepName` | chaîne | Oui | `shipping`, `payment`, `confirmation` |
 
-### 6.5 `previousPage` sur chaque page après la première d’une visite
+### 6.5 `previousPage` sur chaque page après la première d’un onglet
 
-Notre version Web SDK du module [getPercentPageViewed](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/plugins/getpercentpageviewed) d’Adobe, qui, selon Adobe, n’est pas pris en charge dans le Web SDK. `src/scripts/scroll.ts` consigne la part de chaque page qui a été à l’écran; la page suivante la lit au chargement. Absent sur la première page d’une visite, dans un nouvel onglet ou quand le stockage est bloqué.
+Notre version Web SDK du module [getPercentPageViewed](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/plugins/getpercentpageviewed) d’Adobe, qui, selon Adobe, n’est pas pris en charge dans le Web SDK. `src/scripts/scroll.ts` consigne la part de chaque page qui a été à l’écran; la page suivante la lit au chargement. C’est la page précédente dans cet onglet du navigateur. Elle n’a pas de délai de visite : après une longue inactivité, elle peut donc être une page d’une visite antérieure (Adobe : [une visite ne coïncide pas nécessairement avec une session de navigateur](https://experienceleague.adobe.com/fr/docs/analytics/components/metrics/visits)). Absent sur la première page d’un onglet ou quand le stockage est bloqué.
 
 | Clé | Type | Requis | Format | Exemple |
 |---|---|---|---|---|
@@ -154,6 +159,48 @@ Le wiki, la boutique et le site de nouvelles ont chacun une page de recherche (`
 Un terme masqué est aussi remplacé dans l’adresse de la page (`?q=[redacted]`) avant le chargement de toute balise, parce qu’Adobe et GA4 enregistrent tous deux l’adresse de la page. La page cherche quand même ce qui a été tapé.
 
 Le terme est la seule valeur qui n’est pas toujours en anglais : ce sont les mots du visiteur. `page.language` distingue les langues. Le nom de l’événement GA4 suit l’[événement `search` recommandé](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#search) par Google.
+
+### 6.7 `campaign` sur une page d’arrivée qui porte un code de suivi
+
+| Clé | Type | Oblig. | Format | Exemple |
+|---|---|---|---|---|
+| `campaign.trackingCode` | chaîne | Non | La valeur du paramètre `cid` de l’adresse, seulement si elle est faite de lettres minuscules, de chiffres et de traits d’union, 100 caractères au plus, sans suite de 6 chiffres ou plus. Toute autre valeur est omise | `em-1234-2026-fall-sale` |
+
+Elle s’ajoute à l’objet de page : elle se trouve donc dans les deux tableaux, sur la page vue d’arrivée seulement. Le pont du SDK Web l’envoie comme variable Adobe `campaign`, sur cette page vue seulement. Le conteneur ne s’en sert pas : les paramètres `utm_*` restent dans l’adresse, que la page ne modifie jamais. Une valeur de `cid` qui ressemble à une donnée personnelle (un arobase, ou 6 chiffres ou plus de suite) est remplacée par `[redacted]` dans l’adresse avant le chargement de toute balise, comme un terme de recherche (section 6.6).
+
+### 6.8 Événements vidéo
+
+Envoyés à chaque événement vidéo, avec les mêmes champs descriptifs dans les deux tableaux. Toutes les valeurs sont en anglais.
+
+| Clé (GA4 / Adobe) | Type | Format | Exemple |
+|---|---|---|---|
+| `video_title` / `media.name` | chaîne | Titre anglais | `What the new ferry schedule means for commuters` |
+| `video_name` / `media.producerName` | chaîne | Le nom que le producteur donne à la version | `ferry-schedule-explainer-final` |
+| `video_id` / `media.id` | chaîne | Identifiant de la vidéo | `vid-ferry-001` |
+| `video_author` / `media.author` | chaîne | Signature | `Dana Layer` |
+| `video_subject` / `media.subject` | chaîne | La rubrique de l’article, en anglais | `Transportation` |
+| `video_publish_date` / `media.publishDate` | chaîne | Date ISO | `2026-10-28` |
+| `video_duration` / `media.length` | nombre | Durée en secondes | `30` |
+| `video_current_time` / `media.playhead` | nombre | Position de lecture en secondes | `12` |
+| `video_percent` / `media.milestone` | nombre | GA4 : pourcentage atteint à chaque événement vidéo. Adobe : `media.milestone` n’est que sur `media milestone` (10, 25, 50, 75, 90) et `media complete` (100) | `50` |
+| non envoyé / `media.secondsWatched` | nombre | Adobe seulement. Secondes réellement lues depuis le dernier événement vidéo qui les rapporte (démarrage, jalon, pause, fin). Un saut avec la barre de lecture ne compte pas. Omis s’il arrondit à 0 | `12` |
+
+La longueur du titre et le type de durée (`short` sous 360 secondes, sinon `long`) sont calculés dans la gestion des balises à partir de `media.name` et `media.length`; ils ne sont pas stockés dans la couche de données.
+
+### 6.9 Promotions
+
+L’accueil de la boutique envoie `view_promotion` / `promotion viewed` pour chaque promotion affichée, et `select_promotion` / `promotion clicked` quand on en clique une. Les valeurs sont en anglais dans les deux langues.
+
+| Clé (GA4 / Adobe) | Type | Exemple |
+|---|---|---|
+| `ecommerce.promotion_id` / `promotion.id` | chaîne | `P-FALL-SHIP` |
+| `ecommerce.promotion_name` / `promotion.name` | chaîne | `Free shipping on fall orders` |
+| `ecommerce.creative_name` / `promotion.creative` | chaîne | `home_strip_text` |
+| `ecommerce.creative_slot` / `promotion.slot` | chaîne | `home_top` |
+
+### 6.10 Demande par le formulaire de contact
+
+`generate_lead` / `form submitted` est envoyé une fois, après que le serveur a accepté le message. Il ne porte que le nom du formulaire (`contact`) et le sujet choisi dans la liste : `form_name`, `form_topic` (GA4) et `form.name`, `form.topic` (Adobe). Jamais le nom, l’adresse courriel ni le message.
 
 ## 7. Formats d’article communs
 
@@ -204,13 +251,17 @@ La liste complète des événements permis. Les données, déclencheurs et momen
 | Lecture | `scroll_depth` | `content scrolled` | Médias |
 | Défilement de la page (25/50/75/100 %) | `page_scroll` (`percent_scrolled`) | `page scrolled` (`scroll.depth`) | Chaque page |
 | Clics sur les accroches | `content_click` | `content clicked` | Médias |
-| Liens nommés | `link_click` (`link_name`, `link_region`, `link_url`) | `link clicked` (`link.name`, `link.region`, `link.url`) | [Fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/) |
+| Liens nommés | `link_click` (`link_name`, `link_region`, `link_url`) | `link clicked` (`link.name`, `link.region`, `link.url`) | Wiki et boutique ([fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/)) |
+| Téléchargements | `file_download` (`file_name`, `file_extension`, `link_url`, `link_name`, `link_region`) | `file downloaded` (`file.name`, `file.extension`, `link.name`, `link.region`, `link.url`) | Wiki |
+| Liens vers d’autres sites | `outbound_click` (`link_domain`, `link_url`, `link_name`, `link_region`) | `exit link clicked` (`link.name`, `link.region`, `link.url`) | Wiki |
 | Formulaire de contact | `form_start`, `generate_lead`, `form_error` | `form started`, `form submitted`, `form error` | Page de contact |
 | Langue | `language_switch` | `language switched` | Chaque page |
 
 Avant chaque envoi dans `dataLayer` qui contient un objet `ecommerce`, envoyer `{ ecommerce: null }` pour vider le précédent, comme le [recommande Google](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?client_type=gtm&hl=fr).
 
 Les éléments qui envoient déjà leur propre événement (ajout au panier, ajout aux favoris, produits suggérés, changement de langue) ajoutent plutôt `link_name` et `link_region` (GA4) ou `link: { name, region }` (Adobe) à cet événement. Les noms sont construits par `src/scripts/link-names.ts`; voir la [SDR pour les développeurs](/fr/mise-en-oeuvre/sdr-developpeurs/).
+
+Un lien vers un fichier (une adresse sous `/downloads/`, ou se terminant par xlsx, pdf, json, csv ou zip) envoie `file_download` / `file downloaded` au lieu de `link_click` / `link clicked`, et un lien vers un autre site envoie `outbound_click` / `exit link clicked`. Les deux portent le même nom de lien et la même zone que tout lien nommé. Pour un autre site, `link_url` n’a ni chaîne de requête ni #ancre. Les liens vers un endroit de la même page (#ancre) ne sont pas suivis.
 
 ## 9. Comment cette spécification est appliquée
 
@@ -224,6 +275,8 @@ Pour ajouter une valeur ou un événement : l’ajouter d’abord à la liste pe
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.8 | 2026-11-29 | Les articles de nouvelles gagnent `content.name` et `content.characterCount`. Les événements vidéo gagnent `video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date` (GA4) et `media.producerName`, `media.author`, `media.subject`, `media.publishDate`, `media.secondsWatched`; `media complete` porte maintenant `media.milestone` 100. Nouveau `campaign.trackingCode`, tiré du paramètre d’adresse `cid`. Les promotions et la demande par le formulaire de contact sont décrites (sections 6.9 et 6.10); elles étaient déjà envoyées |
+| 1.7 | 2026-11-29 | Les noms de liens viennent maintenant aussi du wiki (en-tête, pied de page, page d’accueil, texte des pages de contenu; zones `home` et `body`). Ajout de `file_download` / `file downloaded` et de `outbound_click` / `exit link clicked` |
 | 1.6 | 2026-11-29 | `page.section` dit maintenant de quel site il s’agit (`wiki`, `shop`, `media`); nouvelle `page.subsection` (sur le wiki, l’ancienne section); les noms de page du wiki commencent par `wiki:`; nouvelle `page.urlClean`. Props et eVars Adobe renumérotées par blocs thématiques (voir la SDR) |
 | 1.5 | 2026-11-28 | Ajout de `page_scroll` / `page scrolled` sur chaque page, de `previousPage` (pourcentage vu de la page précédente) et de la recherche sur le site |
 | 1.4 | 2026-11-24 | Ajout de `link_click` / `link clicked` et des champs de nom de lien sur les événements existants |

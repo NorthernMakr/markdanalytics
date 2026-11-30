@@ -1,6 +1,6 @@
 {
   "_about": "Single source for the business requirements and the solution design reference (SDR). Rendered by src/components/sdr/*.astro on the Implementation pages and exported to Excel by scripts/build-sdr-xlsx.py (public/downloads/). Edit here, then run: python3 scripts/build-sdr-xlsx.py",
-  "version": "1.5",
+  "version": "1.8",
   "updated": "2026-11-29",
   "requirements": [
     {
@@ -201,8 +201,8 @@
         "fr": "Responsable de la protection des renseignements personnels"
       },
       "question": {
-        "en": "Constraint: no information that directly identifies a person (name, email, phone, address, typed text) may be collected in analytics. Pseudonymous identifiers such as the ECID and a customer ID are allowed, and must not be joined to identifying data inside the analytics tools.",
-        "fr": "Contrainte : aucune information qui identifie directement une personne (nom, courriel, téléphone, adresse, texte tapé) ne peut être recueillie dans l’analytique. Les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis et ne doivent pas être associés à des données identifiantes dans les outils d’analytique."
+        "en": "Constraint: no information that directly identifies a person (name, email, phone, address, text typed into a form) may be collected in analytics. The one exception is the site search term (BR-17): it is collected because it shows what visitors are looking for. Anything in it that looks like an email address or a long number is replaced with [redacted] before it is sent; a name or a street address typed into the search box could still get through, and that risk is accepted. Pseudonymous identifiers such as the ECID and a customer ID are allowed, and must not be joined to identifying data inside the analytics tools.",
+        "fr": "Contrainte : aucune information qui identifie directement une personne (nom, courriel, téléphone, adresse, texte tapé dans un formulaire) ne peut être recueillie dans l’analytique. La seule exception est le terme de recherche sur le site (BR-17) : on le recueille parce qu’il montre ce que les visiteurs cherchent. Tout ce qui ressemble à une adresse courriel ou à un long numéro est remplacé par [redacted] avant l’envoi; un nom ou une adresse municipale tapés dans la boîte de recherche pourraient quand même passer, et ce risque est accepté. Les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis et ne doivent pas être associés à des données identifiantes dans les outils d’analytique."
       },
       "decision": {
         "en": "Applies to every variable below.",
@@ -482,7 +482,7 @@
         "scope": "Event"
       },
       "check": {
-        "when": "every-hit",
+        "when": "page-view",
         "source": "page.name",
         "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
       }
@@ -640,12 +640,12 @@
       "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Every hit (pages that have one)",
-        "fr": "Chaque hit (pages qui en ont une)"
+        "en": "Every hit",
+        "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The next level below the site. On the wiki, the area: implementation, process, basics, data-quality, case-studies, about. In the shop, the product category (packs, apparel, camp) on product pages. On the news site, the story’s news section in English (transportation…) on article pages. Left out where a page has none. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
-        "fr": "Le niveau sous le site. Sur le wiki, la zone : implementation, process, basics, data-quality, case-studies, about. Dans la boutique, la catégorie de produits (packs, apparel, camp) sur les fiches produit. Sur le site de nouvelles, la rubrique de l’article, en anglais (transportation…), sur les pages d’article. Omise quand une page n’en a pas. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
+        "en": "The next level below the site. On the wiki, the area: implementation, process, basics, data-quality, case-studies, about. In the shop, the product category (packs, apparel, camp) on product pages. On the news site, the story’s news section in English (transportation…) on article pages. A page with no subsection (the store home, catalog, cart, checkout and search; the news home and search) sends “none”, so a hit never keeps the subsection of an earlier page. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "Le niveau sous le site. Sur le wiki, la zone : implementation, process, basics, data-quality, case-studies, about. Dans la boutique, la catégorie de produits (packs, apparel, camp) sur les fiches produit. Sur le site de nouvelles, la rubrique de l’article, en anglais (transportation…), sur les pages d’article. Une page sans sous-section (l’accueil, le catalogue, le panier, la caisse et la recherche de la boutique; l’accueil et la recherche du site de nouvelles) envoie « none »; un hit ne garde donc jamais la sous-section d’une page précédente. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, page views, orders, by subsection",
@@ -772,12 +772,12 @@
       "expiry": "Hit",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
+        "en": "Page views after the first in the tab",
+        "fr": "Pages vues après la première de l’onglet"
       },
       "meaning": {
-        "en": "The page viewed just before this one, in the same visit and tab. Same value as prop7.",
-        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur que prop7."
+        "en": "The page viewed just before this one, in the same browser tab. There is no visit timeout, so after a long idle it can be a page from an earlier visit. Same value as prop7.",
+        "fr": "La page vue juste avant celle-ci, dans le même onglet du navigateur. Il n’y a pas de délai de visite : après une longue inactivité, ce peut être une page d’une visite antérieure. Même valeur que prop7."
       },
       "metrics": {
         "en": "Page views; use with Previous page percent viewed",
@@ -814,8 +814,8 @@
       "expiry": "Hit",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
+        "en": "Page views after the first in the tab",
+        "fr": "Pages vues après la première de l’onglet"
       },
       "meaning": {
         "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as prop8.",
@@ -906,8 +906,8 @@
         "fr": "Chaque hit"
       },
       "meaning": {
-        "en": "The full address as the visitor has it, with search terms, campaign IDs and #anchors. A search term that looks like personal data is replaced by [redacted] in the address before any tag reads it (BR-10). eVar only: a prop holds 100 bytes, so prop10 is left blank. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
-        "fr": "L’adresse complète telle que la voit le visiteur, avec termes de recherche, codes de campagne et ancres (#). Un terme de recherche qui ressemble à une donnée personnelle est remplacé par [redacted] dans l’adresse avant que toute balise la lise (BR-10). eVar seulement : une prop contient 100 octets, donc prop10 reste vide. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
+        "en": "The full address as the visitor has it, with search terms, campaign IDs and #anchors. A search term that looks like personal data is replaced by [redacted] in the address before any tag reads it (BR-10). eVar only: a prop holds 100 bytes, so prop10 is left blank. GA4’s built-in page_location leaves out the #anchor and this value keeps it, so the two can differ; the clean address (eVar9) is the shared key. Sent on every hit, so never read its Instances or Occurrences; use it to break down success events.",
+        "fr": "L’adresse complète telle que la voit le visiteur, avec termes de recherche, codes de campagne et ancres (#). Un terme de recherche qui ressemble à une donnée personnelle est remplacé par [redacted] dans l’adresse avant que toute balise la lise (BR-10). eVar seulement : une prop contient 100 octets, donc prop10 reste vide. Le page_location natif de GA4 omet l’ancre (#) et cette valeur la conserve : les deux peuvent donc différer; l’adresse nette (eVar9) est la clé commune. Envoyée sur chaque hit : ne lisez jamais ses Instances ni ses Occurrences; servez-vous-en pour ventiler des événements de succès."
       },
       "metrics": {
         "en": "Visits, page views, orders, by full address",
@@ -1108,8 +1108,8 @@
       "expiry": "Visit",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Named link clicks (link clicked, plus cart add, wishlist add, product clicked and language switched when clicked)",
-        "fr": "Clics sur des liens nommés (link clicked, ainsi que cart add, wishlist add, product clicked et language switched lorsqu’ils viennent d’un clic)"
+        "en": "Named link clicks on the wiki and the store (link clicked, file downloaded, exit link clicked, plus cart add, wishlist add, product clicked and language switched when clicked)",
+        "fr": "Clics sur des liens nommés du wiki et de la boutique (link clicked, file downloaded, exit link clicked, ainsi que cart add, wishlist add, product clicked et language switched lorsqu’ils viennent d’un clic)"
       },
       "meaning": {
         "en": "The last named link clicked in the visit, same value as prop22.",
@@ -1159,8 +1159,8 @@
         "fr": "Clics sur des liens nommés"
       },
       "meaning": {
-        "en": "Where on the page the last named link was (its region): header, pdp (product page body), footer or search (search results). Same value as prop23.",
-        "fr": "L’endroit de la page où se trouvait le dernier lien nommé (sa zone) : header, pdp (corps de la fiche produit), footer ou search (résultats de recherche). Même valeur que prop23."
+        "en": "Where on the page the last named link was (its region): header, pdp (product page body), footer, search (search results), home (home page) or body (the text of a wiki page). Same value as prop23.",
+        "fr": "L’endroit de la page où se trouvait le dernier lien nommé (sa zone) : header, pdp (corps de la fiche produit), footer, search (résultats de recherche), home (page d’accueil) ou body (le texte d’une page du wiki). Même valeur que prop23."
       },
       "metrics": {
         "en": "Named link clicks (event5), orders, revenue",
@@ -1224,7 +1224,7 @@
     {
       "adobe": "eVar25",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-04",
         "BR-12"
@@ -1256,6 +1256,11 @@
       "ga4": {
         "name": "promotion_name",
         "scope": "Item"
+      },
+      "check": {
+        "when": "event:promotion clicked",
+        "pattern": "^[A-Za-z0-9-]+:.+$",
+        "absentOn": "event:promotion viewed"
       }
     },
     {
@@ -1298,7 +1303,7 @@
     {
       "adobe": "eVar31",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-17",
@@ -1331,12 +1336,16 @@
       "ga4": {
         "name": "content_title",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit?page.section=media&page.type=article",
+        "source": "content.title"
       }
     },
     {
       "adobe": "eVar32",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20"
       ],
@@ -1349,8 +1358,8 @@
       "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
-        "en": "Every hit",
-        "fr": "Chaque hit"
+        "en": "Every hit on a news story",
+        "fr": "Chaque hit sur un article de nouvelles"
       },
       "meaning": {
         "en": "The story’s internal working name in the CMS, optional. Differs from the title shown on the site (eVar31). Same value as prop32.",
@@ -1367,12 +1376,16 @@
       "ga4": {
         "name": "content_name",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit?page.section=media&page.type=article",
+        "source": "content.name"
       }
     },
     {
       "adobe": "eVar33",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-17",
@@ -1405,12 +1418,16 @@
       "ga4": {
         "name": "content_id",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit?page.section=media&page.type=article",
+        "source": "content.id"
       }
     },
     {
       "adobe": "eVar34",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-06"
@@ -1442,12 +1459,16 @@
       "ga4": {
         "name": "content_author",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit?page.section=media&page.type=article",
+        "source": "content.author"
       }
     },
     {
       "adobe": "eVar35",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-16",
@@ -1480,12 +1501,16 @@
       "ga4": {
         "name": "content_section",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit?page.section=media&page.type=article",
+        "source": "content.section"
       }
     },
     {
       "adobe": "eVar36",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-06"
@@ -1517,12 +1542,17 @@
       "ga4": {
         "name": "content_publish_date",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit?page.section=media&page.type=article",
+        "source": "content.publishDate",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
       }
     },
     {
       "adobe": "eVar37",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-06"
@@ -1554,12 +1584,16 @@
       "ga4": {
         "name": "content_title_length",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit?page.section=media&page.type=article",
+        "pattern": "^[1-9][0-9]*$"
       }
     },
     {
       "adobe": "eVar38",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-06"
@@ -1569,7 +1603,7 @@
         "fr": "Longueur de l’article"
       },
       "dl": "content.characterCount (new key)",
-      "example": "771",
+      "example": "770",
       "expiry": "Never",
       "allocation": "Most recent",
       "setOn": {
@@ -1591,12 +1625,16 @@
       "ga4": {
         "name": "content_character_count",
         "scope": "Event"
+      },
+      "check": {
+        "when": "every-hit?page.section=media&page.type=article",
+        "source": "content.characterCount"
       }
     },
     {
       "adobe": "eVar41",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13",
@@ -1629,12 +1667,16 @@
       "ga4": {
         "name": "video_title",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.name"
       }
     },
     {
       "adobe": "eVar42",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21"
       ],
@@ -1665,12 +1707,16 @@
       "ga4": {
         "name": "video_name",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.producerName"
       }
     },
     {
       "adobe": "eVar43",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -1702,12 +1748,16 @@
       "ga4": {
         "name": "video_id",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.id"
       }
     },
     {
       "adobe": "eVar44",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -1739,12 +1789,16 @@
       "ga4": {
         "name": "video_author",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.author"
       }
     },
     {
       "adobe": "eVar45",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-16",
@@ -1777,12 +1831,16 @@
       "ga4": {
         "name": "video_subject",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.subject"
       }
     },
     {
       "adobe": "eVar46",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -1814,12 +1872,17 @@
       "ga4": {
         "name": "video_publish_date",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.publishDate",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
       }
     },
     {
       "adobe": "eVar47",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -1851,12 +1914,16 @@
       "ga4": {
         "name": "video_title_length",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "pattern": "^[1-9][0-9]*$"
       }
     },
     {
       "adobe": "eVar48",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -1888,12 +1955,16 @@
       "ga4": {
         "name": "video_duration",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.length"
       }
     },
     {
       "adobe": "eVar49",
       "type": "eVar",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-15",
         "BR-21",
@@ -1926,12 +1997,16 @@
       "ga4": {
         "name": "video_length_type",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "pattern": "^(short|long)$"
       }
     },
     {
       "adobe": "campaign",
       "type": "campaign",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-11"
       ],
@@ -1948,8 +2023,8 @@
         "fr": "Pages d’arrivée avec un paramètre de campagne"
       },
       "meaning": {
-        "en": "The marketing campaign that brought the visit. Each campaign has a numeric ID (1234), because one season can have several campaigns. Adobe receives one tracking code: the channel first (em for email), then the ID. Channel first lets a marketing channel processing rule use “starts with” instead of “contains”. The code’s channel, campaign name and creative are added by uploading a classification file. GA4 receives the five UTM parameters on the same link, with the same ID at the front of utm_campaign (GA4 already has the channel in utm_medium), so each detail arrives as its own dimension, no upload is needed, and a campaign can be matched between the two tools.",
-        "fr": "La campagne marketing qui a amené la visite. Chaque campagne a un identifiant numérique (1234), parce qu’une même saison peut compter plusieurs campagnes. Adobe reçoit un seul code de suivi : le canal d’abord (em pour le courriel), puis l’identifiant. Le canal en premier permet à une règle de traitement des canaux marketing d’utiliser « commence par » plutôt que « contient ». Le canal, le nom de la campagne et la création sont ajoutés par le téléversement d’un fichier de classification. GA4 reçoit les cinq paramètres UTM dans le même lien, avec le même identifiant au début d’utm_campaign (GA4 a déjà le canal dans utm_medium) : chaque détail arrive dans sa propre dimension, sans téléversement, et une campagne peut être rapprochée entre les deux outils."
+        "en": "The marketing campaign that brought the visit. Each campaign has a numeric ID (1234), because one season can have several campaigns. Adobe receives one tracking code: the channel first (em for email), then the ID. Channel first lets a marketing channel processing rule use “starts with” instead of “contains”. The code’s channel, campaign name and creative are added by uploading a classification file. GA4 receives the five UTM parameters on the same link, with the same ID at the front of utm_campaign (GA4 already has the channel in utm_medium), so each detail arrives as its own dimension, no upload is needed, and a campaign can be matched between the two tools. The tracking code is sent only when it is lowercase letters, digits and hyphens, 100 characters at most, with no run of 6 or more digits; anything else is not sent, and a value that looks like personal data is also taken out of the address (BR-10).",
+        "fr": "La campagne marketing qui a amené la visite. Chaque campagne a un identifiant numérique (1234), parce qu’une même saison peut compter plusieurs campagnes. Adobe reçoit un seul code de suivi : le canal d’abord (em pour le courriel), puis l’identifiant. Le canal en premier permet à une règle de traitement des canaux marketing d’utiliser « commence par » plutôt que « contient ». Le canal, le nom de la campagne et la création sont ajoutés par le téléversement d’un fichier de classification. GA4 reçoit les cinq paramètres UTM dans le même lien, avec le même identifiant au début d’utm_campaign (GA4 a déjà le canal dans utm_medium) : chaque détail arrive dans sa propre dimension, sans téléversement, et une campagne peut être rapprochée entre les deux outils. Le code de suivi n’est envoyé que s’il est fait de lettres minuscules, de chiffres et de traits d’union, 100 caractères au plus, sans suite de 6 chiffres ou plus; toute autre valeur n’est pas envoyée, et une valeur qui ressemble à une donnée personnelle est aussi retirée de l’adresse (BR-10)."
       },
       "metrics": {
         "en": "Visits, video starts (event1), orders, revenue, exit rate",
@@ -1962,6 +2037,12 @@
       "ga4": {
         "name": "Session source, medium, campaign, manual term, manual ad content (automatic from the five utm_* parameters)",
         "scope": "Session"
+      },
+      "check": {
+        "when": "page-view",
+        "source": "campaign.trackingCode",
+        "pattern": "^[a-z0-9-]{1,100}$",
+        "absentOn": "interaction"
       }
     },
     {
@@ -2109,12 +2190,12 @@
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Page views (pages that have one)",
-        "fr": "Pages vues (pages qui en ont une)"
+        "en": "Page views",
+        "fr": "Pages vues"
       },
       "meaning": {
-        "en": "The level below the site. Same value as eVar4.",
-        "fr": "Le niveau sous le site. Même valeur qu’eVar4."
+        "en": "The level below the site. Same value as eVar4, “none” included.",
+        "fr": "Le niveau sous le site. Même valeur qu’eVar4, « none » compris."
       },
       "metrics": {
         "en": "Page views, visits, path reports",
@@ -2152,12 +2233,12 @@
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
+        "en": "Page views after the first in the tab",
+        "fr": "Pages vues après la première de l’onglet"
       },
       "meaning": {
-        "en": "The page viewed just before this one, in the same visit and tab. Same value as eVar7.",
-        "fr": "La page vue juste avant celle-ci, dans la même visite et le même onglet. Même valeur qu’eVar7."
+        "en": "The page viewed just before this one, in the same browser tab. There is no visit timeout, so after a long idle it can be a page from an earlier visit. Same value as eVar7.",
+        "fr": "La page vue juste avant celle-ci, dans le même onglet du navigateur. Il n’y a pas de délai de visite : après une longue inactivité, ce peut être une page d’une visite antérieure. Même valeur qu’eVar7."
       },
       "metrics": {
         "en": "Page views; use with Previous page percent viewed",
@@ -2194,8 +2275,8 @@
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Page views after the first in the visit",
-        "fr": "Pages vues après la première de la visite"
+        "en": "Page views after the first in the tab",
+        "fr": "Pages vues après la première de l’onglet"
       },
       "meaning": {
         "en": "How much of the previous page was on screen at its furthest point, 0 to 100 (a page that fits on screen is 100). Our Web SDK version of Adobe’s getPercentPageViewed plugin; also in XDM (_tenant.previousPage) for AEP and CJA. Same value as eVar8.",
@@ -2358,7 +2439,7 @@
         "en": "Link name",
         "fr": "Nom du lien"
       },
-      "dl": "link.name (store); link.text on media teasers",
+      "dl": "link.name (store and wiki); link.text on media teasers",
       "example": "pdp:add-to-cart:tidepool-daypack:tg-pk-101",
       "expiry": "Hit",
       "allocation": "—",
@@ -2367,8 +2448,8 @@
         "fr": "Clics sur des liens nommés et sur les accroches du site de nouvelles"
       },
       "meaning": {
-        "en": "The clicked link, named region:element:detail by the link name script. Media teasers still send the English headline.",
-        "fr": "Le lien cliqué, nommé région:élément:détail par le script de noms de liens. Les accroches du site de nouvelles envoient encore le titre anglais."
+        "en": "The clicked link, named region:element:detail by the link name script. Links in the text of wiki pages are named by where they go (body:link:implementation-sdr), so the name is the same in both languages. Media teasers still send the English headline.",
+        "fr": "Le lien cliqué, nommé région:élément:détail par le script de noms de liens. Les liens dans le texte des pages du wiki sont nommés d’après leur destination (body:link:implementation-sdr), donc le nom est le même dans les deux langues. Les accroches du site de nouvelles envoient encore le titre anglais."
       },
       "metrics": {
         "en": "Occurrences, clicks per page view",
@@ -2379,7 +2460,7 @@
         "fr": "Prop : compte chaque clic sur le hit où il survient."
       },
       "ga4": {
-        "name": "link_name (store) · link_text (media)",
+        "name": "link_name (store, wiki) · link_text (media)",
         "scope": "Event"
       },
       "avoid": {
@@ -2414,8 +2495,8 @@
         "fr": "Clics sur des liens nommés"
       },
       "meaning": {
-        "en": "Where on the page the clicked link was (its region): header, pdp, footer or search.",
-        "fr": "L’endroit de la page où se trouvait le lien cliqué (sa zone) : header, pdp, footer ou search."
+        "en": "Where on the page the clicked link was (its region): header, pdp, footer, search, home or body.",
+        "fr": "L’endroit de la page où se trouvait le lien cliqué (sa zone) : header, pdp, footer, search, home ou body."
       },
       "metrics": {
         "en": "Occurrences, named link clicks (event5)",
@@ -2486,7 +2567,7 @@
     {
       "adobe": "prop31",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-17",
@@ -2519,12 +2600,17 @@
       "ga4": {
         "name": "content_title",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view?page.section=media&page.type=article",
+        "source": "content.title",
+        "absentOn": "interaction"
       }
     },
     {
       "adobe": "prop32",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20"
       ],
@@ -2537,8 +2623,8 @@
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
-        "en": "Page views of articles",
-        "fr": "Pages vues d’articles"
+        "en": "News story page views",
+        "fr": "Pages vues d’un article de nouvelles"
       },
       "meaning": {
         "en": "The story’s internal working name in the CMS, optional. Same value as eVar32.",
@@ -2555,12 +2641,17 @@
       "ga4": {
         "name": "content_name",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view?page.section=media&page.type=article",
+        "source": "content.name",
+        "absentOn": "interaction"
       }
     },
     {
       "adobe": "prop33",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-17",
@@ -2593,12 +2684,17 @@
       "ga4": {
         "name": "content_id",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view?page.section=media&page.type=article",
+        "source": "content.id",
+        "absentOn": "interaction"
       }
     },
     {
       "adobe": "prop34",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-06"
@@ -2630,12 +2726,17 @@
       "ga4": {
         "name": "content_author",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view?page.section=media&page.type=article",
+        "source": "content.author",
+        "absentOn": "interaction"
       }
     },
     {
       "adobe": "prop35",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-16",
@@ -2668,12 +2769,17 @@
       "ga4": {
         "name": "content_section",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view?page.section=media&page.type=article",
+        "source": "content.section",
+        "absentOn": "interaction"
       }
     },
     {
       "adobe": "prop36",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-06"
@@ -2705,12 +2811,18 @@
       "ga4": {
         "name": "content_publish_date",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view?page.section=media&page.type=article",
+        "source": "content.publishDate",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "absentOn": "interaction"
       }
     },
     {
       "adobe": "prop37",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-06"
@@ -2742,12 +2854,17 @@
       "ga4": {
         "name": "content_title_length",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view?page.section=media&page.type=article",
+        "pattern": "^[1-9][0-9]*$",
+        "absentOn": "interaction"
       }
     },
     {
       "adobe": "prop38",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-20",
         "BR-06"
@@ -2757,7 +2874,7 @@
         "fr": "Longueur de l’article"
       },
       "dl": "content.characterCount (new key)",
-      "example": "771",
+      "example": "770",
       "expiry": "Hit",
       "allocation": "—",
       "setOn": {
@@ -2779,6 +2896,11 @@
       "ga4": {
         "name": "content_character_count",
         "scope": "Event"
+      },
+      "check": {
+        "when": "page-view?page.section=media&page.type=article",
+        "source": "content.characterCount",
+        "absentOn": "interaction"
       }
     },
     {
@@ -2826,7 +2948,7 @@
     {
       "adobe": "prop42",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21"
       ],
@@ -2857,12 +2979,17 @@
       "ga4": {
         "name": "video_name",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.producerName",
+        "absentOn": "page-view"
       }
     },
     {
       "adobe": "prop43",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -2894,12 +3021,17 @@
       "ga4": {
         "name": "video_id",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.id",
+        "absentOn": "page-view"
       }
     },
     {
       "adobe": "prop44",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -2931,12 +3063,17 @@
       "ga4": {
         "name": "video_author",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.author",
+        "absentOn": "page-view"
       }
     },
     {
       "adobe": "prop45",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-16",
@@ -2969,12 +3106,17 @@
       "ga4": {
         "name": "video_subject",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.subject",
+        "absentOn": "page-view"
       }
     },
     {
       "adobe": "prop46",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -3006,12 +3148,18 @@
       "ga4": {
         "name": "video_publish_date",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.publishDate",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "absentOn": "page-view"
       }
     },
     {
       "adobe": "prop47",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -3043,12 +3191,17 @@
       "ga4": {
         "name": "video_title_length",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "pattern": "^[1-9][0-9]*$",
+        "absentOn": "page-view"
       }
     },
     {
       "adobe": "prop48",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-21",
         "BR-13"
@@ -3080,12 +3233,17 @@
       "ga4": {
         "name": "video_duration",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "source": "media.length",
+        "absentOn": "page-view"
       }
     },
     {
       "adobe": "prop49",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-15",
         "BR-21",
@@ -3118,12 +3276,17 @@
       "ga4": {
         "name": "video_length_type",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media seek,media complete",
+        "pattern": "^(short|long)$",
+        "absentOn": "page-view"
       }
     },
     {
       "adobe": "prop50",
       "type": "prop",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-14",
         "BR-07"
@@ -3155,6 +3318,12 @@
       "ga4": {
         "name": "video_progress (video_percent)",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:media milestone,media complete",
+        "source": "media.milestone",
+        "pattern": "^(10|25|50|75|90|100)$",
+        "absentOn": "page-view"
       }
     },
     {
@@ -3214,8 +3383,8 @@
       "expiry": "—",
       "allocation": "—",
       "setOn": {
-        "en": "The matching action (XDM commerce.*)",
-        "fr": "L’action correspondante (XDM commerce.*)"
+        "en": "The matching action, as a link event after the page view: in the Analytics events list and in XDM commerce.*",
+        "fr": "L’action correspondante, comme événement de lien après la page vue : dans la liste d’événements Analytics et dans XDM commerce.*"
       },
       "meaning": {
         "en": "The steps of the purchase funnel. purchaseID prevents double counting.",
@@ -3247,7 +3416,7 @@
     {
       "adobe": "event1, event2",
       "type": "event",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-07",
         "BR-13",
@@ -3281,12 +3450,18 @@
       "ga4": {
         "name": "video_start, video_complete",
         "scope": "Event"
+      },
+      "check": {
+        "events": {
+          "event1": "media start",
+          "event2": "media complete"
+        }
       }
     },
     {
       "adobe": "event3",
       "type": "event",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-06",
         "BR-16",
@@ -3319,12 +3494,16 @@
       "ga4": {
         "name": "scroll_depth (percent_scrolled = 75)",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:content scrolled?content.scrollDepth=75",
+        "source": "content.characterCount"
       }
     },
     {
       "adobe": "event4",
       "type": "event",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-09"
       ],
@@ -3345,8 +3524,8 @@
         "fr": "Une demande a été envoyée. Ne contient jamais ce qui a été tapé."
       },
       "metrics": {
-        "en": "Use with form topic, Page language",
-        "fr": "À utiliser avec le sujet du formulaire, Langue de la page"
+        "en": "Leads (event4) by Page language (eVar6). The topic chosen is in the data layer and in GA4 (form_topic), not in an Adobe variable.",
+        "fr": "Demandes (event4) selon la Langue de la page (eVar6). Le sujet choisi se trouve dans la couche de données et dans GA4 (form_topic), pas dans une variable Adobe."
       },
       "why": {
         "en": "Success event: the site's one lead conversion.",
@@ -3355,6 +3534,9 @@
       "ga4": {
         "name": "generate_lead",
         "scope": "Event"
+      },
+      "check": {
+        "when": "event:form submitted"
       }
     },
     {
@@ -3375,8 +3557,8 @@
       "expiry": "—",
       "allocation": "—",
       "setOn": {
-        "en": "Every hit with a link name",
-        "fr": "Chaque hit qui porte un nom de lien"
+        "en": "Every hit with a link name (wiki and store), including file downloads and exit links",
+        "fr": "Chaque hit qui porte un nom de lien (wiki et boutique), y compris les téléchargements de fichiers et les liens de sortie"
       },
       "meaning": {
         "en": "A named link or button was clicked, including clicks that also send their own event (add to cart).",
@@ -3391,7 +3573,7 @@
         "fr": "Événement compteur : donne aux eVars et aux props de lien leur propre mesure de clics."
       },
       "ga4": {
-        "name": "link_click (plus link_name on the element's own event)",
+        "name": "link_click, file_download, outbound_click (plus link_name on the element’s own event)",
         "scope": "Event"
       },
       "check": {
@@ -3402,7 +3584,7 @@
     {
       "adobe": "event6, event7",
       "type": "event",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-12",
         "BR-04"
@@ -3434,12 +3616,18 @@
       "ga4": {
         "name": "view_promotion, select_promotion",
         "scope": "Event"
+      },
+      "check": {
+        "events": {
+          "event6": "promotion viewed",
+          "event7": "promotion clicked"
+        }
       }
     },
     {
       "adobe": "event8",
       "type": "event",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-14"
       ],
@@ -3447,7 +3635,7 @@
         "en": "Video seconds watched (numeric; mainly for calculated metrics)",
         "fr": "Secondes de vidéo regardées (numérique; surtout pour les mesures calculées)"
       },
-      "dl": "media.playhead (seconds since the last video event)",
+      "dl": "media.secondsWatched (seconds played since the last video event that reports them)",
       "example": "event8=12",
       "expiry": "—",
       "allocation": "—",
@@ -3456,8 +3644,8 @@
         "fr": "Événements vidéo (démarrage, jalons, pause, fin)"
       },
       "meaning": {
-        "en": "A numeric event: each video event sends the seconds watched since the last one (event8=12), and Adobe adds them up. On its own the total has one good use: ranking videos by total time watched. Otherwise it says little, because it grows with traffic, so use it inside a calculated metric.",
-        "fr": "Un événement numérique : chaque événement vidéo envoie les secondes regardées depuis le précédent (event8=12), et Adobe les additionne. Seul, le total a un bon usage : classer les vidéos selon le temps total regardé. Autrement, il dit peu de chose, puisqu’il augmente avec le trafic; il s’utilise donc dans une mesure calculée."
+        "en": "A numeric event: each video event sends the seconds watched since the last one (event8=12), and Adobe adds them up. On its own the total has one good use: ranking videos by total time watched. Otherwise it says little, because it grows with traffic, so use it inside a calculated metric. Left out when under 1 second; a jump with the seek bar is not counted.",
+        "fr": "Un événement numérique : chaque événement vidéo envoie les secondes regardées depuis le précédent (event8=12), et Adobe les additionne. Seul, le total a un bon usage : classer les vidéos selon le temps total regardé. Autrement, il dit peu de chose, puisqu’il augmente avec le trafic; il s’utilise donc dans une mesure calculée. Omis quand il est inférieur à 1 seconde; un saut avec la barre de lecture n’est pas compté."
       },
       "metrics": {
         "en": "Rank videos by total time watched (event8 alone). Average time watched = event8 ÷ video starts (event1). Average percent watched = event8 ÷ video seconds available (event15): the main video KPI.",
@@ -3474,6 +3662,10 @@
       "avoid": {
         "en": "Page views, visits (the total alone says little, except to rank videos)",
         "fr": "Pages vues, visites (le total seul dit peu, sauf pour classer les vidéos)"
+      },
+      "check": {
+        "when": "event:media start,media milestone,media pause,media complete",
+        "source": "media.secondsWatched"
       }
     },
     {
@@ -3602,7 +3794,7 @@
     {
       "adobe": "event15",
       "type": "event",
-      "status": "proposed",
+      "status": "live",
       "reqs": [
         "BR-14",
         "BR-15"
@@ -3638,6 +3830,10 @@
       "avoid": {
         "en": "Anything except event8",
         "fr": "Tout, sauf event8"
+      },
+      "check": {
+        "when": "event:media start",
+        "source": "media.length"
       }
     },
     {
@@ -3678,6 +3874,85 @@
       "ga4": {
         "name": "consent_choice",
         "scope": "Event"
+      }
+    },
+    {
+      "adobe": "event17",
+      "type": "event",
+      "status": "live",
+      "reqs": [
+        "BR-08"
+      ],
+      "name": {
+        "en": "File download",
+        "fr": "Téléchargement de fichier"
+      },
+      "dl": "file downloaded (link.url, file.name, file.extension)",
+      "example": "event17",
+      "expiry": "—",
+      "allocation": "—",
+      "setOn": {
+        "en": "A click on a link to a file on the wiki (the Excel workbooks, the sample report; /downloads/ or xlsx, pdf, json, csv, zip)",
+        "fr": "Un clic sur un lien vers un fichier du wiki (les classeurs Excel, le rapport d’exemple; /downloads/ ou xlsx, pdf, json, csv, zip)"
+      },
+      "meaning": {
+        "en": "A visitor clicked a link to a file. The hit also carries the link name and location (prop22, eVar22, prop23, eVar23, event5), and the web interaction type is download.",
+        "fr": "Un visiteur a cliqué sur un lien vers un fichier. Le hit porte aussi le nom et l’emplacement du lien (prop22, eVar22, prop23, eVar23, event5), et le type d’interaction Web est download."
+      },
+      "metrics": {
+        "en": "Use with Link name (eVar22) to see which files are downloaded, and from which page with Page name (eVar1)",
+        "fr": "À utiliser avec Nom du lien (eVar22) pour voir quels fichiers sont téléchargés, et depuis quelle page avec Nom de page (eVar1)"
+      },
+      "why": {
+        "en": "Counter event: downloads per file and per page. The file name itself is in the link name (body:download:markdanalytics-sdr-xlsx) and, on the GA4 side, in file_name.",
+        "fr": "Événement compteur : téléchargements par fichier et par page. Le nom du fichier se trouve dans le nom du lien (body:download:markdanalytics-sdr-xlsx) et, côté GA4, dans file_name."
+      },
+      "ga4": {
+        "name": "file_download (file_name, file_extension, link_url)",
+        "scope": "Event"
+      },
+      "check": {
+        "when": "event:file downloaded"
+      }
+    },
+    {
+      "adobe": "event18",
+      "type": "event",
+      "status": "live",
+      "reqs": [
+        "BR-08",
+        "BR-17"
+      ],
+      "name": {
+        "en": "Exit link click",
+        "fr": "Clic sur un lien de sortie"
+      },
+      "dl": "exit link clicked (link.url)",
+      "example": "event18",
+      "expiry": "—",
+      "allocation": "—",
+      "setOn": {
+        "en": "A click on a link from the wiki to another site (the Adobe and Google documentation, for example)",
+        "fr": "Un clic sur un lien du wiki vers un autre site (la documentation d’Adobe et de Google, par exemple)"
+      },
+      "meaning": {
+        "en": "A visitor left for another site. The hit also carries the link name and location (prop22, eVar22, prop23, eVar23, event5), and the web interaction type is exit. The address is sent without its query string or #anchor.",
+        "fr": "Un visiteur est parti vers un autre site. Le hit porte aussi le nom et l’emplacement du lien (prop22, eVar22, prop23, eVar23, event5), et le type d’interaction Web est exit. L’adresse est envoyée sans sa chaîne de requête ni son #ancre."
+      },
+      "metrics": {
+        "en": "Use with Link name (eVar22): the name holds the other site and its first path part (body:exit:experienceleague-adobe-com-docs)",
+        "fr": "À utiliser avec Nom du lien (eVar22) : le nom contient l’autre site et la première partie de son chemin (body:exit:experienceleague-adobe-com-docs)"
+      },
+      "why": {
+        "en": "Counter event: which pages send visitors elsewhere, and to which sites.",
+        "fr": "Événement compteur : quelles pages envoient les visiteurs ailleurs, et vers quels sites."
+      },
+      "ga4": {
+        "name": "outbound_click (link_domain, link_url)",
+        "scope": "Event"
+      },
+      "check": {
+        "when": "event:exit link clicked"
       }
     }
   ]

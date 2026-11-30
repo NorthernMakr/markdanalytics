@@ -41,15 +41,17 @@ const INIT_SCRIPT = `(() => {
 const SKIP_EXT = /\.(pdf|xlsx?|docx?|pptx?|zip|csv|json|xml|txt|png|jpe?g|gif|svg|webp|ico|mp4|webm|mp3|css|js|woff2?|rss)$/i;
 const SKIP_PATH = /^\/(cdn-cgi|downloads|ee|api)\//;
 
+const NODE_HOSTS = new Map(); // host name -> address, so Node (not only the browser) can reach local test sites
 export function hostRules(map) {
   if (!map) return [];
+  for (const p of map.split(',')) { const [a, b] = p.split('='); if (a && b) NODE_HOSTS.set(a.trim(), b.trim()); }
   return [`--host-resolver-rules=${map.split(',').map((p) => { const [a, b] = p.split('='); return `MAP ${a.trim()} ${b.trim()}`; }).join(', ')}`];
 }
 
 export class Recorder {
   constructor() {
     this.pushes = []; this.hits = []; this.pages = []; this.docs = new Map(); this.seq = 0;
-    this.rawHitCount = 0; this.pageUrls = new Set(); this.lastActivity = Date.now();
+    this.requestIds = new Set(); this.rawHitCount = 0; this.pageUrls = new Set(); this.lastActivity = Date.now();
   }
   async attach(context, { blockCollection, origin }) {
     await context.addInitScript(INIT_SCRIPT);
@@ -69,6 +71,10 @@ export class Recorder {
       page.on('request', (req) => {
         const tool = classifyRequest(req.url());
         if (!tool) return;
+        // The Web SDK sends the same request twice when the first try fails (a keepalive or beacon call that can't
+        // connect, then a plain fetch) and reuses the requestId. One request is one hit, so repeats are ignored.
+        const rid = tool === 'adobe-websdk' ? new URL(req.url()).searchParams.get('requestId') : null;
+        if (rid) { if (this.requestIds.has(rid)) return; this.requestIds.add(rid); }
         this.lastActivity = Date.now();
         const docId = current.get(page);
         const doc = this.docs.get(docId);
@@ -77,6 +83,19 @@ export class Recorder {
         this.rawHitCount++;
       });
     });
+    // A local test site speaks plain http, but the Web SDK always calls https://<host>/ee/... (the stand-in Edge in
+    // src/worker.ts). Nothing listens on that address, so the checker hands those calls to the site over http. Without
+    // this the SDK never gets an identity back and delays or repeats its requests, which would be reported as site faults.
+    const site = new URL(origin);
+    if (site.protocol === 'http:') {
+      const target = `http://${NODE_HOSTS.get(site.hostname) || site.hostname}:${site.port || 80}`;
+      await context.route(`https://${site.hostname}/ee/**`, async (route) => {
+        try {
+          const r = await route.fetch({ url: route.request().url().replace(`https://${site.hostname}`, target), headers: { ...route.request().headers(), host: site.host } });
+          await route.fulfill({ response: r });
+        } catch { await route.abort().catch(() => {}); }
+      });
+    }
     if (blockCollection) {
       await context.route((u) => !!classifyRequest(u.toString()) && new URL(u).origin !== origin, (route) => route.fulfill({ status: 204, body: '' }));
     }
@@ -182,6 +201,12 @@ export async function runJourney(browser, journey, { start, wait, blockCollectio
       else if (step.fill) await page.locator(step.fill).first().fill(String(step.value ?? ''), { timeout: 8000 });
       else if (step.select) await page.selectOption(step.select, String(step.value), { timeout: 8000 });
       else if (step.check) await page.check(step.check, { timeout: 8000 });
+      else if (step.stub) {
+        // Answer requests to this address from the browser, so the site's server never sees them. Used to send a form
+        // that would otherwise send real mail. The page runs as it would for a visitor; only the answer is made up.
+        const answer = step.json === undefined ? {} : step.json;
+        await page.route(step.stub, (route) => route.fulfill({ status: Number(step.status || 200), contentType: 'application/json', body: JSON.stringify(answer) }));
+      }
       else if (step.press) await page.locator(step.press).first().press(step.key || 'Enter', { timeout: 8000 });
       else if (step.waitForUrl) await page.waitForURL(new RegExp(step.waitForUrl), { timeout: 10000 });
       else if (step.wait !== undefined) await page.waitForTimeout(Number(step.wait));
@@ -209,6 +234,6 @@ export async function runJourney(browser, journey, { start, wait, blockCollectio
 }
 
 function describeStep(s) {
-  const k = Object.keys(s).find((x) => !['value', 'key', 'finish', 'note'].includes(x));
+  const k = Object.keys(s).find((x) => !['value', 'key', 'finish', 'note', 'json', 'status'].includes(x));
   return `${k}${s[k] !== true ? ' ' + JSON.stringify(s[k]) : ''}${s.value !== undefined ? ' = ' + JSON.stringify(s.value) : ''}`;
 }

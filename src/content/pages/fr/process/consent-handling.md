@@ -2,6 +2,7 @@
 title: "Gestion du consentement : ce que font les balises avant et après le choix du visiteur"
 description: "La mécanique du consentement dans une mise en œuvre d’analytique : un seul choix enregistré, une valeur par défaut définie avant le chargement de toute balise, et ce que font le Web SDK d’Adobe et les balises Google quand un visiteur accepte, refuse ou n’a pas encore choisi. Et ce que fait ce site aujourd’hui."
 pubDate: 2026-11-15
+updatedDate: 2026-11-29
 category: Pratique d’analytique
 tags: [consentement, confidentialité, Web SDK, mode Consentement, Google Tag Manager, GA4, AQ]
 platform: Both
@@ -77,7 +78,15 @@ Ce qui se passe avant un choix dépend de l’endroit où se trouve le visiteur 
 
 ### Global Privacy Control
 
-Un signal Global Privacy Control envoyé par le navigateur du visiteur **n’est pas traité comme un refus.** Le site recueille, là où le tableau ci-dessus dit que la collecte est activée, jusqu’à ce que le visiteur refuse dans le bandeau.
+Un signal Global Privacy Control (GPC) est un réglage du navigateur qui indique à tous les sites que le visiteur ne veut pas que ses données soient vendues ou partagées ([globalprivacycontrol.org](https://globalprivacycontrol.org/)). Ce site le traite comme un refus de la catégorie **marketing**, partout.
+
+- **Le marketing est désactivé pour un visiteur dont le navigateur envoie le signal,** où qu’il se trouve. Pour le marketing, le tableau par lieu ne s’applique pas à lui.
+- **Pour le marketing, il l’emporte aussi sur le bandeau.** Tant que le signal est actif, un clic sur Accepter n’active pas le marketing. Le bandeau indique au visiteur que le marketing est désactivé parce que son navigateur l’a demandé.
+- **L’analytique n’est pas touchée.** Le GPC porte sur la vente et le partage de données personnelles, ce que couvre la catégorie marketing. L’analytique suit le tableau par lieu et le choix du visiteur dans le bandeau, avec ou sans le signal.
+- **La catégorie obligatoire n’est pas touchée.** Le site fonctionne quand même.
+- **Il est respecté partout, pas seulement là où une loi l’exige.** Sa force juridique vient de lois de certains États américains, dont la Californie; à ma connaissance, aucune loi canadienne ne l’exige. Le respecter dans toutes les régions permet de garder une seule règle.
+- **Tous les navigateurs ne peuvent pas l’envoyer.** Safari, par exemple, ne prend pas en charge le GPC au moment d’écrire ces lignes (le tableau des navigateurs de la page MDN ci-dessous indique lesquels le font). L’absence de signal n’est pas un consentement : ces visiteurs voient le tableau par lieu et le bandeau, comme tout le monde.
+- **Comment le tester :** quand le signal est actif, `navigator.globalPrivacyControl` vaut `true` dans le navigateur et chaque requête porte l’en-tête `Sec-GPC: 1` ([MDN : globalPrivacyControl](https://developer.mozilla.org/fr/docs/Web/API/Navigator/globalPrivacyControl)). Chargez une page avec le signal actif et confirmez qu’aucune balise marketing ne se déclenche pendant que l’analytique se comporte comme le dit le tableau; refaites le test sans le signal.
 
 ### L’événement de choix de consentement
 
@@ -89,20 +98,25 @@ Le nom de la page est consigné là où un visiteur accepte ou refuse, pour que 
 
 ### Identifiants
 
-- **L’ECID relève de la catégorie analytique.** Un visiteur qui refuse l’analytique avant le chargement de tout gestionnaire de balises n’en reçoit jamais. Là où le suivi est actif jusqu’au refus, un ECID peut exister dès la première page; après un refus, plus rien n’est envoyé.
+- **L’ECID relève de la catégorie analytique.** Un visiteur qui refuse l’analytique avant le chargement de tout gestionnaire de balises n’en reçoit jamais. Là où le suivi est actif jusqu’au refus, un ECID peut exister dès la première page; après un refus, plus rien n’est envoyé, ce qui veut dire que les balises sont bloquées, comme décrit plus bas.
 - **Un identifiant client est obligatoire sur le site lui-même,** et sa copie dans les outils d’analytique relève de la catégorie analytique. Il n’est envoyé aux outils que tant que l’analytique est activée.
 - Aucun des deux ne doit être associé à des données identifiantes dans les outils d’analytique ([BR-10](/fr/mise-en-oeuvre/besoins-d-affaires/)).
 
 ### Comment cela s’applique aux deux outils
 
 - **Web SDK d’Adobe.** Là où l’analytique est activée jusqu’au refus, le SDK démarre avec `defaultConsent: "in"` et le bandeau appelle `setConsent` avec `out` en cas de refus. Là où elle est désactivée jusqu’à l’acceptation, le SDK n’est pas chargé avant que le visiteur accepte.
-- **Balises Google.** En cas de refus, la règle de ce site correspond au mode Consentement **de base** : plus rien n’est envoyé après le choix, et dans les régions où il faut accepter d’abord, rien n’a été envoyé avant. Là où le suivi est actif jusqu’au refus, les balises se sont déjà chargées et ont déjà envoyé des données avant le choix, comme en mode avancé; un refus les arrête donc à partir de ce moment. La mécanique ci-dessous précise ce que fait chaque réglage.
+- **Balises Google.** La règle : plus rien n’est envoyé après un refus. Ce que cela demande dépend du moment où le visiteur refuse :
+  - **Refus avant tout chargement** (les régions où l’analytique est inactive jusqu’à l’acceptation). Les balises ne se chargent jamais; rien n’est donc envoyé. C’est le mode Consentement de base de Google.
+  - **Refus après le chargement des balises** (les régions où l’analytique est active jusqu’au refus). Le seul événement de choix de consentement est envoyé, puis il faut empêcher les balises de se déclencher, pour le reste de cette page et sur toutes les pages suivantes. Mettre à jour l’état du consentement ne suffit pas : Google indique qu’une fois le consentement refusé, une balise déjà en marche peut encore envoyer des mesures sans témoins ([Google : mode Consentement](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=fr)).
+  - **C’est une conception qui reste à prouver.** Le test consiste à observer le réseau avant le choix, après le choix et sur la page suivante.
+
+  La mécanique ci-dessous précise ce que fait chaque réglage.
 
 ## Web SDK d’Adobe
 
 Le Web SDK a un réglage pour le visiteur inconnu et une commande pour la réponse du visiteur.
 
-**`defaultConsent`** se définit à la configuration du SDK et accepte trois valeurs ([Adobe : defaultConsent](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/configure/defaultconsent), en anglais) :
+**`defaultConsent`** se définit à la configuration du SDK et accepte trois valeurs ([Adobe : defaultConsent](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/configure/defaultconsent), en anglais) :
 
 | Valeur | Avant le choix du visiteur |
 |---|---|
@@ -110,7 +124,7 @@ Le Web SDK a un réglage pour le visiteur inconnu et une commande pour la répon
 | `pending` | Les événements sont retenus dans le navigateur jusqu’à ce que le visiteur accepte |
 | `out` | Les événements sont rejetés jusqu’à ce que le visiteur accepte |
 
-**`setConsent`** transmet au SDK la réponse du visiteur ([Adobe : setConsent](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/setconsent), en anglais) :
+**`setConsent`** transmet au SDK la réponse du visiteur ([Adobe : setConsent](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/setconsent), en anglais) :
 
 ```js
 alloy("configure", { datastreamId: "…", orgId: "…", defaultConsent: "pending" });
@@ -129,7 +143,7 @@ Trois détails comptent en pratique :
 
 ## Balises Google
 
-La version de Google s’appelle le mode Consentement. Elle comporte les deux mêmes étapes : définir un état de consentement par défaut avant que le visiteur donne son consentement, puis le mettre à jour quand il interagit avec le bandeau ([Google : configurer le mode Consentement sur les sites Web](https://developers.google.com/tag-platform/security/guides/consent?hl=fr)).
+La version de Google s’appelle le mode Consentement. Elle comporte les deux mêmes étapes : définir un état de consentement par défaut avant que le visiteur donne son consentement, puis le mettre à jour quand il interagit avec le bandeau ([Google : configurer le mode Consentement sur les sites Web](https://developers.google.com/tag-platform/security/guides/consent?hl=fr)). L’exemple ci-dessous est au niveau de la page (gtag.js). Dans Google Tag Manager, l’état du consentement se définit avec un modèle de consentement sur le déclencheur Initialisation du consentement (même page de Google).
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -145,7 +159,7 @@ gtag("consent", "default", {
 gtag("consent", "update", { analytics_storage: "granted" });
 ```
 
-- **L’ordre est capital.** La valeur par défaut doit s’exécuter avant le chargement du gestionnaire de balises. L’exemple de Google prévient que si le code de consentement est appelé dans le désordre, les valeurs par défaut ne fonctionneront pas (même page de Google).
+- **L’ordre est capital.** Dans l’exemple au niveau de la page, la valeur par défaut doit s’exécuter avant le chargement du gestionnaire de balises. L’exemple de Google prévient que si le code de consentement est appelé dans le désordre, les valeurs par défaut ne fonctionneront pas (même page de Google).
 - **Quatre types de consentement couvrent la mesure et la publicité.** GA4 dépend d’`analytics_storage` : quand il est refusé, Google Analytics ne lit ni n’écrit de témoins d’analytique propriétaires ([Google : aperçu du mode Consentement](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=fr)).
 - **De base ou avancé, c’est un choix de politique.** En mode Consentement de base, les balises Google ne se chargent pas tant que le visiteur n’a pas interagi avec le bandeau, et rien n’est envoyé avant le consentement. En mode avancé, les balises se chargent avec les valeurs par défaut et, tant que le consentement est refusé, elles envoient des mesures sans témoins (même page d’aperçu). Le registre devrait préciser lequel l’organisation a choisi, parce que « rien n’est envoyé » et « des mesures sans témoins sont envoyées » sont deux promesses différentes faites au visiteur. Pour ce site, la règle ci-dessus correspond au mode de base en cas de refus.
 

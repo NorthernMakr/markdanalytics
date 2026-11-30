@@ -37,7 +37,7 @@ sitemap, RSS and llms.txt update themselves. Template: `src/content/pages/_page-
   products, link names, video titles). Only the address is in the page's language.
   `page.language` / `user.browserLanguage` let analysts split languages.
 - **Adobe:** eVars describe context and go on EVERY hit (eVar1 page name, eVar2 type, eVar3 site section = wiki/shop/media,
-  eVar4 subsection when the page has one, eVar6 page language, eVar9 URL without decoration, eVar10 full URL, eVar11 browser
+  eVar4 subsection (`none` when the page has none, so nothing carries over: Mark's decision Nov 29), eVar6 page language, eVar9 URL without decoration, eVar10 full URL, eVar11 browser
   language; Never expires, Most recent: keep the definition broad, the analyst narrows it in Workspace with attribution models and lookback
   windows). Never read Instances or Occurrences of an every-hit eVar (the business SDR says so); eVar1 is for actions that happen on many
   pages, prop1 for traffic. A prop and its eVar
@@ -46,9 +46,11 @@ sitemap, RSS and llms.txt update themselves. Template: `src/content/pages/_page-
   eVar21 interaction (Hit expiry), prop22/eVar22 link name, prop23/eVar23 link location, prop41 video title. There is NO language
   match variable: it stays in the data layer only (a segment on eVar6 + eVar11 finds matches and mismatches). Page names start with
   the site: `wiki:implementation:sdr`, `wiki:home`, `shop:cart`, `media:article:<slug>`; `page.subsection` is the next level.
+- **Links:** names are English and identical in both languages (`region:module:detail`, see the product page spec section 4);
+  prose links are named by destination; files and other sites send their own events (event17, event18). Never name a link from French text.
 - **GA4 purchase `value`** = sum of price × quantity (no tax/shipping). Adobe XDM
   `order.priceTotal` includes tax and shipping.
-- Nothing that directly identifies a person in data layers or analytics (BR-10: no name, email, phone, address, typed text);
+- Nothing that directly identifies a person in data layers or analytics (BR-10: no name, email, phone, address, text typed into a form; the site search term is the one stated exception, filtered first: Mark's decision Nov 29);
   pseudonymous IDs (ECID, customer ID) are allowed and must not be joined to identifying data in the tools. Contact address lives only in the `CONTACT_TO` secret.
 - French is Quebec usage (courriel, magasiner, fin de semaine; no space before ? ! ;).
 - Every claim about Adobe/Google behaviour links an official source; docs must match what the
@@ -66,6 +68,11 @@ npm run test:adobe                   # eVars/props on every Web SDK hit (uses la
 npm run test:links                   # product page link names, EN = FR, Adobe link vars
 npm run test:scroll                  # page scroll reach 25/50/75/100 → event11-14
 npm run test:search                  # search on all three sites, EN+FR, result click names
+npm run test:wikilinks               # wiki link names (home, content page, hub; EN = FR), download and outbound events, Adobe vars
+npm run test:content                 # story article eVar31-38 / video eVar41-49 / event1-3, 8, 15, EN = FR, GA4 data layer (~25 s)
+npm run test:campaign                # cid campaign code, promotions (event6/7, eVar25), contact lead (event4; no mail is sent)
+npm run test:adoberules              # Adobe's rules for hit type, the one events list and products with no event, on every store hit
+npm run test:navhits                 # clicks that LEAVE the page still deliver their hit (needs port 443 for a local HTTPS Edge)
 node --test tools/sdr-check/         # SDR checker unit tests (no site needed)
 npm run test:sdrcheck                # same, plus the checker against a deliberately wrong SDR (needs the site up)
 npm run check:sdr                    # SDR compliance checker on the local site; report in tools/sdr-check/out/
@@ -78,12 +85,15 @@ Commit as Mark Dykeman <mark.toronto@gmail.com>.
 Structure follows Mark's site map: Basics, Process, Implementation artifacts, Data quality,
 Case studies, Store, Media site, About.
 - Home page: see "Homepage redesign" below (island banner with six steps → what's covered so far → demo sites →
-  recently updated → contact). Basics and Process are `hidden: true` in `sections.ts`: out of the menu, pages still
-  live. A site-wide "Draft" notice sits above the header in `BlogLayout.astro`; remove it when Mark says so.
-- Hidden from search while a draft (Mark's request, Nov 25): `siteMeta.hideFromSearch = true` in `src/config/tags.ts`
-  makes every page `noindex, nofollow`; `public/_headers` adds the same `X-Robots-Tag` to all files. robots.txt still
-  allows crawling on purpose (a crawler must fetch a page to see noindex). To go public: set the flag to false and
-  delete `public/_headers`.
+  recently updated → contact). Basics and Process are `hidden: true` in `sections.ts`: no menu item of their own, pages still
+  live. For findability (Mark, Nov 29) the Process pages are listed one by one in the Implementation drop-down, and
+  Data quality has a drop-down with its three pages: add a new page of either kind to `SUBMENUS` by hand. A site-wide "Draft" notice sits above the header in `BlogLayout.astro`; remove it when Mark says so.
+- Search engines and AI readers: the site was hidden from search Nov 25-29 (`noindex, nofollow` on every page plus an
+  `X-Robots-Tag` header in `public/_headers`). Mark lifted it on Nov 29 ("it was always meant to be temporary"):
+  `siteMeta.hideFromSearch = false` in `src/config/tags.ts`, `public/_headers` deleted. While hidden, OpenAI's reader
+  stopped fetching the site (0 requests in Cloudflare's AI Crawl Control). The demo store, the news site and the
+  contact page stay `noindex` by design; robots.txt allows crawling. To hide again: set the flag to true and restore
+  `public/_headers` from git history.
 - Process: the implementation map (`/process/implementation-map/`) is the high-level page: requirements → SDR →
   four streams (platform setup, page and tag setup, procedure/documentation, maintenance). Every box links to its
   content and carries a status (live / partial or simulated / planned); keep the statuses honest when content lands.
@@ -91,13 +101,29 @@ Case studies, Store, Media site, About.
   mock Edge) is always described as a workaround for having no Adobe account. `/process/consent-handling/` is the consent standard
   (Web SDK defaultConsent/setConsent, Google consent mode, QA states); it now records the rule this site will follow (categories, location defaults, GPC, consent choice event);
   the banner itself is NOT built: the site still runs defaultConsent "in" and loads GTM with no consent defaults. Planned boxes with no page yet: permissions,
-  engagement model, data monitoring, data alerts.
+  engagement model, data alerts. Data monitoring is "partial": it links to the SDR compliance checker (run by hand;
+  scheduled runs and checks of collected data are not built).
 - Implementation artifacts: DONE (requirements, SDR + Excel, developer/business views,
   product-page spec with wireframe + link naming convention, data layer spec). Link names
   (`link_click` / `link clicked`, region:element:detail) are BUILT on the product page by
   `src/scripts/link-names.ts` (templates mark containers: data-region/-module/-position/-item-id;
   prop22+eVar22 name, prop23+eVar23 region, event5). The dev SDR page renders the script's source;
-  `npm run test:links` checks EN = FR. Other store pages and the media site aren't named yet.
+  `npm run test:links` checks EN = FR. The same script now runs on every WIKI page (`BlogLayout`) and on every store
+  page (`ShopLayout`; only the header and footer carry regions there besides the product page); the news site is not
+  switched on. Wiki regions: `header` (logo, `header:nav:{english label}`, drop-downs add `data-group` levels, e.g.
+  `header:nav:implementation:implementation-artifacts:sdr`; caret buttons are `data-link-skip`), `footer`, `home`
+  (`home:trail:{n}:{text}`, modules `demo-sites`, `recent`, `contact`) and `body`. Text of content pages is named by DESTINATION
+  (`data-link-by="destination"` on `.post-body`, hub lists, breadcrumb, sitemap, notes): internal `body:link:implementation-sdr`
+  (English path, same in FR), hub list `body:hub:…`, file `body:download:markdanalytics-sdr-xlsx` (language ending dropped),
+  other site `body:exit:experienceleague-adobe-com-docs` (host + first path part, a `/en/` or `/fr/` folder skipped). A file
+  or other-site click sends its OWN event instead of `link_click`: `file_download` / `file downloaded` (event17, XDM type
+  download) and `outbound_click` / `exit link clicked` (event18, XDM type exit), both also with event5 and prop/eVar22-23.
+  Same-page anchors are not tracked. `npm run test:wikilinks` checks all of it; SDR 1.6, data layer spec 1.7.
+- Adobe-side settings page (Nov 29, version 0.1 DRAFT, Mark has not read it yet): `/implementation/adobe-side-settings/`
+  (FR `reglages-cote-adobe`): processing rules (none, and why), datastream, expiry, event types, merchandising, marketing
+  channels, classifications, bot rules, internal URL filters, purchaseID, VISTA, currency; "Still to decide" list; a
+  Google-side note (custom dimensions, Enhanced measurement duplicates). A design only: no Adobe account. Every Adobe link
+  was fetched and returned 200 in EN and FR. No Excel sheet for it yet.
 - SDR 1.5 (Nov 29): business view has "Which page name do I use?", an every-hit eVar warning, a "Don't pair it with" column
   (optional `avoid` {en, fr} per row in sdr.json; blank when none; the xlsx business sheet mirrors it) and an "Example on this page"
   column (SdrTable.astro `here`/`varies`); BR-10 reworded; event16 consent choice proposed; demo-sites note on the SDR page and
@@ -130,7 +156,11 @@ Case studies, Store, Media site, About.
   `check` rules are on the live rows of `sdr.json`, taken from `websdk-bridge.js`; keep them in step when the bridge
   changes. PROVEN: this site's demo store, news site and wiki through the mock Edge (sample report
   `public/downloads/sdr-check-sample-report.html`, page `/data-quality/sdr-compliance-checker/`); unit tests with
-  fixture strings for the parsers; a run against a deliberately wrong SDR. NOT proven: real Adobe or GA4 endpoints
+  fixture strings for the parsers; a run against a deliberately wrong SDR. Latest run (Nov 29, 15 pages + 10 journeys incl. wiki link clicks, 192 Adobe hits): FAIL 0, PRIVACY 0, WARN 2, PASS 43 (runs vary: navigation-adjacent hits sometimes show as WARN or FAIL).
+  The checker hands the SDK's https://host/ee/ calls to the site over http (the SDK always calls https; nothing listens) and
+  ignores a repeated requestId; without that a failed keepalive/beacon looked like a doubled hit. Remaining WARNs: language
+  switched / link clicked on clicks that navigate at once (Playwright does not always report a beacon sent as a page closes).
+  `SDR_CHECK_URL` points the e2e test at another port NOT proven: real Adobe or GA4 endpoints
   (unreachable here), other sites, SDR rows vs GA4 parameters (GA4 hits are parsed and privacy-scanned only), consent
   banners. Agent wrapper `sdr-auditor` + `tools/sdr-check/AGENT.md` convert any SDR layout; no LLM is called from code.
   The Data quality menu item is still Mark's to do.
@@ -139,9 +169,39 @@ Case studies, Store, Media site, About.
   (build later, downloadable for visitors, possibly a Claude agent).
 - About: résumé is live in both languages (no phone or email on the page; the contact form is the
   only route). "What I'm looking for" is a short draft for Mark to confirm. No PDF download yet.
+- Contact form is LIVE (Nov 29): `CONTACT_TO` secret set on the Worker, destination address verified, Cloudflare
+  Email Sending onboarded for markdanalytics.ca. Mark tested it and the email arrived. Confirmation promises a reply
+  within 24 hours.
+- GA4 is LIVE (Nov 29): until then the published GTM container `GTM-NM7SRRNT` was an empty version 1 (tags imported a month
+  earlier were never published), so nothing reached GA4. Mark imported `gtm/markdanalytics-ga4-container.json` and published
+  version 2 (13 tags, 12 triggers, 44 variables). Checked on the live site from this workspace: page_view, page_scroll,
+  scroll_depth, link_click, file_download, outbound_click, language_switch, search arrive at `G-5D6JRL0L61` with their
+  parameters and return 204. When the container file changes, Mark must re-import AND Submit > Publish in GTM. Not checked:
+  the reports inside GA4, custom dimensions (Mark registers them), purchase events on live, whether page_view carries the
+  page parameters. GA4 Enhanced measurement also sends its own `scroll` (90%) and `view_search_results` beside ours.
+  The cloud environment "markdanalytics" allows markdanalytics.ca and Google's tag hosts, so live checks work from here.
 - Blog header is two rows: logo left with Contact button + EN/FR top right (`.blog-tools`), menu
   below (`.blog-menu`). On the store and media site the Contact link is in the demo ribbon (`Base.astro`).
 - Case studies: placeholder until Mark supplies content.
+
+## SDR 1.7 (Nov 29): proposed rows built (helper session)
+
+LIVE now, with `check` rules: article eVar31-38 + prop31-38 (news story pages only: eVars on every hit, props on the page view;
+`content.name`, `content.characterCount` are new keys from `src/data/articles.ts`), event3 (article read: first `content scrolled` at 75
+on a news story), video eVar41-49 + prop42-50 (prop41 as before), event1, event2, event8 (`media.secondsWatched`: seconds actually
+played, a seek jump does not count, left out when under 1), event15 (video length on start), prop50 (10/25/50/75/90 on milestones, 100 on
+`media complete`: video.ts now sends milestone 100 there), campaign (`?cid=` read in `Base.astro`, valid = `^[a-z0-9-]{1,100}$` with no run of 6+
+digits; sent on that page view only; a personal-looking value is also redacted from the address), eVar25 + event6 + event7 (the
+store's promotion pushes already existed; only the bridge mapping was missing), event4 (the contact page already pushed `form submitted`).
+GA4 side: the Google tag config and the video tag in `gtm/build-container.py` carry the new parameters; title length and video length
+type are custom JavaScript variables in the container (tag management). Tests: `test:content`, `test:campaign`. The checker gained
+`every-hit?path=value` style narrowing (rules.mjs, evaluate.mjs) and a `stub` journey step.
+STILL PROPOSED: eVar26 (product list, merchandising): not built because this site sends eVars in `data.__adobe.analytics`, which has no
+per-product value, and the repo has no sourced documentation for carrying a merchandising eVar in product syntax through the XDM
+`productListItems`; eVar13/prop13 (ECID), eVar14 (customer ID), event16 (consent choice) as before. Untested here: the GTM container itself
+(only the JSON and its two custom JavaScript functions are checked), and anything Adobe or Google does with the hits.
+Dev server note: `wrangler dev` answers video requests without Range support, so the seek bar does nothing there; `test:content` serves ranges
+itself, and the checker's full-length video journey simply waits 33 s.
 
 ## Applied Nov 29 (what is still open)
 
@@ -150,7 +210,7 @@ Mark's queue (renumbering, wiki/shop/media sections, expiry values, BR-10, conse
 (SDR 1.5, business requirements 1.2). Open items only:
 
 - **Consent banner: designed, not built.** `/process/consent-handling/` now holds the rule (three categories, what loads,
-  defaults by location, Global Privacy Control not a decline, consent choice event, identifiers). Nothing in it is built: the site
+  defaults by location, Global Privacy Control = marketing off everywhere, analytics unaffected (see the audit section), consent choice event, identifiers). Nothing in it is built: the site
   still runs `defaultConsent: "in"` and loads GTM with no consent defaults. ECID (13), customer ID (14) and the consent choice
   event (event16, "Consent choice") are PROPOSED rows in the SDR, not sent.
 - **Mark has not yet confirmed the wording** of the "Which page name do I use?" guidance and the "Don't pair it with" column
@@ -221,19 +281,48 @@ practitioner. Agreed so far (mock-up lives in a scratch worktree, so rebuild it 
   moving the three goals + "Done So Far" to the About page. Open questions: keep the status table or only the
   sentence under "What's covered so far"; keep the sentence above the demo sites; match the browser-tab tagline.
 
-## Found by the SDR checker on this site (Nov 29; 1 and 2 fixed Nov 30, awaiting Mark's review)
+## Outside audit against Adobe and Google documentation (Nov 29, by ChatGPT at Mark's request; 31 findings)
 
-1. FIXED (Nov 30). A click that leaves the page lost its hit. Measured with a local HTTPS fake Edge that counts what it
-   receives (20 clicks on a store menu link): 0 of 12 arrived before the fix. Passing `documentUnloading: true` alone
-   raised that only to 2-4 of 12, because the page is gone before the SDK has built the request. The bridge
-   (`public/lab/websdk-bridge.js`) now does both: interaction events are sent with `documentUnloading: true`, and a plain
-   same-tab link click that produced a hit is held (400 ms at most, usually a few ms) until the SDK hands the request over.
-   The handler is on `window` so it runs after the page's own click handlers. New tab, modifier keys, downloads, other
-   sites, same-page anchors and clicks already handled with preventDefault are not touched. Result: 20 of 20 arrived.
-   NOT covered: navigations that are not link clicks (form submits, script redirects), e.g. checkout step.
-   `npm run check:sdr` now passes `--block-collection`: without it the Edge calls to https://lab.test fail (nothing
-   serves them locally), the SDK retries them, and the checker sees duplicate hits and reports false FAILs.
-2. FIXED (Nov 30). `channel` (XDM web.webPageDetails.siteSection, built into every hit's page details) is now a row in
-   the SDR (Adobe `channel`, same value as eVar3, with a check rule). Workbooks regenerated and recalculated.
-3. OPEN. The SDR says pageName is set on "Page views"; the bridge sends it on every hit. Decide which is intended.
+Mark uploaded the audit in the session (not stored in the repo). Findings 01-20 were read; 21-31 NOT yet read. The top three
+were checked against Adobe's pages and are correct. Rules that came out of it, now enforced by `npm run test:adoberules`
+(`tests/check-adobe-rules.cjs`) and by the checker's parser (`tools/sdr-check/lib/parsers.mjs`, which reports them as FAIL):
+- ONE events list: when `data.__adobe.analytics.events` is present Adobe drops XDM-derived events, so every event of a hit,
+  commerce ones included (prodView, scAdd, scRemove, scView, scCheckout, purchase), goes in that list.
+- A hit with a page name or URL and NO `web.webInteraction.type` is a PAGE VIEW to Adobe. Every non-page-view hit, commerce
+  included, carries an interaction type. On a link event Adobe nulls the page name, so `pageName` is a page-view variable
+  (its SDR check rule is `page-view`; eVar1 carries the name on every hit).
+- Products with no event count a Product View: hits with products and no event send `products: ''` in the data object.
+- Purchase XDM: payment values mapped to XDM's list (`ADOBE_PAYMENT_TYPE` in commerce.ts); shipping charge at
+  `commerce.shipping.shippingAmount`, not on the order.
+FIXED: 01, 02, 03, 07, 16 (event8 now `media.secondsWatched`), 20 (GA4 container published). DECIDED by Mark: 04 (keep sending the search term; BR-10 now states it as an exception with the remaining risk). 05 (Mark chose A: keep "nothing more is sent after a decline"; the consent page now says a decline after tags loaded needs the tags BLOCKED, not just a consent update; still a design). 06 (Mark, final choice Nov 29 after trying "overrides everything": GPC is a decline of MARKETING only, everywhere, and for marketing it overrides the location table and the banner; analytics is unaffected and follows the table and the banner; honoured in every region although only some US state laws give it force; design only, banner not built). 09 (Mark chose A: a page with no subsection sends `none` in eVar4 and prop4; Adobe side only, GA4 parameters do not persist; SDR 1.8). Wording corrections APPLIED
+(08, 10, 11, 12, 14, 17, 18, 19, 21-29, 31; Google links in them were not reachable from here, so unverified). OPEN, code:
+13 (promotions sent to GA4 with no item), 15 (a link name can carry over to a later ecommerce event in GTM), 30 (100-character
+limit should be bytes). ALSO FOUND Nov 29 on the live site, FIX IN THE CONTAINER FILE (Mark must re-import and publish; then confirm live): the GA4
+page_view carried none of the Google tag's parameters and the browser tab title, because the Google tag fired on the built-in
+Initialization trigger, which runs BEFORE Tag Manager reads what is already in the data layer, so every `page.*` variable was
+empty. It now fires on the custom event `page_data_ready`. Proven by serving the published container to a test browser both
+ways (GA4 requests stubbed). Rule: never read data layer variables in a tag on Initialization. Lesson: the browser tests and the mock Edge prove what is sent, never how Adobe counts it;
+check every mapping decision against Adobe's hit-type, events and products pages.
+
+## Found by the SDR checker on this site (Nov 29; 1 and 2 fixed Nov 30)
+
+1. FIXED for link clicks (Nov 30; was "changed, not proven" on Nov 29). A click that leaves the page could lose its hit.
+   Three layers: (a) the bridge sends every event except the page view with `documentUnloading: true`, so the Web SDK uses
+   sendBeacon; (b) the mock Edge (`src/worker.ts`) sets an identity cookie the SDK can decode, since before that it fetched an
+   ECID before EVERY event and never used sendBeacon (a real Adobe Edge sends a valid cookie, so this was a flaw of the
+   stand-in only); (c) NEW Nov 30: a plain same-tab link click that produced a hit is held (400 ms at most, usually a few ms)
+   until the SDK has handed the request over (`window` click handler in `public/lab/websdk-bridge.js`, after the page's own
+   handlers; new tab, modifier keys, downloads, other sites, same-page anchors and clicks already handled with
+   preventDefault are not touched). `tests/check-navigation-hits.cjs` (`npm run test:navhits`) clicks links that leave the page
+   WITHOUT blocking navigation and counts, on a local HTTPS Edge, the requests that arrive. Measured Nov 30 at 0 ms page
+   latency (the raw race), 10 runs per scenario: with (a)+(b) only, 4, 6, 8, 3 and 2 of 10 arrived (store menu link,
+   language switch on product page, language switch on wiki page, wiki menu link, wiki body link); with (c) added, 10 of 10 in
+   every scenario; at the default 100 ms, 10 of 10. NOT covered: navigations that are not link clicks (form submits, script
+   redirects), e.g. checkout step. Measured against a stand-in Edge on localhost, not against Adobe.
+   `npm run check:sdr` passes `--block-collection`: without it the Edge calls to https://lab.test are not answered, and the
+   plain run was flaky (2 FAILs on the scroll events event13/event14 in one run, 0 in the next; earlier it also saw
+   duplicate hits from SDK retries). With it, three runs in a row were clean.
+2. FIXED (Nov 30). `channel` (XDM web.webPageDetails.siteSection, built into every hit's page details) is a row in the SDR
+   (Adobe `channel`, same value as eVar3, with a check rule). Workbooks regenerated from the merged SDR and recalculated.
+3. RESOLVED (Nov 29, from the audit): Adobe nulls the page name on link events, so pageName is a page-view variable; the SDR row and its check rule say page views.
 

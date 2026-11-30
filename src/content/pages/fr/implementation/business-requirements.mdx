@@ -13,24 +13,36 @@ import SdrTable from '../../../../components/sdr/SdrTable.astro';
 | Propriété | Valeur |
 |---|---|
 | **Document** | Besoins d’affaires : Taiga Supply Co. (boutique) et Balsam Daily (nouvelles) |
-| **Version** | 1.2, 29 novembre 2026 |
+| **Version** | 1.4, 29 novembre 2026 |
 | **Statut** | Approuvé (illustratif : les deux organisations sont fictives) |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Étape suivante** | [Référence de conception de la solution](/fr/mise-en-oeuvre/sdr/) |
 
 **Chaque variable commence par une question à laquelle quelqu’un a besoin d’une réponse.** Ce document consigne ces questions avant que quiconque pense aux eVars ou aux paramètres GA4. Chaque besoin nomme la décision qu’il éclairera : une demande sans décision (« tout suivre, au cas où ») n’a donc nulle part où aller.
 
-## Comment les besoins ont été recueillis
+## Comment les besoins seraient recueillis
 
-Les besoins proviennent de trois groupes de parties prenantes, à qui on a posé des questions différentes.
+Les organisations sont fictives : voici donc la méthode que j’utiliserais dans un vrai projet.
 
-- **Dirigeants d’affaires et responsables de produit** (parfois la même personne). Un court sondage d’abord, puis une rencontre en personne pour approfondir. Les questions : leurs indicateurs et leurs cibles, les mesures qui se sont avérées utiles par le passé et pourquoi, ce que montrerait leur tableau de bord idéal, et les feuilles de route ou énoncés de mission que la mesure devrait appuyer.
-- **Responsables des technologies.** Une entrevue pour faire ressortir les contraintes techniques et les changements prévus à court et à moyen terme. C’est aussi l’occasion de voir ce que l’analytique numérique peut leur apporter : des questions sur la façon dont les gens accèdent au site (Web ou mobile, Apple ou Android), les temps de chargement des écrans, etc.
-- **Autres parties prenantes, comme le service juridique et la protection des renseignements personnels.** Une discussion sur ce qui peut être recueilli, et à quelles conditions. C’est de là que vient la contrainte consignée avec les besoins : aucune information qui identifie directement une personne dans l’analytique. Les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis.
+**Les personnes à rencontrer**
 
-La personne qui mène ces échanges doit garder en tête que les responsables d’affaires et les responsables techniques ne connaissent pas forcément tout ce que l’analytique permet de faire. Recueillir les besoins, c’est aussi une conversation : elle informe et explore les possibilités.
+- **Dirigeants d’affaires et responsables de produit**
+  - Comment : un court sondage, puis une rencontre.
+  - Sujets : indicateurs et cibles, mesures qui se sont avérées utiles, tableau de bord idéal, feuilles de route à appuyer.
+- **Responsables des technologies**
+  - Comment : une entrevue.
+  - Sujets : contraintes techniques et changements prévus.
+  - Aussi : montrer ce que l’analytique peut leur apporter, par exemple la façon dont les gens accèdent au site et la vitesse de chargement des écrans.
+- **Service juridique et protection des renseignements personnels**
+  - Comment : une discussion.
+  - Sujets : ce qui peut être recueilli, et à quelles conditions.
+  - Résultat : l’unique contrainte. Rien qui identifie directement une personne. Les identifiants pseudonymes, comme l’ECID et un identifiant de client, sont permis.
 
-Chaque réponse a ensuite été reformulée en une seule question d’affaires, accompagnée de la décision ou du sujet qu’elle éclaire et des indicateurs qui la soutiennent. Les priorités ont été établies avec le responsable du numérique et les responsables de produit : **Haute** signifie requis pour les rapports de lancement; **Moyenne**, requis dans les trois mois suivant le lancement.
+**Ce qu’on fait des réponses**
+
+- Chaque réponse devient une seule question d’affaires, avec la décision qu’elle éclaire et les indicateurs qui la soutiennent.
+- Les priorités sont établies avec le responsable du numérique et les responsables de produit. **Haute** : requis pour les rapports de lancement. **Moyenne** : dans les trois mois suivant le lancement.
+- Les parties prenantes ne connaissent pas forcément tout ce que l’analytique permet de faire : les échanges servent donc aussi à informer et à explorer.
 
 ## Les besoins
 
@@ -44,12 +56,14 @@ La dernière colonne est remplie à partir de la [référence de conception de l
 
 - Le comportement des utilisateurs connectés (aucun des deux sites n’a de comptes).
 - Les modèles d’attribution (les codes de campagne sont recueillis pour BR-11; le choix du modèle qui accorde le crédit relève de l’analyse, pas de la mise en œuvre).
-- Les informations qui identifient directement une personne : nom, courriel, téléphone, adresse ou texte tapé (BR-10). Les identifiants pseudonymes, comme l’ECID et un identifiant client, font partie de la portée, et ne doivent pas être associés à des données identifiantes dans les outils d’analytique.
+- Les informations qui identifient directement une personne : nom, courriel, téléphone, adresse ou texte tapé dans un formulaire (BR-10). La seule exception est le terme de recherche sur le site (BR-17) : on le recueille parce qu’il montre ce que les visiteurs cherchent. Tout ce qui ressemble à une adresse courriel ou à un long numéro est remplacé par [redacted] avant l’envoi; un nom ou une adresse municipale tapés dans la boîte de recherche pourraient quand même passer, et ce risque est accepté. Les identifiants pseudonymes, comme l’ECID et un identifiant client, font partie de la portée, et ne doivent pas être associés à des données identifiantes dans les outils d’analytique.
 
 ## Historique des modifications
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.4 | 2026-11-29 | BR-10 : le terme de recherche sur le site est une exception déclarée à la règle contre le texte tapé; il est filtré avant l’envoi, et le risque qui reste est consigné |
+| 1.3 | 2026-11-29 | « Comment les besoins seraient recueillis » reformulé : les organisations sont fictives; la section décrit donc la méthode, et non des entrevues qui ont eu lieu |
 | 1.2 | 2026-11-29 | BR-10 reformulé : aucune information qui identifie directement une personne (nom, courriel, téléphone, adresse, texte tapé); les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis et ne doivent pas être associés à des données identifiantes dans les outils d’analytique |
 | 1.1 | 2026-11-28 | Ajout de BR-11 à BR-21 (campagnes, publicités sur le site, vidéo, sujets, découverte du contenu, recherche, métadonnées des articles et des vidéos); les sites sont maintenant Tous, Boutique et médias, Boutique ou Médias |
 | 1.0 | 2026-11-02 | Première version approuvée |

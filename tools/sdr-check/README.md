@@ -83,7 +83,7 @@ Fields are separated by a semicolon and a space.
 
 | Field | Meaning |
 |---|---|
-| `when` | `every-hit`, `page-view`, `interaction` (any hit that is not a page view), `event:<data layer event>[,<event>...]` (a hit caused by that data layer event; add `?path=value` to require a value in the push, as in `event:page scrolled?scroll.depth=25`), or `manual` (cannot be checked automatically) |
+| `when` | `every-hit`, `page-view`, `interaction` (any hit that is not a page view), `event:<data layer event>[,<event>...]` (a hit caused by that data layer event; add `?path=value` to require a value in the push, as in `event:page scrolled?scroll.depth=25`), or `manual` (cannot be checked automatically). `every-hit`, `page-view` and `interaction` can be narrowed to pages whose page-load push has given values, as in `every-hit?page.section=media&page.type=article` (every hit on a news story) |
 | `source` | A data layer path the value must equal, such as `page.name`. `a\|b` means "a, or else b". If the data layer has no value there, the variable is not required on that hit. For an event variable (`event5`) the source only says when it applies. |
 | `pattern` | A regular expression the value must match |
 | `absentOn` | A condition (same words as `when`) where the variable must NOT be sent |
@@ -130,9 +130,9 @@ A journey file lists named journeys. Each one runs in a fresh browser session (n
 }
 ```
 
-Steps: `goto`, `click`, `fill` (+`value`), `select` (+`value`), `check`, `press` (+`key`), `waitForUrl` (a regular expression), `playVideo` (a selector; `finish: true` jumps near the end so milestones and completion fire), `scrollToBottom`, `wait` (milliseconds). Selectors are CSS selectors. After each step the tool waits until the page goes quiet. If a step fails, the journey stops and the report says where. Journeys must not submit real orders or forms on a live site; they run exactly what you write.
+Steps: `stub` (an address pattern, with optional `json` answer and `status`: the browser answers requests to it itself, so a form can be sent without the site's server receiving anything), `goto`, `click`, `fill` (+`value`), `select` (+`value`), `check`, `press` (+`key`), `waitForUrl` (a regular expression), `playVideo` (a selector; `finish: true` jumps near the end so milestones and completion fire), `scrollToBottom`, `wait` (milliseconds). Selectors are CSS selectors. After each step the tool waits until the page goes quiet. If a step fails, the journey stops and the report says where. Journeys must not submit real orders or forms on a live site; they run exactly what you write.
 
-`journeys/markdanalytics.json` has the journeys for this site: store purchase, remove from cart, news story with video, search on each of the three sites, a search with no results, a language switch and a product page link click.
+`journeys/markdanalytics.json` has the journeys for this site: store purchase, remove from cart, news story with video, search on each of the three sites, a search with no results, a language switch, a product page link click, wiki link clicks, a story read to the end with its video played at full length (about 35 seconds), the same story in French, a landing with a campaign code, a store promotion click, and the contact form sent with the form's request answered by the checker (a `stub` step), so no mail is sent.
 
 ## What it can see
 

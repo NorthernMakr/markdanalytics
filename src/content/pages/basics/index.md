@@ -1,5 +1,5 @@
 ---
-title: Digital analytics basics
+title: Digital Analytics Basics
 description: "The building blocks, explained plainly: data layers, tags, dimensions and metrics, and how Adobe Analytics and GA4 count what people do."
 pubDate: 2026-11-02
 category: Digital analytics basics

@@ -55,6 +55,8 @@ export interface NavItem {
     href: string; label: { en: string; fr: string };
     /** Show a fly-out listing every page in this content section (kept up to date from the content files). */
     flyoutSection?: string;
+    /** Or a fly-out with a fixed list of links (a file under /downloads/ is linked as is, in both languages). */
+    flyout?: { href: string; label: { en: string; fr: string } }[];
   }[];
 }
 
@@ -62,7 +64,18 @@ export interface NavItem {
 const SUBMENUS: Record<string, NavItem['children']> = {
   '/implementation/': [
     { href: '/process/adobe-analytics-approach/', label: { en: 'Adobe Analytics Approach', fr: 'Approche Adobe Analytics' } },
+    { href: '/process/web-sdk-implementation-workflow/', label: { en: 'Web SDK Implementation Workflow', fr: 'Mise en œuvre du SDK Web' } },
+    { href: '/process/implementation-map/', label: { en: 'Implementation Map', fr: 'Carte de mise en œuvre' } },
+    { href: '/process/variable-setup/', label: { en: 'Variable Setup: Adobe, CJA, GA4', fr: 'Configuration des variables : Adobe, CJA, GA4' } },
+    { href: '/process/consent-handling/', label: { en: 'Consent Handling', fr: 'Gestion du consentement' } },
+    { href: '/process/multilingual-sites/', label: { en: 'Measuring a Multilingual Site', fr: 'Mesurer un site multilingue' } },
     { href: '/implementation/', label: { en: 'Implementation Artifacts', fr: 'Livrables de mise en œuvre' }, flyoutSection: 'implementation' },
+  ],
+  '/data-quality/': [
+    { href: '/data-quality/', label: { en: 'Data Quality Monitoring', fr: 'Surveillance de la qualité des données' } },
+    { href: '/data-quality/testing-adobe-web-sdk-without-an-adobe-account/', label: { en: 'Testing the Adobe Web SDK Without an Adobe Account', fr: 'Tester l’Adobe Web SDK sans compte Adobe' } },
+    { href: '/data-quality/sdr-compliance-checker/', label: { en: 'SDR Compliance Checker', fr: 'Vérificateur de conformité à la SDR' },
+      flyout: [{ href: '/downloads/sdr-check-sample-report.html', label: { en: 'Sample Report', fr: 'Exemple de rapport (en anglais)' } }] },
   ],
 };
 

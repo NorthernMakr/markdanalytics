@@ -21,7 +21,7 @@ const topics = [
   <section class="contact">
     <div class="blog-wrap contact-grid">
       <div class="contact-intro">
-        <h1>{tr(lang, 'Get in touch', 'Me joindre')}</h1>
+        <h1>{tr(lang, 'Get in Touch', 'Me joindre')}</h1>
         <p>{tr(lang,
           'Questions about a post, an implementation you’re wrestling with, or work you’d like to talk about: send a message and I’ll reply by email.',
           'Une question sur un billet, une implémentation qui vous donne du fil à retordre ou un mandat à discuter : envoyez un message et je répondrai par courriel.')}</p>
@@ -105,7 +105,7 @@ const topics = [
         const out = await res.json().catch(() => ({ ok: false, error: t('The message couldn’t be sent. Please try again.', 'Le message n’a pas pu être envoyé. Réessayez.') }));
         if (out.ok) {
           form.reset();
-          setStatus(t('Message sent. I’ll reply by email, usually within a few days.', 'Message envoyé. Je répondrai par courriel, habituellement d’ici quelques jours.'), 'ok');
+          setStatus(t('Message sent. I’ll reply by email within 24 hours.', 'Message envoyé. Je répondrai par courriel dans les 24 heures.'), 'ok');
           ga4({ event: 'generate_lead', form_name: 'contact', form_topic: data.topic });
           adobe({ event: 'form submitted', form: { name: 'contact', topic: data.topic } });
           button.textContent = t('Message sent', 'Message envoyé');

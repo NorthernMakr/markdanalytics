@@ -23,12 +23,23 @@ function resolveSource(source, ctx) {
   return undefined;
 }
 
+// A narrowed plain condition (every-hit?page.section=media) looks its values up in the page-load push, then in the hit's own push.
+function passesPageFilters(when, ctx) {
+  return (when.filters || []).every(([path, val]) => {
+    for (const obj of [ctx.pagePush && ctx.pagePush.entry, ctx.push && ctx.push.entry]) {
+      const v = obj ? getPath(obj, path) : undefined;
+      if (present(v)) return String(v) === val;
+    }
+    return false;
+  });
+}
+
 function matchesWhen(when, hit, ctx) {
   if (!when) return false;
   switch (when.type) {
-    case 'every-hit': return true;
-    case 'page-view': return hit.kind === 'page-view';
-    case 'interaction': return hit.kind === 'interaction';
+    case 'every-hit': return passesPageFilters(when, ctx);
+    case 'page-view': return hit.kind === 'page-view' && passesPageFilters(when, ctx);
+    case 'interaction': return hit.kind === 'interaction' && passesPageFilters(when, ctx);
     case 'event': {
       const name = ctx.push ? ctx.push.entry.event : hit.eventName;
       return when.events.some((e) => (e.name === name || e.name === hit.eventName)
@@ -215,6 +226,17 @@ export function evaluate(sdrRules, obs, opts = {}) {
     if (docRules.has(name) || ignore.has(name)) continue;
     findings.push({ level: 'WARN', kind: 'undocumented', variable: name, title: `${name} is sent but is not in the SDR`, detail: `Seen on ${s.hits} hit(s).`, pages: [...s.pages].slice(0, 5), examples: s.examples });
     rows.push({ variable: name, label: '(not in the SDR)', sdrStatus: 'undocumented', rule: '', inferred: false, setOn: '', status: 'WARN', targetHits: 0, hitsWithVariable: s.hits, pages: [...s.pages], examples: s.examples, notes: ['Sent but not documented.'] });
+  }
+
+  // What Adobe Analytics would do with a hit that the browser cannot show (set by the parser as notes)
+  const processing = new Map();
+  for (const h of obs.hits) for (const n of h.notes || []) {
+    const key = `${h.eventName}|${n}`;
+    if (!processing.has(key)) processing.set(key, { eventName: h.eventName, note: n, count: 0, pages: new Set() });
+    const g = processing.get(key); g.count++; if (h.pageUrl) g.pages.add(safePath(h.pageUrl));
+  }
+  for (const g of processing.values()) {
+    findings.push({ level: 'FAIL', kind: 'adobe-processing', variable: g.eventName, title: `"${g.eventName}": ${g.note}`, detail: `${g.count} hit(s). This follows Adobe's documented rules for hit type, events and products; it is not something the browser shows.`, pages: [...g.pages].slice(0, 5), examples: [] });
   }
 
   // Privacy

@@ -2,7 +2,7 @@
 // mock Edge Network in both languages and checks every request the SDK sends:
 //   - the context eVars are on EVERY request, page views and interactions alike:
 //     eVar1 page name, eVar2 page type, eVar3 site section (wiki, shop, media),
-//     eVar4 site subsection (when the page has one), eVar6 page language,
+//     eVar4 site subsection ("none" when the page has none), eVar6 page language,
 //     eVar9 page URL without decoration, eVar10 full page URL, eVar11 browser language
 //   - page views also carry prop1 page name, prop2 page type, prop3 section, prop4
 //     subsection and prop9 clean URL (same values as their eVars)
@@ -32,7 +32,8 @@ const B = process.argv[2] || 'http://lab.test:8787';
       if (!['wiki', 'shop', 'media'].includes(v.eVar3)) failures.push(`${label} ${r.type}: eVar3 ${v.eVar3} isn't wiki, shop or media`);
       if (v.eVar1 && v.eVar3 && !v.eVar1.startsWith(v.eVar3 + ':')) failures.push(`${label} ${r.type}: eVar1 ${v.eVar1} doesn't start with eVar3 ${v.eVar3}`);
       if (sub && v.eVar4 !== sub) failures.push(`${label} ${r.type}: eVar4 ${v.eVar4}, expected ${sub}`);
-      if (!sub && v.eVar4) failures.push(`${label} ${r.type}: eVar4 ${v.eVar4} on a page with no subsection`);
+      // A page with no subsection sends "none", so eVar4 (Never expires) can't keep the previous page's value
+      if (!sub && v.eVar4 !== 'none') failures.push(`${label} ${r.type}: eVar4 ${v.eVar4} on a page with no subsection, expected "none"`);
       if (v.eVar9 && !/^https?:\/\/[^?#]+$/.test(v.eVar9)) failures.push(`${label} ${r.type}: eVar9 ${v.eVar9} has a query string or anchor`);
       if (v.eVar10 && v.eVar9 && !v.eVar10.startsWith(v.eVar9)) failures.push(`${label} ${r.type}: eVar10 ${v.eVar10} doesn't start with eVar9 ${v.eVar9}`);
       for (const k of ['eVar5', 'eVar12', 'prop10']) if (k in v) failures.push(`${label} ${r.type}: ${k} is unassigned and must not be sent`);

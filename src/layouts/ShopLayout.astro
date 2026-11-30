@@ -64,6 +64,8 @@ const steps = tr(lang, ['Cart', 'Shipping', 'Payment', 'Done'], ['Panier', 'Livr
 
   <script>
     import { cartCount } from '../scripts/commerce';
+    import { trackLinkNames } from '../scripts/link-names';
+    trackLinkNames(); // header and footer links on every store page (names already defined by the product page spec)
     const badge = document.querySelector('.cart-count');
     const update = () => { if (badge) badge.textContent = String(cartCount()); };
     update();

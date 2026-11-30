@@ -1,5 +1,5 @@
 ---
-title: SDR compliance checker
+title: SDR Compliance Checker
 description: A tool that checks a website against its solution design reference (SDR) and lists what needs fixing. First version, proven on this site's demo store and news site.
 pubDate: 2026-11-29
 category: Data quality monitoring
@@ -8,6 +8,10 @@ platform: Both
 ---
 
 **An SDR says what a site should send. This tool checks what it actually sends.** You give it an SDR and a web address. It opens the site in a browser, records what the site pushes to its data layers and what it sends to Adobe and GA4, and lists the items that need fixing. It's part of stream 4, the maintenance plan, on the [implementation map](/process/implementation-map/).
+
+<div class="panel warn">
+<p><strong>Tested on this site only.</strong> The checker has not been tested against any site other than my own. If you’d like to try it on yours, <a href="/contact/">contact me</a>.</p>
+</div>
 
 ## The problem it solves
 
@@ -35,26 +39,29 @@ Anything with a FAIL or PRIVACY result makes the command exit with code 1, so it
 
 ## A real run on this site
 
-This is the run on a local copy of this site: 15 pages crawled plus 9 journeys (store purchase, remove from cart, news story with video, a search on each of the three sites, a search with no results, a language switch and a product page link click), 175 Adobe hits seen, no GA4 hits (see the limits below).
+This is the second of two runs I made on the same build, on a local copy of this site (29 November 2026, SDR 1.7): 15 pages crawled plus 15 journeys (store purchase, remove from cart, news story with video, a search on each of the three sites, a search with no results, a language switch, a product page link click, a run of wiki link clicks: a menu link, a link in the text, a file download and a link to another site, a news story scrolled to the end with its video played at full length, the same story in French, a landing from an email link with a campaign code, a click on a store promotion, and the contact form sent, where the checker answers the form's request itself so the site's server receives nothing and no mail is sent), 237 Adobe hits seen. 209 requests to GA4 were also seen leaving the browser; they are scanned for personal data but not compared with the SDR (see the limits below), and I did not check whether Google received them.
 
 | Result | Count |
 |---|---|
 | FAIL | 0 |
 | PRIVACY | 0 |
-| WARN | 5 |
-| PASS (variables) | 41 |
-| Proposed and not sent, as documented | 49 |
+| WARN | 1 |
+| PASS (variables) | 87 |
+| Proposed and not sent, as documented | 5 |
 
 Items that need fixing:
 
 - **WARN: `channel` is sent but is not in the SDR.** The bridge script sends the site section in the standard XDM page field. The SDR documents it as `eVar3` and `prop3` but doesn't list the standard field. A gap in the SDR, to document or remove.
-- **WARN: four data layer events never produced a hit.** `page scrolled` (on the checkout page), `checkout step`, `language switched` and `link clicked`. In each case the click or form sent the visitor to another page straight away, which can cancel a hit that hasn't left yet. Worth confirming in a real browser.
+
+**Runs vary.** The first run on the same build gave FAIL 2, PRIVACY 0, WARN 1, PASS 85: two page scroll hits on the store home page (`event12` and `event13`) were not seen, though their data layer events were pushed. Earlier runs of the checker on earlier builds listed `language switched` or `link clicked` as pushed without a hit, a click that sent the visitor to another page at once. The checker's first run found that such hits were being lost, and the site has since been changed: every event except the page view is now sent with `documentUnloading: true`, so the Web SDK uses `sendBeacon`, and the stand-in Edge now sets an identity cookie the SDK can read. That change is not proven to have fixed the problem. A separate test, `npm run test:navhits`, measures arrival at a local Edge instead: with a normal 100 ms page load all clicks it tried arrived; with no delay at all some still did not. Worth confirming in a real browser.
+
+The checker narrows a rule to a page type when a variable is only sent on some pages (for example `every-hit?page.section=media&page.type=article` for the news story variables). The campaign rule is only really tested when a journey lands on a page that carries the parameter (without one it passes without being exercised), so a campaign journey is part of the run.
 
 [Open the full sample report](/downloads/sdr-check-sample-report.html). It holds only this site's own demo data.
 
 ## Run it yourself
 
-You need Node and a copy of this site's repository. With the demo site running locally on port 8787:
+You need Node and a copy of this site's repository. With the demo site running locally on port 8787 (the checker hands the Web SDK's calls to the site's stand-in Edge over http, since nothing listens on the https address the SDK uses):
 
 ```
 npm run check:sdr
@@ -83,3 +90,13 @@ This is a first version. It's proven on this site's demo store and news site. It
 ## What's next
 
 A hosted version where a visitor uploads an SDR and a web address and gets the report back. Scheduled runs with alerts when something that passed starts to fail. Checks of GA4 parameters against the SDR's GA4 columns.
+
+### Next step: draft an SDR from a scan
+
+Some sites have lost their SDR, or stopped maintaining it. The checker already records everything a site sends, so the next mode runs with no SDR at all and writes one from what it finds. This is planned, not built.
+
+- **What it would produce.** A draft row for each variable seen: where it is set (every hit, page views only, or certain actions), example values, the format the values follow, and the page types it appears on.
+- **The most common pattern becomes the standard.** For link names, page names and similar values, the scan finds the shape most of them follow and records it as the convention, with the share that follows it. Everything else is listed as an exception, with the pages it is on.
+- **What a scan cannot recover.** Why a variable exists; settings held inside Adobe or Google, such as expiry, allocation and classifications; anything on pages the scan did not reach. And common is not the same as correct: the convention in practice may not be what was intended.
+
+The result is a draft for a person to confirm, not a finished SDR.

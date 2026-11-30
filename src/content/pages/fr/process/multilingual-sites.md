@@ -2,6 +2,7 @@
 title: Mesurer un site multilingue
 description: "Comment suivre un site offert en plusieurs langues : une seule langue de rapport pour toutes les valeurs, la langue comme variable de segmentation, et la distinction entre langue de la page et langue du navigateur."
 pubDate: 2026-10-29
+updatedDate: 2026-11-29
 category: Pratique d’analytique
 tags: [multilingue, langue, couche de données, Adobe Analytics, GA4, gouvernance]
 platform: Both
@@ -22,7 +23,7 @@ Tout ce qu’un analyste pourrait voir comme valeur de dimension :
 | Valeur | Page anglaise | Page française |
 |---|---|---|
 | Nom de page | `shop:product:tidepool-daypack` | `shop:product:tidepool-daypack` |
-| Titre du contenu | How this site's data layer works | How this site's data layer works |
+| Titre du contenu | How This Site's Data Layer Works | How This Site's Data Layer Works |
 | Produit, couleur | Tidepool daypack, Buoy | Tidepool daypack, Buoy (affiché « Bouée ») |
 | Noms de listes et de promotions | Home: featured | Home: featured |
 | Titre de vidéo | What the new ferry schedule means for commuters | le même |

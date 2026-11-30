@@ -52,16 +52,43 @@ export function parseEdge(body, pageUrl) {
     }
     const e100 = xdm._experience && xdm._experience.analytics && xdm._experience.analytics.event1to100;
     if (e100) for (const k of Object.keys(e100)) events.add(k);
+    // The data object wins over XDM, field by field. For events that means the whole list: when
+    // data.__adobe.analytics.events is present, the events derived from XDM are dropped, not merged
+    // (https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping).
+    const notes = [];
+    if (Object.prototype.hasOwnProperty.call(an, 'events')) {
+      const fromXdm = [...events];
+      events.clear();
+      addEvents(events, an.events);
+      const lost = fromXdm.filter((e) => !events.has(e));
+      if (lost.length) notes.push(`XDM set ${lost.join(', ')} but data.__adobe.analytics.events replaces the XDM events, so Adobe Analytics would not receive ${lost.length > 1 ? 'them' : 'it'}`);
+    }
     for (const [k, v] of Object.entries(an)) {
-      if (k === 'events') addEvents(events, v);
+      if (k === 'events') continue;
+      if (k === 'products' && str(v) === '') delete variables.products; // an empty string blanks the variable
       else variables[k] = str(v);
     }
-    const isView = xdm.eventType === 'web.webpagedetails.pageViews' || !!(wp.pageViews && wp.pageViews.value);
+    // Products with no event count a Product View in Adobe Analytics
+    // (https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products).
+    if (variables.products && !events.size) {
+      events.add('prodView');
+      notes.push('products were sent with no event, which Adobe Analytics counts as a Product View');
+    }
+    // Hit type as the Edge Network decides it
+    // (https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/hit-types): a page view
+    // when the event type says so, or when there is a page name or URL and no web interaction type.
     const wi = xdm.web && xdm.web.webInteraction;
+    const declaredView = xdm.eventType === 'web.webpagedetails.pageViews' || !!(wp.pageViews && wp.pageViews.value);
+    const linkType = (wi && wi.type) || an.linkType;
+    const isView = declaredView || (!linkType && !!(wp.name || wp.URL || an.pageName || an.pageURL));
+    if (isView && !declaredView) notes.push('no web interaction type, so Adobe Analytics would count this hit as a page view');
+    // On a link event the Edge Network sets the page name and URL to null
+    if (!isView) { delete variables.pageName; delete variables.pageURL; }
     hits.push({
       tool: 'adobe-websdk', kind: isView ? 'page-view' : 'interaction',
       eventName: (wi && wi.name) || (isView ? 'page view' : xdm.eventType || 'event'),
       eventType: xdm.eventType, variables, events: [...events], pageUrl: pageUrl || wp.URL,
+      ...(notes.length ? { notes } : {}),
     });
   }
   return hits;

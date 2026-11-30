@@ -2,7 +2,7 @@
 title: Diriger une pratique d’analytique numérique en entreprise
 description: Ce qu’il faut documenter pour diriger une pratique d’analytique en entreprise, des normes d’assurance qualité et des fiches de variables jusqu’aux spécifications pour les développeurs et à une base Adobe et GA4.
 pubDate: 2026-10-29
-updatedDate: 2026-10-29
+updatedDate: 2026-11-29
 category: Pratique d’analytique
 tags: [gouvernance, assurance qualité, documentation, couche de données, Adobe Analytics, GA4]
 platform: Both
@@ -79,7 +79,7 @@ Une documentation introuvable n’existe pas. Trois habitudes aident :
 - **Classifications et valeurs Adobe :** minuscules, hiérarchies séparées par des deux-points pour les noms de page (`shop:product:tidepool-daypack`).
 - **Noms affichés :** majuscule initiale seulement, aucune abréviation qu’une nouvelle recrue ne connaîtrait pas.
 
-Sur ce site bilingue, tout ce qui part vers l’analytique est en anglais, quelle que soit la langue de la page : noms et chemins de page, titres, produits, listes, promotions, vidéos, texte des liens. Les analystes travaillent habituellement dans une seule langue, et les données de Workspace ou de GA4 doivent leur rester compréhensibles; une page forme aussi une seule ligne dans le palmarès des pages. Pour séparer les langues, on segmente sur `page.language` et `user.browserLanguage`. [Mesurer un site multilingue](/fr/processus/sites-multilingues/) traite du sujet en détail.
+Sur ce site bilingue, tout identifiant d’affaires envoyé à l’analytique est en anglais, quelle que soit la langue de la page : noms de page, titres, produits, listes, promotions, vidéos, texte des liens. Les adresses restent dans la langue de la page, et un terme de recherche reste dans les mots du visiteur. Les analystes travaillent habituellement dans une seule langue, et les données de Workspace ou de GA4 doivent leur rester compréhensibles; une page forme aussi une seule ligne dans le palmarès des pages. Pour séparer les langues, on segmente sur `page.language` et `user.browserLanguage`. [Mesurer un site multilingue](/fr/processus/sites-multilingues/) traite du sujet en détail.
 
 ## Ajouter ou modifier une variable
 
@@ -99,7 +99,7 @@ Les emplacements sont limités. Une propriété GA4 standard permet [50 dimensio
 
 ### Modifier ou retirer une variable
 
-- **Ne jamais réaffecter en silence.** Réutiliser l’eVar57 pour autre chose sans rupture dans les données corrompt chaque tendance historique qui l’utilise. Si un emplacement doit être réutilisé, retirez l’ancien sens, effacez les libellés des anciennes données et annotez la date.
+- **Ne jamais réaffecter en silence.** Réutiliser l’eVar57 pour autre chose sans rupture dans les données corrompt chaque tendance historique qui l’utilise. Préférez un nouvel emplacement quand c’est possible. Si un emplacement doit être réutilisé, retirez l’ancien sens, effacez les libellés des anciennes données, annotez la date et utilisez Reset (réinitialiser) dans les réglages de la suite de rapports, ce qu’Adobe recommande quand on réaffecte une eVar ([Adobe : variables de conversion](https://experienceleague.adobe.com/fr/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)).
 - **Modifier les définitions, pas les noms, par le même processus** que l’ajout d’une variable, en gardant l’ancienne définition dans l’historique de la fiche.
 - **Retirer en deux temps :** marquer comme dépréciée (toujours recueillie, signalée dans les rapports) pendant un cycle de rapports, puis cesser la collecte et archiver.
 - **Annoter les rapports** dans les deux outils à la date de tout changement qui touche les tendances.
@@ -163,7 +163,7 @@ Elles sont recueillies sur chaque propriété dès le premier jour. Les deux var
 | `page.section` (le site : `wiki`, `shop` ou `media`) | `eVar3`, `prop3`, canal | `site_section` |
 | `page.subsection` (le niveau sous le site) | `eVar4`, `prop4` | `site_subsection` |
 | `page.urlClean` (adresse sans chaîne de requête ni ancre `#`) | `eVar9`, `prop9` | `page_url_clean` |
-| L’adresse complète | `eVar10` (une prop contient 100 octets) | `page_location` (native) |
+| L’adresse complète | `eVar10` (une prop contient 100 octets) | `page_location` (native; sans ancre `#`) |
 | `page.siteName` | suite de rapports ou `eVar` | `site_name` |
 | `page.environment` | `eVar` | `site_environment` |
 | `page.language` | `eVar6` | `page_language` |
@@ -171,6 +171,8 @@ Elles sont recueillies sur chaque propriété dès le premier jour. Les deux var
 | `user.languageMatch` | Non envoyé (un segment sur `eVar6` et `eVar11` repère les concordances et les non-concordances; le numéro qui la portait n’est pas attribué) | Non envoyé |
 | `user.loginStatus` | `eVar` (expiration à la visite) | `login_status` (portée utilisateur) |
 | `content.*` | des `eVar` par champ de contenu | paramètres `content_*` |
+
+`eVar10` conserve l’ancre (`#`), alors que le `page_location` par défaut de GA4 l’omet ([Google : pages vues](https://developers.google.com/analytics/devguides/collection/ga4/views)) : les deux peuvent donc différer. L’adresse nette (`eVar9`, `page_url_clean`) est la clé qu’elles partagent.
 
 **Comment les variables Adobe sont réparties.** Les eVars *décrivent* le contexte; les props *comptent* des choses.
 

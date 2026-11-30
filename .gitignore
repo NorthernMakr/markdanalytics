@@ -6,3 +6,6 @@ dist/
 .dev.vars
 .wrangler/
 tools/sdr-check/out/
+
+# Temporary working copies used by Claude helpers
+.claude/worktrees/

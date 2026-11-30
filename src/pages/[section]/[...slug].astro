@@ -58,7 +58,7 @@ const crumbs = [{ name: tr(lang, 'Home', 'Accueil'), path: l('/') }, { name: sec
     <div class="blog-wrap">
       <header class="post-head">
         {/* A hub whose title is the section name needs no label above it */}
-        {!(isHub && sectionName === d.title) && <p class="crumbs">{isHub ? sectionName : <a href={l(`/${section}/`)}>{sectionName}</a>}</p>}
+        {!(isHub && sectionName === d.title) && <p class="crumbs" data-region="body" data-module="breadcrumb" data-link-by="destination">{isHub ? sectionName : <a href={l(`/${section}/`)}>{sectionName}</a>}</p>}
         <h1>{d.title}</h1>
         {!isHub && (
           <div class="post-meta">
@@ -67,11 +67,11 @@ const crumbs = [{ name: tr(lang, 'Home', 'Accueil'), path: l('/') }, { name: sec
           </div>
         )}
       </header>
-      <div class="post-body">
+      <div class="post-body" data-region="body" data-link-by="destination">
         <Content />
       </div>
       {children.length > 0 && (
-        <nav class="section-pages" aria-label={tr(lang, 'Pages in this section', 'Pages de cette section')}>
+        <nav class="section-pages" data-region="body" data-module="hub" data-link-by="destination" aria-label={tr(lang, 'Pages in this section', 'Pages de cette section')}>
           <h2>{tr(lang, 'In this section', 'Dans cette section')}</h2>
           <ul>
             {children.map((p) => (

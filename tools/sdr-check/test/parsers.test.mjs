@@ -28,8 +28,12 @@ test('parseEdge reads Analytics variables, XDM page name, commerce events and pr
   assert.equal(hits[0].variables.pageName, 'wiki:home');
   assert.equal(hits[0].variables.eVar1, 'wiki:home');
   assert.equal(hits[0].variables.channel, 'wiki');
-  assert.equal(hits[1].kind, 'interaction');
-  assert.deepEqual(hits[1].events.sort(), ['event5', 'event9', 'scAdd']);
+  // The old site payload, kept as the bad example: a page name with no interaction type is a page view to
+  // Adobe, and the data object's events replace the XDM cart addition
+  assert.equal(hits[1].kind, 'page-view');
+  assert.deepEqual(hits[1].events.sort(), ['event5', 'event9']);
+  assert.ok(hits[1].notes.some((n) => n.includes('scAdd')));
+  assert.ok(hits[1].notes.some((n) => n.includes('page view')));
   assert.ok(hits[1].variables.products);
   assert.equal(hits[2].eventName, 'link clicked');
   assert.equal(hits[2].variables.eVar5, 'v');
@@ -74,4 +78,29 @@ test('parseGa4 splits batched bodies and reads ep/epn parameters', () => {
 test('parseRequest dispatches by URL', () => {
   assert.equal(parseRequest({ url: 'https://x.test/ee/v1/interact', postData: edgeBody }).length, 3);
   assert.equal(parseRequest({ url: 'https://x.test/other', postData: '' }).length, 0);
+});
+
+test('parseEdge follows Adobe\'s rules for hit type, the single events list and products with no event', () => {
+  const body = JSON.stringify({ events: [
+    // a commerce action sent correctly: interaction type, every event in the data object
+    { xdm: { eventType: 'commerce.productListAdds', web: { webPageDetails: { name: 'shop:p', URL: 'https://x.test/p' }, webInteraction: { name: 'cart add', type: 'other' } }, commerce: { productListAdds: { value: 1 } }, productListItems: [{ SKU: 'A' }] },
+      data: { __adobe: { analytics: { events: 'scAdd,event5' } } } },
+    // products and no event at all: Adobe counts a Product View
+    { xdm: { eventType: 'web.webinteraction.linkClicks', web: { webInteraction: { name: 'product list viewed', type: 'other' } }, productListItems: [{ SKU: 'A' }, { SKU: 'B' }] } },
+    // the same list with products blanked in the data object: nothing is counted
+    { xdm: { eventType: 'web.webinteraction.linkClicks', web: { webInteraction: { name: 'product list viewed', type: 'other' } }, productListItems: [{ SKU: 'A' }] },
+      data: { __adobe: { analytics: { products: '' } } } },
+    // XDM events alone are kept when the data object has no events field
+    { xdm: { eventType: 'commerce.purchases', web: { webInteraction: { name: 'purchase', type: 'other' } }, commerce: { purchases: { value: 1 } }, productListItems: [{ SKU: 'A' }] } },
+  ] });
+  const [add, list, blanked, purchase] = parseEdge(body, 'https://x.test/p');
+  assert.equal(add.kind, 'interaction');
+  assert.deepEqual(add.events, ['scAdd', 'event5']);
+  assert.equal(add.variables.pageName, undefined); // a link event has no page name in Adobe Analytics
+  assert.equal(add.notes, undefined);
+  assert.deepEqual(list.events, ['prodView']);
+  assert.ok(list.notes[0].includes('Product View'));
+  assert.deepEqual(blanked.events, []);
+  assert.equal(blanked.variables.products, undefined);
+  assert.deepEqual(purchase.events, ['purchase']);
 });

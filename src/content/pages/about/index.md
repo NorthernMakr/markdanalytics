@@ -1,5 +1,5 @@
 ---
-title: About me
+title: About Me
 description: "Mark Dykeman, digital analytics implementation and analysis, Victoria, BC: background, résumé and the kind of work I'm looking for."
 pubDate: 2026-11-02
 updatedDate: 2026-11-17
@@ -78,9 +78,10 @@ September 2008 to March 2012
 - Led digital audience research and analytics and built the Adobe Analytics practice.
 - Launched CBC's social media measurement program.
 
-### Certification
+### Certifications
 
-Adobe Certified Professional, Adobe Analytics Business Practitioner
+- Adobe Certified Professional, Adobe Analytics Business Practitioner ([verify with Adobe](https://certification.adobe.com/credential/verify/683dbecd-c4e1-11f1-bdd6-42010a400002))
+- Adobe Certified Professional, Adobe Analytics Developer ([verify with Adobe](https://certification.adobe.com/credential/verify/eaa2c0ab-e3d6-11f1-bdd6-42010a400002))
 
 ### Education
 
@@ -105,7 +106,7 @@ I'm trying to do three things with it.
 
 ## What I'm looking for
 
-Digital analytics work where I stay close to the data: implementation, data quality and analysis, with Adobe or Google tools. I'm open to remote roles and to roles in Victoria.
+Digital analytics work where I stay close to the data: implementation, data quality and analysis, with Adobe or Google tools. I'm open to remote roles and to roles in Victoria, British Columbia, Canada.
 
 ## Contact
 

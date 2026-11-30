@@ -274,6 +274,17 @@ page name, path or title from its English twin.
 GA4 `value` is the item subtotal (no tax or shipping, per Google), while Adobe's
 XDM `order.priceTotal` is the full total including tax and shipping.
 
+`npm run test:content` checks the news story variables in both languages (article eVar31-38 on every hit and
+props 31-38 on the page view, article read event3 once, video eVar41-49 and props 41-50, event1, event2,
+event8 seconds watched, event15 video length) and the matching GA4 data layer parameters.
+`npm run test:campaign` checks the `cid` campaign code (sent on the landing page view only; eVar9 never has
+it), the promotion events (event6, event7, eVar25) and the contact lead (event4, answered by the test so no mail is sent).
+
+**In GA4**, also register these as custom dimensions (event-scoped; `promotion_name` is item-scoped):
+`content_title`, `content_name`, `content_id`, `content_title_length`, `content_character_count`,
+`video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date`, `video_title_length`,
+`video_length_type`, `form_topic`, `promotion_name`.
+
 `npm run test:adobe` checks every Web SDK request in both languages: eVar1–3, 6, 9–11 on
 every hit (eVar4 where the page has a subsection), prop1–4 and prop9 only on page views,
 prop21 = eVar21 on every other request.

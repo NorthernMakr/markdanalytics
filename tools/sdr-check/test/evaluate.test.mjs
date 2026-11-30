@@ -85,3 +85,35 @@ test('pairHitsWithPushes pairs by name, then page views, then order', () => {
   assert.equal(pairs.get(hits[2]).entry.event, 'cart add');
   assert.equal(pairs.get(hits[1]).entry.event, 'product viewed');
 });
+
+test('a narrowed "when" (every-hit?page.section=media) is only required on hits of those pages', () => {
+  const story = { event: 'page loaded', page: { name: 'media:article:a', type: 'article', section: 'media' }, content: { title: 'T' } };
+  const wiki = { event: 'page loaded', page: { name: 'wiki:a', type: 'article', section: 'wiki' }, content: { title: 'W' } };
+  const sdr = rules({ names: ['eVar31'], check: { when: 'every-hit?page.section=media&page.type=article', source: 'content.title' } });
+  const ok = evaluate(sdr, {
+    pushes: [push(story, 'adobeDataLayer', 'd1'), push({ event: 'cart add' }, 'adobeDataLayer', 'd1'), push(wiki, 'adobeDataLayer', 'd2')],
+    hits: [hit({ docId: 'd1', variables: { eVar31: 'T' } }), hit({ docId: 'd1', kind: 'interaction', eventName: 'cart add', variables: { eVar31: 'T' } }), hit({ docId: 'd2', variables: {} })],
+    pageUrls: [],
+  });
+  assert.equal(ok.rows[0].status, 'PASS');
+  assert.equal(ok.rows[0].targetHits, 2); // the wiki page view is not a target
+  const bad = evaluate(sdr, {
+    pushes: [push(story, 'adobeDataLayer', 'd1'), push({ event: 'cart add' }, 'adobeDataLayer', 'd1')],
+    hits: [hit({ docId: 'd1', variables: { eVar31: 'T' } }), hit({ docId: 'd1', kind: 'interaction', eventName: 'cart add', variables: {} })],
+    pageUrls: [],
+  });
+  assert.equal(find(bad, 'missing', 'eVar31').level, 'FAIL');
+});
+
+test('an event variable with a source applies only where the source has a value', () => {
+  const story = { event: 'page loaded', page: { name: 'media:article:a', type: 'article', section: 'media' }, content: { characterCount: 770 } };
+  const wiki = { event: 'page loaded', page: { name: 'wiki:a', type: 'article', section: 'wiki' } };
+  const sdr = rules({ names: ['event3'], check: { when: 'event:content scrolled?content.scrollDepth=75', source: 'content.characterCount' } });
+  const scrolled = { event: 'content scrolled', content: { scrollDepth: 75 } };
+  const pass = evaluate(sdr, {
+    pushes: [push(story, 'adobeDataLayer', 'd1'), push(scrolled, 'adobeDataLayer', 'd1'), push(wiki, 'adobeDataLayer', 'd2'), push(scrolled, 'adobeDataLayer', 'd2')],
+    hits: [hit({ docId: 'd1' }), hit({ docId: 'd1', kind: 'interaction', eventName: 'content scrolled', events: ['event3'] }), hit({ docId: 'd2' }), hit({ docId: 'd2', kind: 'interaction', eventName: 'content scrolled', events: [] })],
+    pageUrls: [],
+  });
+  assert.equal(pass.rows[0].status, 'PASS');
+});

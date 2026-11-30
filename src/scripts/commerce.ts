@@ -166,6 +166,13 @@ export function addPaymentInfo(paymentType: string, tier: ShippingTier) {
   adobe({ event: 'checkout step', checkout: { step: 2, stepName: 'payment', option: paymentType }, productListItems: c.adobeItems });
 }
 
+/**
+ * The site's payment labels (GA4 payment_type keeps them) mapped to the values XDM accepts for
+ * commerce.order.payments[].paymentType:
+ * https://experienceleague.adobe.com/en/docs/experience-platform/xdm/data-types/payment-item
+ */
+export const ADOBE_PAYMENT_TYPE: Record<string, string> = { 'credit card': 'credit_card', 'gift card': 'gift_card', 'pay in store': 'other' };
+
 export interface Order { id: string; cart: CartLine[]; tier: ShippingTier; paymentType: string; totals: CartTotals; }
 
 export function createOrder(tier: ShippingTier, paymentType: string): Order {
@@ -201,10 +208,11 @@ export function purchase(order: Order): boolean {
         priceTotal: order.totals.total,
         currencyCode: CURRENCY,
         taxAmount: order.totals.tax,
-        shippingAmount: order.totals.shipping,
-        payments: [{ paymentType: order.paymentType, paymentAmount: order.totals.total, currencyCode: CURRENCY }],
+        // XDM lists the accepted payment values; the site's own labels are mapped to them (ADOBE_PAYMENT_TYPE)
+        payments: [{ paymentType: ADOBE_PAYMENT_TYPE[order.paymentType] ?? 'other', paymentAmount: order.totals.total, currencyCode: CURRENCY }],
       },
-      shipping: { shippingMethod: order.tier },
+      // The shipping charge belongs to the XDM shipping object, not the order
+      shipping: { shippingMethod: order.tier, shippingAmount: order.totals.shipping, currencyCode: CURRENCY },
     },
     productListItems: c.adobeItems,
   });

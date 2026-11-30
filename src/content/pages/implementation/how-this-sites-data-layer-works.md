@@ -1,5 +1,5 @@
 ---
-title: How this site's data layer works
+title: How This Site's Data Layer Works
 description: One page object, two data layers. A tour of the dataLayer and adobeDataLayer setup behind every page here, and why it's built that way.
 pubDate: 2026-10-29
 updatedDate: 2026-10-29
@@ -27,7 +27,7 @@ When the site is built, each page gets a small object describing it:
     "environment": "production"
   },
   "content": {
-    "title": "How this site's data layer works",
+    "title": "How This Site's Data Layer Works",
     "category": "Data layer design",
     "platform": "Both",
     "publishDate": "2026-10-29",

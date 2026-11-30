@@ -1,5 +1,6 @@
 // Browser test: runs the checker against the demo site with a deliberately wrong SDR and checks it is caught.
-// Needs the site running (npx wrangler dev --port 8787). Runs when SDR_CHECK_E2E=1 (npm run test:sdrcheck),
+// Needs the site running (npx wrangler dev --port 8787; for another port set SDR_CHECK_URL, for example
+// SDR_CHECK_URL=http://lab.test:8788). Runs when SDR_CHECK_E2E=1 (npm run test:sdrcheck),
 // or when the site answers; otherwise it is skipped with a message.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,12 +10,13 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const URL_ = process.env.SDR_CHECK_URL || 'http://lab.test:8787';
-const reachable = async () => { try { return (await fetch('http://127.0.0.1:8787/')).ok; } catch { return false; } };
+const PORT = new URL(URL_).port || '80';
+const reachable = async () => { try { return (await fetch(`http://127.0.0.1:${PORT}/`)).ok; } catch { return false; } };
 const must = process.env.SDR_CHECK_E2E === '1';
 const up = await reachable();
 
-test('the checker catches a deliberately wrong SDR', { skip: !must && !up ? 'demo site not running on :8787' : false }, async () => {
-  assert.ok(up, 'The demo site must be running on port 8787 (npx wrangler dev --port 8787).');
+test('the checker catches a deliberately wrong SDR', { skip: !must && !up ? `demo site not running on :${PORT}` : false }, async () => {
+  assert.ok(up, `The demo site must be running on port ${PORT} (npx wrangler dev --port ${PORT}).`);
   const row = (adobe, status, check, dl = 'x') => ({ adobe, type: 'eVar', status, name: { en: adobe }, dl, example: 'x', expiry: 'Never', allocation: '—', setOn: { en: 'Every hit' }, ...(check ? { check } : {}) });
   const sdr = { version: 'test', variables: [
     row('eVar99', 'live', { when: 'every-hit' }),                                          // live but never sent

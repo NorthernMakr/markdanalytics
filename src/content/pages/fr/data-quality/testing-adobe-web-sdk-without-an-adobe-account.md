@@ -2,12 +2,13 @@
 title: Tester l’Adobe Web SDK sans compte Adobe
 description: Comment ce site fait tourner le vrai Web SDK d’Adobe contre une doublure de l’Edge Network, pour construire, envoyer et inspecter chaque requête XDM sans qu’aucune donnée n’atteigne Adobe.
 pubDate: 2026-10-29
+updatedDate: 2026-11-29
 category: Web SDK
 tags: [Web SDK, alloy.js, XDM, Edge Network, Adobe Analytics]
 platform: Adobe
 ---
 
-Pour s’exercer à une implémentation Web SDK, il faut normalement une organisation Adobe, un flux de données (datastream) et un schéma avant d’envoyer le moindre événement. Ce site se passe de tout cela. Il exécute la vraie bibliothèque Web SDK d’Adobe, mais la pointe vers une petite doublure de l’Edge Network d’Adobe hébergée sur ce domaine. Le SDK se comporte exactement comme en production : il construit les données XDM, gère l’identité, dépose ses témoins et fait de vraies requêtes réseau. Ces requêtes ne quittent simplement jamais markdanalytics.ca.
+Pour s’exercer à une implémentation Web SDK, il faut normalement une organisation Adobe et un flux de données (datastream) avant d’envoyer le moindre événement, plus un schéma si les données vont vers Experience Platform ou CJA. Pour Adobe Analytics seulement, aucun schéma personnalisé n’est nécessaire ([Adobe : configurer Analytics avec le Web SDK](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)). Ce site se passe de tout cela. Il exécute la vraie bibliothèque Web SDK d’Adobe, mais la pointe vers une petite doublure de l’Edge Network d’Adobe hébergée sur ce domaine. Le SDK se comporte exactement comme en production : il construit les données XDM, gère l’identité, dépose ses témoins et fait de vraies requêtes réseau. Ces requêtes ne quittent simplement jamais markdanalytics.ca.
 
 C’est une solution de rechange, faute d’accès à un compte Adobe, et non une architecture recommandée. La [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/#le-côté-adobe-de-ce-site-est-une-solution-de-rechange) montre quelles parties d’une vraie mise en œuvre Adobe elle remplace.
 
@@ -49,7 +50,13 @@ Les identifiants sont fictifs parce que rien ne les valide. L’Edge simulé acc
 
 ## Correspondance XDM
 
-Les événements de commerce utilisent les champs XDM `commerce` standards, qu’Adobe Analytics associe automatiquement quand les données atteignent vraiment Adobe.
+Les événements de commerce utilisent les champs XDM `commerce` standards, et trois règles d’Adobe déterminent la façon de construire chaque hit :
+
+- **Une seule liste d’événements.** Quand l’objet data contient `events`, Adobe écarte les événements qu’il aurait tirés de XDM ([Adobe : événements](https://experienceleague.adobe.com/fr/docs/analytics/implementation/vars/page-vars/events/events-overview)). Un ajout au panier nommé envoie donc `scAdd,event5` ensemble dans cette seule liste. Le champ de commerce XDM est quand même envoyé, pour un jeu de données Platform.
+- **Une action de commerce est un événement de lien.** Un hit qui porte un nom de page sans type d’interaction compte comme une page vue ([Adobe : types de hits](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/hit-types)). Les consultations de produit, les ajouts au panier et les achats sont envoyés après la page vue; chacun porte donc un type d’interaction et n’ajoute aucune page vue.
+- **Les produits ne voyagent jamais sans événement.** Des produits envoyés sans événement comptent une consultation de produit ([Adobe : produits](https://experienceleague.adobe.com/fr/docs/analytics/implementation/vars/page-vars/products)). Une liste affichée, une étape de la caisse et un ajout à la liste de souhaits n’ont pas d’événement Adobe; la variable des produits est donc vidée pour Analytics sur ces hits.
+
+Une révision externe a montré qu’une version antérieure enfreignait ces trois règles. Les tests en navigateur avaient réussi, parce qu’ils vérifient ce qui est envoyé, pas la façon dont Adobe le compte. `npm run test:adoberules` applique maintenant ces règles à chaque hit de la boutique.
 
 | Événement adobeDataLayer | `eventType` XDM | Équivalent Analytics |
 |---|---|---|
@@ -60,17 +67,17 @@ Les événements de commerce utilisent les champs XDM `commerce` standards, qu�
 | `cart viewed` | `commerce.productListViews` | `scView` |
 | `checkout started` | `commerce.checkouts` | `scCheckout` |
 | `purchase` | `commerce.purchases` + `commerce.order` | `purchase` avec `purchaseID` |
-| `wishlist add` | `commerce.saveForLaters` | (événement personnalisé) |
+| `wishlist add` | `commerce.saveForLaters` | aucun événement de succès Analytics (la variable des produits est vidée, voir les règles ci-dessus) |
 | tout le reste | `web.webinteraction.linkClicks` | appel de lien nommé d’après l’événement |
 
-Les produits voyagent dans `productListItems` (`SKU`, `name`, `quantity`, `priceTotal`, `productCategories`). Chaque requête fixe aussi des variables Analytics directement dans `data.__adobe.analytics`, pour illustrer cette voie. Les eVars décrivent le contexte et accompagnent **chaque** requête, pages vues comme interactions : `eVar1` nom de page, `eVar2` type de page, `eVar3` section du site (`wiki`, `shop` ou `media`), `eVar4` sous-section du site (quand la page en a une), `eVar6` langue de la page, `eVar9` adresse de la page sans décoration, `eVar10` adresse complète de la page, `eVar11` langue du navigateur. Les props comptent des choses sur le hit où elles surviennent : sur les pages vues, `prop1` nom de page, `prop2` type de page, `prop3` section du site, `prop4` sous-section du site et `prop9` adresse de la page; sur toutes les autres requêtes, `prop21` (et `eVar21`) l’interaction (`cart add`, `media start`…), `prop41` le titre de la vidéo, `prop22` le nom du lien. Une prop et son eVar partagent un numéro partout où les deux existent. Comme chaque requête porte son propre contexte, aucun rapport ne dépend d’une valeur reportée d’un hit précédent.
+Les produits voyagent dans `productListItems` (`SKU`, `name`, `quantity`, `priceTotal`, `productCategories`). Chaque requête fixe aussi des variables Analytics directement dans `data.__adobe.analytics`, pour illustrer cette voie. Les eVars décrivent le contexte et accompagnent **chaque** requête, pages vues comme interactions : `eVar1` nom de page, `eVar2` type de page, `eVar3` section du site (`wiki`, `shop` ou `media`), `eVar4` sous-section du site (`none` quand la page n’en a pas, pour que la valeur de la page précédente ne soit pas conservée), `eVar6` langue de la page, `eVar9` adresse de la page sans décoration, `eVar10` adresse complète de la page, `eVar11` langue du navigateur. Les props comptent des choses sur le hit où elles surviennent : sur les pages vues, `prop1` nom de page, `prop2` type de page, `prop3` section du site, `prop4` sous-section du site et `prop9` adresse de la page; sur toutes les autres requêtes, `prop21` (et `eVar21`) l’interaction (`cart add`, `media start`…), `prop41` le titre de la vidéo, `prop22` le nom du lien. Une prop et son eVar partagent un numéro partout où les deux existent. Comme chaque requête porte son propre contexte, aucun rapport ne dépend d’une valeur reportée d’un hit précédent.
 
 ## Le voir fonctionner
 
-- **Journal → onglet Web SDK.** Chaque entrée est le contenu final envoyé par le SDK, après son propre enrichissement, étiqueté avec sa destination.
-- **Outils de développement → Réseau**, filtré sur `interact`. Ce sont les vraies requêtes POST. Le corps de la requête est le contenu du SDK, et la réponse est celle de l’Edge simulé, y compris un handle `lab:received` qui renvoie ce qui est arrivé.
+- **Journal → onglet Web SDK.** Chaque entrée est le contenu tel que le SDK l’a préparé juste avant l’envoi ([Adobe : onBeforeEventSend](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend)), après son propre enrichissement, étiqueté avec sa destination prévue. Ce n’est pas la preuve que quoi que ce soit a été reçu.
+- **Outils de développement → Réseau**, filtré sur `/ee/`, ce qui montre les requêtes `interact` et `collect`. Ce sont les vraies requêtes POST. Le corps de la requête est le contenu du SDK. La réponse à une requête `interact` est celle de l’Edge simulé, y compris un handle `lab:received` qui renvoie ce qui est arrivé; une requête `collect` reçoit une réponse vide (204).
 - **Adobe Experience Platform Debugger.** L’extension de navigateur voit les appels de la même façon.
-- **Témoins.** Après la première requête, cherchez `kndctr_MARKDLAB000000000000000_AdobeOrg_identity` sous Application → Cookies. Sa valeur commence par `lab-ecid-`, ce qui signale un faux ECID.
+- **Témoins.** Après la première requête, cherchez `kndctr_MARKDLAB000000000000000_AdobeOrg_identity` sous Application → Cookies. Sa valeur est encodée dans le format qu’attend le SDK Web, ce qui permet au SDK de considérer le visiteur comme identifié et d’utiliser `sendBeacon`; l’ECID qu’elle contient est un faux, inventé par la simulation.
 
 ## Modes
 
@@ -98,6 +105,6 @@ Pour tout cela, la même passerelle fonctionne telle quelle en mode `live`, dès
 
 ## Pour aller plus loin
 
-- [Installer le Web SDK avec la bibliothèque JavaScript](https://experienceleague.adobe.com/fr/docs/experience-platform/web-sdk/install/library)
-- [Configuration de `edgeDomain`](https://experienceleague.adobe.com/fr/docs/experience-platform/web-sdk/commands/configure/edgedomain)
-- [Configuration de `onBeforeEventSend`](https://experienceleague.adobe.com/fr/docs/experience-platform/web-sdk/commands/configure/onbeforeeventsend)
+- [Installer le Web SDK avec la bibliothèque JavaScript](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/js/install/library)
+- [Configuration de `edgeDomain`](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/js/commands/configure/edgedomain)
+- [Configuration de `onBeforeEventSend`](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend)

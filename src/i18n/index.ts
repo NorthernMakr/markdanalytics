@@ -45,6 +45,7 @@ export const FR_SEGMENTS: Record<string, string> = {
   'data-layer-specification': 'specification-couche-de-donnees',
   'business-requirements': 'besoins-d-affaires',
   'sdr-developers': 'sdr-developpeurs',
+  'adobe-side-settings': 'reglages-cote-adobe',
   'sdr-business-users': 'sdr-utilisateurs-d-affaires',
   'product-page-specification': 'specification-fiche-produit',
   // Demo store products

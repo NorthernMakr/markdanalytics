@@ -1,8 +1,8 @@
 ---
-title: Running an enterprise digital analytics practice
+title: Running an Enterprise Digital Analytics Practice
 description: What to document when running an enterprise analytics practice, from QA standards and variable records to developer specs and a base Adobe and GA4 setup.
 pubDate: 2026-10-29
-updatedDate: 2026-10-29
+updatedDate: 2026-11-29
 category: Analytics practice
 tags: [governance, QA, documentation, data layer, Adobe Analytics, GA4]
 platform: Both
@@ -79,7 +79,7 @@ Agree these once and enforce them in review:
 - **Adobe classifications and values:** lowercase, colon-separated hierarchies for page names (`shop:product:tidepool-daypack`).
 - **Display names:** sentence case, no abbreviations a new hire wouldn't know.
 
-On a multilingual site, everything sent to analytics is in one language (English here), whatever language the page is in: page names and paths, titles, products, lists, promotions, videos, link text. Analysts usually work in one language, and the data in Workspace or GA4 has to make sense to them; it also keeps each page as one row in a top-pages report. To split by language, segment on `page.language` and `user.browserLanguage`. [Measuring a multilingual site](/process/multilingual-sites/) covers this in full.
+On a multilingual site, every business identifier sent to analytics is in one language (English here), whatever language the page is in: page names, titles, products, lists, promotions, videos, link text. Addresses stay in the page's language, and a search term stays in the visitor's words. Analysts usually work in one language, and the data in Workspace or GA4 has to make sense to them; it also keeps each page as one row in a top-pages report. To split by language, segment on `page.language` and `user.browserLanguage`. [Measuring a multilingual site](/process/multilingual-sites/) covers this in full.
 
 ## Adding or changing a variable
 
@@ -99,7 +99,7 @@ Slots are finite. A standard GA4 property allows [50 event-scoped and 25 user-sc
 
 ### Changing or retiring a variable
 
-- **Never repurpose silently.** Reusing eVar57 for something new without a break in the data corrupts every historical trend that uses it. If a slot must be reused, retire the old meaning, clear the old data's labels, and annotate the date.
+- **Never repurpose silently.** Reusing eVar57 for something new without a break in the data corrupts every historical trend that uses it. Prefer a new slot where possible. If a slot must be reused, retire the old meaning, clear the old data's labels, annotate the date, and use Reset in the report suite settings, which Adobe says to do when repurposing an eVar ([Adobe: conversion variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)).
 - **Change definitions, not names, through the same process** as adding a variable, with the old definition kept in the record's history.
 - **Retire in two steps:** mark as deprecated (still collected, flagged in reports) for one reporting cycle, then stop collecting and archive.
 - **Annotate reports** in both tools on the date of any change that affects trends.
@@ -163,7 +163,7 @@ These are collected on every property from day one. The two language variables a
 | `page.section` (which site: `wiki`, `shop` or `media`) | `eVar3`, `prop3`, channel | `site_section` |
 | `page.subsection` (the level below the site) | `eVar4`, `prop4` | `site_subsection` |
 | `page.urlClean` (address without query string or `#anchor`) | `eVar9`, `prop9` | `page_url_clean` |
-| The full address | `eVar10` (a prop holds 100 bytes) | `page_location` (built in) |
+| The full address | `eVar10` (a prop holds 100 bytes) | `page_location` (built in; no `#anchor`) |
 | `page.siteName` | report suite or `eVar` | `site_name` |
 | `page.environment` | `eVar` | `site_environment` |
 | `page.language` | `eVar6` | `page_language` |
@@ -171,6 +171,8 @@ These are collected on every property from day one. The two language variables a
 | `user.languageMatch` | Not sent (a segment on `eVar6` and `eVar11` finds matches and mismatches; the number that held it is unassigned) | Not sent |
 | `user.loginStatus` | `eVar` (visit expiry) | `login_status` (user-scoped) |
 | `content.*` | `eVar`s per content field | `content_*` parameters |
+
+`eVar10` keeps the `#anchor` and GA4's default `page_location` leaves it out ([Google: page views](https://developers.google.com/analytics/devguides/collection/ga4/views)), so the two can differ. The clean address (`eVar9`, `page_url_clean`) is the key they share.
 
 **How the Adobe variables are laid out.** eVars *describe* the context; props *count* things.
 
