@@ -1,0 +1,117 @@
+---
+title: "Flux de données Adobe : ce qu’ils sont et comment en configurer un"
+description: "Un flux de données (datastream) indique à l’Edge Network d’Adobe où envoyer les données du Web SDK. Les huit étapes de configuration, la décision à prendre à chacune et les pièges à surveiller, avec des liens vers la documentation d’Adobe."
+pubDate: 2026-12-02
+category: Pratique d’analytique
+tags: [Adobe Analytics, Web SDK, datastreams, Experience Platform, CJA]
+platform: Adobe
+---
+import DatastreamSetup from '../../../../components/DatastreamSetup.astro';
+
+**Le flux de données (datastream) est la moitié côté serveur d’une configuration du Web SDK d’Adobe.** La page envoie une seule requête à l’Edge Network d’Adobe. Le flux décide quels produits Adobe la reçoivent, et ce qui y est ajouté ou retiré en chemin. Adobe le définit comme la configuration côté serveur des SDK Web et Mobile d’Adobe Experience Platform ([Adobe : aperçu des flux de données](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/overview)).
+
+Cette page ne reprend pas la documentation d’Adobe. Elle résume chaque étape, la décision à y prendre et l’erreur qui l’accompagne le plus souvent. Chaque étape renvoie aux instructions complètes d’Adobe.
+
+## Où se situe le flux de données
+
+```
+Couche de données  →  Web SDK (dans Tags)  →  Edge Network  →  flux de données  →  Analytics / Experience Platform / Target / transfert d’événements
+```
+
+La requête du Web SDK porte l’identifiant du flux, et l’Edge Network s’en sert pour trouver l’acheminement. Comme cet acheminement est côté serveur, on peut changer la destination des données sans toucher au code du site ([Adobe : aperçu](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/overview)). Dans l’ordre de bout en bout d’Adobe, le flux se crée après le schéma XDM et avant l’installation du Web SDK ([Adobe : collecte de données de bout en bout](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/e2e)).
+
+Un billet de la communauté Adobe le dit plus simplement : le flux est un « régulateur de circulation » entre l’Edge Network et les produits derrière lui ([MohammedMehboob, communauté Adobe Experience League, février 2025, en anglais](https://experienceleaguecommunities.adobe.com/adobe-experience-platform-18/introduction-to-datastreams-14092)).
+
+## La configuration, étape par étape
+
+Le titre de chaque étape renvoie à la documentation d’Adobe pour cette étape. Chaque piège nomme sa source.
+
+<DatastreamSetup />
+
+## Les décisions, avec leurs avantages et inconvénients
+
+### 1. Combien de flux
+
+Le tutoriel d’Adobe recommande de créer trois flux, un pour chacun des trois environnements Tags (développement, préproduction et production) ([Adobe : tutoriel de configuration d’un flux](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/initial-configuration/configure-datastream)). Nommez-les pour que l’environnement saute aux yeux, comme dans l’exemple d’Adobe « Luma Web SDK: Development Environment ».
+
+| Option | Avantages | Inconvénients |
+|---|---|---|
+| Un par environnement | Les tests vont dans une suite de rapports ou un jeu de données de test. On essaie les réglages en développement d’abord. | Trois configurations à garder alignées à la main. La copie aide, mais seulement dans le même bac à sable ([Adobe : configurer](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure)). |
+| Un seul pour plusieurs sources (Web et appli) | Jim Gordon y voit un choix fait par souci de cohérence ([Jim Gordon, Jimalytics : guide des flux, en anglais](https://jimalytics.com/adobe-aep-guides/adobe-aep-guide-datastreams)). | Des flux séparés se justifient quand les sources demandent un traitement différent (même source). |
+
+Le bac à sable se choisit à la création du flux et ne peut plus être changé ensuite ([Adobe : configurer](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure)).
+
+### 2. Où construire le XDM
+
+Un schéma de correspondance n’est requis que si les données vont vers Experience Platform. Adobe propose trois endroits pour mettre les données en forme XDM : sur la page, dans les éléments de données de Tags, ou à l’Edge avec Data Prep ([Adobe : Data Prep pour la collecte de données](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/data-prep)). Adobe suggère Data Prep quand le site a déjà une couche de données bien tenue, ou utilise un autre gestionnaire de balises qu’Adobe Tags.
+
+| Option | Avantages | Inconvénients |
+|---|---|---|
+| Sur la page ou dans Tags | Ce qu’on voit dans la requête du navigateur est ce que les produits reçoivent. Plus facile à déboguer. | Plus de travail dans le gestionnaire de balises. |
+| Data Prep dans le flux | La page envoie sa couche de données telle quelle. Les correspondances s’importent d’un autre flux. | Un endroit de plus où les données changent. L’importation écrase les correspondances existantes. Data Prep remplace un `identityMap` envoyé par la page ([Adobe : Data Prep](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/data-prep)). |
+
+L’ordre de préférence de Jim Gordon : la couche de données d’abord, puis Tags, puis le flux, car plus on transforme les données à des endroits différents, plus elles sont difficiles à déboguer. Il note aussi que le bouton s’appelle **Edit Mapping** dans l’interface, et non Data Prep ([Jim Gordon, Jimalytics, en anglais](https://jimalytics.com/adobe-aep-guides/adobe-aep-guide-datastreams)).
+
+### 3. Vie privée et données d’appareil
+
+La géolocalisation, la recherche réseau, la recherche d’appareil et le masquage de l’adresse IP se règlent tous dans le flux ([Adobe : configurer](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure)). Deux faits tirés de la page d’Adobe orientent le choix :
+
+- La géolocalisation se fait **avant** le masquage de l’IP : masquer l’IP n’enlève donc pas les champs de localisation activés.
+- Les options d’appareil s’excluent. La recherche d’appareil donne des champs propres (appareil, navigateur, système), mais désactive l’agent utilisateur brut et les indices client. Gardez l’agent utilisateur si un autre outil ou une règle de robots en a besoin.
+
+| Masquage de l’IP | Avantages | Inconvénients |
+|---|---|---|
+| Aucun | L’IP complète pour tous les produits. | La protection la plus faible. |
+| Partiel (dernier octet IPv4 à zéro) | Suffit en général pour la géographie. | Les filtres sur une IP exacte, comme le trafic interne, risquent de ne plus correspondre. *(Mon inférence; à vérifier avec vos filtres.)* |
+| Complet | La protection la plus forte. | Adobe Analytics traite l’IP comme vide. |
+
+Le bon choix est une décision de vie privée, pas d’analytique. Voir la [gestion du consentement](/fr/processus/gestion-du-consentement/) pour la façon dont ce site sépare les deux.
+
+### 4. Identité
+
+Le flux règle le témoin d’identifiant interne, la synchronisation d’identifiants tiers et le type d’accès (mixte ou authentifié seulement) ([Adobe : configurer](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure)). Décidez-le avec la personne responsable de l’identité dans Experience Platform : un espace de noms choisi ici doit correspondre à celui de vos jeux de données.
+
+### 5. Services et acheminement
+
+Chaque service a sa destination obligatoire : une suite de rapports pour Analytics, un jeu de données d’événements pour Experience Platform, un jeton de propriété pour Target, une propriété et un environnement pour le transfert d’événements. Chacun a aussi un interrupteur **Enabled** ([Adobe : configurer](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure)). Adobe suggère un identifiant d’environnement Target distinct pour le développement, la préproduction et la production.
+
+Par défaut, chaque événement va à tous les services activés. Deux façons de changer ça, qui ne se combinent pas : si les deux sont actives, les remplacements l’emportent ([Adobe : configuration dynamique](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure-dynamic-datastream)).
+
+| Option | Avantages | Inconvénients |
+|---|---|---|
+| Remplacements de configuration (sur la page ou dans Tags) | Une page ou une règle peut changer de suite de rapports, de jeu de données ou de conteneur de synchronisation. | Chaque valeur doit d’abord être configurée dans le flux, puis activée dans l’extension Web SDK, par environnement ([Adobe : remplacements de configuration](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/configuration-overrides)). La logique est partagée entre la page et le serveur. |
+| Configuration dynamique (règles dans le flux) | Les règles d’acheminement sont à un seul endroit, selon les données de l’événement. | Limites : 5 configurations par service, 100 conditions par règle, 25 ms d’évaluation, après quoi la configuration par défaut s’applique. La première règle qui correspond l’emporte ([Adobe : configuration dynamique](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure-dynamic-datastream)). |
+
+### 6. Brancher Tags
+
+Dans l’extension Web SDK, choisissez un flux pour la production (obligatoire), la préproduction et le développement. Si le champ de préproduction ou de développement reste vide, cet environnement utilise le flux de production ([Adobe : flux dans l’extension Web SDK](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams)). Remplissez les trois, même si deux sont identiques pour l’instant.
+
+## Pièges et erreurs courantes
+
+| Symptôme | Cause probable | À vérifier d’abord | Source |
+|---|---|---|---|
+| Trafic de test dans les rapports de production | Flux de développement ou de préproduction laissé vide dans l’extension Web SDK | Réglages de l’extension, les trois environnements | [Adobe](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams) |
+| Événements en continu manquants | Configuration du flux ou de l’Edge, par exemple un service désactivé ou la mauvaise suite de rapports | La liste des services et la requête vers l’Edge Network | [Rahul Jagtap, LinkedIn, en anglais](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 14) |
+| Échec de validation XDM | Le type d’un champ ne correspond pas au schéma, ou un champ obligatoire manque | Types de données et champs obligatoires | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 1); [WegWorks, en anglais](https://www.wegworks.com/blog/adobe-experience-platform/aep-data-ingestion-failures/) |
+| Échec de transformation Data Prep | Logique de correspondance erronée ou fonction non prise en charge | Tester la correspondance sur des exemples d’abord | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 10) |
+| Les identités ne se regroupent pas | Identifiant manquant, ou espaces de noms différents d’un jeu de données à l’autre | `identityMap` et espaces de noms | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 7 et 9) |
+| Un changement « ne marche pas » | Un changement au flux peut prendre jusqu’à 35 minutes à s’appliquer | Attendre, puis retester | [Adobe](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure) |
+| Remplacement ignoré | La valeur n’a jamais été ajoutée au flux, ou les remplacements ne sont pas activés pour cet environnement | Liste des remplacements du flux et réglages de l’extension | [Adobe](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/configuration-overrides) |
+| Champs d’appareil ou agent utilisateur manquants | Recherche d’appareil choisie, ce qui désactive l’agent utilisateur (ou l’inverse) | Réglage de recherche d’appareil | [Adobe](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure) |
+| Mauvais bac à sable | Flux créé dans le mauvais bac à sable, qui ne se change pas | En créer un nouveau dans le bon | [Adobe](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure) |
+
+Deux leçons plus larges de ces sources s’appliquent aussi. La plupart des problèmes viennent de la configuration, du schéma ou de l’identité, pas de bogues de la plateforme ([Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/)). Et des noms incohérents empirent à mesure que les jeux de données et les rapports se multiplient : entendez-vous sur les noms des flux avant de créer le premier ([Disha Gupta, Adobe Experience League Perspectives : six erreurs courantes avec AEP et CJA, en anglais](https://experienceleague.adobe.com/en/perspectives/six-common-aep-and-cja-implementation-mistakes)).
+
+## Sur ce site
+
+Ce site n’a pas de compte Adobe, donc pas de vrai flux. Une doublure de l’Edge Network sur ce domaine reçoit les requêtes du Web SDK ([comment fonctionne la démo](/fr/qualite-des-donnees/tester-adobe-web-sdk-sans-compte-adobe/)). Les réglages prévus pour le flux sont sur la page [Réglages côté Adobe](/fr/mise-en-oeuvre/reglages-cote-adobe/), et sa place dans le projet sur la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/) et dans la [mise en œuvre du SDK Web](/fr/processus/mise-en-oeuvre-du-sdk-web/).
+
+## Sources
+
+- Adobe Experience League : [Aperçu des flux de données](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/overview) · [Configurer un flux](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure) · [Data Prep pour la collecte de données](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/data-prep) · [Configuration dynamique](https://experienceleague.adobe.com/fr/docs/experience-platform/datastreams/configure-dynamic-datastream) · [Extension Web SDK : flux](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams) · [Extension Web SDK : remplacements de configuration](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/configuration-overrides) · [Tutoriel : configurer un flux](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/initial-configuration/configure-datastream) · [Collecte de données de bout en bout](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/e2e)
+- Jim Gordon, Jimalytics : [Adobe AEP guide: datastreams](https://jimalytics.com/adobe-aep-guides/adobe-aep-guide-datastreams) (en anglais)
+- MohammedMehboob, communauté Adobe Experience League : [Introduction to datastreams](https://experienceleaguecommunities.adobe.com/adobe-experience-platform-18/introduction-to-datastreams-14092) (en anglais)
+- Rahul Jagtap, LinkedIn : [15 Adobe Experience Platform errors every developer should know](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (en anglais)
+- WegWorks : [AEP data ingestion failures: common causes and fixes](https://www.wegworks.com/blog/adobe-experience-platform/aep-data-ingestion-failures/) (en anglais)
+- Disha Gupta, Adobe Experience League Perspectives : [Six common AEP and CJA implementation mistakes](https://experienceleague.adobe.com/en/perspectives/six-common-aep-and-cja-implementation-mistakes) (en anglais)
+- Pour aller plus loin : Pete Toast, [Sending data to Adobe Analytics via AEP Web SDK](https://petetoast.com/posts/sending-data-to-adobe-analytics-via-aep-web-sdk) (en anglais)

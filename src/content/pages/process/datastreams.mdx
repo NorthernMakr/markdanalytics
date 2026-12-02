@@ -1,0 +1,117 @@
+---
+title: "Adobe Datastreams: What They Are and How to Set One Up"
+description: "A datastream tells Adobe's Edge Network where Web SDK data goes. The eight setup steps, the decision to make at each one, and the pitfalls to watch, with links to Adobe's documentation."
+pubDate: 2026-12-02
+category: Analytics practice
+tags: [Adobe Analytics, Web SDK, datastreams, Experience Platform, CJA]
+platform: Adobe
+---
+import DatastreamSetup from '../../../components/DatastreamSetup.astro';
+
+**A datastream is the server-side half of an Adobe Web SDK setup.** The page sends one request to Adobe's Edge Network. The datastream decides which Adobe products receive it and what is added or removed on the way. Adobe defines it as "the server-side configuration for the Adobe Experience Platform Web and Mobile SDKs" ([Adobe: datastreams overview](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/overview)).
+
+This page doesn't repeat Adobe's documentation. It gives a short summary of each step, the decision you make there, and the mistake that most often goes with it. Each step links to Adobe's full instructions.
+
+## Where a datastream sits
+
+```
+Data layer  →  Web SDK (in Tags)  →  Edge Network  →  datastream  →  Analytics / Experience Platform / Target / event forwarding
+```
+
+The Web SDK request carries a datastream ID, and the Edge Network uses it to look up the routing. Because routing lives on the server, you can change where data goes "without changing your website's code" ([Adobe: overview](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/overview)). In Adobe's end-to-end order, the datastream is created after the XDM schema and before the Web SDK is installed ([Adobe: data collection end to end](https://experienceleague.adobe.com/en/docs/experience-platform/collection/e2e)).
+
+An Adobe community post puts it more simply: a datastream is a "traffic coordinator" between the Edge Network and the products behind it ([MohammedMehboob, Adobe Experience League Community, Feb 2025](https://experienceleaguecommunities.adobe.com/adobe-experience-platform-18/introduction-to-datastreams-14092)).
+
+## The setup, step by step
+
+Each step title links to Adobe's documentation for that step. Each pitfall names its source.
+
+<DatastreamSetup />
+
+## The decisions, with pros and cons
+
+### 1. How many datastreams
+
+Adobe's tutorial says to "create three datastreams to map to your three tag environments (development, stage, and production)" ([Adobe: configure a datastream tutorial](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/initial-configuration/configure-datastream)). Name them so the environment is obvious, as in Adobe's example "Luma Web SDK: Development Environment".
+
+| Option | Pros | Cons |
+|---|---|---|
+| One per environment | Test hits go to a test report suite or dataset. Settings can be tried in development first. | Three configurations to keep in step by hand. Copying helps, but only within the same sandbox ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). |
+| One shared by several sources (web and app) | Jim Gordon sees one datastream for several sources as a choice made "for consistency" ([Jim Gordon, Jimalytics: datastreams guide](https://jimalytics.com/adobe-aep-guides/adobe-aep-guide-datastreams)). | Separate ones make sense when sources need different handling (same source). |
+
+The sandbox is chosen when the datastream is created and cannot be changed afterwards ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)).
+
+### 2. Where to build XDM
+
+A mapping schema is required only when the data goes to Experience Platform. Adobe lists three places to shape data into XDM: on the page, in Tags data elements, or at the Edge with Data Prep ([Adobe: Data Prep for data collection](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/data-prep)). Adobe suggests Data Prep when the site already has a well-kept data layer, or uses a tag manager other than Adobe Tags.
+
+| Option | Pros | Cons |
+|---|---|---|
+| On the page or in Tags | What you see in the browser request is what the products receive. Easier to debug. | More work in the tag manager. |
+| Data Prep in the datastream | The page sends its own data layer as is. Mappings can be imported from another datastream. | One more place where data changes. Importing overwrites existing mappings. Data Prep overrides an `identityMap` sent by the page ([Adobe: Data Prep](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/data-prep)). |
+
+Jim Gordon's order of preference is the data layer first, then Tags, then the datastream, because "the more places you're transforming your data, the harder your data is to debug." He also notes the button in the interface is called **Edit Mapping**, not Data Prep ([Jim Gordon, Jimalytics](https://jimalytics.com/adobe-aep-guides/adobe-aep-guide-datastreams)).
+
+### 3. Privacy and device data
+
+Geolocation, network lookup, device lookup and IP obfuscation are all set on the datastream ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). Two facts from Adobe's page shape the choice:
+
+- Geolocation runs **before** IP obfuscation, so masking the IP does not remove the location fields you turned on.
+- The device options are exclusive. Device lookup gives clean device, browser and OS fields, but it turns off the raw user agent and client hints. Keep the user agent if another tool or a bot rule needs it.
+
+| IP obfuscation | Pros | Cons |
+|---|---|---|
+| None | Full IP available to every product. | Least privacy protection. |
+| Partial (last IPv4 octet zeroed) | Usually enough for geography. | Exact-IP filters, such as internal traffic rules, may stop matching. *(My inference; check against your filters.)* |
+| Full | Strongest protection. | Adobe Analytics treats the IP as blank. |
+
+Which option is right is a privacy decision, not an analytics one. See [consent handling](/process/consent-handling/) for how this site separates the two.
+
+### 4. Identity
+
+The datastream sets the first-party ID cookie, third-party ID sync and the access type (mixed or authenticated only) ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). Decide this with whoever owns identity in Experience Platform: a namespace chosen here has to match the one used in your datasets.
+
+### 5. Services and routing
+
+Each service has its own required target: a report suite for Analytics, an event dataset for Experience Platform, a property token for Target, a property and environment for event forwarding. Each also has an **Enabled** switch ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). Adobe suggests a separate Target environment ID for development, staging and production.
+
+By default every event goes to every enabled service. There are two ways to change that, and they don't mix: if both are on, overrides win ([Adobe: dynamic datastream configuration](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure-dynamic-datastream)).
+
+| Option | Pros | Cons |
+|---|---|---|
+| Configuration overrides (set on the page or in Tags) | A page or rule can switch report suite, dataset or ID sync container. | Every override value must be set up in the datastream first, then switched on in the Web SDK extension, per environment ([Adobe: configuration overrides](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/configuration-overrides)). Logic is spread between page and server. |
+| Dynamic configuration (rules on the datastream) | Routing rules live in one place, based on event data. | Limits: 5 configurations per service, 100 conditions per rule, a 25 ms evaluation budget after which the default applies. The first matching rule wins ([Adobe: dynamic configuration](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure-dynamic-datastream)). |
+
+### 6. Connecting Tags
+
+In the Web SDK extension, pick a datastream for production (required), staging and development. "If you leave the staging or development field empty, that environment uses the production datastream" ([Adobe: datastreams in the Web SDK extension](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams)). Fill all three, even if two of them are the same for now.
+
+## Pitfalls and common errors
+
+| Symptom | Likely cause | First check | Source |
+|---|---|---|---|
+| Test traffic in production reports | Development or staging datastream left empty in the Web SDK extension | Extension settings, all three environments | [Adobe](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams) |
+| Streaming events missing | Datastream or Edge configuration, for example a service disabled or the wrong report suite | The service list and the Edge Network request | [Rahul Jagtap, LinkedIn](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#14) |
+| XDM validation failed | A field's type doesn't match the schema, or a required field is missing | Data types and required fields | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#1); [WegWorks](https://www.wegworks.com/blog/adobe-experience-platform/aep-data-ingestion-failures/) |
+| Data Prep transformation failed | Wrong mapping logic or an unsupported function | Test the mapping on sample records first | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#10) |
+| Identity stitching not working | ID missing, or namespaces don't match across datasets | `identityMap` and namespace setup | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#7, #9) |
+| A change "didn't work" | Datastream changes can take up to 35 minutes to take effect | Wait, then test again | [Adobe](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure) |
+| Override ignored | The override value was never added to the datastream, or overrides are not switched on for that environment | Datastream override list and extension settings | [Adobe](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/configuration-overrides) |
+| Device fields or user agent missing | Device lookup chosen, which turns off the user agent (or the reverse) | Device lookup setting | [Adobe](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure) |
+| Wrong sandbox | Datastream created in the wrong sandbox, which can't be changed | Create a new one in the right sandbox | [Adobe](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure) |
+
+Two wider lessons from these sources apply here too. Most problems are configuration, schema or identity issues, not platform bugs ([Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/)). And inconsistent naming gets worse as datasets and reports multiply, so agree on datastream names before the first one exists ([Disha Gupta, Adobe Experience League Perspectives: six common AEP and CJA implementation mistakes](https://experienceleague.adobe.com/en/perspectives/six-common-aep-and-cja-implementation-mistakes)).
+
+## On this site
+
+This site has no Adobe account, so there is no real datastream. A stand-in Edge Network on this domain receives the Web SDK's requests ([how the demo works](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/)). The intended datastream settings are on the [Adobe-side settings](/implementation/adobe-side-settings/) page, and the datastream's place in the build is on the [implementation map](/process/implementation-map/) and in the [Web SDK implementation workflow](/process/web-sdk-implementation-workflow/).
+
+## Sources
+
+- Adobe Experience League: [Datastreams overview](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/overview) · [Configure a datastream](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure) · [Data Prep for data collection](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/data-prep) · [Dynamic datastream configuration](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure-dynamic-datastream) · [Web SDK extension: datastreams](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams) · [Web SDK extension: configuration overrides](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/configuration-overrides) · [Tutorial: configure a datastream](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/initial-configuration/configure-datastream) · [Data collection end to end](https://experienceleague.adobe.com/en/docs/experience-platform/collection/e2e)
+- Jim Gordon, Jimalytics: [Adobe AEP guide: datastreams](https://jimalytics.com/adobe-aep-guides/adobe-aep-guide-datastreams)
+- MohammedMehboob, Adobe Experience League Community: [Introduction to datastreams](https://experienceleaguecommunities.adobe.com/adobe-experience-platform-18/introduction-to-datastreams-14092)
+- Rahul Jagtap, LinkedIn: [15 Adobe Experience Platform errors every developer should know](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/)
+- WegWorks: [AEP data ingestion failures: common causes and fixes](https://www.wegworks.com/blog/adobe-experience-platform/aep-data-ingestion-failures/)
+- Disha Gupta, Adobe Experience League Perspectives: [Six common AEP and CJA implementation mistakes](https://experienceleague.adobe.com/en/perspectives/six-common-aep-and-cja-implementation-mistakes)
+- Further reading: Pete Toast, [Sending data to Adobe Analytics via AEP Web SDK](https://petetoast.com/posts/sending-data-to-adobe-analytics-via-aep-web-sdk)

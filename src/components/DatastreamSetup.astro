@@ -1,0 +1,134 @@
+---
+// Step-by-step datastream setup: one row per step, the decision on the left, the pitfall on the right.
+// Every step title links to Adobe's documentation for that step; each pitfall names its source.
+import { langFromPath, tr } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const t = (en: string, fr: string) => tr(lang, en, fr);
+const doc = (path: string) => 'https://experienceleague.adobe.com/' + lang + '/docs/' + path;
+const CONFIGURE = doc('experience-platform/datastreams/configure');
+const JAGTAP = 'https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/';
+
+type Link = [string, string];
+interface Step { title: string; decide: string; pitfall: string; source: Link; docs: Link[] }
+
+const steps: Step[] = [
+  {
+    title: t('Create and name it', 'Le créer et le nommer'),
+    decide: t('One datastream per environment (development, staging, production), in the right sandbox.',
+      'Un flux par environnement (développement, préproduction, production), dans le bon bac à sable.'),
+    pitfall: t('The sandbox cannot be changed after the datastream is created.',
+      'Le bac à sable ne peut plus être changé une fois le flux créé.'),
+    source: ['Adobe', CONFIGURE],
+    docs: [[t('Configure', 'Configurer'), CONFIGURE],
+      [t('Tutorial', 'Tutoriel'), doc('platform-learn/implement-web-sdk/initial-configuration/configure-datastream')]],
+  },
+  {
+    title: t('Pick the mapping schema', 'Choisir le schéma de correspondance'),
+    decide: t('An XDM event schema (needed only to send to Experience Platform), and whether to map your own data layer with Data Prep.',
+      'Un schéma d’événement XDM (requis seulement pour Experience Platform), et s’il faut faire correspondre votre couche de données avec Data Prep.'),
+    pitfall: t('XDM validation fails or a Data Prep mapping breaks, and fields go missing.',
+      'La validation XDM échoue ou une correspondance Data Prep se brise, et des champs manquent.'),
+    source: ['Rahul Jagtap', JAGTAP],
+    docs: [['Data Prep', doc('experience-platform/datastreams/data-prep')]],
+  },
+  {
+    title: t('Set privacy lookups', 'Régler les recherches liées à la vie privée'),
+    decide: t('Which geo and network fields to add, and IP obfuscation: none, partial or full.',
+      'Quels champs géographiques et réseau ajouter, et le masquage de l’adresse IP : aucun, partiel ou complet.'),
+    pitfall: t('Full obfuscation: Adobe Analytics treats the IP address as blank.',
+      'Masquage complet : Adobe Analytics traite l’adresse IP comme vide.'),
+    source: ['Adobe', CONFIGURE],
+    docs: [[t('Geolocation and network', 'Géolocalisation et réseau'), CONFIGURE]],
+  },
+  {
+    title: t('Choose device data', 'Choisir les données d’appareil'),
+    decide: t('Keep the user agent and client hints (default), use device lookup, or collect none. Only one.',
+      'Garder l’agent utilisateur et les indices client (par défaut), utiliser la recherche d’appareil, ou ne rien collecter. Un seul choix.'),
+    pitfall: t('Device lookup turns off the raw user agent and client hints.',
+      'La recherche d’appareil désactive l’agent utilisateur brut et les indices client.'),
+    source: ['Adobe', CONFIGURE],
+    docs: [[t('Device lookup', 'Recherche d’appareil'), CONFIGURE]],
+  },
+  {
+    title: t('Configure identity', 'Configurer l’identité'),
+    decide: t('First-party ID cookie, third-party ID sync, and access type: mixed or authenticated only.',
+      'Témoin d’identifiant interne, synchronisation d’identifiants tiers, et type d’accès : mixte ou authentifié seulement.'),
+    pitfall: t('Null or mismatched IDs break identity stitching.',
+      'Des identifiants nuls ou incohérents brisent le regroupement des identités.'),
+    source: ['Rahul Jagtap', JAGTAP],
+    docs: [[t('Advanced options', 'Options avancées'), CONFIGURE]],
+  },
+  {
+    title: t('Add services', 'Ajouter les services'),
+    decide: t('Analytics (report suite), Experience Platform (event dataset), Target, Audience Manager, event forwarding.',
+      'Analytics (suite de rapports), Experience Platform (jeu de données d’événements), Target, Audience Manager, transfert d’événements.'),
+    pitfall: t('A service is left disabled or points at the wrong target, so events go missing.',
+      'Un service reste désactivé ou vise la mauvaise destination, et des événements manquent.'),
+    source: ['Rahul Jagtap', JAGTAP],
+    docs: [[t('Services', 'Services'), CONFIGURE],
+      [t('Dynamic configuration', 'Configuration dynamique'), doc('experience-platform/datastreams/configure-dynamic-datastream')]],
+  },
+  {
+    title: t('Allow overrides', 'Autoriser les remplacements'),
+    decide: t('Which report suites, datasets or ID sync containers a page may switch to.',
+      'Vers quelles suites de rapports, quels jeux de données ou conteneurs de synchronisation une page peut basculer.'),
+    pitfall: t('The override value was not set up in the datastream first.',
+      'La valeur de remplacement n’a pas d’abord été configurée dans le flux.'),
+    source: ['Adobe', doc('experience-platform/tags/extensions/client/web-sdk/configure/configuration-overrides')],
+    docs: [[t('Overrides', 'Remplacements'), doc('experience-platform/tags/extensions/client/web-sdk/configure/configuration-overrides')]],
+  },
+  {
+    title: t('Connect Tags and test', 'Brancher Tags et tester'),
+    decide: t('Which datastream each Tags environment uses; check the Edge Network requests.',
+      'Quel flux chaque environnement Tags utilise; vérifier les requêtes vers l’Edge Network.'),
+    pitfall: t('An empty development or staging field falls back to production, so test hits land in production reports.',
+      'Un champ de développement ou de préproduction vide se rabat sur la production : les tests aboutissent dans les rapports de production.'),
+    source: ['Adobe', doc('experience-platform/tags/extensions/client/web-sdk/configure/datastreams')],
+    docs: [[t('Datastreams in Tags', 'Flux dans Tags'), doc('experience-platform/tags/extensions/client/web-sdk/configure/datastreams')],
+      [t('End-to-end flow', 'Parcours complet'), doc('experience-platform/collection/e2e')]],
+  },
+];
+---
+<figure class="ds-setup">
+  <figcaption>{t('Setting up an Adobe datastream: the decision and the pitfall at each step', 'Configurer un flux de données Adobe : la décision et le piège à chaque étape')}</figcaption>
+  <div class="ds-head" aria-hidden="true"><span>{t('Step and decision', 'Étape et décision')}</span><span>{t('Pitfall to watch', 'Piège à surveiller')}</span></div>
+  <ol>
+    {steps.map((s, i) => (
+      <li>
+        <div class="ds-step">
+          <p class="ds-title"><span class="ds-num">{i + 1}</span> <a href={s.docs[0][1]} target="_blank" rel="noopener">{s.title}</a></p>
+          <p><strong>{t('Decide:', 'Décider :')}</strong> {s.decide}</p>
+          <p class="ds-docs">{t('Adobe docs:', 'Docs Adobe :')} {s.docs.map(([label, href], j) => <>{j > 0 && ' · '}<a href={href} target="_blank" rel="noopener">{label}</a></>)}</p>
+        </div>
+        <div class="ds-pit">
+          <p><span class="ds-pit-label">{t('Pitfall', 'Piège')}</span> {s.pitfall}</p>
+          <p class="ds-src">{t('Source:', 'Source :')} <a href={s.source[1]} target="_blank" rel="noopener">{s.source[0]}</a></p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</figure>
+<style>
+  .ds-setup { margin: 1.75rem 0; }
+  figcaption { font-weight: 700; margin-bottom: .8rem; }
+  .ds-head { display: grid; grid-template-columns: 3fr 2fr; gap: .9rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: .4rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 3fr 2fr; gap: .9rem; margin: 0; position: relative; }
+  li + li { margin-top: 1.6rem; }
+  li + li::before { content: '↓'; position: absolute; top: -1.45rem; left: 30%; color: var(--muted); line-height: 1.3; }
+  .ds-step, .ds-pit { border-radius: .5rem; padding: .7rem .9rem; font-size: .93rem; }
+  .ds-step { border: 1px solid var(--rule); border-left: 4px solid var(--ink); background: #fff; }
+  .ds-pit { border: 1px solid #E7B4AE; background: #FDF1EF; }
+  p { margin: 0 0 .35rem; }
+  p:last-child { margin-bottom: 0; }
+  .ds-title { font-weight: 700; font-size: 1rem; }
+  .ds-num { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: .85rem; margin-right: .2rem; }
+  .ds-docs, .ds-src { font-size: .82rem; color: var(--muted); }
+  .ds-pit-label { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #9B2C1F; margin-right: .25rem; }
+  @media (max-width: 640px) {
+    .ds-head { display: none; }
+    li { grid-template-columns: 1fr; gap: .4rem; }
+    li + li::before { left: 50%; }
+  }
+</style>

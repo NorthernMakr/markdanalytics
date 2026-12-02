@@ -97,6 +97,8 @@ Case studies, Store, Media site, About.
 - Process: the implementation map (`/process/implementation-map/`) is the high-level page: requirements → SDR →
   four streams (platform setup, page and tag setup, procedure/documentation, maintenance). Every box links to its
   content and carries a status (live / partial or simulated / planned); keep the statuses honest when content lands.
+  `/process/datastreams/` (FR `flux-de-donnees`, Dec 2): what a datastream is, 8 setup steps as a linked diagram
+  (`src/components/DatastreamSetup.astro`: decision + pitfall per step, each step links Adobe docs), pros/cons, pitfalls table, credited sources.
   `/process/variable-setup/` compares variable setup in Adobe Analytics, CJA and GA4. The Adobe side (bridge script,
   mock Edge) is always described as a workaround for having no Adobe account. `/process/consent-handling/` is the consent standard
   (Web SDK defaultConsent/setConsent, Google consent mode, QA states); it now records the rule this site will follow (categories, location defaults, GPC, consent choice event);
