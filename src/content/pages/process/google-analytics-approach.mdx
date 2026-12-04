@@ -21,7 +21,7 @@ Select an underlined step to see how it is done on this site. A step with no und
 ## What changes from the Adobe map
 
 - **Platform setup is shorter, and it is about registration.** GA4 collects an event parameter whether or not you register it, and the BigQuery export includes it if the export is on ([Google: BigQuery Export schema](https://support.google.com/analytics/answer/7029846?hl=en)). Registering it as a custom dimension is what makes it available in reports ([Google: dimensions and metrics](https://support.google.com/analytics/answer/14240153?hl=en)). There is no report suite to create and no schema to design first. [Variable setup](/process/variable-setup/#ga4) has the steps and the limits.
-- **Tag setup runs through Tag Manager.** A data layer variable reads a value, and the Google tag sends it as an event parameter ([Google: the data layer](https://developers.google.com/tag-platform/tag-manager/datalayer)). On this site the container is built from one script, so the tags, triggers and variables are reviewed as code.
+- **Tag setup runs through Tag Manager.** A data layer variable reads the value. A trigger fires a GA4 Event tag, which sends the event name and its mapped parameters ([Google: set up Google Analytics events in Tag Manager](https://support.google.com/tagmanager/answer/13034206?hl=en)). Parameters that belong on every page, such as the page name, ride on the Google tag instead ([Google: the data layer](https://developers.google.com/tag-platform/tag-manager/datalayer)). On this site the container is built from one script, so the tags, triggers and variables are reviewed as code.
 - **Enhanced measurement is a decision to make.** GA4 can send its own scroll and site search events ([Google: enhanced measurement](https://support.google.com/analytics/answer/9216061)). This site sends its own as well, so a real implementation decides which set to keep.
 - **Procedures and maintenance carry over unchanged.** The SDR, the specifications, the change process and the compliance checker serve both platforms. The checker records GA4 requests and scans them for personal data; comparing them with the SDR's GA4 columns is not built yet.
 
@@ -30,7 +30,8 @@ Select an underlined step to see how it is done on this site. A step with no und
 ## What I would do first on a new GA4 property
 
 1. Agree the business requirements and the SDR, so every parameter has a reason to exist.
-2. Register the custom dimensions before launch, so reports have the data from day one.
+2. Register the custom definitions you need before launch. After GA4 receives the data, allow 24–48 hours before checking the values in reports. Use a custom dimension for a descriptive value and a custom metric for a numerical measurement ([Google: about custom dimensions and metrics](https://support.google.com/analytics/answer/14240153?hl=en)).
 3. Decide on enhanced measurement before building event tags, so nothing is counted twice.
 4. Build the data layer, then the container, and check both in a browser before publishing.
-5. Publish, then check the live site. A published container is what counts: this site's first container was imported but never published, and nothing reached GA4 until it was.
+5. Where Consent Mode is in use, verify in Tag Assistant that the default consent state is set before measurement tags fire and that changing the visitor's choice updates it ([Google: troubleshoot consent mode with Tag Assistant](https://developers.google.com/tag-platform/security/guides/consent-debugging)). This site sets no consent defaults yet, so this check does not apply to it today; see [Consent handling](/process/consent-handling/).
+6. Publish, then check the live site. A published container is what counts: this site's first container was imported but never published, and nothing reached GA4 until it was.

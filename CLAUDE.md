@@ -345,8 +345,8 @@ what exists; 2 the desktop diagram's SVG links were not tracked at all (0 hits; 
 navigation hold needed the same fix or it would have navigated to a garbage address; 3 duplicate Google Analytics menu entry removed; 4 phone list
 shows each unlinked step's real status, and the instruction says "underlined step"; 5 GA4 page shows the GA4 status table (Adobe map kept as a
 separate comparison link). The same SVG-click bug affected the Adobe approach page and the implementation map page: fixed by the same change.
-OPEN, copy for Mark's wording (checked against Google's pages through search results only; Google pages were not opened from the build environment):
-6 a custom event's parameters go on GA4 Event tags (`gaawe` in the container) while page-level parameters ride on the Google tag (`googtag`): the
-page says "the Google tag sends it", name both; 7 "so reports have the data from day one" reads as same-day visibility: Google says reports can use a
-new custom dimension 24-48 hours after the data is sent, so say that and mention custom metrics; 8 add a consent check before publishing
-(Tag Assistant: default consent state set before measurement tags fire, and a change of choice updates it); the demo itself has no consent defaults.
+FIXED Dec 4 (6-8), the review's suggested wording, with one addition for 6: a custom event's parameters go on GA4 Event tags (`gaawe` in the
+container) while page-level parameters ride on the Google tag (`googtag`), and the page now says both; 7 the launch step says to register
+definitions before launch and allow 24-48 hours before checking reports, and names custom metrics; 8 a Tag Assistant consent check sits before
+publishing, with a line that this site sets no consent defaults yet. Google's pages were checked through search results only, not opened from
+the build environment: click the new Google links once.
