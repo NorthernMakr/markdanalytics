@@ -79,6 +79,7 @@ npm run check:sdr                    # SDR compliance checker on the local site;
 ```
 (Playwright: `npm install --no-save playwright && npx playwright install chromium`.)
 Commit as Mark Dykeman <mark.toronto@gmail.com>.
+Name branches for what they hold (`claude/ga4-approach-map`), not with random words. If a session's setup fixes the branch name, push there and tell Mark; offer to rename.
 
 ## Status (Nov 2026)
 
