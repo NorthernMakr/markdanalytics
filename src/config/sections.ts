@@ -83,6 +83,7 @@ const SUBMENUS: Record<string, NavItem['children']> = {
   '/data-quality/': [
     { href: '/data-quality/', label: { en: 'Data Quality Monitoring', fr: 'Surveillance de la qualité des données' } },
     { href: '/data-quality/testing-adobe-web-sdk-without-an-adobe-account/', label: { en: 'Testing the Adobe Web SDK Without an Adobe Account', fr: 'Tester l’Adobe Web SDK sans compte Adobe' } },
+    { href: '/data-quality/checking-analytics-calls-in-devtools/', label: { en: 'Checking Analytics Calls in DevTools', fr: 'Vérifier les appels d’analytique dans DevTools' } },
     { href: '/data-quality/sdr-compliance-checker/', label: { en: 'SDR Compliance Checker', fr: 'Vérificateur de conformité à la SDR' },
       flyout: [{ href: '/downloads/sdr-check-sample-report.html', label: { en: 'Sample Report', fr: 'Exemple de rapport (en anglais)' } }] },
   ],

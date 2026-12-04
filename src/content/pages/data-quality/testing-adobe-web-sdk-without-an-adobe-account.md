@@ -75,7 +75,7 @@ Products travel in `productListItems` (`SKU`, `name`, `quantity`, `priceTotal`, 
 ## Seeing it work
 
 - **Event log → Web SDK tab.** Each entry is the payload as the SDK prepared it just before sending ([Adobe: onBeforeEventSend](https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/configure/onbeforeeventsend)), after its own enrichment, labelled with where it was meant to go. It is not proof that anything was received.
-- **DevTools → Network**, filtered on `/ee/`, which shows both `interact` and `collect` requests. These are the real POST requests. The request body is the SDK's payload. The response to an `interact` request is the mock Edge's reply, including a `lab:received` handle echoing what arrived; a `collect` request gets an empty 204 reply.
+- **DevTools → Network**, filtered on `/ee/` ([step by step, for GA4 and Adobe](/data-quality/checking-analytics-calls-in-devtools/)), which shows both `interact` and `collect` requests. These are the real POST requests. The request body is the SDK's payload. The response to an `interact` request is the mock Edge's reply, including a `lab:received` handle echoing what arrived; a `collect` request gets an empty 204 reply.
 - **Adobe Experience Platform Debugger.** The browser extension sees the calls the same way.
 - **Cookies.** After the first request, look for `kndctr_MARKDLAB000000000000000_AdobeOrg_identity` under Application → Cookies. Its value is encoded in the format the Web SDK expects, so the SDK treats the visitor as identified and can use `sendBeacon`; the ECID inside it is a fake one made up by the mock.
 
