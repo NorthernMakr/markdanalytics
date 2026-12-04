@@ -40,6 +40,7 @@ export const FR_SEGMENTS: Record<string, string> = {
   'web-sdk-implementation-workflow': 'mise-en-oeuvre-du-sdk-web',
   'sdr-compliance-checker': 'verificateur-de-conformite-sdr',
   'adobe-analytics-approach': 'approche-adobe-analytics',
+  'google-analytics-approach': 'approche-google-analytics',
   'variable-setup': 'configuration-des-variables',
   'consent-handling': 'gestion-du-consentement',
   'data-layer-specification': 'specification-couche-de-donnees',

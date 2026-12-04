@@ -1,0 +1,36 @@
+---
+title: "Approche Google Analytics"
+description: "La même carte de mise en œuvre, dessinée pour Google Analytics 4 et Tag Manager : ce qui change dans les volets de la plateforme et des balises, et ce qui reste pareil."
+pubDate: 2026-12-04
+updatedDate: 2026-12-04
+category: Pratique d’analytique
+tags: [mise en œuvre, SDR, GA4, Google Tag Manager]
+platform: Google
+order: 1
+---
+import ImplementationMap from '../../../../components/ImplementationMap.astro';
+
+## La même carte, pour Google Analytics 4
+
+L’[approche Adobe Analytics](/fr/processus/approche-adobe-analytics/) part des besoins d’affaires, les traduit en un seul document de conception et suit quatre volets de travail. Le travail est le même dans GA4. Deux volets changent : la plateforme à configurer et les balises qui l’alimentent.
+
+Sélectionnez une case pour voir cette étape réalisée sur ce site. Les cases en pointillé ne sont pas encore sur le site.
+
+<ImplementationMap colorBy="stream" table={false} platform="ga4" />
+
+## Ce qui change par rapport à la carte Adobe
+
+- **La configuration de la plateforme est plus courte, et elle porte sur l’enregistrement.** GA4 recueille un paramètre d’événement qu’il soit enregistré ou non, et l’exportation BigQuery l’inclut si elle est activée ([Google : schéma d’exportation BigQuery](https://support.google.com/analytics/answer/7029846?hl=fr)). L’enregistrer comme dimension personnalisée le rend disponible dans les rapports ([Google : dimensions et mesures](https://support.google.com/analytics/answer/14240153?hl=fr)). Il n’y a ni suite de rapports à créer ni schéma à concevoir d’abord. La page [Configuration des variables](/fr/processus/configuration-des-variables/#ga4) donne les étapes et les limites.
+- **La configuration des balises passe par Tag Manager.** Une variable de couche de données lit une valeur, et la balise Google l’envoie comme paramètre d’événement ([Google : la couche de données](https://developers.google.com/tag-platform/tag-manager/datalayer?hl=fr)). Sur ce site, le conteneur est construit par un seul script : les balises, les déclencheurs et les variables se révisent comme du code.
+- **La mesure améliorée est une décision à prendre.** GA4 peut envoyer ses propres événements de défilement et de recherche ([Google : mesure améliorée](https://support.google.com/analytics/answer/9216061?hl=fr)). Ce site envoie aussi les siens : dans une vraie mise en œuvre, on choisit quel jeu garder.
+- **Les procédures et la maintenance restent les mêmes.** La SDR, les spécifications, le processus de changement et le vérificateur de conformité servent les deux plateformes. Le vérificateur enregistre les requêtes GA4 et y cherche des données personnelles; les comparer aux colonnes GA4 de la SDR n’est pas encore construit.
+
+[Voir la carte Adobe, et la carte complète avec chaque état](/fr/processus/carte-de-mise-en-oeuvre/).
+
+## Ce que je ferais d’abord sur une nouvelle propriété GA4
+
+1. Convenir des besoins d’affaires et de la SDR, pour que chaque paramètre ait une raison d’exister.
+2. Enregistrer les dimensions personnalisées avant le lancement, pour que les rapports aient les données dès le premier jour.
+3. Décider de la mesure améliorée avant de construire les balises d’événements, pour que rien ne soit compté deux fois.
+4. Construire la couche de données, puis le conteneur, et vérifier les deux dans un navigateur avant de publier.
+5. Publier, puis vérifier le site en ligne. Seul un conteneur publié compte : le premier conteneur de ce site avait été importé sans être publié, et rien n’a atteint GA4 avant qu’il le soit.
