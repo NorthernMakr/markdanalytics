@@ -24,7 +24,7 @@ const PAGES = [
 
 // Names that must appear (the same in both languages)
 const EXPECTED = {
-  home: ['header:logo', 'header:contact', 'header:search', 'header:nav:implementation', 'header:nav:store', 'header:nav:implementation:adobe-analytics-approach',
+  home: ['header:logo', 'header:contact', 'header:search', 'header:nav:implementation', 'header:nav:store', 'header:nav:implementation:adobe-analytics', 'header:nav:implementation:adobe-analytics:approach', 'header:nav:implementation:google-analytics:approach',
     'header:nav:implementation:implementation-artifacts', 'header:nav:implementation:implementation-artifacts:sdr', 'footer:contact', 'footer:sitemap', 'footer:rss',
     'home:trail:1:business-requirements', 'home:trail:4:solution-design-reference-sdr', 'home:trail:6:demo-store',
     'home:demo-sites:store:catalog', 'home:demo-sites:news:media-home', 'home:contact:contact-me'],

@@ -1,0 +1,36 @@
+---
+title: "Google Analytics Approach"
+description: "The same implementation map, drawn for Google Analytics 4 and Tag Manager: what changes in the platform and tag streams, and what stays the same."
+pubDate: 2026-12-04
+updatedDate: 2026-12-04
+category: Analytics practice
+tags: [implementation, SDR, GA4, Google Tag Manager]
+platform: Google
+order: 1
+---
+import ImplementationMap from '../../../components/ImplementationMap.astro';
+
+## The same map, for Google Analytics 4
+
+The [Adobe Analytics approach](/process/adobe-analytics-approach/) starts from business requirements, turns them into one design document, and follows four streams of work. The job is the same in GA4. Two streams change: the platform you configure, and the tags that feed it.
+
+Select any box to see that step done on this site. Dashed boxes are not on the site yet.
+
+<ImplementationMap colorBy="stream" table={false} platform="ga4" />
+
+## What changes from the Adobe map
+
+- **Platform setup is shorter, and it is about registration.** GA4 collects an event parameter whether or not you register it, and the BigQuery export includes it if the export is on ([Google: BigQuery Export schema](https://support.google.com/analytics/answer/7029846?hl=en)). Registering it as a custom dimension is what makes it available in reports ([Google: dimensions and metrics](https://support.google.com/analytics/answer/14240153?hl=en)). There is no report suite to create and no schema to design first. [Variable setup](/process/variable-setup/#ga4) has the steps and the limits.
+- **Tag setup runs through Tag Manager.** A data layer variable reads a value, and the Google tag sends it as an event parameter ([Google: the data layer](https://developers.google.com/tag-platform/tag-manager/datalayer)). On this site the container is built from one script, so the tags, triggers and variables are reviewed as code.
+- **Enhanced measurement is a decision to make.** GA4 can send its own scroll and site search events ([Google: enhanced measurement](https://support.google.com/analytics/answer/9216061)). This site sends its own as well, so a real implementation decides which set to keep.
+- **Procedures and maintenance carry over unchanged.** The SDR, the specifications, the change process and the compliance checker serve both platforms. The checker records GA4 requests and scans them for personal data; comparing them with the SDR's GA4 columns is not built yet.
+
+[See the Adobe map, and the full map with every status](/process/implementation-map/).
+
+## What I would do first on a new GA4 property
+
+1. Agree the business requirements and the SDR, so every parameter has a reason to exist.
+2. Register the custom dimensions before launch, so reports have the data from day one.
+3. Decide on enhanced measurement before building event tags, so nothing is counted twice.
+4. Build the data layer, then the container, and check both in a browser before publishing.
+5. Publish, then check the live site. A published container is what counts: this site's first container was imported but never published, and nothing reached GA4 until it was.
