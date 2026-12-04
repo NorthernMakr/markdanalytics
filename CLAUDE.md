@@ -73,6 +73,7 @@ npm run test:content                 # story article eVar31-38 / video eVar41-49
 npm run test:campaign                # cid campaign code, promotions (event6/7, eVar25), contact lead (event4; no mail is sent)
 npm run test:adoberules              # Adobe's rules for hit type, the one events list and products with no event, on every store hit
 npm run test:navhits                 # clicks that LEAVE the page still deliver their hit (needs port 443 for a local HTTPS Edge)
+npm run test:maplinks                # implementation map: desktop diagram (SVG) and phone list send one hit each, same name, right destination; statuses, GA4 table, home trail
 node --test tools/sdr-check/         # SDR checker unit tests (no site needed)
 npm run test:sdrcheck                # same, plus the checker against a deliberately wrong SDR (needs the site up)
 npm run check:sdr                    # SDR compliance checker on the local site; report in tools/sdr-check/out/
@@ -106,6 +107,13 @@ Case studies, Store, Media site, About.
   the banner itself is NOT built: the site still runs defaultConsent "in" and loads GTM with no consent defaults. Planned boxes with no page yet: permissions,
   engagement model, data alerts. Data monitoring is "partial": it links to the SDR compliance checker (run by hand;
   scheduled runs and checks of collected data are not built).
+- Google Analytics approach (Dec 4): `/process/google-analytics-approach/` (FR `approche-google-analytics`) draws the same map for GA4 and
+  Tag Manager (`<ImplementationMap platform="ga4" list />`; `GA4_STREAMS` in `ImplementationMap.astro`). The Implementation menu is grouped by
+  platform: Adobe Analytics is a fly-out (approach, Web SDK workflow, Datastreams, Adobe-side settings), Google Analytics is a direct link
+  (one page; give it a fly-out when GA4 has a second page). Map props: `table` (status table, id `imap-status-table`) and `list` (phone list;
+  default = no table); the SVG description says "table" only when there is one. A step with no page shows its own status in the phone list.
+  The home trail's "The approach" stop links both approaches (this replaced Mark's label "Review the high-level plan": confirm with him).
+  The click tracker (`link-names.ts`) and the bridge's navigation hold read SVG anchors by attribute (an SVG anchor's `.href` is an object).
 - Implementation artifacts: DONE (requirements, SDR + Excel, developer/business views,
   product-page spec with wireframe + link naming convention, data layer spec). Link names
   (`link_click` / `link clicked`, region:element:detail) are BUILT on the product page by
@@ -329,3 +337,16 @@ check every mapping decision against Adobe's hit-type, events and products pages
    (Adobe `channel`, same value as eVar3, with a check rule). Workbooks regenerated from the merged SDR and recalculated.
 3. RESOLVED (Nov 29, from the audit): Adobe nulls the page name on link events, so pageName is a page-view variable; the SDR row and its check rule say page views.
 
+## Review of the GA4 approach and navigation (Dec 4, by ChatGPT; checked and applied by Claude)
+
+Source: `2026-12-04-navigation-and-ga4-review-for-claude.md` (Mark's notes, not in the repo), 8 findings on branch `claude/clever-newton-f4frme`.
+FIXED Dec 4 (1-5), tested by `npm run test:maplinks` and `test:wikilinks`: 1 home trail links both approaches and the "to come" copy now says
+what exists; 2 the desktop diagram's SVG links were not tracked at all (0 hits; the phone list sent 2): fixed in `link-names.ts`, and the bridge's
+navigation hold needed the same fix or it would have navigated to a garbage address; 3 duplicate Google Analytics menu entry removed; 4 phone list
+shows each unlinked step's real status, and the instruction says "underlined step"; 5 GA4 page shows the GA4 status table (Adobe map kept as a
+separate comparison link). The same SVG-click bug affected the Adobe approach page and the implementation map page: fixed by the same change.
+OPEN, copy for Mark's wording (checked against Google's pages through search results only; Google pages were not opened from the build environment):
+6 a custom event's parameters go on GA4 Event tags (`gaawe` in the container) while page-level parameters ride on the Google tag (`googtag`): the
+page says "the Google tag sends it", name both; 7 "so reports have the data from day one" reads as same-day visibility: Google says reports can use a
+new custom dimension 24-48 hours after the data is sent, so say that and mention custom metrics; 8 add a consent check before publishing
+(Tag Assistant: default consent state set before measurement tags fire, and a change of choice updates it); the demo itself has no consent defaults.

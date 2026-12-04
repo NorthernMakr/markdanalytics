@@ -70,10 +70,8 @@ const SUBMENUS: Record<string, NavItem['children']> = {
         { href: '/process/datastreams/', label: { en: 'Datastreams', fr: 'Flux de données' } },
         { href: '/implementation/adobe-side-settings/', label: { en: 'Adobe-Side Settings', fr: 'Réglages côté Adobe' } },
       ] },
-    { href: '/process/google-analytics-approach/', label: { en: 'Google Analytics', fr: 'Google Analytics' },
-      flyout: [
-        { href: '/process/google-analytics-approach/', label: { en: 'Approach', fr: 'Approche' } },
-      ] },
+    // One page for now, so a direct link, not a fly-out with the same page as its only child. Add a fly-out when GA4 has a second page.
+    { href: '/process/google-analytics-approach/', label: { en: 'Google Analytics', fr: 'Google Analytics' } },
     // Nothing of its own yet: points at the CJA part of the variable setup page. Add a fly-out when CJA pages exist.
     { href: '/process/variable-setup/#customer-journey-analytics', label: { en: 'Adobe CJA', fr: 'Adobe CJA' } },
     { href: '/process/implementation-map/', label: { en: 'Implementation Map', fr: 'Carte de mise en œuvre' } },

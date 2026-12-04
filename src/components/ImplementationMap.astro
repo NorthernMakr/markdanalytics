@@ -8,8 +8,9 @@
 //            one colour per stream, dashed outline for steps not on the site yet)
 //   platform 'adobe' (default) or 'ga4': streams 1 and 2 (and two notes in stream 4) differ;
 //            the hub and stream 3 are shared
-//   table    show the status table under the diagram (default true). Without
-//            it, phones get a linked list instead of the diagram.
+//   table    show the status table under the diagram (default true), with id="imap-status-table".
+//   list     phones get a linked list instead of the diagram (default: when there is no table).
+//            Pass `list` with the table to have both.
 // To change a box: edit STREAMS below. `status` is what this site has today:
 //   live     built and running or published here
 //   partial  partly covered, or simulated because there's no Adobe account
@@ -20,8 +21,9 @@ type Status = 'live' | 'partial' | 'planned';
 interface Box { label: { en: string; fr: string }; status: Status; href?: string; hash?: { en: string; fr: string }; note: { en: string; fr: string } }
 interface Stream { title: { en: string; fr: string }; ordered: boolean; boxes: Box[] }
 
-interface Props { colorBy?: 'status' | 'stream'; table?: boolean; platform?: 'adobe' | 'ga4' }
+interface Props { colorBy?: 'status' | 'stream'; table?: boolean; list?: boolean; platform?: 'adobe' | 'ga4' }
 const { colorBy = 'status', table = true, platform = 'adobe' } = Astro.props;
+const list = Astro.props.list ?? !table;
 const byStream = colorBy === 'stream';
 const lang: Lang = langFromPath(Astro.url.pathname);
 const t = (o: { en: string; fr: string }) => o[lang];
@@ -145,12 +147,12 @@ const H = top(3) + 162 + 46;
 // Box colour class: by status, or by stream (planned steps get a dashed outline)
 const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'hub' : 's' + (i + 1)}${b.status === 'planned' ? ' todo' : ''}` : b.status;
 ---
-<figure class:list={['imap', { 'imap-has-list': !table }]}>
+<figure class:list={['imap', { 'imap-has-list': list }]}>
   <svg viewBox={`0 0 680 ${H}`} width="100%" aria-labelledby="imap-title imap-desc">
     <title id="imap-title">{tr(lang, 'Implementation map', 'Carte de mise en œuvre')}</title>
     <desc id="imap-desc">{tr(lang,
-      'Requirements feed the SDR, which drives four streams of work: analytics platform setup, page and tag setup, procedure and documentation, and the maintenance plan. The table below lists every step with its status and link.',
-      'Les besoins alimentent la SDR, qui dirige quatre volets de travail : configuration de la plateforme, configuration des pages et des balises, procédures et documentation, et plan de maintenance. Le tableau ci-dessous énumère chaque étape avec son état et son lien.')}</desc>
+      'Requirements feed the SDR, which drives four streams of work: analytics platform setup, page and tag setup, procedure and documentation, and the maintenance plan. ' + (table ? 'The table below lists every step with its status and link.' : 'A list of every step, with its link, follows and replaces the diagram on phones.'),
+      'Les besoins alimentent la SDR, qui dirige quatre volets de travail : configuration de la plateforme, configuration des pages et des balises, procédures et documentation, et plan de maintenance. ' + (table ? 'Le tableau ci-dessous énumère chaque étape avec son état et son lien.' : 'Une liste de chaque étape, avec son lien, suit et remplace le diagramme sur téléphone.'))}</desc>
     <defs>
       <marker id="imap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -214,13 +216,13 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
   {table && <figcaption>{tr(lang,
     'Arrows show order: streams 1 and 2 are sequences, and stream 1 comes before stream 2. Streams 3 and 4 are sets of deliverables. Maintenance findings feed back into the SDR.',
     'Les flèches indiquent l’ordre : les volets 1 et 2 sont des séquences, et le volet 1 précède le volet 2. Les volets 3 et 4 sont des ensembles de livrables. Les constats de maintenance retournent à la SDR.')}</figcaption>}
-  {!table && (
+  {list && (
     <nav class="imap-list" aria-label={tr(lang, 'Implementation map', 'Carte de mise en œuvre')}>
       {[{ title: { en: 'Start: the documents', fr: 'Le départ : les documents' }, boxes: HUB }, ...STREAMS].map((s) => (
         <section>
           <h3>{t(s.title)}</h3>
           <ul>
-            {s.boxes.map((b) => <li>{b.href ? <a href={link(b)}>{t(b.label)}</a> : <span>{t(b.label)} ({t(STATUS.planned).toLowerCase()})</span>}</li>)}
+            {s.boxes.map((b) => <li>{b.href ? <a href={link(b)}>{t(b.label)}</a> : <span>{t(b.label)} ({t(STATUS[b.status]).toLowerCase()})</span>}</li>)}
           </ul>
         </section>
       ))}
@@ -229,7 +231,7 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
 </figure>
 
 {table && (
-<div class="table-wrap" tabindex="0" role="region" aria-label={tr(lang, 'Scrollable table', 'Tableau défilant')}>
+<div class="table-wrap" id="imap-status-table" tabindex="0" role="region" aria-label={tr(lang, 'Scrollable table', 'Tableau défilant')}>
   <table class="sdr imap-table">
     <thead><tr>
       <th>{tr(lang, 'Stream', 'Volet')}</th><th>{tr(lang, 'Step', 'Étape')}</th><th>{tr(lang, 'Status', 'État')}</th><th>{tr(lang, 'On this site', 'Sur ce site')}</th>

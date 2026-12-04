@@ -65,11 +65,17 @@ const bareHost = (h: string) => h.replace(/^www\./, '');
 
 interface Dest { kind: LinkKind; url: string; label: string; file?: { name: string; extension: string } }
 
+/** A link in HTML (<a>) or inside an SVG diagram (the implementation map). An SVG anchor's .href is not a string, so read the attribute. */
+type AnchorLike = HTMLAnchorElement | SVGAElement;
+const isAnchor = (e: Element | null | undefined): e is AnchorLike =>
+  e instanceof HTMLAnchorElement || (typeof SVGAElement !== 'undefined' && e instanceof SVGAElement);
+
 /** Where an anchor goes, or undefined for links that aren't tracked (same-page anchors, mailto:, tel:, no address). */
-function destination(a: HTMLAnchorElement): Dest | undefined {
-  if (!a.getAttribute('href')) return undefined;
+function destination(a: AnchorLike): Dest | undefined {
+  const href = a.getAttribute('href');
+  if (!href) return undefined;
   let u: URL;
-  try { u = new URL(a.href); } catch { return undefined; }
+  try { u = new URL(href, location.href); } catch { return undefined; }
   if (!/^https?:$/.test(u.protocol)) return undefined;
   const external = bareHost(u.hostname) !== bareHost(location.hostname);
   if (!external && u.hash && u.pathname === location.pathname && u.search === location.search) return undefined;
@@ -93,8 +99,8 @@ export function linkContext(el: Element | null | undefined): LinkContext | undef
   if (!h || !regionEl || h.closest('[data-link-skip]')) return undefined;
   const within = (e: HTMLElement | null) => (e && regionEl.contains(e) ? e : null);
   const moduleEl = within(h.closest<HTMLElement>('[data-module]'));
-  const dest = h instanceof HTMLAnchorElement ? destination(h) : undefined;
-  if (h instanceof HTMLAnchorElement && !dest) return undefined;
+  const dest = isAnchor(h) ? destination(h) : undefined;
+  if (isAnchor(h) && !dest) return undefined;
   const kind: LinkKind = dest?.kind ?? 'link';
   const inProse = !!within(h.closest<HTMLElement>('[data-link-by="destination"]'));
   if (inProse && !dest) return undefined; // only links are named by destination

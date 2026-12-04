@@ -365,9 +365,10 @@
   window.addEventListener('click', function (ev) {
     if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
-    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var target = a && a.getAttribute('target'); // an SVG anchor's .target and .href are objects, so read the attributes
+    if (!a || (target && target !== '_self') || a.hasAttribute('download')) return;
     var url;
-    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
     if (!/^https?:$/.test(url.protocol) || url.origin !== location.origin) return;
     if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
     var hit = window.labPendingHit;

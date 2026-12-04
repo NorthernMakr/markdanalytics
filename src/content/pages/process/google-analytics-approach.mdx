@@ -14,9 +14,9 @@ import ImplementationMap from '../../../components/ImplementationMap.astro';
 
 The [Adobe Analytics approach](/process/adobe-analytics-approach/) starts from business requirements, turns them into one design document, and follows four streams of work. The job is the same in GA4. Two streams change: the platform you configure, and the tags that feed it.
 
-Select any box to see that step done on this site. Dashed boxes are not on the site yet.
+Select an underlined step to see how it is done on this site. A step with no underline has no page of its own yet, and a dashed box is not on the site at all.
 
-<ImplementationMap colorBy="stream" table={false} platform="ga4" />
+<ImplementationMap colorBy="stream" platform="ga4" list />
 
 ## What changes from the Adobe map
 
@@ -25,7 +25,7 @@ Select any box to see that step done on this site. Dashed boxes are not on the s
 - **Enhanced measurement is a decision to make.** GA4 can send its own scroll and site search events ([Google: enhanced measurement](https://support.google.com/analytics/answer/9216061)). This site sends its own as well, so a real implementation decides which set to keep.
 - **Procedures and maintenance carry over unchanged.** The SDR, the specifications, the change process and the compliance checker serve both platforms. The checker records GA4 requests and scans them for personal data; comparing them with the SDR's GA4 columns is not built yet.
 
-[See the Adobe map, and the full map with every status](/process/implementation-map/).
+[View all GA4 statuses](#imap-status-table). For comparison, see the [Adobe map and its statuses](/process/implementation-map/).
 
 ## What I would do first on a new GA4 property
 

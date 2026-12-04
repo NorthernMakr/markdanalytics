@@ -28,7 +28,7 @@ const stops = [
   { town: 'Port Hardy', x: 400.8, y: 101.2, cx: 438, cy: 74, side: 'right', icon: 'M-8 -10 H8 V10 H-8 Z M-4 -4 H4 M-4 1 H4 M-4 6 H1', title: tr(lang, 'Gather requirements', 'Recueillir les besoins'),
     links: [[tr(lang, 'Business requirements', 'Besoins d’affaires'), '/implementation/business-requirements/', 'Business requirements']] },
   { town: 'Campbell River', x: 639.2, y: 216.7, cx: 676, cy: 190, side: 'right', icon: 'M-9 8 L0 -10 L9 8 Z M0 -2 V8', title: tr(lang, 'The approach', 'L’approche'),
-    links: [[tr(lang, 'Review the high-level plan', 'Voir le plan d’ensemble'), '/process/adobe-analytics-approach/', 'Review the high-level plan']] },
+    links: [[tr(lang, 'Adobe Analytics approach', 'Approche Adobe Analytics'), '/process/adobe-analytics-approach/', 'Adobe Analytics approach'], [tr(lang, 'GA4 approach', 'Approche GA4'), '/process/google-analytics-approach/', 'GA4 approach']] },
   { town: 'Tofino', x: 569.7, y: 361.9, cx: 532, cy: 340, side: 'left', icon: 'M-9 8 H-3 V2 H3 V-4 H9 V-10', title: tr(lang, 'Step by step', 'Étape par étape'),
     links: [[tr(lang, 'Review the Web SDK workflow', 'Voir le déroulement du Web SDK'), '/process/web-sdk-implementation-workflow/', 'Review the Web SDK workflow']] },
   { town: 'Parksville', x: 739.7, y: 333.9, cx: 800, cy: 268, side: 'right', icon: 'M-10 -8 H10 V8 H-10 Z M-10 -2 H10 M-3 -8 V8 M4 -8 V8', title: tr(lang, 'Solution design', 'Conception'),
@@ -99,14 +99,14 @@ const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
     <div class="blog-wrap">
       <h2>{tr(lang, 'What’s covered so far', 'Ce qui est couvert jusqu’ici')}</h2>
       <p class="home-lead">{tr(lang,
-        'The work so far has largely focused on Adobe Analytics. GA4 variables are included in the SDR. Detailed build-outs and step-by-step approaches for GA4 and CJA are to come.',
-        'Jusqu’ici, le travail a surtout porté sur Adobe Analytics. Les variables GA4 figurent dans la SDR. Les mises en œuvre détaillées et les approches étape par étape pour GA4 et CJA sont à venir.')}</p>
+        'The work so far has largely focused on Adobe Analytics. GA4 has an approach page and its variables are in the SDR. A detailed build-out and step-by-step guide for GA4, and everything for CJA, are still to come.',
+        'Jusqu’ici, le travail a surtout porté sur Adobe Analytics. GA4 a sa page d’approche et ses variables figurent dans la SDR. Une mise en œuvre détaillée et un guide étape par étape pour GA4, ainsi que tout ce qui touche CJA, sont encore à venir.')}</p>
       <table class="home-status">
         <tbody>
           <tr><th scope="row">Adobe Analytics ({tr(lang, 'with the Web SDK', 'avec le Web SDK')})</th>
             <td><span class="pill ok">{tr(lang, 'Built out', 'Élaboré')}</span> {tr(lang, 'Approach, documents and working tags.', 'Approche, documents et balises fonctionnelles.')}</td></tr>
           <tr><th scope="row">Google Analytics 4</th>
-            <td><span class="pill part">{tr(lang, 'Started', 'Commencé')}</span> {tr(lang, 'GA4 variables are included in the SDR. The detailed build-out and step-by-step approach are to come.', 'Les variables GA4 figurent dans la SDR. La mise en œuvre détaillée et l’approche étape par étape sont à venir.')}</td></tr>
+            <td><span class="pill part">{tr(lang, 'Started', 'Commencé')}</span> {tr(lang, 'The approach page is published and the variables are in the SDR. The detailed build-out and step-by-step guide are still to come.', 'La page d’approche est publiée et les variables figurent dans la SDR. La mise en œuvre détaillée et le guide étape par étape sont encore à venir.')}</td></tr>
           <tr><th scope="row">Customer Journey Analytics</th>
             <td><span class="pill todo">{tr(lang, 'To come', 'À venir')}</span> {tr(lang, 'The detailed build-out and step-by-step approach are to come.', 'La mise en œuvre détaillée et l’approche étape par étape sont à venir.')}</td></tr>
         </tbody>

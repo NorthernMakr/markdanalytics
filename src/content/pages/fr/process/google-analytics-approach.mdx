@@ -14,9 +14,9 @@ import ImplementationMap from '../../../../components/ImplementationMap.astro';
 
 L’[approche Adobe Analytics](/fr/processus/approche-adobe-analytics/) part des besoins d’affaires, les traduit en un seul document de conception et suit quatre volets de travail. Le travail est le même dans GA4. Deux volets changent : la plateforme à configurer et les balises qui l’alimentent.
 
-Sélectionnez une case pour voir cette étape réalisée sur ce site. Les cases en pointillé ne sont pas encore sur le site.
+Sélectionnez une étape soulignée pour voir comment elle est réalisée sur ce site. Une étape non soulignée n’a pas encore de page, et une case en pointillé n’est pas encore sur le site.
 
-<ImplementationMap colorBy="stream" table={false} platform="ga4" />
+<ImplementationMap colorBy="stream" platform="ga4" list />
 
 ## Ce qui change par rapport à la carte Adobe
 
@@ -25,7 +25,7 @@ Sélectionnez une case pour voir cette étape réalisée sur ce site. Les cases 
 - **La mesure améliorée est une décision à prendre.** GA4 peut envoyer ses propres événements de défilement et de recherche ([Google : mesure améliorée](https://support.google.com/analytics/answer/9216061?hl=fr)). Ce site envoie aussi les siens : dans une vraie mise en œuvre, on choisit quel jeu garder.
 - **Les procédures et la maintenance restent les mêmes.** La SDR, les spécifications, le processus de changement et le vérificateur de conformité servent les deux plateformes. Le vérificateur enregistre les requêtes GA4 et y cherche des données personnelles; les comparer aux colonnes GA4 de la SDR n’est pas encore construit.
 
-[Voir la carte Adobe, et la carte complète avec chaque état](/fr/processus/carte-de-mise-en-oeuvre/).
+[Voir tous les états GA4](#imap-status-table). Pour comparer, consultez la [carte Adobe et ses états](/fr/processus/carte-de-mise-en-oeuvre/).
 
 ## Ce que je ferais d’abord sur une nouvelle propriété GA4
 
