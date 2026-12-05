@@ -38,13 +38,13 @@ Click a `collect?v=2…` row, open **Payload**, and look under **Query string pa
 | `tid` | Measurement ID | It's the property you expect, not a test property |
 | `en` | Event name | `page_view`, `link_click`, `search`, `purchase`, spelled as the [SDR](/implementation/sdr/) says |
 | `dl` | Page address | The real address, in the page's language |
-| `dt` | Page title | See the note below |
+| `dt` | Page title | The English page name, the same in both languages (see the note below) |
 | `ep.<name>` | Text parameter | `ep.page_type`, `ep.link_name`: the values the SDR lists, in English on both language versions |
 | `epn.<name>` | Number parameter | `epn.value`, `epn.percent_scrolled` |
 
 **The shared parameters.** The Google tag in this site's container is set to add `page_title`, `page_name`, `page_type`, `site_section`, `site_subsection`, `page_language` and others to every event. A hit that carries only `dl` and `dt` has none of them. That means the published container is older than the one in the repository, or the tag fired before the page data was in the data layer. Check the container version in Tag Manager before you suspect the page.
 
-**The page title.** GA4 reads `dt` from the browser tab, so a French page would show a French title. This site sends the English page name as `page_title` as well, so the Pages and screens report has one row per page. Look for `ep.page_title`.
+**The page title.** GA4 reads the title of a page view from the browser tab, so a French page would show a French title. This site's Google tag sets `page_title` to the English page name, and it travels in `dt`, so `dt` should read like `wiki:process:google-analytics-approach` on both language versions. If `dt` shows the tab title, the container is older than the one in the repository. The Pages and screens report then has one row per page, not one per language.
 
 For events with an `items` list (the store), the products appear as numbered parameters such as `pr1`. Tag Manager's own preview mode and GA4's DebugView show them in a readable list, so use those when the Network view gets hard to read ([Google: preview and debug containers](https://support.google.com/tagmanager/answer/6107056), [Google: DebugView](https://support.google.com/analytics/answer/7201382)).
 

@@ -38,13 +38,13 @@ Cliquez sur une ligne `collect?v=2…`, ouvrez **Payload** (Données utiles) et 
 | `tid` | ID de mesure | C’est la propriété attendue, pas une propriété d’essai |
 | `en` | Nom de l’événement | `page_view`, `link_click`, `search`, `purchase`, orthographiés comme dans la [SDR](/fr/mise-en-oeuvre/sdr/) |
 | `dl` | Adresse de la page | L’adresse réelle, dans la langue de la page |
-| `dt` | Titre de la page | Voir la note ci-dessous |
+| `dt` | Titre de la page | Le nom de page anglais, le même dans les deux langues (voir la note ci-dessous) |
 | `ep.<nom>` | Paramètre texte | `ep.page_type`, `ep.link_name` : les valeurs de la SDR, en anglais dans les deux langues |
 | `epn.<nom>` | Paramètre numérique | `epn.value`, `epn.percent_scrolled` |
 
 **Les paramètres communs.** La balise Google du conteneur de ce site est configurée pour ajouter `page_title`, `page_name`, `page_type`, `site_section`, `site_subsection`, `page_language` et d’autres à chaque événement. Un appel qui ne porte que `dl` et `dt` n’en a aucun. Cela veut dire que le conteneur publié est plus ancien que celui du dépôt, ou que la balise s’est déclenchée avant que les données de page soient dans la couche de données. Vérifiez la version du conteneur dans Tag Manager avant de soupçonner la page.
 
-**Le titre de la page.** GA4 lit `dt` dans l’onglet du navigateur : une page française afficherait donc un titre français. Ce site envoie aussi le nom de page anglais comme `page_title`, pour que le rapport Pages et écrans ait une ligne par page. Cherchez `ep.page_title`.
+**Le titre de la page.** GA4 lit le titre d’une page vue dans l’onglet du navigateur : une page française afficherait donc un titre français. La balise Google de ce site fixe `page_title` au nom de page anglais, et il voyage dans `dt` : `dt` devrait donc ressembler à `wiki:process:google-analytics-approach` dans les deux langues. Si `dt` montre le titre de l’onglet, le conteneur est plus ancien que celui du dépôt. Le rapport Pages et écrans a alors une ligne par page, et non une par langue.
 
 Pour les événements avec une liste `items` (la boutique), les produits apparaissent sous forme de paramètres numérotés comme `pr1`. Le mode aperçu de Tag Manager et DebugView de GA4 les affichent en liste lisible : servez-vous-en quand la vue Réseau devient difficile à lire ([Google : prévisualiser et déboguer les conteneurs](https://support.google.com/tagmanager/answer/6107056?hl=fr), [Google : DebugView](https://support.google.com/analytics/answer/7201382?hl=fr)).
 
