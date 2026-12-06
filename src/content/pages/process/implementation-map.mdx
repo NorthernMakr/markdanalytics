@@ -1,42 +1,66 @@
 ---
 title: "Implementation Map: From Requirements to Maintenance"
-description: "One picture of an analytics implementation: requirements feed the SDR, and the SDR drives four streams of work. Every box links to where this site does it, with an honest status."
+description: "An analytics implementation as four streams of work hanging off one design document, for Adobe Analytics and Google Analytics 4 side by side. Every step links to where this site does it, with an honest status."
 pubDate: 2026-11-15
+updatedDate: 2026-12-06
 category: Analytics practice
 tags: [implementation, SDR, governance, Adobe Analytics, Web SDK, GA4]
 platform: Both
 order: 1
 ---
-import ImplementationMap from '../../../components/ImplementationMap.astro';
+import StreamCards from '../../../components/StreamCards.astro';
+import StreamSteps from '../../../components/StreamSteps.astro';
 
-**An implementation is four streams of work hanging off one document.** Requirements become a solution design reference (SDR). Everything after that, the platform configuration, the page and tag code, the documentation and the upkeep, reads from the SDR. This page is the map of that; the rest of the site is the detail.
+**An implementation is four streams of work hanging off one document.** Requirements become a solution design reference ([SDR](/implementation/sdr/)). Everything after that reads from the SDR: the platform configuration, the page and tag code, the documentation and the upkeep. The SDR is the same for Adobe Analytics and Google Analytics 4. What changes with the platform is what you configure and what runs in the browser.
 
-Select any coloured box to go to the page where this site does that step.
+<StreamCards />
 
-<ImplementationMap />
+Each stream below lists its steps with a status: **On this site**, **Partial or simulated** or **Planned**. To see a platform's four streams drawn as one picture, open the [Adobe Analytics approach](/process/adobe-analytics-approach/) or the [Google Analytics approach](/process/google-analytics-approach/).
 
 ## How to read it
 
-- **The SDR is the hub.** It holds the variable map and points at the data layer specification. If a variable isn't in the SDR, no stream should be building it.
-- **Streams 1 and 2 are sequences.** Platform setup comes first because the tags need somewhere to send data: the Web SDK is configured with a datastream, so the datastream has to exist ([Adobe: implement Analytics with the Web SDK tag extension](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension)).
+- **The SDR is the hub.** It holds the variable map and points at the [data layer specification](/implementation/data-layer-specification/). If a variable isn't in the SDR, no stream should be building it.
+- **Streams 1 and 2 are sequences.** Platform setup comes first because the tags need somewhere to send data. The Web SDK is configured with a datastream, so the datastream has to exist ([Adobe: implement Analytics with the Web SDK tag extension](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension)).
 - **Streams 3 and 4 are sets of deliverables.** They have no fixed order. Documentation can start on day one; maintenance has nothing to check until data flows.
 - **Maintenance feeds back.** What QA, monitoring and audits find goes back into the SDR, so the SDR stays the record of what is true now.
 
-## The four streams
+<a id="stream-1"></a>
 
-**1. Analytics platform setup.** What gets configured inside the analytics tools: report suites and their variable settings for Adobe Analytics, a schema, dataset and data view for Customer Journey Analytics, custom definitions for GA4. [Setting up variables in Adobe Analytics, CJA and GA4](/process/variable-setup/) compares the three.
+## 1. Analytics platform setup
 
-**2. Page and tag setup.** What runs in the browser: the [data layer](/implementation/data-layer-specification/), the base code on every page, and the tag manager's data elements and rules that turn data layer values into requests.
+What gets configured inside the analytics tools. For Adobe Analytics that is report suites and their variable settings, plus a schema, dataset and data view if Customer Journey Analytics is used. For GA4 it is the property and data stream, and the custom dimensions that make an event parameter usable in reports ([Google: dimensions and metrics](https://support.google.com/analytics/answer/14240153?hl=en)). [Setting up variables in Adobe Analytics, CJA and GA4](/process/variable-setup/) compares the three.
 
-**3. Procedure and documentation.** How people work with the implementation: [naming conventions](/process/#naming-conventions), the [change process](/process/#adding-or-changing-a-variable), [specifications developers can build from](/implementation/product-page-specification/).
+<StreamSteps n={1} />
 
-**4. Maintenance plan.** How it stays correct after launch: [QA standards](/process/#qa-standards), automated checks on every release, and periodic audits. See [Data quality monitoring](/data-quality/).
+<a id="stream-2"></a>
+
+## 2. Page and tag setup
+
+What runs in the browser: the [data layer](/implementation/data-layer-specification/), the base code on every page, and the tag manager that turns data layer values into requests. Adobe uses a Web SDK extension with data elements and rules. Google uses a Tag Manager container whose variables read the data layer and whose tags send events to GA4 ([Google: the data layer](https://developers.google.com/tag-platform/tag-manager/datalayer)).
+
+<StreamSteps n={2} />
+
+<a id="stream-3"></a>
+
+## 3. Procedure and documentation
+
+How people work with the implementation: [naming conventions](/process/#naming-conventions), the [change process](/process/#adding-or-changing-a-variable) and [specifications developers can build from](/implementation/product-page-specification/). Nothing here depends on the platform.
+
+<StreamSteps n={3} />
+
+<a id="stream-4"></a>
+
+## 4. Maintenance plan
+
+How the implementation stays correct after launch: [QA standards](/process/#qa-standards), automated checks on every release, and periodic audits. See [Data quality monitoring](/data-quality/). The same checks serve both platforms; two notes below say where Google Analytics differs.
+
+<StreamSteps n={4} />
 
 ## The Adobe side of this site is a workaround
 
 <div class="panel warn">
 
-I don't have access to an Adobe Experience Cloud account for this site. So the Adobe boxes in streams 1 and 2 are marked **partial or simulated**, and this is what that means.
+I don't have access to an Adobe Experience Cloud account for this site. So the Adobe steps in streams 1 and 2 are marked **partial or simulated**, and this is what that means.
 
 </div>
 
@@ -49,8 +73,8 @@ I don't have access to an Adobe Experience Cloud account for this site. So the A
 
 The Web SDK itself is Adobe's unmodified library, and the requests it builds are real, so the browser side of the implementation can be inspected and tested. What can't be shown is anything that happens inside Adobe: report suite processing, datastream mapping, reports. [Testing the Adobe Web SDK without an Adobe account](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/) explains the setup and its limits.
 
-The Google side is not simulated. The demo sites send to a real Google Tag Manager container and GA4 property.
+The Google side is not simulated. The demo sites send to a real Google Tag Manager container and GA4 property. What it does inside GA4, such as the reports, is not checked from here.
 
 ## What's planned
 
-The grey boxes are not on the site yet: permissions, the engagement model, data monitoring and data alerts. [Consent handling](/process/consent-handling/) is written as a standard, but the banner itself isn't built. They're listed here so the map shows the whole job, not only the finished parts.
+Steps marked **Planned** are not on the site yet. On both platforms that includes permissions, the engagement model and data alerts. Adobe's report suites and datastreams have no page of their own yet, and on the Google side the Enhanced measurement decision and the key events and export are still to do. [Consent handling](/process/consent-handling/) is written as a standard, but the banner itself isn't built. They're listed here so the map shows the whole job, not only the finished parts.

@@ -23,7 +23,7 @@ Read this first; open other files only when the task needs them.
 | Demo products / stories (with French text) | `src/data/products.ts`, `src/data/articles.ts` |
 | Requirements + SDR (web pages AND Excel) | `src/data/sdr.json` → pages render it via `src/components/sdr/SdrTable.astro`; Excel: `python3 scripts/build-sdr-xlsx.py` then recalc (xlsx skill `recalc.py`) |
 | Spec wireframe (numbered, EN/FR) | `python3 scripts/build-wireframes.py` → `public/images/specs/` |
-| Implementation map (diagram + status table, EN/FR) | `src/components/ImplementationMap.astro` (edit `STREAMS`; each box has a status and a link) |
+| Implementation map steps (status + link + note, EN/FR) | `src/data/implementation-streams.ts` (`ADOBE_STREAMS`, `GA4_STREAMS`; streams 3-4 shared). Drawn by `ImplementationMap.astro` (Approach pages) and listed by `StreamCards.astro` + `StreamSteps.astro` (`/process/implementation-map/`, Dec 6: four streams first, Adobe and GA4 side by side for streams 1-2) |
 | Old URL → new URL | `public/_redirects` |
 | SDR compliance checker (rules, journeys, report) | `tools/sdr-check/` (README there); a row's optional `check` in `src/data/sdr.json` becomes the "Check rule" column (last, after Status) in the Excel SDR; agent: `.claude/agents/sdr-auditor.md` |
 | Sitemap, RSS, llms.txt | generated from sections via `src/lib/indexable.ts`; no manual edits |

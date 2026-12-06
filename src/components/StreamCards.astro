@@ -1,0 +1,40 @@
+---
+// The four streams of work as four numbered cards, each linking to its section further down the page
+// (the page puts <a id="stream-1"></a> … <a id="stream-4"></a> above the matching headings).
+// Used from MDX: <StreamCards />. Steps and wording: src/data/implementation-streams.ts.
+import { langFromPath, tr, type Lang } from '../i18n';
+import { ADOBE_STREAMS, STREAM_INFO } from '../data/implementation-streams';
+const lang: Lang = langFromPath(Astro.url.pathname);
+---
+<nav class="scards" aria-label={tr(lang, 'The four streams of work', 'Les quatre volets de travail')}>
+  <ol>
+    {ADOBE_STREAMS.map((s, i) => (
+      <li class={`s${i + 1}`}>
+        <a href={`#stream-${i + 1}`}>
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <strong>{s.title[lang].replace(/^\d+\.\s*/, '')}</strong>
+          <span class="what">{STREAM_INFO[i].what[lang]}</span>
+          <span class="tag">{STREAM_INFO[i].differs ? tr(lang, 'Differs by platform', 'Varie selon la plateforme') : tr(lang, 'Same on both platforms', 'Pareil sur les deux plateformes')}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .scards { margin: 1.4em 0; }
+  .scards ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .scards li { margin: 0; }
+  .scards a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 14px; border-radius: 12px; border: 1.5px solid; text-decoration: none; color: var(--ink); font: 15px/1.4 var(--sans); }
+  .scards a:hover, .scards a:focus-visible { box-shadow: 0 0 0 2px currentColor; }
+  .scards strong { font-size: 16px; line-height: 1.3; }
+  .scards .what { color: var(--ink); }
+  .scards .tag { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 700; }
+  .scards .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/1 var(--sans); }
+  .s1 a { background: #FDE8E6; border-color: #B4443F; }
+  .s2 a { background: #E3F5E6; border-color: #2F7D46; }
+  .s3 a { background: #FFF3CF; border-color: #946F00; }
+  .s4 a { background: #E2F0FF; border-color: #1D62A8; }
+  @media (max-width: 900px) { .scards ol { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .scards ol { grid-template-columns: 1fr; } }
+</style>
