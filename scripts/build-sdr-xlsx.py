@@ -28,7 +28,11 @@ L = {
                  ("Status", "Live = collected and checked in the browser; Proposed = designed, not built.")],
     summary="Summary", live="Live", proposed="Proposed", total="Variables",
     h_req=["ID","Question","Decision it informs","KPIs","Site","Priority","Owner","Answered by"],
-    h_sdr=["Variable","Name","Requirements","Data layer source","Example","Expiry","Allocation","Set on","GA4","GA4 scope","Status","Check rule"],
+    h_sdr=["Variable","Name","Requirements","Data layer source","Example","Expiry","Allocation","Set on","GA4","GA4 scope","Status","Check rule","Platform scope","Mobile app source","Mobile app call","Mobile notes","Mobile status"],
+    mobile="Mobile", h_mobile=["Topic","Web (today)","Mobile app (proposed)","To confirm"],
+    scope={"both":"Web + app","web":"Web only","app":"App only"}, mstatus={"proposed":"Proposed","na":"Not applicable"},
+    mobile_note="Columns M to Q on the SDR sheet say which rows would also apply to an iOS and Android app, and how. Rows eVar15 to eVar18, event19 and event20 are new; all but eVar15 (platform, which web sends too) are app-only. The Mobile sheet compares web and app. Notes on a mobile implementation are planned, not started: nothing here is built, and every mobile row is Proposed or Not applicable.",
+    mobile_counts=("Mobile (draft)", "Web + app rows", "Web only rows", "App only rows"),
     h_dev=["Expose in the data layer","Why (brief)","Example","Send on","Status"],
     h_biz=["Name","What it means","Pair it with","Don’t pair it with","Why this kind of variable","Adobe","Example","GA4","Status"],
     site={"all":"All","store-media":"Store & Media","store":"Store","media":"Media"}, prio={"High":"High","Medium":"Medium"}, all="All variables",
@@ -57,7 +61,11 @@ L = {
                  ("Statut", "En production = recueillie et vérifiée dans le navigateur; Proposé = conçue, pas construite.")],
     summary="Résumé", live="En production", proposed="Proposé", total="Variables",
     h_req=["ID","Question","Décision éclairée","Indicateurs","Site","Priorité","Responsable","Variables"],
-    h_sdr=["Variable","Nom","Besoins","Source (couche de données)","Exemple","Expiration","Attribution","Fixée sur","GA4","Portée GA4","Statut","Règle de vérification"],
+    h_sdr=["Variable","Nom","Besoins","Source (couche de données)","Exemple","Expiration","Attribution","Fixée sur","GA4","Portée GA4","Statut","Règle de vérification","Portée par plateforme","Source dans l’application","Appel dans l’application","Notes sur l’application","Statut mobile"],
+    mobile="Mobile", h_mobile=["Sujet","Web (aujourd’hui)","Application mobile (proposée)","À confirmer"],
+    scope={"both":"Web et application","web":"Web seulement","app":"Application seulement"}, mstatus={"proposed":"Proposé","na":"Sans objet"},
+    mobile_note="Les colonnes M à Q de la feuille SDR indiquent quelles lignes s’appliqueraient aussi à une application iOS et Android, et comment. Les lignes eVar15 à eVar18, event19 et event20 sont nouvelles; toutes sauf eVar15 (la plateforme, que le Web envoie aussi) sont propres à l’application. La feuille Mobile compare le Web et l’application. Des notes sur une mise en œuvre pour application mobile sont prévues, mais pas commencées : rien ici n’est construit, et chaque ligne mobile est Proposée ou Sans objet.",
+    mobile_counts=("Mobile (ébauche)", "Lignes Web et application", "Lignes Web seulement", "Lignes application seulement"),
     h_dev=["À exposer dans la couche de données","Pourquoi (en bref)","Exemple","Envoyer sur","Statut"],
     h_biz=["Nom","Ce que ça signifie","À associer à","À ne pas associer à","Pourquoi ce type de variable","Adobe","Exemple","GA4","Statut"],
     site={"all":"Tous","store-media":"Boutique et médias","store":"Boutique","media":"Médias"}, prio={"High":"Haute","Medium":"Moyenne"}, all="Toutes les variables",
@@ -147,6 +155,13 @@ def build(lang):
     ], start=17):
         ws.cell(i, 1, label).font = Font(name=FONT, bold=True, size=10)
         ws.cell(i, 2, formula).font = body_font
+    mlabel, c_both, c_web, c_app = t["mobile_counts"]
+    ws.cell(20, 1, mlabel).font = Font(name=FONT, bold=True, size=10)
+    c = ws.cell(20, 2, t["mobile_note"]); c.font = body_font; c.alignment = wrap
+    ws.merge_cells("B20:D20"); ws.row_dimensions[20].height = 78
+    for i, (label, key) in enumerate([(c_both, "both"), (c_web, "web"), (c_app, "app")], start=21):
+        ws.cell(i, 1, label).font = Font(name=FONT, bold=True, size=10)
+        ws.cell(i, 2, f'=COUNTIF({sdr_sheet}!M2:M{n},"{t["scope"][key]}")').font = body_font
     ws.column_dimensions["A"].width = 24
     for col in "BCD":
         ws.column_dimensions[col].width = 40
@@ -162,9 +177,12 @@ def build(lang):
     # SDR
     ws = wb.create_sheet(t["sdr"])
     rows = [[v["adobe"], tx(v["name"]), ", ".join(v["reqs"]), v["dl"], v["example"], v["expiry"], v["allocation"],
-             tx(v["setOn"]), v["ga4"]["name"], v["ga4"]["scope"], st(v["status"]), check_text(v)] for v in data["variables"]]
-    # Column K stays Status (the About sheet's summary formulas read it); Check rule is last (column L)
-    table(ws, t["h_sdr"], rows, [22, 26, 13, 34, 28, 11, 13, 26, 30, 10, 14, 60], status_col=11, lang=lang)
+             tx(v["setOn"]), v["ga4"]["name"], v["ga4"]["scope"], st(v["status"]), check_text(v),
+             t["scope"][v["mobile"]["scope"]], tx(v["mobile"]["source"]), tx(v["mobile"]["call"]),
+             tx(v["mobile"]["notes"]) if "notes" in v["mobile"] else None, t["mstatus"][v["mobile"]["status"]]] for v in data["variables"]]
+    # Column K stays Status and M stays Platform scope (the About sheet's summary formulas read them);
+    # Check rule is L, then the five mobile columns M to Q
+    table(ws, t["h_sdr"], rows, [22, 26, 13, 34, 28, 11, 13, 26, 30, 10, 14, 60, 16, 36, 36, 52, 14], status_col=11, lang=lang)
 
     # Developers
     ws = wb.create_sheet(t["dev"])
@@ -178,6 +196,11 @@ def build(lang):
              v["adobe"], v["example"], v["ga4"]["name"], st(v["status"])]
             for v in data["variables"]]
     table(ws, t["h_biz"], rows, [26, 44, 34, 30, 44, 22, 30, 30, 14], status_col=9, lang=lang)
+
+    # Mobile: web and app side by side, topic by topic
+    ws = wb.create_sheet(t["mobile"])
+    rows = [[tx(m["topic"]), tx(m["web"]), tx(m["app"]), tx(m["confirm"])] for m in data["mobileComparison"]]
+    table(ws, t["h_mobile"], rows, [22, 44, 60, 44])
 
     # Link names (developers): attribute rules, then the script itself, one line per row
     ws = wb.create_sheet(t["links"])

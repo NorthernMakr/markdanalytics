@@ -29,9 +29,7 @@ When the site is built, each page gets a small object describing it:
   "content": {
     "title": "How This Site's Data Layer Works",
     "category": "Data layer design",
-    "platform": "Both",
-    "publishDate": "2026-10-29",
-    "wordCount": 540
+    "publishDate": "2026-10-29"
   },
   "user": { "loginStatus": "guest", "browserLanguage": "fr-CA", "languageMatch": false }
 }

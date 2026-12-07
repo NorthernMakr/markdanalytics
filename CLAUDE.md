@@ -22,10 +22,11 @@ Read this first; open other files only when the task needs them.
 | GA4 container | `gtm/build-container.py` → regenerate JSON with `python3 gtm/build-container.py` |
 | Demo products / stories (with French text) | `src/data/products.ts`, `src/data/articles.ts` |
 | Requirements + SDR (web pages AND Excel) | `src/data/sdr.json` → pages render it via `src/components/sdr/SdrTable.astro`; Excel: `python3 scripts/build-sdr-xlsx.py` then recalc (xlsx skill `recalc.py`) |
+| Mobile app columns on each SDR row (`mobile`: scope, source, call, notes, status) and the web-vs-app comparison (`mobileComparison`) | `src/data/sdr.json` → full SDR page (`SdrTable view="full"` and `view="mobile"`) and the Excel SDR (SDR columns M to Q, Mobile sheet). All proposed; no `check` rules, since nothing is sent |
 | Spec wireframe (numbered, EN/FR) | `python3 scripts/build-wireframes.py` → `public/images/specs/` |
 | Implementation map (diagram + status table, EN/FR) | `src/components/ImplementationMap.astro` (edit `STREAMS`; each box has a status and a link) |
 | Old URL → new URL | `public/_redirects` |
-| SDR compliance checker (rules, journeys, report) | `tools/sdr-check/` (README there); a row's optional `check` in `src/data/sdr.json` becomes the "Check rule" column (last, after Status) in the Excel SDR; agent: `.claude/agents/sdr-auditor.md` |
+| SDR compliance checker (rules, journeys, report) | `tools/sdr-check/` (README there); a row's optional `check` in `src/data/sdr.json` becomes the "Check rule" column (L, after Status) in the Excel SDR, followed by the five mobile columns (M to Q); agent: `.claude/agents/sdr-auditor.md` |
 | Sitemap, RSS, llms.txt | generated from sections via `src/lib/indexable.ts`; no manual edits |
 
 Adding a page = one Markdown file per language (+ an `FR_SEGMENTS` entry). Hubs, home cards,

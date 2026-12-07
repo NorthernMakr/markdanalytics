@@ -94,12 +94,8 @@ Ajoutés à l’objet de page sur les types de pages indiqués. Les valeurs sont
 | `content.id` | chaîne | Oui | Slug anglais | `how-this-sites-data-layer-works` |
 | `content.title` | chaîne | Oui | Titre anglais | `How This Site's Data Layer Works` |
 | `content.category` | chaîne | Oui | Texte libre tiré de l’en-tête de la page | `Data layer design` |
-| `content.tags` | tableau de chaînes | Non | Mots-clés anglais | `["dataLayer", "GA4"]` |
-| `content.platform` | chaîne | Oui | `Adobe`, `Google`, `Both`, `Other` | `Both` |
 | `content.publishDate` | chaîne | Oui | Date ISO | `2026-10-29` |
-| `content.updatedDate` | chaîne | Non | Date ISO | `2026-10-29` |
 | `content.author` | chaîne | Oui | Nom public de l’auteur | `Mark Dykeman` |
-| `content.wordCount` | nombre | Oui | Mots dans cette version | `564` |
 
 ### 6.2 `content` sur les articles de nouvelles (`page.name` = `media:article:*`)
 

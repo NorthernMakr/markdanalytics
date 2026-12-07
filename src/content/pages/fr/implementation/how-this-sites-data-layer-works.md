@@ -29,9 +29,7 @@ Au moment de la construction du site, chaque page reçoit un petit objet qui la 
   "content": {
     "title": "How This Site's Data Layer Works",
     "category": "Data layer design",
-    "platform": "Both",
-    "publishDate": "2026-10-29",
-    "wordCount": 560
+    "publishDate": "2026-10-29"
   },
   "user": { "loginStatus": "guest", "browserLanguage": "en-CA", "languageMatch": false }
 }

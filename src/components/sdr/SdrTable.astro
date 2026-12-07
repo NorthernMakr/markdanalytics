@@ -5,15 +5,19 @@
 //   full          the solution design reference (analyst view)
 //   developers    what the page must expose, and why, in brief
 //   business      what each variable means, what to pair it with, eVar or prop
+//   mobile        web and the proposed mobile app side by side, topic by topic
+// The full view also carries five mobile columns (platform scope, app source, app call, notes, status).
 // Used from MDX pages: <SdrTable view="full" />
 import sdr from '../../data/sdr.json';
 import { langFromPath, tr, LOCALE, type Lang } from '../../i18n';
 
-interface Props { view: 'requirements' | 'full' | 'developers' | 'business' }
+interface Props { view: 'requirements' | 'full' | 'developers' | 'business' | 'mobile' }
 const { view } = Astro.props;
 const lang: Lang = langFromPath(Astro.url.pathname);
 const t = (o: { en: string; fr: string }) => o[lang];
 const status = (s: string) => (s === 'live' ? tr(lang, 'Live', 'En production') : tr(lang, 'Proposed', 'Proposé'));
+const scope = (s: string) => ({ both: tr(lang, 'Web + app', 'Web et application'), web: tr(lang, 'Web only', 'Web seulement'), app: tr(lang, 'App only', 'Application seulement') }[s] ?? s);
+const mobileStatus = (s: string) => (s === 'na' ? tr(lang, 'Not applicable', 'Sans objet') : tr(lang, 'Proposed', 'Proposé'));
 const reqById = Object.fromEntries(sdr.requirements.map((r) => [r.id, r]));
 const varsFor = (id: string) => sdr.variables.filter((v) => v.reqs.includes(id)).map((v) => v.adobe);
 type Row = (typeof sdr.variables)[number];
@@ -66,12 +70,17 @@ const site = (s: string) => ({ all: tr(lang, 'All', 'Tous'), 'store-media': tr(l
       <th>{tr(lang, 'Data layer source', 'Source (couche de données)')}</th><th>{tr(lang, 'Example', 'Exemple')}</th>
       <th>{tr(lang, 'Expiry / allocation', 'Expiration / attribution')}</th><th>{tr(lang, 'Set on', 'Fixée sur')}</th>
       <th>GA4</th><th>{tr(lang, 'Status', 'Statut')}</th>
+      <th>{tr(lang, 'Platform scope', 'Portée par plateforme')}</th><th>{tr(lang, 'Mobile app source', 'Source dans l’application')}</th>
+      <th>{tr(lang, 'Mobile app call', 'Appel dans l’application')}</th><th>{tr(lang, 'Mobile notes', 'Notes sur l’application')}</th>
+      <th>{tr(lang, 'Mobile status', 'Statut mobile')}</th>
     </tr></thead>
     <tbody>{sdr.variables.map((v) => (
       <tr>
         <td><code>{v.adobe}</code></td><td>{t(v.name)}</td><td>{v.reqs.join(', ')}</td><td><code>{v.dl}</code></td>
         <td><code>{v.example}</code></td><td>{v.expiry} / {v.allocation}</td><td>{t(v.setOn)}</td>
         <td><code>{v.ga4.name}</code> ({v.ga4.scope})</td><td class={`status-${v.status}`}>{status(v.status)}</td>
+        <td>{scope(v.mobile.scope)}</td><td>{t(v.mobile.source)}</td><td>{t(v.mobile.call)}</td>
+        <td>{'notes' in v.mobile ? t(v.mobile.notes as Pair) : ''}</td><td class={`status-${v.mobile.status === 'na' ? 'na' : 'proposed'}`}>{mobileStatus(v.mobile.status)}</td>
       </tr>))}</tbody>
   </table>
 )}
@@ -108,6 +117,16 @@ const site = (s: string) => ({ all: tr(lang, 'All', 'Tous'), 'store-media': tr(l
               : tr(lang, 'Not set on this page. Elsewhere:', 'Non définie sur cette page. Ailleurs :')} <code>{v.example}</code></Fragment>}</td>
         <td><code>{v.ga4.name}</code></td><td class={`status-${v.status}`}>{status(v.status)}</td>
       </tr>))}</tbody>
+  </table>
+)}
+{view === 'mobile' && (
+  <table class="sdr">
+    <thead><tr>
+      <th>{tr(lang, 'Topic', 'Sujet')}</th><th>{tr(lang, 'Web (today)', 'Web (aujourd’hui)')}</th>
+      <th>{tr(lang, 'Mobile app (proposed)', 'Application mobile (proposée)')}</th><th>{tr(lang, 'To confirm', 'À confirmer')}</th>
+    </tr></thead>
+    <tbody>{sdr.mobileComparison.map((m) => (
+      <tr><td><strong>{t(m.topic)}</strong></td><td>{t(m.web)}</td><td>{t(m.app)}</td><td>{t(m.confirm)}</td></tr>))}</tbody>
   </table>
 )}
 </div>

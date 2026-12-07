@@ -38,12 +38,8 @@ const pageData = {
     id: slug === 'index' ? section : slug,
     title: en.title,
     category: en.category,
-    tags: en.tags,
-    platform: en.platform,
     publishDate: isoDate(d.pubDate),
-    updatedDate: d.updatedDate ? isoDate(d.updatedDate) : undefined,
     author: siteMeta.owner,
-    wordCount: wordCount(entry.body),
   },
 };
 const crumbs = [{ name: tr(lang, 'Home', 'Accueil'), path: l('/') }, { name: sectionName, path: l(`/${section}/`) }];

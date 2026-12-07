@@ -1,7 +1,7 @@
 {
   "_about": "Single source for the business requirements and the solution design reference (SDR). Rendered by src/components/sdr/*.astro on the Implementation pages and exported to Excel by scripts/build-sdr-xlsx.py (public/downloads/). Edit here, then run: python3 scripts/build-sdr-xlsx.py",
-  "version": "1.8",
-  "updated": "2026-11-29",
+  "version": "1.9",
+  "updated": "2026-12-07",
   "requirements": [
     {
       "id": "BR-01",
@@ -443,6 +443,27 @@
         "en": "Video starts, completes, completion rate, milestones reached",
         "fr": "Démarrages, visionnements complets, taux de complétion, jalons atteints"
       }
+    },
+    {
+      "id": "BR-22",
+      "site": "all",
+      "priority": "Medium",
+      "owner": {
+        "en": "Digital lead",
+        "fr": "Responsable du numérique"
+      },
+      "question": {
+        "en": "How do app visitors differ from web visitors, and which campaigns bring them back into the app?",
+        "fr": "En quoi les visiteurs de l’application diffèrent-ils de ceux du Web, et quelles campagnes les ramènent dans l’application?"
+      },
+      "decision": {
+        "en": "Where to invest between web and app, and which app releases or campaigns to fix or repeat.",
+        "fr": "Où investir entre le Web et l’application, et quelles versions de l’application ou campagnes corriger ou répéter."
+      },
+      "kpis": {
+        "en": "Visits, orders, revenue, push opens and deep link opens, by platform, app version and device type",
+        "fr": "Visites, commandes, revenus, ouvertures par notification push et par lien profond, par plateforme, version de l’application et type d’appareil"
+      }
     }
   ],
   "variables": [
@@ -485,6 +506,22 @@
         "when": "page-view",
         "source": "page.name",
         "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.name, set from the screen",
+          "fr": "page.name, défini à partir de l’écran"
+        },
+        "call": {
+          "en": "Screen view event (page name sent as the page name field)",
+          "fr": "Événement de vue d’écran (nom de page envoyé dans le champ du nom de page)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Same pattern as web: site:subsection:page. See Mobile sheet for the open question on the exact XDM field.",
+          "fr": "Même modèle que sur le Web : site:sous-section:page. Voir la feuille Mobile pour la question ouverte sur le champ XDM exact."
+        }
       }
     },
     {
@@ -532,6 +569,22 @@
         "when": "every-hit",
         "source": "page.name",
         "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.name, set from the screen",
+          "fr": "page.name, défini à partir de l’écran"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Same value as pageName.",
+          "fr": "Même valeur que pageName."
+        }
       }
     },
     {
@@ -577,6 +630,18 @@
       "check": {
         "when": "every-hit",
         "source": "page.type"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.type, set per screen",
+          "fr": "page.type, défini pour chaque écran"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -622,6 +687,18 @@
         "when": "every-hit",
         "source": "page.section",
         "pattern": "^(wiki|shop|media)$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.section, same site values (shop, media, wiki)",
+          "fr": "page.section, mêmes valeurs de site (shop, media, wiki)"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -667,6 +744,18 @@
         "when": "every-hit",
         "source": "page.subsection",
         "pattern": "^[a-z0-9-]+$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.subsection, set per screen",
+          "fr": "page.subsection, défini pour chaque écran"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -708,6 +797,18 @@
         "when": "every-hit",
         "source": "page.section",
         "pattern": "^(wiki|shop|media)$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.section",
+          "fr": "page.section"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -753,6 +854,22 @@
         "when": "every-hit",
         "source": "page.language",
         "pattern": "^[a-z]{2}-[A-Z]{2}$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.language, from the app's UI language",
+          "fr": "page.language, tiré de la langue de l’interface de l’application"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "The language the app is showing, not the phone's.",
+          "fr": "La langue affichée par l’application, pas celle du téléphone."
+        }
       }
     },
     {
@@ -795,6 +912,22 @@
         "when": "page-view",
         "source": "previousPage.name",
         "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "previousPage.name, kept by the app's navigation code",
+          "fr": "previousPage.name, conservé par le code de navigation de l’application"
+        },
+        "call": {
+          "en": "Screen view event, after the first screen in the session",
+          "fr": "Événement de vue d’écran, après le premier écran de la session"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "The app holds the last screen name itself, as the site's script does.",
+          "fr": "L’application conserve elle-même le nom du dernier écran, comme le fait le script du site."
+        }
       }
     },
     {
@@ -837,6 +970,22 @@
         "when": "page-view",
         "source": "previousPage.percentViewed",
         "pattern": "^\\d{1,3}$"
+      },
+      "mobile": {
+        "scope": "web",
+        "source": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "call": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "status": "na",
+        "notes": {
+          "en": "Percent viewed comes from page scroll. Could be designed later for long screens.",
+          "fr": "Le pourcentage vu vient du défilement de la page. Pourrait être conçu plus tard pour les longs écrans."
+        }
       }
     },
     {
@@ -883,6 +1032,22 @@
         "when": "every-hit",
         "source": "page.urlClean",
         "pattern": "^https?://[^?#]+$"
+      },
+      "mobile": {
+        "scope": "web",
+        "source": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "call": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "status": "na",
+        "notes": {
+          "en": "Web address. For deep-linked app opens the link is carried in the campaign tracking code.",
+          "fr": "Adresse Web. Pour les ouvertures de l’application par lien profond, le lien est porté par le code de suivi de campagne."
+        }
       }
     },
     {
@@ -928,6 +1093,22 @@
       "check": {
         "when": "every-hit",
         "pattern": "^https?://"
+      },
+      "mobile": {
+        "scope": "web",
+        "source": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "call": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "status": "na",
+        "notes": {
+          "en": "Web address. No app equivalent.",
+          "fr": "Adresse Web. Aucun équivalent dans l’application."
+        }
       }
     },
     {
@@ -972,6 +1153,22 @@
       "check": {
         "when": "every-hit",
         "source": "user.browserLanguage"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "user.browserLanguage, filled with the phone's language",
+          "fr": "user.browserLanguage, rempli avec la langue du téléphone"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Keep the key. The name 'Browser language' becomes 'Device language' on the app.",
+          "fr": "Garder la clé. Le nom « Langue du navigateur » devient « Langue de l’appareil » dans l’application."
+        }
       }
     },
     {
@@ -1009,6 +1206,22 @@
       "ga4": {
         "name": "client_id (built in; a different identifier)",
         "scope": "User"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Identity extension (ECID)",
+          "fr": "Extension Identity (ECID)"
+        },
+        "call": {
+          "en": "Edge Network extension adds it automatically",
+          "fr": "L’extension Edge Network l’ajoute automatiquement"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Proposed on web too. Same ECID can stitch web and app if identities are shared.",
+          "fr": "Proposée aussi pour le Web. Le même ECID peut relier le Web et l’application si les identités sont partagées."
+        }
       }
     },
     {
@@ -1045,6 +1258,22 @@
       "ga4": {
         "name": "user_id",
         "scope": "User"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "user.customerId (reserved)",
+          "fr": "user.customerId (réservé)"
+        },
+        "call": {
+          "en": "On sign-in, in the identity map",
+          "fr": "À la connexion, dans la carte d’identité"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Never send an email address. Use the internal ID.",
+          "fr": "Ne jamais envoyer de courriel. Utiliser l’identifiant interne."
+        }
       }
     },
     {
@@ -1087,6 +1316,18 @@
         "when": "interaction",
         "source": "event",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Event name, as on web",
+          "fr": "Nom de l’événement, comme sur le Web"
+        },
+        "call": {
+          "en": "Every event",
+          "fr": "Chaque événement"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -1135,6 +1376,22 @@
         "when": "interaction",
         "source": "link.name",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "link.name, set by the developer on tap",
+          "fr": "link.name, défini par le développeur au toucher"
+        },
+        "call": {
+          "en": "Link event",
+          "fr": "Événement de lien"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "No data-attribute script on the app. The developer sets the same pattern in code, e.g. pdp:add-to-cart:sku.",
+          "fr": "Pas de script d’attributs de données dans l’application. Le développeur applique le même modèle dans le code, p. ex. pdp:add-to-cart:sku."
+        }
       }
     },
     {
@@ -1178,6 +1435,22 @@
         "when": "interaction",
         "source": "link.region",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "link.region, set by the developer",
+          "fr": "link.region, défini par le développeur"
+        },
+        "call": {
+          "en": "Link event",
+          "fr": "Événement de lien"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Screen area name, e.g. pdp, header, tab-bar.",
+          "fr": "Nom de la zone de l’écran, p. ex. pdp, header, tab-bar."
+        }
       }
     },
     {
@@ -1219,6 +1492,18 @@
       "check": {
         "when": "event:search performed",
         "source": "search.term"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Search event",
+          "fr": "Événement de recherche"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -1261,6 +1546,18 @@
         "when": "event:promotion clicked",
         "pattern": "^[A-Za-z0-9-]+:.+$",
         "absentOn": "event:promotion viewed"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Promotion events",
+          "fr": "Événements de promotion"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -1298,6 +1595,18 @@
       "ga4": {
         "name": "item_list_name (item)",
         "scope": "Item"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -1340,6 +1649,22 @@
       "check": {
         "when": "every-hit?page.section=media&page.type=article",
         "source": "content.title"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -1380,6 +1705,22 @@
       "check": {
         "when": "every-hit?page.section=media&page.type=article",
         "source": "content.name"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -1422,6 +1763,22 @@
       "check": {
         "when": "every-hit?page.section=media&page.type=article",
         "source": "content.id"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -1463,6 +1820,22 @@
       "check": {
         "when": "every-hit?page.section=media&page.type=article",
         "source": "content.author"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -1505,6 +1878,22 @@
       "check": {
         "when": "every-hit?page.section=media&page.type=article",
         "source": "content.section"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -1547,6 +1936,22 @@
         "when": "every-hit?page.section=media&page.type=article",
         "source": "content.publishDate",
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -1588,6 +1993,22 @@
       "check": {
         "when": "every-hit?page.section=media&page.type=article",
         "pattern": "^[1-9][0-9]*$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -1629,6 +2050,22 @@
       "check": {
         "when": "every-hit?page.section=media&page.type=article",
         "source": "content.characterCount"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -1671,6 +2108,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.name"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -1711,6 +2164,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.producerName"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -1752,6 +2221,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.id"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -1793,6 +2278,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.author"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -1835,6 +2336,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.subject"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -1877,6 +2394,22 @@
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.publishDate",
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -1918,6 +2451,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "pattern": "^[1-9][0-9]*$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -1959,6 +2508,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.length"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -2001,6 +2566,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "pattern": "^(short|long)$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -2043,6 +2624,22 @@
         "source": "campaign.trackingCode",
         "pattern": "^[a-z0-9-]{1,100}$",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "cid / utm_* values from the deep link or push payload",
+          "fr": "Valeurs cid / utm_* du lien profond ou de la notification push"
+        },
+        "call": {
+          "en": "Passed on the first event after the open",
+          "fr": "Transmis avec le premier événement après l’ouverture"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "App has no URL to read. The app code must read the link and pass the values.",
+          "fr": "L’application n’a pas d’adresse à lire. Son code doit lire le lien et transmettre les valeurs."
+        }
       }
     },
     {
@@ -2089,6 +2686,18 @@
         "source": "page.name",
         "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.name, set from the screen",
+          "fr": "page.name, défini à partir de l’écran"
+        },
+        "call": {
+          "en": "Screen view event",
+          "fr": "Événement de vue d’écran"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2130,6 +2739,18 @@
         "when": "page-view",
         "source": "page.type",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.type, set per screen",
+          "fr": "page.type, défini pour chaque écran"
+        },
+        "call": {
+          "en": "Screen view event",
+          "fr": "Événement de vue d’écran"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2172,6 +2793,18 @@
         "source": "page.section",
         "pattern": "^(wiki|shop|media)$",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.section, same site values",
+          "fr": "page.section, mêmes valeurs de site"
+        },
+        "call": {
+          "en": "Screen view event",
+          "fr": "Événement de vue d’écran"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2214,6 +2847,18 @@
         "source": "page.subsection",
         "pattern": "^[a-z0-9-]+$",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "page.subsection, set per screen",
+          "fr": "page.subsection, défini pour chaque écran"
+        },
+        "call": {
+          "en": "Screen view event",
+          "fr": "Événement de vue d’écran"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2256,6 +2901,18 @@
         "when": "page-view",
         "source": "previousPage.name",
         "pattern": "^(wiki|shop|media)(:[a-z0-9-]+)+$"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "previousPage.name, kept by the app's navigation code",
+          "fr": "previousPage.name, conservé par le code de navigation de l’application"
+        },
+        "call": {
+          "en": "Screen view event, after the first screen",
+          "fr": "Événement de vue d’écran, après le premier écran"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2298,6 +2955,22 @@
         "when": "page-view",
         "source": "previousPage.percentViewed",
         "pattern": "^\\d{1,3}$"
+      },
+      "mobile": {
+        "scope": "web",
+        "source": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "call": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "status": "na",
+        "notes": {
+          "en": "See eVar8.",
+          "fr": "Voir eVar8."
+        }
       }
     },
     {
@@ -2341,6 +3014,22 @@
         "source": "page.urlClean",
         "pattern": "^https?://[^?#]+$",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "web",
+        "source": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "call": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "status": "na",
+        "notes": {
+          "en": "Web address. No app equivalent.",
+          "fr": "Adresse Web. Aucun équivalent dans l’application."
+        }
       }
     },
     {
@@ -2378,6 +3067,18 @@
       "ga4": {
         "name": "client_id (built in; a different identifier)",
         "scope": "User"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Identity extension (ECID)",
+          "fr": "Extension Identity (ECID)"
+        },
+        "call": {
+          "en": "Screen view event",
+          "fr": "Événement de vue d’écran"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2424,6 +3125,18 @@
         "when": "interaction",
         "source": "event",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Event name, as on web",
+          "fr": "Nom de l’événement, comme sur le Web"
+        },
+        "call": {
+          "en": "Every event",
+          "fr": "Chaque événement"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2471,6 +3184,18 @@
         "when": "interaction",
         "source": "link.name|link.text",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "link.name, set by the developer on tap",
+          "fr": "link.name, défini par le développeur au toucher"
+        },
+        "call": {
+          "en": "Link event",
+          "fr": "Événement de lien"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2518,6 +3243,18 @@
         "when": "interaction",
         "source": "link.region",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "link.region, set by the developer",
+          "fr": "link.region, défini par le développeur"
+        },
+        "call": {
+          "en": "Link event",
+          "fr": "Événement de lien"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2562,6 +3299,18 @@
       "check": {
         "when": "event:search performed",
         "source": "search.term"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Search event",
+          "fr": "Événement de recherche"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -2605,6 +3354,22 @@
         "when": "page-view?page.section=media&page.type=article",
         "source": "content.title",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -2646,6 +3411,22 @@
         "when": "page-view?page.section=media&page.type=article",
         "source": "content.name",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -2689,6 +3470,22 @@
         "when": "page-view?page.section=media&page.type=article",
         "source": "content.id",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -2731,6 +3528,22 @@
         "when": "page-view?page.section=media&page.type=article",
         "source": "content.author",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -2774,6 +3587,22 @@
         "when": "page-view?page.section=media&page.type=article",
         "source": "content.section",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -2817,6 +3646,22 @@
         "source": "content.publishDate",
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -2859,6 +3704,22 @@
         "when": "page-view?page.section=media&page.type=article",
         "pattern": "^[1-9][0-9]*$",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -2901,6 +3762,22 @@
         "when": "page-view?page.section=media&page.type=article",
         "source": "content.characterCount",
         "absentOn": "interaction"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -2943,6 +3820,22 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.name"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -2984,6 +3877,22 @@
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.producerName",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -3026,6 +3935,22 @@
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.id",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -3068,6 +3993,22 @@
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.author",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -3111,6 +4052,22 @@
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.subject",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -3154,6 +4111,22 @@
         "source": "media.publishDate",
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -3196,6 +4169,22 @@
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "pattern": "^[1-9][0-9]*$",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -3238,6 +4227,22 @@
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "source": "media.length",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -3281,6 +4286,22 @@
         "when": "event:media start,media milestone,media pause,media seek,media complete",
         "pattern": "^(short|long)$",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app plays videos. Same media.* keys.",
+          "fr": "S’applique seulement si l’application lit des vidéos. Mêmes clés media.*."
+        }
       }
     },
     {
@@ -3324,6 +4345,18 @@
         "source": "media.milestone",
         "pattern": "^(10|25|50|75|90|100)$",
         "absentOn": "page-view"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3365,6 +4398,18 @@
       "check": {
         "when": "event:product viewed,cart add,cart remove,cart viewed,checkout started,purchase",
         "source": "productListItems"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "productListItems[]",
+          "fr": "productListItems[]"
+        },
+        "call": {
+          "en": "Commerce events (commerce.* in the XDM payload)",
+          "fr": "Événements de commerce (commerce.* dans les données XDM)"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3411,6 +4456,18 @@
           "scCheckout": "checkout started",
           "purchase": "purchase"
         }
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same actions as web",
+          "fr": "Mêmes actions que sur le Web"
+        },
+        "call": {
+          "en": "Commerce events (commerce.* in the XDM payload)",
+          "fr": "Événements de commerce (commerce.* dans les données XDM)"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3456,6 +4513,18 @@
           "event1": "media start",
           "event2": "media complete"
         }
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3498,6 +4567,22 @@
       "check": {
         "when": "event:content scrolled?content.scrollDepth=75",
         "source": "content.characterCount"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Applies only if the app shows news articles.",
+          "fr": "S’applique seulement si l’application affiche des articles de nouvelles."
+        }
       }
     },
     {
@@ -3537,6 +4622,18 @@
       },
       "check": {
         "when": "event:form submitted"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Same event as web",
+          "fr": "Même événement que sur le Web"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3579,6 +4676,18 @@
       "check": {
         "when": "interaction",
         "source": "link.name"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "link.name present",
+          "fr": "link.name présent"
+        },
+        "call": {
+          "en": "Link event",
+          "fr": "Événement de lien"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3622,6 +4731,18 @@
           "event6": "promotion viewed",
           "event7": "promotion clicked"
         }
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Promotion events",
+          "fr": "Événements de promotion"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3666,6 +4787,18 @@
       "check": {
         "when": "event:media start,media milestone,media pause,media complete",
         "source": "media.secondsWatched"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3705,6 +4838,18 @@
       },
       "check": {
         "when": "event:search performed"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Search event",
+          "fr": "Événement de recherche"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3744,6 +4889,18 @@
       },
       "check": {
         "when": "event:search performed?search.results=0"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Search event",
+          "fr": "Événement de recherche"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3788,6 +4945,22 @@
           "event12": "page scrolled?scroll.depth=50",
           "event13": "page scrolled?scroll.depth=75",
           "event14": "page scrolled?scroll.depth=100"
+        }
+      },
+      "mobile": {
+        "scope": "web",
+        "source": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "call": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "status": "na",
+        "notes": {
+          "en": "Page scroll reach. Screens differ: design separately if wanted.",
+          "fr": "Portée du défilement de la page. Les écrans diffèrent : à concevoir séparément au besoin."
         }
       }
     },
@@ -3834,6 +5007,18 @@
       "check": {
         "when": "event:media start",
         "source": "media.length"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "Same key as web, in the event's data payload",
+          "fr": "Même clé que sur le Web, dans les données de l’événement"
+        },
+        "call": {
+          "en": "Media extension (video events)",
+          "fr": "Extension Media (événements vidéo)"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3874,6 +5059,18 @@
       "ga4": {
         "name": "consent_choice",
         "scope": "Event"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "consent.choice",
+          "fr": "consent.choice"
+        },
+        "call": {
+          "en": "Consent extension, then a consent choice event",
+          "fr": "Extension Consent, puis un événement de choix de consentement"
+        },
+        "status": "proposed"
       }
     },
     {
@@ -3913,6 +5110,22 @@
       },
       "check": {
         "when": "event:file downloaded"
+      },
+      "mobile": {
+        "scope": "web",
+        "source": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "call": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "status": "na",
+        "notes": {
+          "en": "File download links are a wiki feature.",
+          "fr": "Les liens de téléchargement de fichiers sont propres au wiki."
+        }
       }
     },
     {
@@ -3953,6 +5166,588 @@
       },
       "check": {
         "when": "event:exit link clicked"
+      },
+      "mobile": {
+        "scope": "web",
+        "source": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "call": {
+          "en": "n/a",
+          "fr": "s.o."
+        },
+        "status": "na",
+        "notes": {
+          "en": "Exit links. If the app hands off to the browser, event18 could be reused. Not designed.",
+          "fr": "Liens de sortie. Si l’application renvoie vers le navigateur, event18 pourrait être réutilisé. Non conçu."
+        }
+      }
+    },
+    {
+      "adobe": "eVar15",
+      "type": "eVar",
+      "status": "proposed",
+      "reqs": [
+        "BR-22"
+      ],
+      "name": {
+        "en": "Platform",
+        "fr": "Plateforme"
+      },
+      "dl": "app.platform (web sends 'web')",
+      "example": "ios",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit",
+        "fr": "Chaque hit"
+      },
+      "meaning": {
+        "en": "Whether the hit came from the web, iOS or Android.",
+        "fr": "Indique si le hit vient du Web, d’iOS ou d’Android."
+      },
+      "metrics": {
+        "en": "Visits, orders, revenue, cart additions",
+        "fr": "Visites, commandes, revenus, ajouts au panier"
+      },
+      "why": {
+        "en": "eVar: describes context, sent on every hit. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : décrit le contexte, envoyée sur chaque hit. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "platform (built in)",
+        "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
+      },
+      "mobile": {
+        "scope": "both",
+        "source": {
+          "en": "app.platform, a constant per build",
+          "fr": "app.platform, une constante par version compilée"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Lets one report suite or CJA data view split web from app. Web must send 'web' too.",
+          "fr": "Permet à une suite de rapports ou à une vue de données CJA de séparer le Web de l’application. Le Web doit aussi envoyer « web »."
+        }
+      }
+    },
+    {
+      "adobe": "eVar16",
+      "type": "eVar",
+      "status": "proposed",
+      "reqs": [
+        "BR-22"
+      ],
+      "name": {
+        "en": "App version",
+        "fr": "Version de l’application"
+      },
+      "dl": "app.version",
+      "example": "4.12.1",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit",
+        "fr": "Chaque hit"
+      },
+      "meaning": {
+        "en": "The release of the app that sent the hit.",
+        "fr": "La version de l’application qui a envoyé le hit."
+      },
+      "metrics": {
+        "en": "Visits, crashes, orders by version",
+        "fr": "Visites, plantages, commandes par version"
+      },
+      "why": {
+        "en": "eVar: describes context, sent on every hit. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : décrit le contexte, envoyée sur chaque hit. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "app_version (built in)",
+        "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
+      },
+      "mobile": {
+        "scope": "app",
+        "source": {
+          "en": "app.version, from the build",
+          "fr": "app.version, tiré de la version compilée"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Old versions keep sending old data, so keep this on every hit.",
+          "fr": "Les anciennes versions continuent d’envoyer des données anciennes : la garder sur chaque hit."
+        }
+      }
+    },
+    {
+      "adobe": "eVar17",
+      "type": "eVar",
+      "status": "proposed",
+      "reqs": [
+        "BR-22"
+      ],
+      "name": {
+        "en": "OS version",
+        "fr": "Version du système d’exploitation"
+      },
+      "dl": "app.osVersion",
+      "example": "17.2",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit",
+        "fr": "Chaque hit"
+      },
+      "meaning": {
+        "en": "The operating system version on the device.",
+        "fr": "La version du système d’exploitation de l’appareil."
+      },
+      "metrics": {
+        "en": "Visits, orders by version",
+        "fr": "Visites, commandes par version"
+      },
+      "why": {
+        "en": "eVar: describes context, sent on every hit. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : décrit le contexte, envoyée sur chaque hit. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "operating_system_version (built in)",
+        "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
+      },
+      "mobile": {
+        "scope": "app",
+        "source": {
+          "en": "app.osVersion, from the device",
+          "fr": "app.osVersion, lu sur l’appareil"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Helps find bugs tied to an operating system release.",
+          "fr": "Aide à repérer les bogues liés à une version du système d’exploitation."
+        }
+      }
+    },
+    {
+      "adobe": "eVar18",
+      "type": "eVar",
+      "status": "proposed",
+      "reqs": [
+        "BR-22"
+      ],
+      "name": {
+        "en": "Device type",
+        "fr": "Type d’appareil"
+      },
+      "dl": "app.deviceType",
+      "example": "phone",
+      "expiry": "Never",
+      "allocation": "Most recent",
+      "setOn": {
+        "en": "Every hit",
+        "fr": "Chaque hit"
+      },
+      "meaning": {
+        "en": "Phone or tablet.",
+        "fr": "Téléphone ou tablette."
+      },
+      "metrics": {
+        "en": "Visits, orders by device type",
+        "fr": "Visites, commandes par type d’appareil"
+      },
+      "why": {
+        "en": "eVar: describes context, sent on every hit. Never expires. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "eVar : décrit le contexte, envoyée sur chaque hit. N’expire jamais. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+      },
+      "ga4": {
+        "name": "device_category (built in)",
+        "scope": "Event"
+      },
+      "avoid": {
+        "en": "Instances, Occurrences",
+        "fr": "Instances, Occurrences"
+      },
+      "mobile": {
+        "scope": "app",
+        "source": {
+          "en": "app.deviceType, from the device",
+          "fr": "app.deviceType, lu sur l’appareil"
+        },
+        "call": {
+          "en": "Every hit",
+          "fr": "Chaque hit"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Phone or tablet. Web uses the browser's device report.",
+          "fr": "Téléphone ou tablette. Le Web utilise le rapport d’appareils du navigateur."
+        }
+      }
+    },
+    {
+      "adobe": "event19",
+      "type": "event",
+      "status": "proposed",
+      "reqs": [
+        "BR-22",
+        "BR-11"
+      ],
+      "name": {
+        "en": "Push notification opened",
+        "fr": "Notification push ouverte"
+      },
+      "dl": "push notification opened (campaign.messageId)",
+      "example": "event19",
+      "expiry": "—",
+      "allocation": "—",
+      "setOn": {
+        "en": "The app opens from a push notification",
+        "fr": "L’application s’ouvre à partir d’une notification push"
+      },
+      "meaning": {
+        "en": "Counts app opens that start from a push notification.",
+        "fr": "Compte les ouvertures de l’application qui partent d’une notification push."
+      },
+      "metrics": {
+        "en": "Campaign tracking code, visits, orders",
+        "fr": "Code de suivi de campagne, visites, commandes"
+      },
+      "why": {
+        "en": "Event: counts an action.",
+        "fr": "Événement : compte une action."
+      },
+      "ga4": {
+        "name": "notification_open",
+        "scope": "Event"
+      },
+      "mobile": {
+        "scope": "app",
+        "source": {
+          "en": "campaign.messageId and cid from the push payload",
+          "fr": "campaign.messageId et cid, tirés du contenu de la notification push"
+        },
+        "call": {
+          "en": "Messaging extension or a link event",
+          "fr": "Extension Messaging ou événement de lien"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Credit the open to the campaign tracking code (campaign variable).",
+          "fr": "Attribuer l’ouverture au code de suivi de campagne (variable campaign)."
+        }
+      }
+    },
+    {
+      "adobe": "event20",
+      "type": "event",
+      "status": "proposed",
+      "reqs": [
+        "BR-22",
+        "BR-11"
+      ],
+      "name": {
+        "en": "Deep link opened",
+        "fr": "Lien profond ouvert"
+      },
+      "dl": "deep link opened (link.url)",
+      "example": "event20",
+      "expiry": "—",
+      "allocation": "—",
+      "setOn": {
+        "en": "The app opens from a link",
+        "fr": "L’application s’ouvre à partir d’un lien"
+      },
+      "meaning": {
+        "en": "Counts app opens that start from a link.",
+        "fr": "Compte les ouvertures de l’application qui partent d’un lien."
+      },
+      "metrics": {
+        "en": "Campaign tracking code, visits, orders",
+        "fr": "Code de suivi de campagne, visites, commandes"
+      },
+      "why": {
+        "en": "Event: counts an action.",
+        "fr": "Événement : compte une action."
+      },
+      "ga4": {
+        "name": "campaign_details",
+        "scope": "Event"
+      },
+      "mobile": {
+        "scope": "app",
+        "source": {
+          "en": "link.url, read by the app",
+          "fr": "link.url, lu par l’application"
+        },
+        "call": {
+          "en": "Link event",
+          "fr": "Événement de lien"
+        },
+        "status": "proposed",
+        "notes": {
+          "en": "Pass cid or utm_* values to the campaign variable on the same hit.",
+          "fr": "Transmettre les valeurs cid ou utm_* à la variable campaign sur le même hit."
+        }
+      }
+    }
+  ],
+  "mobileComparison": [
+    {
+      "topic": {
+        "en": "Library",
+        "fr": "Bibliothèque"
+      },
+      "web": {
+        "en": "Adobe Web SDK in the page, through tag management",
+        "fr": "SDK Web d’Adobe dans la page, par la gestion des balises"
+      },
+      "app": {
+        "en": "Adobe Experience Platform Mobile SDK in iOS and Android, with the Edge Network, Identity, Consent and Lifecycle extensions (plus Media and Messaging if used)",
+        "fr": "SDK mobile d’Adobe Experience Platform dans iOS et Android, avec les extensions Edge Network, Identity, Consent et Lifecycle (plus Media et Messaging au besoin)"
+      },
+      "confirm": {
+        "en": "Final extension list",
+        "fr": "Liste finale des extensions"
+      }
+    },
+    {
+      "topic": {
+        "en": "Where hits go",
+        "fr": "Destination des hits"
+      },
+      "web": {
+        "en": "Datastream, then Adobe Analytics and Customer Journey Analytics",
+        "fr": "Flux de données, puis Adobe Analytics et Customer Journey Analytics"
+      },
+      "app": {
+        "en": "The same datastream, or a separate one for the app",
+        "fr": "Le même flux de données, ou un flux distinct pour l’application"
+      },
+      "confirm": {
+        "en": "One datastream or two",
+        "fr": "Un flux ou deux"
+      }
+    },
+    {
+      "topic": {
+        "en": "Data layer",
+        "fr": "Couche de données"
+      },
+      "web": {
+        "en": "adobeDataLayer and dataLayer objects on the page",
+        "fr": "Objets adobeDataLayer et dataLayer dans la page"
+      },
+      "app": {
+        "en": "No page object. The app builds the same keys (page.name, link.name, products...) and sends them in each event",
+        "fr": "Pas d’objet de page. L’application construit les mêmes clés (page.name, link.name, products...) et les envoie dans chaque événement"
+      },
+      "confirm": {
+        "en": "Who owns the key list on each platform",
+        "fr": "Qui tient la liste des clés sur chaque plateforme"
+      }
+    },
+    {
+      "topic": {
+        "en": "Page vs screen",
+        "fr": "Page ou écran"
+      },
+      "web": {
+        "en": "A page view hit on load, with page.name",
+        "fr": "Un hit de page vue au chargement, avec page.name"
+      },
+      "app": {
+        "en": "A screen view event on each screen, same page.name pattern (site:subsection:page)",
+        "fr": "Un événement de vue d’écran à chaque écran, avec le même modèle de page.name (site:sous-section:page)"
+      },
+      "confirm": {
+        "en": "Which XDM field carries the screen name into pageName",
+        "fr": "Quel champ XDM porte le nom de l’écran jusqu’à pageName"
+      }
+    },
+    {
+      "topic": {
+        "en": "Links",
+        "fr": "Liens"
+      },
+      "web": {
+        "en": "data-region, data-module and data-link-name read by a script",
+        "fr": "data-region, data-module et data-link-name, lus par un script"
+      },
+      "app": {
+        "en": "The developer sets link.name and link.region in code on tap",
+        "fr": "Le développeur définit link.name et link.region dans le code, au toucher"
+      },
+      "confirm": {
+        "en": "Naming list for app screens",
+        "fr": "Liste de noms pour les écrans de l’application"
+      }
+    },
+    {
+      "topic": {
+        "en": "Identity",
+        "fr": "Identité"
+      },
+      "web": {
+        "en": "ECID from the Web SDK",
+        "fr": "ECID du SDK Web"
+      },
+      "app": {
+        "en": "ECID from the Identity extension. Customer ID on sign-in",
+        "fr": "ECID de l’extension Identity. Identifiant client à la connexion"
+      },
+      "confirm": {
+        "en": "Whether the same ECID is shared between web and app",
+        "fr": "Si le même ECID est partagé entre le Web et l’application"
+      }
+    },
+    {
+      "topic": {
+        "en": "Consent",
+        "fr": "Consentement"
+      },
+      "web": {
+        "en": "Consent choice event and gating on web",
+        "fr": "Événement de choix de consentement et blocage sur le Web"
+      },
+      "app": {
+        "en": "Consent extension, plus operating system permissions",
+        "fr": "Extension Consent, plus les autorisations du système d’exploitation"
+      },
+      "confirm": {
+        "en": "Whether iOS App Tracking prompts apply to this app",
+        "fr": "Si les invites de suivi d’iOS s’appliquent à cette application"
+      }
+    },
+    {
+      "topic": {
+        "en": "Campaigns",
+        "fr": "Campagnes"
+      },
+      "web": {
+        "en": "cid and utm_* read from the page address",
+        "fr": "cid et utm_* lus dans l’adresse de la page"
+      },
+      "app": {
+        "en": "Read from the deep link or push payload by the app and passed to the campaign variable",
+        "fr": "Lus dans le lien profond ou le contenu de la notification push par l’application, puis transmis à la variable de campagne"
+      },
+      "confirm": {
+        "en": "Deep link scheme",
+        "fr": "Schéma des liens profonds"
+      }
+    },
+    {
+      "topic": {
+        "en": "Lifecycle",
+        "fr": "Cycle de vie"
+      },
+      "web": {
+        "en": "Not applicable",
+        "fr": "Sans objet"
+      },
+      "app": {
+        "en": "Lifecycle extension reports installs, launches, upgrades and crashes automatically. Not part of the eVar list",
+        "fr": "L’extension Lifecycle consigne automatiquement les installations, ouvertures, mises à jour et plantages. Ne fait pas partie de la liste des eVars"
+      },
+      "confirm": {
+        "en": "Which lifecycle metrics are switched on in the report suite",
+        "fr": "Quelles mesures de cycle de vie sont activées dans la suite de rapports"
+      }
+    },
+    {
+      "topic": {
+        "en": "Offline",
+        "fr": "Hors ligne"
+      },
+      "web": {
+        "en": "Not applicable",
+        "fr": "Sans objet"
+      },
+      "app": {
+        "en": "Events queue on the device when offline and send later",
+        "fr": "Les événements s’accumulent sur l’appareil hors ligne et sont envoyés plus tard"
+      },
+      "confirm": {
+        "en": "Report suite timestamp setting for late hits",
+        "fr": "Réglage d’horodatage de la suite de rapports pour les hits tardifs"
+      }
+    },
+    {
+      "topic": {
+        "en": "Versions",
+        "fr": "Versions"
+      },
+      "web": {
+        "en": "One live version",
+        "fr": "Une seule version en ligne"
+      },
+      "app": {
+        "en": "Many app versions live at once. Send app.version on every hit",
+        "fr": "Plusieurs versions de l’application en ligne en même temps. Envoyer app.version sur chaque hit"
+      },
+      "confirm": {
+        "en": "Minimum supported version",
+        "fr": "Version minimale prise en charge"
+      }
+    },
+    {
+      "topic": {
+        "en": "Testing",
+        "fr": "Tests"
+      },
+      "web": {
+        "en": "Automated checks against the mock Edge Network, plus DevTools",
+        "fr": "Vérifications automatisées contre l’Edge Network simulé, plus les outils de développement du navigateur"
+      },
+      "app": {
+        "en": "Adobe Assurance on test builds, plus a proxy tool. The SDR compliance checker would need a feed of app hits",
+        "fr": "Adobe Assurance sur les versions de test, plus un outil de proxy. Le vérificateur de conformité du SDR aurait besoin d’un flux de hits de l’application"
+      },
+      "confirm": {
+        "en": "Check rule runner for app",
+        "fr": "Exécuteur des règles de vérification pour l’application"
+      }
+    },
+    {
+      "topic": {
+        "en": "Reporting",
+        "fr": "Rapports"
+      },
+      "web": {
+        "en": "Report suite and CJA data view",
+        "fr": "Suite de rapports et vue de données CJA"
+      },
+      "app": {
+        "en": "Same report suite or a global report suite, split by eVar15 (platform)",
+        "fr": "La même suite de rapports ou une suite globale, séparée par eVar15 (plateforme)"
+      },
+      "confirm": {
+        "en": "Report suite design",
+        "fr": "Conception des suites de rapports"
       }
     }
   ]

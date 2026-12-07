@@ -94,12 +94,8 @@ Added to the page object on the page types listed. Values are English on both la
 | `content.id` | string | Yes | English slug | `how-this-sites-data-layer-works` |
 | `content.title` | string | Yes | English title | `How This Site's Data Layer Works` |
 | `content.category` | string | Yes | Free text from the post's frontmatter | `Data layer design` |
-| `content.tags` | array of strings | No | English tags | `["dataLayer", "GA4"]` |
-| `content.platform` | string | Yes | `Adobe`, `Google`, `Both`, `Other` | `Both` |
 | `content.publishDate` | string | Yes | ISO date | `2026-10-29` |
-| `content.updatedDate` | string | No | ISO date | `2026-10-29` |
 | `content.author` | string | Yes | Author's public name | `Mark Dykeman` |
-| `content.wordCount` | number | Yes | Words in this version | `564` |
 
 ### 6.2 `content` on news stories (`page.name` = `media:article:*`)
 

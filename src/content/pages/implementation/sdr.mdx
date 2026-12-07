@@ -2,7 +2,7 @@
 title: "Solution Design Reference (SDR)"
 description: "The Adobe-first solution design reference for the demo sites: every variable, the requirement it answers, its data layer source, expiry and allocation, and its GA4 equivalent. Also as an Excel workbook."
 pubDate: 2026-11-02
-updatedDate: 2026-11-29
+updatedDate: 2026-12-07
 category: Implementation artifacts
 tags: [SDR, Adobe Analytics, eVars, props, GA4, tracking plan]
 platform: Both
@@ -13,8 +13,8 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 | Property | Value |
 |---|---|
 | **Document** | Solution design reference, markdanalytics.ca demo sites |
-| **Version** | 1.8, 29 November 2026 (a page with no subsection now sends `none` in eVar4 and prop4, so a hit can't keep an earlier page's subsection; 1.7: the news story article variables eVar31 to eVar38 and prop31 to prop38, article read, the video variables eVar41 to eVar49 and prop42 to prop50, video start and complete, video seconds watched and video length, the campaign tracking code, internal promotions (eVar25, event6, event7) and the contact form lead are now sent, each with a check rule for the SDR compliance checker; the product list eVar26, the ECID, the customer ID and the consent choice event stay proposed; the article length example is 770, the count the page really sends; version 1.6 changes: link names, location and the named link click now also come from the wiki: header, footer, home page and the text of pages; file downloads and links to other sites send their own events, event17 and event18; version 1.5 changes: business-user view gains guidance on which page name to use, a "Don't pair it with" column and an "Example on this page" column; BR-10 reworded; consent choice event proposed; version 1.4 changes: variables renumbered into subject blocks, a prop and its eVar sharing a number; site section now says which site, with a new subsection; page URL, interaction, ECID, customer ID, article name and video name added; expiry changes; the language match variable is dropped) |
-| **Status** | 77 rows live, 5 proposed |
+| **Version** | 1.9, 7 December 2026 (mobile app, proposed only: five mobile columns on every row, six new rows (eVar15 to eVar18, event19, event20) and requirement BR-22; 1.8, 29 November 2026: a page with no subsection now sends `none` in eVar4 and prop4, so a hit can't keep an earlier page's subsection; 1.7: the news story article variables eVar31 to eVar38 and prop31 to prop38, article read, the video variables eVar41 to eVar49 and prop42 to prop50, video start and complete, video seconds watched and video length, the campaign tracking code, internal promotions (eVar25, event6, event7) and the contact form lead are now sent, each with a check rule for the SDR compliance checker; the product list eVar26, the ECID, the customer ID and the consent choice event stay proposed; the article length example is 770, the count the page really sends; version 1.6 changes: link names, location and the named link click now also come from the wiki: header, footer, home page and the text of pages; file downloads and links to other sites send their own events, event17 and event18; version 1.5 changes: business-user view gains guidance on which page name to use, a "Don't pair it with" column and an "Example on this page" column; BR-10 reworded; consent choice event proposed; version 1.4 changes: variables renumbered into subject blocks, a prop and its eVar sharing a number; site section now says which site, with a new subsection; page URL, interaction, ECID, customer ID, article name and video name added; expiry changes; the language match variable is dropped) |
+| **Status** | 78 rows live, 11 proposed |
 | **Owner** | Mark Dykeman, analytics lead |
 | **Download** | [Excel workbook (English)](/downloads/markdanalytics-sdr-en.xlsx) · [Excel (français)](/downloads/markdanalytics-sdr-fr.xlsx) |
 | **Built from** | [Business requirements](/implementation/business-requirements/) |
@@ -43,6 +43,14 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 <SdrTable view="full" />
 
 **Live** means the value is sent today and checked by the site's automated tests against the mock Edge Network. That proves what the browser sends, not how Adobe processes it: the report suite settings still need verifying in a real Adobe environment. **Proposed** means designed and agreed, not yet built.
+
+## Mobile app (proposed)
+
+**This SDR describes a web implementation.** Notes on a mobile app implementation are planned, but not started. To make the gap visible, the last five columns of the table above say, row by row, whether a variable would also apply to an iOS and Android app, where the app would get the value, and when it would send it. The six new rows (eVar15 to eVar18, event19, event20) answer requirement BR-22; all but eVar15 (platform, which the web sends too) are app-only. Every mobile entry is Proposed or Not applicable: none of it is built or tested in an app.
+
+<SdrTable view="mobile" />
+
+The mobile entries are drawn from Adobe's pages on the Mobile SDK: [installing the SDKs and extensions](https://experienceleague.adobe.com/en/docs/platform-learn/implement-mobile-sdk/app-implementation/install-sdks), [lifecycle data](https://experienceleague.adobe.com/en/docs/platform-learn/implement-mobile-sdk/app-implementation/lifecycle-data), [consent](https://experienceleague.adobe.com/en/docs/platform-learn/implement-mobile-sdk/app-implementation/consent), and [the Edge Network extension's event persistence and batching](https://developer.adobe.com/client-sdks/edge/edge-network/tutorials/batching-edge-events). These links came from a search and were not opened when this page was written: check each one before relying on it.
 
 ## One source, three views, one workbook
 
