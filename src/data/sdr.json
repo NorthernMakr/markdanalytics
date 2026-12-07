@@ -5688,12 +5688,12 @@
         "fr": "Sans objet"
       },
       "app": {
-        "en": "Events queue on the device when offline and send later",
-        "fr": "Les événements s’accumulent sur l’appareil hors ligne et sont envoyés plus tard"
+        "en": "Not confirmed: whether and how the SDK holds events while the device is offline, and sends them later",
+        "fr": "Non confirmé : si le SDK conserve les événements quand l’appareil est hors ligne, et comment il les envoie plus tard"
       },
       "confirm": {
-        "en": "Report suite timestamp setting for late hits",
-        "fr": "Réglage d’horodatage de la suite de rapports pour les hits tardifs"
+        "en": "Offline behaviour of the Edge Network extension (find the Adobe source); report suite timestamp setting for late hits",
+        "fr": "Comportement hors ligne de l’extension Edge Network (trouver la source d’Adobe); réglage d’horodatage de la suite de rapports pour les hits tardifs"
       }
     },
     {
