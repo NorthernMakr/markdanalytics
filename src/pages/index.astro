@@ -99,8 +99,8 @@ const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
     <div class="blog-wrap">
       <h2>{tr(lang, 'What’s covered so far', 'Ce qui est couvert jusqu’ici')}</h2>
       <p class="home-lead">{tr(lang,
-        'The work so far has largely focused on Adobe Analytics. GA4 has an approach page and its variables are in the SDR. A detailed build-out and step-by-step guide for GA4, and everything for CJA, are still to come.',
-        'Jusqu’ici, le travail a surtout porté sur Adobe Analytics. GA4 a sa page d’approche et ses variables figurent dans la SDR. Une mise en œuvre détaillée et un guide étape par étape pour GA4, ainsi que tout ce qui touche CJA, sont encore à venir.')}</p>
+        'The work so far has largely focused on Adobe Analytics. GA4 has an approach page and its variables are in the SDR. A detailed build-out and step-by-step guide for GA4, and everything for CJA, are still to come. Everything here is web analytics.',
+        'Jusqu’ici, le travail a surtout porté sur Adobe Analytics. GA4 a sa page d’approche et ses variables figurent dans la SDR. Une mise en œuvre détaillée et un guide étape par étape pour GA4, ainsi que tout ce qui touche CJA, sont encore à venir. Tout ce qui figure ici relève de l’analytique Web.')}</p>
       <table class="home-status">
         <tbody>
           <tr><th scope="row">Adobe Analytics ({tr(lang, 'with the Web SDK', 'avec le Web SDK')})</th>
@@ -109,6 +109,8 @@ const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
             <td><span class="pill part">{tr(lang, 'Started', 'Commencé')}</span> {tr(lang, 'The approach page is published and the variables are in the SDR. The detailed build-out and step-by-step guide are still to come.', 'La page d’approche est publiée et les variables figurent dans la SDR. La mise en œuvre détaillée et le guide étape par étape sont encore à venir.')}</td></tr>
           <tr><th scope="row">Customer Journey Analytics</th>
             <td><span class="pill todo">{tr(lang, 'To come', 'À venir')}</span> {tr(lang, 'The detailed build-out and step-by-step approach are to come.', 'La mise en œuvre détaillée et l’approche étape par étape sont à venir.')}</td></tr>
+          <tr><th scope="row">{tr(lang, 'Mobile app', 'Application mobile')}</th>
+            <td><span class="pill todo">{tr(lang, 'Planned', 'Prévu')}</span> {tr(lang, 'Notes on a mobile app implementation are planned, but not started.', 'Des notes sur une mise en œuvre pour application mobile sont prévues, mais pas commencées.')}</td></tr>
         </tbody>
       </table>
       <p class="lab-note">{tr(lang,
