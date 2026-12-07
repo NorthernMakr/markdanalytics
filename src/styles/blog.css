@@ -205,6 +205,7 @@
 .post-body table.sdr code { font-size: 12.5px; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
 .status-live { color: #1E6B3A; font-weight: 600; white-space: nowrap; }
 .status-proposed { color: #8A5A00; font-weight: 600; white-space: nowrap; }
+.status-na { color: #5A6472; font-weight: 600; white-space: nowrap; }
 .sdr-meta { font-size: 14px; color: var(--muted); }
 
 /* Confluence-style spec elements: status lozenges, info panels, wireframe figure */

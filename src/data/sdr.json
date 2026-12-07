@@ -5514,5 +5514,241 @@
         }
       }
     }
+  ],
+  "mobileComparison": [
+    {
+      "topic": {
+        "en": "Library",
+        "fr": "Bibliothèque"
+      },
+      "web": {
+        "en": "Adobe Web SDK in the page, through tag management",
+        "fr": "SDK Web d’Adobe dans la page, par la gestion des balises"
+      },
+      "app": {
+        "en": "Adobe Experience Platform Mobile SDK in iOS and Android, with the Edge Network, Identity, Consent and Lifecycle extensions (plus Media and Messaging if used)",
+        "fr": "SDK mobile d’Adobe Experience Platform dans iOS et Android, avec les extensions Edge Network, Identity, Consent et Lifecycle (plus Media et Messaging au besoin)"
+      },
+      "confirm": {
+        "en": "Final extension list",
+        "fr": "Liste finale des extensions"
+      }
+    },
+    {
+      "topic": {
+        "en": "Where hits go",
+        "fr": "Destination des hits"
+      },
+      "web": {
+        "en": "Datastream, then Adobe Analytics and Customer Journey Analytics",
+        "fr": "Flux de données, puis Adobe Analytics et Customer Journey Analytics"
+      },
+      "app": {
+        "en": "The same datastream, or a separate one for the app",
+        "fr": "Le même flux de données, ou un flux distinct pour l’application"
+      },
+      "confirm": {
+        "en": "One datastream or two",
+        "fr": "Un flux ou deux"
+      }
+    },
+    {
+      "topic": {
+        "en": "Data layer",
+        "fr": "Couche de données"
+      },
+      "web": {
+        "en": "adobeDataLayer and dataLayer objects on the page",
+        "fr": "Objets adobeDataLayer et dataLayer dans la page"
+      },
+      "app": {
+        "en": "No page object. The app builds the same keys (page.name, link.name, products...) and sends them in each event",
+        "fr": "Pas d’objet de page. L’application construit les mêmes clés (page.name, link.name, products...) et les envoie dans chaque événement"
+      },
+      "confirm": {
+        "en": "Who owns the key list on each platform",
+        "fr": "Qui tient la liste des clés sur chaque plateforme"
+      }
+    },
+    {
+      "topic": {
+        "en": "Page vs screen",
+        "fr": "Page ou écran"
+      },
+      "web": {
+        "en": "A page view hit on load, with page.name",
+        "fr": "Un hit de page vue au chargement, avec page.name"
+      },
+      "app": {
+        "en": "A screen view event on each screen, same page.name pattern (site:subsection:page)",
+        "fr": "Un événement de vue d’écran à chaque écran, avec le même modèle de page.name (site:sous-section:page)"
+      },
+      "confirm": {
+        "en": "Which XDM field carries the screen name into pageName",
+        "fr": "Quel champ XDM porte le nom de l’écran jusqu’à pageName"
+      }
+    },
+    {
+      "topic": {
+        "en": "Links",
+        "fr": "Liens"
+      },
+      "web": {
+        "en": "data-region, data-module and data-link-name read by a script",
+        "fr": "data-region, data-module et data-link-name, lus par un script"
+      },
+      "app": {
+        "en": "The developer sets link.name and link.region in code on tap",
+        "fr": "Le développeur définit link.name et link.region dans le code, au toucher"
+      },
+      "confirm": {
+        "en": "Naming list for app screens",
+        "fr": "Liste de noms pour les écrans de l’application"
+      }
+    },
+    {
+      "topic": {
+        "en": "Identity",
+        "fr": "Identité"
+      },
+      "web": {
+        "en": "ECID from the Web SDK",
+        "fr": "ECID du SDK Web"
+      },
+      "app": {
+        "en": "ECID from the Identity extension. Customer ID on sign-in",
+        "fr": "ECID de l’extension Identity. Identifiant client à la connexion"
+      },
+      "confirm": {
+        "en": "Whether the same ECID is shared between web and app",
+        "fr": "Si le même ECID est partagé entre le Web et l’application"
+      }
+    },
+    {
+      "topic": {
+        "en": "Consent",
+        "fr": "Consentement"
+      },
+      "web": {
+        "en": "Consent choice event and gating on web",
+        "fr": "Événement de choix de consentement et blocage sur le Web"
+      },
+      "app": {
+        "en": "Consent extension, plus operating system permissions",
+        "fr": "Extension Consent, plus les autorisations du système d’exploitation"
+      },
+      "confirm": {
+        "en": "Whether iOS App Tracking prompts apply to this app",
+        "fr": "Si les invites de suivi d’iOS s’appliquent à cette application"
+      }
+    },
+    {
+      "topic": {
+        "en": "Campaigns",
+        "fr": "Campagnes"
+      },
+      "web": {
+        "en": "cid and utm_* read from the page address",
+        "fr": "cid et utm_* lus dans l’adresse de la page"
+      },
+      "app": {
+        "en": "Read from the deep link or push payload by the app and passed to the campaign variable",
+        "fr": "Lus dans le lien profond ou le contenu de la notification push par l’application, puis transmis à la variable de campagne"
+      },
+      "confirm": {
+        "en": "Deep link scheme",
+        "fr": "Schéma des liens profonds"
+      }
+    },
+    {
+      "topic": {
+        "en": "Lifecycle",
+        "fr": "Cycle de vie"
+      },
+      "web": {
+        "en": "Not applicable",
+        "fr": "Sans objet"
+      },
+      "app": {
+        "en": "Lifecycle extension reports installs, launches, upgrades and crashes automatically. Not part of the eVar list",
+        "fr": "L’extension Lifecycle consigne automatiquement les installations, ouvertures, mises à jour et plantages. Ne fait pas partie de la liste des eVars"
+      },
+      "confirm": {
+        "en": "Which lifecycle metrics are switched on in the report suite",
+        "fr": "Quelles mesures de cycle de vie sont activées dans la suite de rapports"
+      }
+    },
+    {
+      "topic": {
+        "en": "Offline",
+        "fr": "Hors ligne"
+      },
+      "web": {
+        "en": "Not applicable",
+        "fr": "Sans objet"
+      },
+      "app": {
+        "en": "Events queue on the device when offline and send later",
+        "fr": "Les événements s’accumulent sur l’appareil hors ligne et sont envoyés plus tard"
+      },
+      "confirm": {
+        "en": "Report suite timestamp setting for late hits",
+        "fr": "Réglage d’horodatage de la suite de rapports pour les hits tardifs"
+      }
+    },
+    {
+      "topic": {
+        "en": "Versions",
+        "fr": "Versions"
+      },
+      "web": {
+        "en": "One live version",
+        "fr": "Une seule version en ligne"
+      },
+      "app": {
+        "en": "Many app versions live at once. Send app.version on every hit",
+        "fr": "Plusieurs versions de l’application en ligne en même temps. Envoyer app.version sur chaque hit"
+      },
+      "confirm": {
+        "en": "Minimum supported version",
+        "fr": "Version minimale prise en charge"
+      }
+    },
+    {
+      "topic": {
+        "en": "Testing",
+        "fr": "Tests"
+      },
+      "web": {
+        "en": "Automated checks against the mock Edge Network, plus DevTools",
+        "fr": "Vérifications automatisées contre l’Edge Network simulé, plus les outils de développement du navigateur"
+      },
+      "app": {
+        "en": "Adobe Assurance on test builds, plus a proxy tool. The SDR compliance checker would need a feed of app hits",
+        "fr": "Adobe Assurance sur les versions de test, plus un outil de proxy. Le vérificateur de conformité du SDR aurait besoin d’un flux de hits de l’application"
+      },
+      "confirm": {
+        "en": "Check rule runner for app",
+        "fr": "Exécuteur des règles de vérification pour l’application"
+      }
+    },
+    {
+      "topic": {
+        "en": "Reporting",
+        "fr": "Rapports"
+      },
+      "web": {
+        "en": "Report suite and CJA data view",
+        "fr": "Suite de rapports et vue de données CJA"
+      },
+      "app": {
+        "en": "Same report suite or a global report suite, split by eVar15 (platform)",
+        "fr": "La même suite de rapports ou une suite globale, séparée par eVar15 (plateforme)"
+      },
+      "confirm": {
+        "en": "Report suite design",
+        "fr": "Conception des suites de rapports"
+      }
+    }
   ]
 }
