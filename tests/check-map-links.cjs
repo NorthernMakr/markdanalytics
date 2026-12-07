@@ -15,9 +15,9 @@ const FORMAT = /^[a-z0-9-]+(:[a-z0-9-]+)*$/;
 
 const LANGS = {
   en: { ga4: '/process/google-analytics-approach/', adobe: '/process/adobe-analytics-approach/', home: '/', step: 'Custom dimensions',
-    dest: '/process/variable-setup/', partial: '(partial or simulated)', planned: '(planned)' },
+    dest: '/process/variable-setup/', partial: '(partly built)', planned: '(planned)' },
   fr: { ga4: '/fr/processus/approche-google-analytics/', adobe: '/fr/processus/approche-adobe-analytics/', home: '/fr/', step: 'Dimensions personnalisées',
-    dest: '/fr/processus/configuration-des-variables/', partial: '(partiel ou simulé)', planned: '(prévu)' },
+    dest: '/fr/processus/configuration-des-variables/', partial: '(en partie construit)', planned: '(prévu)' },
 };
 const STEPS = { en: ['Property and data stream', 'Enhanced measurement', 'Consent mode'], fr: ['Propriété et flux de données', 'Mesure améliorée', 'Mode de consentement'] };
 const STEP_PLANNED = { en: 'Permissions', fr: 'Autorisations' };

@@ -200,4 +200,4 @@ For Google, Tag Assistant shows the default and the update as consent events, an
 | Data layers | Nothing that directly identifies a person in any field, enforced at build time | Unchanged, plus a consent state per purpose |
 | Location, Global Privacy Control, the consent choice event | None of it exists. Every visitor is treated alike | The rule above |
 
-So the Adobe side collects nothing real, but the Google side does, without asking first. That gap is why this page is marked "partial" on the map: the standard is written, and the build is next.
+So the Adobe side collects nothing real, but the Google side does, without asking first. That gap is why this page is marked "partly built" on the map: the standard is written, and the build is next.

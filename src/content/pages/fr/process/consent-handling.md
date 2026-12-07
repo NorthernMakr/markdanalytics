@@ -200,4 +200,4 @@ Pour Google, Tag Assistant montre la valeur par défaut et la mise à jour comme
 | Couches de données | Rien qui identifie directement une personne dans aucun champ, vérifié à la compilation | Inchangé, plus un état de consentement par finalité |
 | Lieu, Global Privacy Control, événement de choix de consentement | Rien de tout cela n’existe. Tous les visiteurs sont traités pareil | La règle ci-dessus |
 
-Le côté Adobe ne recueille donc rien de réel, mais le côté Google, oui, sans demander d’abord. C’est à cause de cet écart que cette page porte l’état « partiel » sur la carte : la norme est rédigée, et la construction est la prochaine étape.
+Le côté Adobe ne recueille donc rien de réel, mais le côté Google, oui, sans demander d’abord. C’est à cause de cet écart que cette page porte l’état « en partie construit » sur la carte : la norme est rédigée, et la construction est la prochaine étape.

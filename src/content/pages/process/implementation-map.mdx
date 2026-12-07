@@ -22,6 +22,7 @@ Select any coloured box to go to the page where this site does that step.
 - **The SDR is the hub.** It holds the variable map and points at the data layer specification. If a variable isn't in the SDR, no stream should be building it.
 - **Streams 1 and 2 are sequences.** Platform setup comes first because the tags need somewhere to send data: the Web SDK is configured with a datastream, so the datastream has to exist ([Adobe: implement Analytics with the Web SDK tag extension](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension)).
 - **Streams 3 and 4 are sets of deliverables.** They have no fixed order. Documentation can start on day one; maintenance has nothing to check until data flows.
+- **Four statuses.** **On this site**: built and running or published here. **Simulated**: works here through a stand-in, because there is no Adobe account, so nothing is configured inside Adobe (explained below). **Partly built**: some of it exists and some doesn't, for example a standard that is written but not yet built. **Planned**: not on the site yet.
 - **Maintenance feeds back.** What QA, monitoring and audits find goes back into the SDR, so the SDR stays the record of what is true now.
 
 ## The four streams
@@ -38,7 +39,7 @@ Select any coloured box to go to the page where this site does that step.
 
 <div class="panel warn">
 
-I don't have access to an Adobe Experience Cloud account for this site. So the Adobe boxes in streams 1 and 2 are marked **partial or simulated**, and this is what that means.
+I don't have access to an Adobe Experience Cloud account for this site. So the Adobe boxes that would need one (the datastream, the Web SDK extension, data elements and rules) are marked **simulated**, and this is what that means.
 
 </div>
 
