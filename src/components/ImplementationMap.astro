@@ -13,11 +13,12 @@
 //            Pass `list` with the table to have both.
 // To change a box: edit STREAMS below. `status` is what this site has today:
 //   live     built and running or published here
-//   partial  partly covered, or simulated because there's no Adobe account
-//   planned  not on the site yet
+//   simulated  works here through a stand-in, because there's no Adobe account (nothing is configured in Adobe)
+//   partial    partly built: some of it exists, some doesn't
+//   planned    not on the site yet
 import { langFromPath, localize, tr, type Lang } from '../i18n';
 
-type Status = 'live' | 'partial' | 'planned';
+type Status = 'live' | 'simulated' | 'partial' | 'planned';
 interface Box { label: { en: string; fr: string }; status: Status; href?: string; hash?: { en: string; fr: string }; note: { en: string; fr: string } }
 interface Stream { title: { en: string; fr: string }; ordered: boolean; boxes: Box[] }
 
@@ -49,7 +50,7 @@ const ADOBE_STREAMS: Stream[] = [
       note: { en: 'How variables are set up in Adobe Analytics, CJA and GA4', fr: 'Comment configurer les variables dans Adobe Analytics, CJA et GA4' } },
     { label: { en: 'XDM schema (if CJA)', fr: 'Schéma XDM (si CJA)' }, status: 'partial', href: VARS, hash: { en: 'customer-journey-analytics', fr: 'customer-journey-analytics' },
       note: { en: 'Standard XDM fields are sent; no custom schema yet', fr: 'Les champs XDM standards sont envoyés; pas encore de schéma personnalisé' } },
-    { label: { en: 'Datastreams', fr: 'Flux de données' }, status: 'partial', href: '/process/datastreams/',
+    { label: { en: 'Datastreams', fr: 'Flux de données' }, status: 'simulated', href: '/process/datastreams/',
       note: { en: 'Setup steps, decisions and pitfalls explained; the stand-in Edge Network on this domain simulates the datastream', fr: 'Étapes, décisions et pièges expliqués; la doublure de l’Edge Network sur ce domaine simule le flux de données' } },
   ] },
   { title: { en: '2. Page and tag setup', fr: '2. Configuration des pages et des balises' }, ordered: true, boxes: [
@@ -57,11 +58,11 @@ const ADOBE_STREAMS: Stream[] = [
       note: { en: 'Specified, built and enforced at build time', fr: 'Spécifiée, construite et vérifiée à la compilation' } },
     { label: { en: 'Base page code', fr: 'Code de base des pages' }, status: 'live', href: '/implementation/how-this-sites-data-layer-works/',
       note: { en: 'One page object, pushed before any tag manager loads', fr: 'Un seul objet de page, poussé avant tout gestionnaire de balises' } },
-    { label: { en: 'Web SDK extension', fr: 'Extension Web SDK' }, status: 'partial', href: WEBSDK,
+    { label: { en: 'Web SDK extension', fr: 'Extension Web SDK' }, status: 'simulated', href: WEBSDK,
       note: { en: 'Adobe’s real Web SDK, loaded by a script instead of a Tags property', fr: 'Le vrai Web SDK d’Adobe, chargé par un script plutôt que par une propriété Tags' } },
-    { label: { en: 'Data elements', fr: 'Éléments de données' }, status: 'partial', href: WEBSDK, hash: { en: 'xdm-mapping', fr: 'correspondance-xdm' },
+    { label: { en: 'Data elements', fr: 'Éléments de données' }, status: 'simulated', href: WEBSDK, hash: { en: 'xdm-mapping', fr: 'correspondance-xdm' },
       note: { en: 'Done in code by the bridge script (workaround)', fr: 'Faits en code par le script passerelle (solution de rechange)' } },
-    { label: { en: 'Rules', fr: 'Règles' }, status: 'partial', href: WEBSDK, hash: { en: 'how-a-request-flows', fr: 'le-parcours-dune-requête' },
+    { label: { en: 'Rules', fr: 'Règles' }, status: 'simulated', href: WEBSDK, hash: { en: 'how-a-request-flows', fr: 'le-parcours-dune-requête' },
       note: { en: 'Done in code by the bridge script (workaround)', fr: 'Faites en code par le script passerelle (solution de rechange)' } },
     { label: { en: 'Consent handling', fr: 'Gestion du consentement' }, status: 'partial', href: '/process/consent-handling/',
       note: { en: 'The standard is written, with consent categories and defaults by region; the banner is not built yet', fr: 'La norme est rédigée, avec les catégories de consentement et les réglages par région; le bandeau n’est pas encore construit' } },
@@ -134,7 +135,8 @@ const STREAMS = platform === 'ga4' ? GA4_STREAMS : ADOBE_STREAMS;
 
 const STATUS: Record<Status, { en: string; fr: string }> = {
   live: { en: 'On this site', fr: 'Sur ce site' },
-  partial: { en: 'Partial or simulated', fr: 'Partiel ou simulé' },
+  simulated: { en: 'Simulated', fr: 'Simulé' },
+  partial: { en: 'Partly built', fr: 'En partie construit' },
   planned: { en: 'Planned', fr: 'Prévu' },
 };
 
@@ -200,10 +202,10 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
       </g>
     ))}
 
-    {!byStream && (['live', 'partial', 'planned'] as Status[]).map((st, k) => (
+    {!byStream && (['live', 'simulated', 'partial', 'planned'] as Status[]).map((st, k) => (
       <g class={`imap-box ${st}`}>
-        <rect x={40 + k * 190} y={H - 30} width="14" height="14" rx="3" />
-        <text class="imap-sub" x={62 + k * 190} y={H - 23} dominant-baseline="central">{t(STATUS[st])}</text>
+        <rect x={40 + k * 150} y={H - 30} width="14" height="14" rx="3" />
+        <text class="imap-sub" x={62 + k * 150} y={H - 23} dominant-baseline="central">{t(STATUS[st])}</text>
       </g>
     ))}
     {byStream && (
@@ -241,7 +243,7 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
         <tr>
           {j === 0 && <th scope="rowgroup" rowspan={s.boxes.length}>{t(s.title)}</th>}
           <td>{b.href ? <a href={link(b)}>{t(b.label)}</a> : t(b.label)}</td>
-          <td><span class={`lozenge ${b.status === 'live' ? 'green' : b.status === 'partial' ? 'yellow' : 'grey'}`}>{t(STATUS[b.status])}</span></td>
+          <td><span class={`lozenge ${b.status === 'live' ? 'green' : b.status === 'simulated' ? 'blue' : b.status === 'partial' ? 'yellow' : 'grey'}`}>{t(STATUS[b.status])}</span></td>
           <td>{t(b.note)}</td>
         </tr>
       )))}
@@ -261,6 +263,7 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
   .imap .imap-sub { font-size: 12px; fill: var(--muted); }
   .imap-box rect { stroke-width: 1; }
   .imap-box.live rect { fill: #DCFFF1; stroke: #216E4E; }
+  .imap-box.simulated rect { fill: #E9F2FF; stroke: #0055CC; }
   .imap-box.partial rect { fill: #FFF7D6; stroke: #946F00; }
   .imap-box.planned rect { fill: #EBECF0; stroke: #8590A2; }
   .imap-box.stream rect { fill: #fff; stroke: var(--ink); }

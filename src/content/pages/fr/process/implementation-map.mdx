@@ -22,6 +22,7 @@ Sélectionnez une case colorée pour aller à la page où ce site réalise cette
 - **La SDR est le pivot.** Elle contient la carte des variables et renvoie à la spécification de la couche de données. Si une variable n’est pas dans la SDR, aucun volet ne devrait la construire.
 - **Les volets 1 et 2 sont des séquences.** La configuration de la plateforme vient en premier parce que les balises ont besoin d’un endroit où envoyer les données : le Web SDK se configure avec un flux de données, qui doit donc exister ([Adobe : mettre en œuvre Analytics avec l’extension de balise Web SDK](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension), en anglais).
 - **Les volets 3 et 4 sont des ensembles de livrables.** Ils n’ont pas d’ordre fixe. La documentation peut commencer le premier jour; la maintenance n’a rien à vérifier tant que les données ne circulent pas.
+- **Quatre états.** **Sur ce site** : construit et en fonction, ou publié ici. **Simulé** : fonctionne ici au moyen d’une doublure, faute de compte Adobe; rien n’est donc configuré dans Adobe (expliqué plus bas). **En partie construit** : une partie existe et une autre non, par exemple une norme rédigée mais pas encore construite. **Prévu** : pas encore sur le site.
 - **La maintenance alimente la SDR.** Ce que l’AQ, la surveillance et les audits découvrent retourne dans la SDR, qui reste ainsi le reflet de ce qui est vrai maintenant.
 
 ## Les quatre volets
@@ -38,7 +39,7 @@ Sélectionnez une case colorée pour aller à la page où ce site réalise cette
 
 <div class="panel warn">
 
-Je n’ai pas accès à un compte Adobe Experience Cloud pour ce site. Les cases Adobe des volets 1 et 2 portent donc l’état **partiel ou simulé**, et voici ce que cela veut dire.
+Je n’ai pas accès à un compte Adobe Experience Cloud pour ce site. Les cases Adobe qui en exigeraient un (le flux de données, l’extension Web SDK, les éléments de données et les règles) portent donc l’état **simulé**, et voici ce que cela veut dire.
 
 </div>
 
