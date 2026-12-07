@@ -39,6 +39,7 @@ export const FR_SEGMENTS: Record<string, string> = {
   'implementation-map': 'carte-de-mise-en-oeuvre',
   'web-sdk-implementation-workflow': 'mise-en-oeuvre-du-sdk-web',
   'sdr-compliance-checker': 'verificateur-de-conformite-sdr',
+  'checking-analytics-calls-in-devtools': 'verifier-les-appels-danalytique-dans-devtools',
   'adobe-analytics-approach': 'approche-adobe-analytics',
   'google-analytics-approach': 'approche-google-analytics',
   'variable-setup': 'configuration-des-variables',
