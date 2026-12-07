@@ -99,7 +99,7 @@ Case studies, Store, Media site, About.
   `public/_headers` from git history.
 - Process: the implementation map (`/process/implementation-map/`) is the high-level page: requirements → SDR →
   four streams (platform setup, page and tag setup, procedure/documentation, maintenance). Every box links to its
-  content and carries a status (live / partial or simulated / planned); keep the statuses honest when content lands.
+  content and carries a status (Dec 7, four: live "On this site" / simulated / partial "Partly built" / planned; keep the statuses honest when content lands). Simulated = works through a stand-in because Mark has no Adobe account (datastream, Web SDK extension, data elements, rules); Partly built = some of it exists. The map page explains all four, EN and FR.
   `/process/datastreams/` (FR `flux-de-donnees`, Dec 2): what a datastream is, 8 setup steps as a linked diagram
   (`src/components/DatastreamSetup.astro`: decision + pitfall per step, each step links Adobe docs), pros/cons, pitfalls table, credited sources.
   `/process/variable-setup/` compares variable setup in Adobe Analytics, CJA and GA4. The Adobe side (bridge script,
@@ -194,6 +194,15 @@ Case studies, Store, Media site, About.
 - Blog header is two rows: logo left with Contact button + EN/FR top right (`.blog-tools`), menu
   below (`.blog-menu`). On the store and media site the Contact link is in the demo ribbon (`Base.astro`).
 - Case studies: placeholder until Mark supplies content.
+
+## SDR 1.9 (Dec 7): mobile app columns (all PROPOSED)
+
+Mark has no mobile approach on the site yet, so SDR 1.9 sketches one. Every row of `sdr.json` has a `mobile` object (scope both/web/app, source, call, notes, status
+proposed/na, EN + FR); six new rows (eVar15-18, event19, event20: all but eVar15 are app-only) answer BR-22; `mobileComparison` is the web-vs-app table. Shown on the SDR page
+(five columns + "Mobile app (proposed)" section) and in both Excel workbooks (SDR columns M-Q, Mobile sheet). No `check` rules: nothing is sent. Mark read the French and clicked the
+three Adobe Mobile SDK links (install, lifecycle, consent) on Dec 7: fine. The offline-behaviour row is deliberately "to be confirmed": the batching and FAQ pages did not support
+the claim, and `developer.adobe.com` is not reachable from the build environment. The site says web analytics only; mobile notes are planned, not started (scope note on the implementation map page only).
+Wiki data layer trimmed Dec 7: `content.tags`, `platform`, `updatedDate`, `wordCount` removed (nothing read them); `category` kept (GA4 reads it).
 
 ## SDR 1.7 (Nov 29): proposed rows built (helper session)
 
