@@ -46,7 +46,7 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 
 ## Mobile app (proposed)
 
-**This SDR describes a web implementation.** Notes on a mobile app implementation are planned, but not started. To make the gap visible, the last five columns of the table above say, row by row, whether a variable would also apply to an iOS and Android app, where the app would get the value, and when it would send it. The six new rows (eVar15 to eVar18, event19, event20) answer requirement BR-22; all but eVar15 (platform, which the web sends too) are app-only. Every mobile entry is Proposed or Not applicable: none of it is built or tested in an app.
+**This SDR describes a web implementation.** Notes on a mobile app implementation are planned, but not started. To make the gap visible, the last five columns of the table above say, row by row, whether a variable would also apply to an iOS and Android app, where the app would get the value, and when it would send it. The six new rows (eVar15 to eVar18, event19, event20) answer requirement BR-22; all but eVar15 (platform, which would send `web`, `ios` or `android`; the website does not send it yet) are app-only. Every mobile entry is Proposed or Not applicable: none of it is built or tested in an app.
 
 <SdrTable view="mobile" />
 
