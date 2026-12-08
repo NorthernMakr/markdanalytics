@@ -22,7 +22,7 @@ order: 3
 
 | You want | Type in Filter | What you'll see |
 |---|---|---|
-| GA4 hits | `collect?v=2` (or `g/collect`) | One row per GA4 event, named `collect?v=2&tid=G-…` |
+| GA4 hits | `collect?v=2` (or `g/collect`) | One row per GA4 request, named `collect?v=2&tid=G-…`. A request can carry several events, so open Payload to see them |
 | Adobe Web SDK hits, on this site | `/ee/` | `interact` and `collect` rows. The mock Edge on this domain answers them |
 | Adobe Web SDK hits, anywhere | `configId` | Every Web SDK request carries the datastream ID in its address |
 | Both at once | `collect` | Also catches the Adobe `collect` rows, so tell them apart by the address |
@@ -66,9 +66,9 @@ Adobe's own extension, [Experience Platform Debugger](https://experienceleague.a
 ## A short routine
 
 1. Filter, reload, and count: one page view per page, not two.
-2. Click through one link, one search and one scroll. Each should add one row.
+2. Click through one link, one search and one scroll. Each Network row is a request, and a GA4 request can contain several events. Open Payload and count the event names you expected for each action.
 3. For each row, read the name (`en` or `eventType`), then two or three parameters from the SDR row for that event.
-4. Switch the page to French. Every value, except the address, should be identical to the English one.
+4. Switch the page to French. The page name, product ID and link name should be identical to the English ones, and `page_language` should change from `en-CA` to `fr-CA`. The address changes, and a search term stays in the language the visitor typed.
 5. Look for anything that identifies a person. An address, a name or text typed in a form should never appear.
 
 For the same checks across every page, on a schedule, use the [SDR compliance checker](/data-quality/sdr-compliance-checker/): it does what this routine does by hand.
