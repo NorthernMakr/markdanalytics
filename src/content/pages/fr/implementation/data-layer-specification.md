@@ -12,8 +12,8 @@ order: 6
 | Propriété | Valeur |
 |---|---|
 | **Document** | Spécification de la couche de données, markdanalytics.ca |
-| **Version** | 1.8, 29 novembre 2026 |
-| **Statut** | En production |
+| **Version** | 1.9, 8 décembre 2026 |
+| **Statut** | En production; la section 6.11 (application mobile) est proposée |
 | **Responsable** | Mark Dykeman, responsable de l’analytique |
 | **Public** | Développeurs qui construisent les pages; analystes qui configurent les balises |
 | **Voir aussi** | [SDR](/fr/mise-en-oeuvre/sdr/), [SDR pour les développeurs](/fr/mise-en-oeuvre/sdr-developpeurs/), [spécification de la fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/) |
@@ -198,6 +198,24 @@ L’accueil de la boutique envoie `view_promotion` / `promotion viewed` pour cha
 
 `generate_lead` / `form submitted` est envoyé une fois, après que le serveur a accepté le message. Il ne porte que le nom du formulaire (`contact`) et le sujet choisi dans la liste : `form_name`, `form_topic` (GA4) et `form.name`, `form.topic` (Adobe). Jamais le nom, l’adresse courriel ni le message.
 
+### 6.11 `app` pour une application mobile (proposé, pas envoyé par ce site)
+
+Ce site est une mise en œuvre Web. Ces clés sont conçues pour une application mobile qui n’existe pas encore : rien ici n’est envoyé, vérifié ni appliqué aujourd’hui. Ce sont les clés derrière eVar15 à eVar18, event19 et event20 dans la [SDR](/fr/mise-en-oeuvre/sdr/#application-mobile-proposée). Tout le reste de cette spécification garde son nom dans l’application : `page.name`, `page.type`, `page.section` et `page.subsection` sont définies pour chaque écran, `page.language` est la langue affichée par l’application, `user.browserLanguage` reçoit la langue de l’appareil, et `link.name` et `link.region` sont définis dans le code au toucher d’un lien.
+
+| Clé | Type | Req. | Format | Exemple |
+|---|---|---|---|---|
+| `app.platform` | chaîne | Oui, dans l’application | `ios`, `android`. Une constante par version compilée. Le Web enverrait `web`, pour qu’un même rapport sépare le Web de l’application | `ios` |
+| `app.version` | chaîne | Oui, dans l’application | La version de l’application, en nombres séparés par des points. À envoyer sur chaque hit, car les anciennes versions restent en usage | `4.12.1` |
+| `app.osVersion` | chaîne | Oui, dans l’application | La version du système d’exploitation, lue sur l’appareil | `17.2` |
+| `app.deviceType` | chaîne | Oui, dans l’application | `phone`, `tablet` | `phone` |
+
+Deux événements s’ajouteraient aussi (proposés; ils ne figurent pas dans la liste de la section 8 et n’y entreront qu’une fois construits) :
+
+- **`push notification opened`** quand l’application s’ouvre à partir d’une notification push. Il porte `campaign.messageId` (l’identifiant de message du service de notifications) et la valeur `cid` de la notification, selon les mêmes règles que `campaign.trackingCode` à la section 6.7. Adobe : event19.
+- **`deep link opened`** quand l’application s’ouvre à partir d’un lien. Il porte `link.url`, lu par l’application, et la valeur `cid` de ce lien selon les mêmes règles. Adobe : event20.
+
+Une application n’a pas d’adresse à lire : c’est le code de l’application qui doit lire le lien ou la notification et transmettre ces valeurs. Selon la règle de la section 9, il faut d’abord les ajouter aux listes permises, puis les utiliser.
+
 ## 7. Formats d’article communs
 
 Chaque événement de commerce utilise la même forme d’article : un produit est identique dans tous les événements.
@@ -271,6 +289,7 @@ Pour ajouter une valeur ou un événement : l’ajouter d’abord à la liste pe
 
 | Version | Date | Modification |
 |---|---|---|
+| 1.9 | 2026-12-08 | Nouvelle section 6.11 : les clés proposées pour une application mobile `app.platform`, `app.version`, `app.osVersion`, `app.deviceType` et deux événements proposés, `push notification opened` et `deep link opened`. Rien n’y est envoyé par le site |
 | 1.8 | 2026-11-29 | Les articles de nouvelles gagnent `content.name` et `content.characterCount`. Les événements vidéo gagnent `video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date` (GA4) et `media.producerName`, `media.author`, `media.subject`, `media.publishDate`, `media.secondsWatched`; `media complete` porte maintenant `media.milestone` 100. Nouveau `campaign.trackingCode`, tiré du paramètre d’adresse `cid`. Les promotions et la demande par le formulaire de contact sont décrites (sections 6.9 et 6.10); elles étaient déjà envoyées |
 | 1.7 | 2026-11-29 | Les noms de liens viennent maintenant aussi du wiki (en-tête, pied de page, page d’accueil, texte des pages de contenu; zones `home` et `body`). Ajout de `file_download` / `file downloaded` et de `outbound_click` / `exit link clicked` |
 | 1.6 | 2026-11-29 | `page.section` dit maintenant de quel site il s’agit (`wiki`, `shop`, `media`); nouvelle `page.subsection` (sur le wiki, l’ancienne section); les noms de page du wiki commencent par `wiki:`; nouvelle `page.urlClean`. Props et eVars Adobe renumérotées par blocs thématiques (voir la SDR) |

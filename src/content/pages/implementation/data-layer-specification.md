@@ -12,8 +12,8 @@ order: 6
 | Property | Value |
 |---|---|
 | **Document** | Data layer specification, markdanalytics.ca |
-| **Version** | 1.8, 29 November 2026 |
-| **Status** | Live |
+| **Version** | 1.9, 8 December 2026 |
+| **Status** | Live; section 6.11 (mobile app) is proposed |
 | **Owner** | Mark Dykeman, analytics lead |
 | **Audience** | Developers building pages; analysts mapping tags |
 | **Related** | [SDR](/implementation/sdr/), [SDR for developers](/implementation/sdr-developers/), [product page spec](/implementation/product-page-specification/) |
@@ -198,6 +198,24 @@ The store home sends `view_promotion` / `promotion viewed` for each promotion sh
 
 `generate_lead` / `form submitted` is pushed once, after the server accepts the message. It carries only the form name (`contact`) and the topic the visitor picked from the list: `form_name`, `form_topic` (GA4) and `form.name`, `form.topic` (Adobe). Never the name, email address or message.
 
+### 6.11 `app` on a mobile app (proposed, not sent by this site)
+
+This site is a web implementation. These keys are designed for a mobile app that doesn't exist yet, so nothing here is sent, checked or enforced today. They are the keys behind eVar15 to eVar18, event19 and event20 in the [SDR](/implementation/sdr/#mobile-app-proposed). Everything else in this spec keeps its name on the app: `page.name`, `page.type`, `page.section` and `page.subsection` are set for each screen, `page.language` is the language the app is showing, `user.browserLanguage` is filled with the device's language, and `link.name` and `link.region` are set in code when a link is tapped.
+
+| Key | Type | Req. | Format | Example |
+|---|---|---|---|---|
+| `app.platform` | string | Yes, on the app | `ios`, `android`. A constant per build. The web would send `web`, so one report can split web from app | `ios` |
+| `app.version` | string | Yes, on the app | The app release, as dot-separated numbers. Send it on every hit, because old versions stay in use | `4.12.1` |
+| `app.osVersion` | string | Yes, on the app | The operating system version, read from the device | `17.2` |
+| `app.deviceType` | string | Yes, on the app | `phone`, `tablet` | `phone` |
+
+Two events would also be new (proposed; they are not in the section 8 list, so they stay out of it until they are built):
+
+- **`push notification opened`** when the app opens from a push notification. It carries `campaign.messageId` (the push service's message ID) and the `cid` value from the notification, under the same rules as `campaign.trackingCode` in section 6.7. Adobe: event19.
+- **`deep link opened`** when the app opens from a link. It carries `link.url`, read by the app, and the `cid` value from that link under the same rules. Adobe: event20.
+
+An app has no address to read, so the app's own code has to read the link or notification and pass these values. Per the rule in section 9, add them to the allowed lists first, then use them.
+
 ## 7. Shared item formats
 
 Every ecommerce event uses the same item shape, so a product looks identical in every event.
@@ -271,6 +289,7 @@ To add a value or event: add it to the allowed list first, then to this document
 
 | Version | Date | Change |
 |---|---|---|
+| 1.9 | 2026-12-08 | New section 6.11: the proposed mobile app keys `app.platform`, `app.version`, `app.osVersion`, `app.deviceType` and two proposed events, `push notification opened` and `deep link opened`. Nothing in it is sent by the site |
 | 1.8 | 2026-11-29 | News stories gain `content.name` and `content.characterCount`. Video events gain `video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date` (GA4) and `media.producerName`, `media.author`, `media.subject`, `media.publishDate`, `media.secondsWatched`; `media complete` now carries `media.milestone` 100. New `campaign.trackingCode` from the `cid` address parameter. Promotions and the contact lead are described (section 6.9, 6.10); they were already pushed |
 | 1.7 | 2026-11-29 | Link names now come from the wiki too (header, footer, home page, the text of content pages; regions `home` and `body`). Added `file_download` / `file downloaded` and `outbound_click` / `exit link clicked` |
 | 1.6 | 2026-11-29 | `page.section` now says which site (`wiki`, `shop`, `media`); new `page.subsection` (on the wiki, the old section); wiki page names start with `wiki:`; new `page.urlClean`. Adobe props and eVars renumbered into subject blocks (see the SDR) |
