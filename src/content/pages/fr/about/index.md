@@ -32,9 +32,9 @@ Praticien de l’analytique numérique, avec une expérience pratique dans les s
 #### AIR MILES / Blue Rewards
 
 **Directeur associé / gestionnaire principal, Analytique numérique et connaissances**  
-D’octobre 2020 à aujourd’hui
+D’octobre 2020 à septembre 2026
 
-- Responsable de l’analytique, analyste et Scrum Master de l’équipe : je rédige les spécifications de mise en œuvre et je bâtis les rapports.
+- Responsable de l’analytique, analyste et Scrum Master de l’équipe : j’ai rédigé les spécifications de mise en œuvre et bâti les rapports.
 - Mise en place du processus d’assurance qualité des mises en œuvre et débogage du suivi sur le Web et dans l’application mobile.
 - Création et direction d’un programme de tests A/B qui a augmenté la conversion à l’adhésion de 35 % et l’utilisation des offres de 25 %.
 - Utilisation de Databricks et de son outil d’IA Genie pour bâtir des vues de mesures qui donnent à l’organisation un seul ensemble de définitions.

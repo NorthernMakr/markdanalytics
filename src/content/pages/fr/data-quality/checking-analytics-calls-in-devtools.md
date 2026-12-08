@@ -22,7 +22,7 @@ order: 3
 
 | Vous voulez | Saisir dans Filtrer | Ce que vous verrez |
 |---|---|---|
-| Les appels GA4 | `collect?v=2` (ou `g/collect`) | Une ligne par événement GA4, nommée `collect?v=2&tid=G-…` |
+| Les appels GA4 | `collect?v=2` (ou `g/collect`) | Une ligne par requête GA4, nommée `collect?v=2&tid=G-…`. Une requête peut contenir plusieurs événements : ouvrez Payload pour les voir |
 | Les appels Adobe Web SDK, sur ce site | `/ee/` | Des lignes `interact` et `collect`. L’Edge factice de ce domaine y répond |
 | Les appels Adobe Web SDK, ailleurs | `configId` | Chaque requête du Web SDK porte l’ID du flux de données dans son adresse |
 | Les deux à la fois | `collect` | Attrape aussi les lignes `collect` d’Adobe : distinguez-les par l’adresse |
@@ -66,9 +66,9 @@ L’extension d’Adobe, [Experience Platform Debugger](https://experienceleague
 ## Une courte routine
 
 1. Filtrez, rechargez et comptez : une page vue par page, pas deux.
-2. Cliquez sur un lien, faites une recherche et défilez. Chaque geste devrait ajouter une ligne.
+2. Cliquez sur un lien, faites une recherche et défilez. Chaque ligne du réseau est une requête, et une requête GA4 peut contenir plusieurs événements. Ouvrez Payload et comptez les noms d’événements attendus pour chaque geste.
 3. Pour chaque ligne, lisez le nom (`en` ou `eventType`), puis deux ou trois paramètres de la ligne de la SDR pour cet événement.
-4. Passez la page en français. Toutes les valeurs, sauf l’adresse, devraient être identiques à celles de l’anglais.
+4. Passez la page en français. Le nom de la page, l’identifiant du produit et le nom du lien devraient être identiques à ceux de l’anglais, et `page_language` devrait passer de `en-CA` à `fr-CA`. L’adresse change, et un terme de recherche reste dans la langue saisie par le visiteur.
 5. Cherchez tout ce qui identifie une personne. Une adresse, un nom ou du texte saisi dans un formulaire ne devrait jamais apparaître.
 
 Pour les mêmes vérifications sur chaque page, de façon planifiée, servez-vous du [vérificateur de conformité à la SDR](/fr/qualite-des-donnees/verificateur-de-conformite-sdr/) : il fait à votre place ce que cette routine fait à la main.
