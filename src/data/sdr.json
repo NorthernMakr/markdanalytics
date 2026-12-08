@@ -5195,7 +5195,7 @@
         "en": "Platform",
         "fr": "Plateforme"
       },
-      "dl": "app.platform (web sends 'web')",
+      "dl": "app.platform (the web would send 'web')",
       "example": "ios",
       "expiry": "Never",
       "allocation": "Most recent",
@@ -5235,8 +5235,8 @@
         },
         "status": "proposed",
         "notes": {
-          "en": "Lets one report suite or CJA data view split web from app. Web must send 'web' too.",
-          "fr": "Permet à une suite de rapports ou à une vue de données CJA de séparer le Web de l’application. Le Web doit aussi envoyer « web »."
+          "en": "Lets one report suite or CJA data view split web from app. The web would also need to send 'web'; it does not yet.",
+          "fr": "Permet à une suite de rapports ou à une vue de données CJA de séparer le Web de l’application. Le Web devrait aussi envoyer « web »; il ne le fait pas encore."
         }
       }
     },

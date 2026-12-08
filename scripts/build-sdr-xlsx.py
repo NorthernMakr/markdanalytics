@@ -31,7 +31,7 @@ L = {
     h_sdr=["Variable","Name","Requirements","Data layer source","Example","Expiry","Allocation","Set on","GA4","GA4 scope","Status","Check rule","Platform scope","Mobile app source","Mobile app call","Mobile notes","Mobile status"],
     mobile="Mobile", h_mobile=["Topic","Web (today)","Mobile app (proposed)","To confirm"],
     scope={"both":"Web + app","web":"Web only","app":"App only"}, mstatus={"proposed":"Proposed","na":"Not applicable"},
-    mobile_note="Columns M to Q on the SDR sheet say which rows would also apply to an iOS and Android app, and how. Rows eVar15 to eVar18, event19 and event20 are new; all but eVar15 (platform, which web sends too) are app-only. The Mobile sheet compares web and app. Notes on a mobile implementation are planned, not started: nothing here is built, and every mobile row is Proposed or Not applicable.",
+    mobile_note="Columns M to Q on the SDR sheet say which rows would also apply to an iOS and Android app, and how. Rows eVar15 to eVar18, event19 and event20 are new; all but eVar15 (platform, which would send web, ios or android; the website does not send it yet) are app-only. The Mobile sheet compares web and app. Notes on a mobile implementation are planned, not started: nothing here is built, and every mobile row is Proposed or Not applicable.",
     mobile_counts=("Mobile (draft)", "Web + app rows", "Web only rows", "App only rows"),
     h_dev=["Expose in the data layer","Why (brief)","Example","Send on","Status"],
     h_biz=["Name","What it means","Pair it with","Don’t pair it with","Why this kind of variable","Adobe","Example","GA4","Status"],
