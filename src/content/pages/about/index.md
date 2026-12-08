@@ -32,9 +32,9 @@ Digital analytics practitioner with hands-on experience in loyalty, banking, med
 #### AIR MILES / Blue Rewards
 
 **Associate Director / Senior Manager, Digital Analytics & Insight**  
-October 2020 to present
+October 2020 to September 2026
 
-- Work as analytics lead, analyst and team Scrum Master, writing implementation specifications and building reports.
+- Worked as analytics lead, analyst and team Scrum Master, writing implementation specifications and building reports.
 - Set up the team's implementation QA process and debug tracking on web and in the mobile app.
 - Built and led an A/B testing program that improved enrolment conversion by 35% and offer usage by 25%.
 - Used Databricks and its Genie AI tool to build metric views that give the organization one shared set of definitions.
