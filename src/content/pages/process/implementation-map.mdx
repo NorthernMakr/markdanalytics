@@ -9,19 +9,18 @@ order: 1
 ---
 import ImplementationMap from '../../../components/ImplementationMap.astro';
 
-**This is a body of work designed to streamline and standardize an analytics implementation.** It starts with business requirements, which become one solution design reference (SDR). Four streams of work follow, and all of them read from the SDR: platform configuration, page and tag code, documentation and upkeep. This page is the map; the rest of the site is the detail.
-
-**Scope:** this is a web analytics implementation only. Notes on a mobile app implementation are planned, but not started.
+**This is a body of work designed to streamline and standardize an analytics implementation.** It starts with business requirements, which become one solution design reference (SDR). Four streams of work follow, and all of them read from the SDR: platform configuration, page and tag code, documentation and upkeep. This page maps the work, and the rest of the site works through each step in detail.
 
 Select any coloured box to go to the page where this site does that step.
 
-<ImplementationMap />
+<ImplementationMap platform="both" />
 
 ## How to read it
 
 - **The SDR is the hub.** It holds the variable map and points at the data layer specification. If a variable isn't in the SDR, no stream should be building it.
 - **Streams 1 and 2 are sequences.** Platform setup comes first because the tags need somewhere to send data: the Web SDK is configured with a datastream, so the datastream has to exist ([Adobe: implement Analytics with the Web SDK tag extension](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension)).
 - **Streams 3 and 4 are sets of deliverables.** They have no fixed order. Documentation can start on day one; maintenance has nothing to check until data flows.
+- **Platform rows.** In streams 1 and 2 each step sits in a row: **Both** (the same work for either platform), **Adobe** or **Google**. Streams 3 and 4 apply to both platforms. The status table has a Platform column to match.
 - **Four statuses.** **On this site**: built and running or published here. **Simulated**: works here through a stand-in, because there is no Adobe account, so nothing is configured inside Adobe (explained below). **Partly built**: some of it exists and some doesn't, for example a standard that is written but not yet built. **Planned**: not on the site yet.
 - **Maintenance feeds back.** What QA, monitoring and audits find goes back into the SDR, so the SDR stays the record of what is true now.
 

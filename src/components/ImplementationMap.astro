@@ -6,8 +6,10 @@
 // Props:
 //   colorBy  'status' (default; the detail page) or 'stream' (the home page:
 //            one colour per stream, dashed outline for steps not on the site yet)
-//   platform 'adobe' (default) or 'ga4': streams 1 and 2 (and two notes in stream 4) differ;
-//            the hub and stream 3 are shared
+//   platform 'adobe' (default), 'ga4' or 'both': streams 1 and 2 (and two notes in stream 4) differ;
+//            the hub and stream 3 are shared. 'both' draws one platform-agnostic map: in streams 1 and 2
+//            each step sits in a Both, Adobe or Google row (the `platform` of each box), and the table
+//            gains a Platform column
 //   table    show the status table under the diagram (default true), with id="imap-status-table".
 //   list     phones get a linked list instead of the diagram (default: when there is no table).
 //            Pass `list` with the table to have both.
@@ -19,10 +21,11 @@
 import { langFromPath, localize, tr, type Lang } from '../i18n';
 
 type Status = 'live' | 'simulated' | 'partial' | 'planned';
-interface Box { label: { en: string; fr: string }; status: Status; href?: string; hash?: { en: string; fr: string }; note: { en: string; fr: string } }
+type Plat = 'both' | 'adobe' | 'google';
+interface Box { label: { en: string; fr: string }; status: Status; platform?: Plat; href?: string; hash?: { en: string; fr: string }; note: { en: string; fr: string } }
 interface Stream { title: { en: string; fr: string }; ordered: boolean; boxes: Box[] }
 
-interface Props { colorBy?: 'status' | 'stream'; table?: boolean; list?: boolean; platform?: 'adobe' | 'ga4' }
+interface Props { colorBy?: 'status' | 'stream'; table?: boolean; list?: boolean; platform?: 'adobe' | 'ga4' | 'both' }
 const { colorBy = 'status', table = true, platform = 'adobe' } = Astro.props;
 const list = Astro.props.list ?? !table;
 const byStream = colorBy === 'stream';
@@ -131,7 +134,34 @@ const GA4_STREAMS: Stream[] = [
     : b.label.en === 'Data monitoring' ? { ...b, note: { en: 'The checker reads the GA4 requests each page sends, run by hand; scheduled runs and checks of the data inside GA4 are not built', fr: 'Le vérificateur lit les requêtes GA4 de chaque page, lancé à la main; les exécutions planifiées et les vérifications des données dans GA4 ne sont pas construites' } }
     : b) },
 ];
-const STREAMS = platform === 'ga4' ? GA4_STREAMS : ADOBE_STREAMS;
+// Platform-agnostic version: streams 1 and 2 split into steps both platforms share, Adobe-only steps and Google-only steps.
+const pick = (s: Stream, labels: string[]): Box[] => labels.map((l) => s.boxes.find((b) => b.label.en === l)!);
+const plat = (bs: Box[], p: Plat): Box[] => bs.map((b) => ({ ...b, platform: p }));
+const BOTH_STREAMS: Stream[] = [
+  { title: ADOBE_STREAMS[0].title, ordered: false, boxes: [
+    ...plat([
+      { ...pick(ADOBE_STREAMS[0], ['Permissions'])[0], note: { en: 'Who can change variables, tags and report settings in Adobe, and who can edit the GA4 property, publish the Tag Manager container and register custom dimensions', fr: 'Qui peut modifier les variables, les balises et les réglages de rapports dans Adobe, et qui peut modifier la propriété GA4, publier le conteneur Tag Manager et enregistrer des dimensions personnalisées' } },
+      ...pick(ADOBE_STREAMS[0], ['Variable settings']),
+    ], 'both'),
+    ...plat(pick(ADOBE_STREAMS[0], ['Report suites', 'XDM schema (if CJA)', 'Datastreams']), 'adobe'),
+    ...plat(pick(GA4_STREAMS[0], ['Property and data stream', 'Custom dimensions', 'Enhanced measurement', 'Key events and export']), 'google'),
+  ] },
+  { title: ADOBE_STREAMS[1].title, ordered: false, boxes: [
+    ...plat([
+      ...pick(ADOBE_STREAMS[1], ['Data layer', 'Base page code']),
+      { ...pick(ADOBE_STREAMS[1], ['Consent handling'])[0], note: { en: 'The standard is written, with consent categories and defaults by region, for the Web SDK and for Google consent mode; the banner is not built yet, so Tag Manager loads with no consent defaults', fr: 'La norme est rédigée, avec les catégories de consentement et les réglages par région, pour le SDK Web et pour le mode de consentement de Google; le bandeau n’est pas encore construit, donc Tag Manager se charge sans réglages de consentement par défaut' } },
+    ], 'both'),
+    ...plat(pick(ADOBE_STREAMS[1], ['Web SDK extension', 'Data elements', 'Rules']), 'adobe'),
+    ...plat(pick(GA4_STREAMS[1], ['Tag Manager container', 'Data layer variables', 'Tags and triggers']), 'google'),
+  ] },
+  { ...ADOBE_STREAMS[2], boxes: plat(ADOBE_STREAMS[2].boxes, 'both') },
+  { ...ADOBE_STREAMS[3], boxes: plat(ADOBE_STREAMS[3].boxes.map((b) =>
+    b.label.en === 'QA procedures' ? { ...b, note: { en: 'Standards are written and an automated SDR check exists; it also records and privacy-scans GA4 hits, but does not yet compare them with the SDR’s GA4 columns. Sample QA documents are in progress', fr: 'Les normes sont rédigées et une vérification automatisée de la SDR existe; elle enregistre aussi les appels GA4 et y cherche des données personnelles, mais ne les compare pas encore aux colonnes GA4 de la SDR. Les documents d’AQ types sont en cours' } }
+    : b.label.en === 'Data monitoring' ? { ...b, note: { en: 'The SDR compliance checker checks what each page sends (Adobe and GA4 requests), run by hand; scheduled runs and daily checks of collected data (volumes, nulls, unexpected values), including the data inside GA4, are not built', fr: 'Le vérificateur de conformité SDR vérifie ce que chaque page envoie (requêtes Adobe et GA4), lancé à la main; les exécutions planifiées et les vérifications quotidiennes des données recueillies (volumes, valeurs nulles, valeurs inattendues), y compris des données dans GA4, ne sont pas construites' } }
+    : b), 'both') },
+];
+const STREAMS = platform === 'both' ? BOTH_STREAMS : platform === 'ga4' ? GA4_STREAMS : ADOBE_STREAMS;
+const lanes = platform === 'both';
 
 const STATUS: Record<Status, { en: string; fr: string }> = {
   live: { en: 'On this site', fr: 'Sur ce site' },
@@ -140,12 +170,45 @@ const STATUS: Record<Status, { en: string; fr: string }> = {
   planned: { en: 'Planned', fr: 'Prévu' },
 };
 
-// Geometry (SVG units; the viewBox is 680 wide)
-const COLS = [60, 255, 450], BW = 170, BH = 44;
-const top = (i: number) => 104 + i * 192;
-const boxX = (j: number) => COLS[j % 3];
-const boxY = (i: number, j: number) => top(i) + 38 + Math.floor(j / 3) * 64;
-const H = top(3) + 162 + 46;
+// Geometry (SVG units; the viewBox is 680 wide). Without platform rows every stream is 162 high and holds
+// its boxes three to a row; with them (streams 1 and 2 of the 'both' map) each platform gets a row, sized to its boxes.
+const COLS = [60, 255, 450], BW = 170, BH = 44, GAPY = 12;
+const LANES: { id: Plat; en: string; fr: string }[] = [{ id: 'both', en: 'Both', fr: 'Les deux' }, { id: 'adobe', en: 'Adobe', fr: 'Adobe' }, { id: 'google', en: 'Google', fr: 'Google' }];
+interface Placed { b: Box; x: number; y: number; w: number; two?: [string, string] }
+interface Laid { top: number; h: number; placed: Placed[]; bands: { id: Plat; label: string; y: number; h: number }[] }
+// A label too long for a 160-wide box goes on two lines, split at a space
+const twoLines = (label: string): [string, string] | undefined => {
+  if (label.length <= 19) return undefined;
+  let first = '';
+  for (const w of label.split(' ')) { if ((first + ' ' + w).trim().length <= 19) first = (first + ' ' + w).trim(); else break; }
+  return [first, label.slice(first.length).trim()];
+};
+let cursor = 104;
+const laid: Laid[] = STREAMS.map((s, i) => {
+  const top = cursor;
+  if (lanes && i < 2) {
+    const placed: Placed[] = [], bands: Laid['bands'] = [];
+    let y = top + 38;
+    for (const ln of LANES) {
+      const items = s.boxes.filter((b) => (b.platform ?? 'both') === ln.id);
+      if (!items.length) continue;
+      const per = items.length === 4 ? 2 : 3, rows = Math.ceil(items.length / per), h = rows * BH + (rows - 1) * GAPY + 16;
+      bands.push({ id: ln.id, label: t(ln), y, h });
+      items.forEach((b, k) => placed.push({ b, x: 124 + (k % per) * 168, y: y + 8 + Math.floor(k / per) * (BH + GAPY), w: 160, two: twoLines(t(b.label)) }));
+      y += h + 8;
+    }
+    const h = y - top + 8;
+    cursor = top + h + 30;
+    return { top, h, placed, bands };
+  }
+  const h = 162;
+  cursor = top + h + 30;
+  return { top, h, bands: [], placed: s.boxes.map((b, j) => ({ b, x: COLS[j % 3], y: top + 38 + Math.floor(j / 3) * 64, w: BW })) };
+});
+const arrowY = (L: Laid) => L.top + Math.min(81, L.h / 2);
+const lastL = laid[laid.length - 1];
+const H = lastL.top + lastL.h + 46;
+const platName = (p: Plat) => t(LANES.find((l) => l.id === p)!);
 // Box colour class: by status, or by stream (planned steps get a dashed outline)
 const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'hub' : 's' + (i + 1)}${b.status === 'planned' ? ' todo' : ''}` : b.status;
 ---
@@ -153,8 +216,8 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
   <svg viewBox={`0 0 680 ${H}`} width="100%" aria-labelledby="imap-title imap-desc">
     <title id="imap-title">{tr(lang, 'Implementation map', 'Carte de mise en œuvre')}</title>
     <desc id="imap-desc">{tr(lang,
-      'Requirements feed the SDR, which drives four streams of work: analytics platform setup, page and tag setup, procedure and documentation, and the maintenance plan. ' + (table ? 'The table below lists every step with its status and link.' : 'A list of every step, with its link, follows and replaces the diagram on phones.'),
-      'Les besoins alimentent la SDR, qui dirige quatre volets de travail : configuration de la plateforme, configuration des pages et des balises, procédures et documentation, et plan de maintenance. ' + (table ? 'Le tableau ci-dessous énumère chaque étape avec son état et son lien.' : 'Une liste de chaque étape, avec son lien, suit et remplace le diagramme sur téléphone.'))}</desc>
+      'Requirements feed the SDR, which drives four streams of work: analytics platform setup, page and tag setup, procedure and documentation, and the maintenance plan. ' + (lanes ? 'In streams 1 and 2, each step is grouped as shared by both platforms, Adobe only or Google only. ' : '') + (table ? 'The table below lists every step with its status and link.' : 'A list of every step, with its link, follows and replaces the diagram on phones.'),
+      'Les besoins alimentent la SDR, qui dirige quatre volets de travail : configuration de la plateforme, configuration des pages et des balises, procédures et documentation, et plan de maintenance. ' + (lanes ? 'Dans les volets 1 et 2, chaque étape est classée comme commune aux deux plateformes, propre à Adobe ou propre à Google. ' : '') + (table ? 'Le tableau ci-dessous énumère chaque étape avec son état et son lien.' : 'Une liste de chaque étape, avec son lien, suit et remplace le diagramme sur téléphone.'))}</desc>
     <defs>
       <marker id="imap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -174,33 +237,44 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
       return b.href ? <a href={link(b)}>{inner}</a> : inner;
     })}
     <line class="imap-line" x1="260" y1="48" x2="312" y2="48" marker-end="url(#imap-arrow)" />
-    <path class="imap-line" d={`M440 76 L440 90 L24 90 L24 ${top(3) + 81}`} />
+    <path class="imap-line" d={`M440 76 L440 90 L24 90 L24 ${arrowY(lastL)}`} />
 
-    {STREAMS.map((s, i) => (
+    {STREAMS.map((s, i) => {
+      const L = laid[i];
+      return (
       <g>
-        <line class="imap-line" x1="24" y1={top(i) + 81} x2="36" y2={top(i) + 81} marker-end="url(#imap-arrow)" />
-        <rect class="imap-stream" x="40" y={top(i)} width="600" height="162" rx="12" />
-        <text class="imap-strong" x="60" y={top(i) + 22} dominant-baseline="central">{t(s.title)}</text>
-        {s.boxes.map((b, j) => {
-          const x = boxX(j), y = boxY(i, j);
+        <line class="imap-line" x1="24" y1={arrowY(L)} x2="36" y2={arrowY(L)} marker-end="url(#imap-arrow)" />
+        <rect class="imap-stream" x="40" y={L.top} width="600" height={L.h} rx="12" />
+        <text class="imap-strong" x="60" y={L.top + 22} dominant-baseline="central">{t(s.title)}</text>
+        {L.bands.map((bd) => (
+          <g>
+            <rect class={`imap-lane ${bd.id}`} x="52" y={bd.y} width="576" height={bd.h} rx="8" />
+            <text class={`imap-lane-label ${bd.id}`} x="64" y={bd.y + bd.h / 2} dominant-baseline="central">{bd.label.toUpperCase()}</text>
+          </g>
+        ))}
+        {L.placed.map((pl) => {
+          const { b, x, y, w, two } = pl;
           const inner = (
             <g class={`imap-box ${cls(b, i)}`}>
-              <rect x={x} y={y} width={BW} height={BH} rx="8" />
-              <text x={x + BW / 2} y={y + BH / 2} text-anchor="middle" dominant-baseline="central">{t(b.label)}</text>
+              <rect x={x} y={y} width={w} height={BH} rx="8" />
+              {two
+                ? <text text-anchor="middle"><tspan x={x + w / 2} y={y + BH / 2 - 8} dominant-baseline="central">{two[0]}</tspan><tspan x={x + w / 2} y={y + BH / 2 + 8} dominant-baseline="central">{two[1]}</tspan></text>
+                : <text x={x + w / 2} y={y + BH / 2} text-anchor="middle" dominant-baseline="central">{t(b.label)}</text>}
             </g>
           );
           return b.href ? <a href={link(b)}>{inner}</a> : inner;
         })}
-        {s.ordered && s.boxes.map((_, j) => {
+        {s.ordered && L.placed.map((pl, j) => {
           if (j === 0) return null;
-          const y = boxY(i, j) + BH / 2;
+          const prev = L.placed[j - 1], y = pl.y + BH / 2;
           return j % 3 === 0
-            ? <path class="imap-line" d={`M535 ${boxY(i, j - 1) + BH} L535 ${boxY(i, j) - 10} L145 ${boxY(i, j) - 10} L145 ${boxY(i, j) - 3}`} marker-end="url(#imap-arrow)" />
-            : <line class="imap-line" x1={boxX(j - 1) + BW + 2} y1={y} x2={boxX(j) - 4} y2={y} marker-end="url(#imap-arrow)" />;
+            ? <path class="imap-line" d={`M535 ${prev.y + BH} L535 ${pl.y - 10} L145 ${pl.y - 10} L145 ${pl.y - 3}`} marker-end="url(#imap-arrow)" />
+            : <line class="imap-line" x1={prev.x + BW + 2} y1={y} x2={pl.x - 4} y2={y} marker-end="url(#imap-arrow)" />;
         })}
-        {i === 0 && <line class="imap-line" x1="340" y1={top(0) + 164} x2="340" y2={top(1) - 4} marker-end="url(#imap-arrow)" />}
+        {i === 0 && <line class="imap-line" x1="340" y1={L.top + L.h + 2} x2="340" y2={laid[1].top - 4} marker-end="url(#imap-arrow)" />}
       </g>
-    ))}
+      );
+    })}
 
     {!byStream && (['live', 'simulated', 'partial', 'planned'] as Status[]).map((st, k) => (
       <g class={`imap-box ${st}`}>
@@ -224,7 +298,7 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
         <section>
           <h3>{t(s.title)}</h3>
           <ul>
-            {s.boxes.map((b) => <li>{b.href ? <a href={link(b)}>{t(b.label)}</a> : <span>{t(b.label)} ({t(STATUS[b.status]).toLowerCase()})</span>}</li>)}
+            {s.boxes.map((b) => <li>{b.href ? <a href={link(b)}>{t(b.label)}</a> : <span>{t(b.label)} ({t(STATUS[b.status]).toLowerCase()})</span>}{lanes && b.platform && b.platform !== 'both' && <span class="imap-plat"> · {platName(b.platform)}</span>}</li>)}
           </ul>
         </section>
       ))}
@@ -236,13 +310,14 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
 <div class="table-wrap" id="imap-status-table" tabindex="0" role="region" aria-label={tr(lang, 'Scrollable table', 'Tableau défilant')}>
   <table class="sdr imap-table">
     <thead><tr>
-      <th>{tr(lang, 'Stream', 'Volet')}</th><th>{tr(lang, 'Step', 'Étape')}</th><th>{tr(lang, 'Status', 'État')}</th><th>{tr(lang, 'On this site', 'Sur ce site')}</th>
+      <th>{tr(lang, 'Stream', 'Volet')}</th><th>{tr(lang, 'Step', 'Étape')}</th>{lanes && <th>{tr(lang, 'Platform', 'Plateforme')}</th>}<th>{tr(lang, 'Status', 'État')}</th><th>{tr(lang, 'On this site', 'Sur ce site')}</th>
     </tr></thead>
     <tbody>
       {[{ title: { en: 'Hub', fr: 'Pivot' }, boxes: HUB }, ...STREAMS].map((s) => s.boxes.map((b, j) => (
         <tr>
           {j === 0 && <th scope="rowgroup" rowspan={s.boxes.length}>{t(s.title)}</th>}
           <td>{b.href ? <a href={link(b)}>{t(b.label)}</a> : t(b.label)}</td>
+          {lanes && <td>{platName(b.platform ?? 'both')}</td>}
           <td><span class={`lozenge ${b.status === 'live' ? 'green' : b.status === 'simulated' ? 'blue' : b.status === 'partial' ? 'yellow' : 'grey'}`}>{t(STATUS[b.status])}</span></td>
           <td>{t(b.note)}</td>
         </tr>
@@ -257,7 +332,7 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
   .imap svg { display: block; height: auto; font-family: var(--sans); }
   .imap figcaption { font: 14px/1.5 var(--sans); color: var(--muted); margin-top: 8px; }
   .imap-line { fill: none; stroke: var(--muted); stroke-width: 1.2; }
-  .imap-stream { fill: none; stroke: var(--rule); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .imap-stream { fill: #FDFDFE; stroke: var(--rule); stroke-width: 1.2; stroke-dasharray: 5 4; }
   .imap text { font-size: 13px; fill: var(--ink); }
   .imap .imap-strong { font-size: 14px; font-weight: 700; }
   .imap .imap-sub { font-size: 12px; fill: var(--muted); }
@@ -266,6 +341,12 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
   .imap-box.simulated rect { fill: #E9F2FF; stroke: #0055CC; }
   .imap-box.partial rect { fill: #FFF7D6; stroke: #946F00; }
   .imap-box.planned rect { fill: #EBECF0; stroke: #8590A2; }
+  .imap-lane { fill: #F4F5F7; }
+  .imap-lane.adobe { fill: #FBEFEF; }
+  .imap-lane.google { fill: #EEF3EA; }
+  .imap .imap-lane-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; fill: #44546F; }
+  .imap .imap-lane-label.adobe { fill: #9C3A33; }
+  .imap .imap-lane-label.google { fill: #3C6B2A; }
   .imap-box.stream rect { fill: #fff; stroke: var(--ink); }
   .imap-box.s1 rect { fill: #FDE8E6; stroke: #B4443F; }
   .imap-box.s2 rect { fill: #E3F5E6; stroke: #2F7D46; }
