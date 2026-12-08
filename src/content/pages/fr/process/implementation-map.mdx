@@ -1,7 +1,8 @@
 ---
 title: "Carte de mise en œuvre : des besoins à la maintenance"
-description: "Une mise en œuvre d’analytique en une image : les besoins alimentent la SDR, et la SDR dirige quatre volets de travail. Chaque case mène à l’endroit où ce site le fait, avec un état honnête."
+description: "Suivez un besoin de mesure, de la SDR aux contrôles de qualité, en passant par la configuration d’Adobe Analytics et de GA4 et le balisage du site. Consultez l’état de chaque étape."
 pubDate: 2026-11-15
+updatedDate: 2026-12-08
 category: Pratique d’analytique
 tags: [mise en œuvre, SDR, gouvernance, Adobe Analytics, Web SDK, GA4]
 platform: Both
@@ -9,50 +10,43 @@ order: 1
 ---
 import ImplementationMap from '../../../../components/ImplementationMap.astro';
 
-**Voici un ensemble de travaux conçu pour simplifier et normaliser une mise en œuvre d’analytique.** Il part des besoins d’affaires, qui deviennent une référence de conception de solution (SDR). Quatre volets de travail suivent, et tous se lisent à partir de la SDR : la configuration de la plateforme, le code des pages et des balises, la documentation et l’entretien. Cette page présente le travail en une carte, et le reste du site détaille chaque étape.
+À quelle étape les clients quittent-ils la boutique entre la consultation d’une fiche produit et la commande? C’est la question que pose le [besoin d’affaires BR-02](/fr/mise-en-oeuvre/besoins-d-affaires/) pour la boutique de démonstration. Deux des événements à mesurer sont la consultation d’une fiche produit et l’ajout au panier. La [référence de conception de la solution (SDR)](/fr/mise-en-oeuvre/sdr/) précise les données à recueillir pour chacun. La [spécification de la fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/) indique aux développeurs quand déclencher chaque événement et à l’équipe d’assurance qualité comment le vérifier.
 
-Sélectionnez une case colorée pour aller à la page où ce site réalise cette étape.
+La carte montre comment ce travail s’organise pour Adobe Analytics et Google Analytics 4 (GA4). Sélectionnez une étape soulignée pour ouvrir son guide ou [passez au tableau des états](#imap-status-table) pour voir la plateforme, l’état et les notes de mise en œuvre de chaque étape.
 
 <ImplementationMap platform="both" />
 
 ## Comment la lire
 
-- **La SDR est le pivot.** Elle contient la carte des variables et renvoie à la spécification de la couche de données. Si une variable n’est pas dans la SDR, aucun volet ne devrait la construire.
-- **Les volets 1 et 2 sont des séquences.** La configuration de la plateforme vient en premier parce que les balises ont besoin d’un endroit où envoyer les données : le Web SDK se configure avec un flux de données, qui doit donc exister ([Adobe : mettre en œuvre Analytics avec l’extension de balise Web SDK](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension), en anglais).
-- **Les volets 3 et 4 sont des ensembles de livrables.** Ils n’ont pas d’ordre fixe. La documentation peut commencer le premier jour; la maintenance n’a rien à vérifier tant que les données ne circulent pas.
-- **Rangées par plateforme.** Dans les volets 1 et 2, chaque étape se trouve dans une rangée : **Les deux** (le même travail pour l’une ou l’autre plateforme), **Adobe** ou **Google**. Les volets 3 et 4 valent pour les deux plateformes. Le tableau des états a une colonne Plateforme en conséquence.
-- **Quatre états.** **Sur ce site** : construit et en fonction, ou publié ici. **Simulé** : fonctionne ici au moyen d’une doublure, faute de compte Adobe; rien n’est donc configuré dans Adobe (expliqué plus bas). **En partie construit** : une partie existe et une autre non, par exemple une norme rédigée mais pas encore construite. **Prévu** : pas encore sur le site.
-- **La maintenance alimente la SDR.** Ce que l’AQ, la surveillance et les audits découvrent retourne dans la SDR, qui reste ainsi le reflet de ce qui est vrai maintenant.
+Dans les deux premiers volets, **Les deux** désigne le travail commun aux plateformes, comme la définition de la couche de données. Suivez la rangée **Adobe** ou **Google** pour repérer les réglages propres à chaque plateforme. Pour suivre une mise en œuvre de bout en bout, consultez l’[approche Adobe Analytics](/fr/processus/approche-adobe-analytics/) ou l’[approche GA4](/fr/processus/approche-google-analytics/).
+
+L’état indique ce que vous pouvez examiner sur le site.
+
+- **Sur ce site** signifie que la fonctionnalité est en service ou que le document est publié. Par exemple, le guide des variables explique comment les configurer.
+- **Simulé** signifie que vous pouvez tester le comportement du navigateur grâce à un composant local qui joue le rôle d’un outil ou d’un service Adobe.
+- **En partie construit** signifie qu’une partie du travail est terminée. Par exemple, la [norme de consentement](/fr/processus/gestion-du-consentement/) est publiée et le bandeau reste à mettre en place.
+- **Prévu** désigne le travail à venir, comme la mise en place des alertes.
 
 ## Les quatre volets
 
-**1. Configuration de la plateforme d’analytique.** Ce qui se configure dans les outils d’analytique : les suites de rapports et les réglages de leurs variables pour Adobe Analytics, un schéma, un jeu de données et une vue de données pour Customer Journey Analytics, des définitions personnalisées pour GA4. [Configurer les variables dans Adobe Analytics, CJA et GA4](/fr/processus/configuration-des-variables/) compare les trois.
-
-**2. Configuration des pages et des balises.** Ce qui s’exécute dans le navigateur : la [couche de données](/fr/mise-en-oeuvre/specification-couche-de-donnees/), le code de base de chaque page, puis les éléments de données et les règles du gestionnaire de balises, qui transforment les valeurs de la couche de données en requêtes.
-
-**3. Procédures et documentation.** Comment les gens travaillent avec la mise en œuvre : les [conventions de nommage](/fr/processus/#conventions-de-nommage), le [processus de changement](/fr/processus/#ajouter-ou-modifier-une-variable), des [spécifications que les développeurs peuvent réaliser](/fr/mise-en-oeuvre/specification-fiche-produit/).
-
-**4. Plan de maintenance.** Comment tout reste exact après le lancement : les [normes d’assurance qualité](/fr/processus/#normes-dassurance-qualité), des vérifications automatisées à chaque version et des audits périodiques. Voir [Surveillance de la qualité des données](/fr/qualite-des-donnees/).
+1. **Configuration de la plateforme.** Configurez la destination des données et déterminez comment chaque valeur figurera dans les rapports. Adobe Analytics utilise des suites de rapports. GA4 utilise une propriété et un flux de données. Le [guide de configuration des variables](/fr/processus/configuration-des-variables/) couvre aussi Customer Journey Analytics.
+2. **Configuration des pages et des balises.** Les développeurs rendent les valeurs accessibles dans la [couche de données](/fr/mise-en-oeuvre/specification-couche-de-donnees/). Adobe Tags ou Google Tag Manager les lit lorsqu’une action se produit. Avec le SDK Web d’Adobe, le [flux de données](/fr/processus/flux-de-donnees/) indique à l’Edge Network où acheminer l’événement.
+3. **Procédures et documentation.** Fournissez une [spécification](/fr/mise-en-oeuvre/specification-fiche-produit/) aux développeurs, convenez des [règles de nommage](/fr/processus/#conventions-de-nommage) et documentez la [marche à suivre pour modifier une variable](/fr/processus/#ajouter-ou-modifier-une-variable). Ce travail peut commencer dès la mise en œuvre.
+4. **Maintenance.** Appuyez-vous sur les [normes d’assurance qualité](/fr/processus/#normes-dassurance-qualité) pour tester chaque version. Si un contrôle révèle un écart, comparez l’événement observé à la SDR. Corrigez la mise en œuvre si l’événement est erroné ou mettez à jour la SDR si le besoin a changé.
 
 ## Le côté Adobe de ce site est une solution de rechange
 
-<div class="panel warn">
+La démonstration utilise le SDK Web d’Adobe. Vous pouvez examiner le nom de l’événement, l’identifiant du produit et les autres valeurs que le navigateur envoie. Le tableau présente les composants d’une mise en œuvre en production et ce que la démonstration permet de vérifier.
 
-Je n’ai pas accès à un compte Adobe Experience Cloud pour ce site. Les cases Adobe qui en exigeraient un (le flux de données, l’extension Web SDK, les éléments de données et les règles) portent donc l’état **simulé**, et voici ce que cela veut dire.
-
-</div>
-
-| Une vraie mise en œuvre comprend | Ce site a plutôt |
+| Composant en production | Ce que vous pouvez examiner ici |
 |---|---|
-| Une suite de rapports avec des eVars, des props et des événements configurés | Les réglages prévus, consignés dans la [SDR](/fr/mise-en-oeuvre/sdr/). Rien n’est configuré dans Adobe |
-| Un flux de données sur l’Edge Network d’Adobe | Une doublure de l’Edge Network sur ce domaine, qui répond aux requêtes du Web SDK |
-| Une propriété Adobe Tags avec l’extension Web SDK | La vraie bibliothèque Web SDK d’Adobe, chargée et configurée par un script |
-| Des éléments de données et des règles dans Tags | La même correspondance, écrite en code dans un seul script passerelle |
+| Suite de rapports | La [SDR](/fr/mise-en-oeuvre/sdr/) précise les eVars, les props et les événements prévus. La vérification des rapports exige une suite de rapports connectée. |
+| Edge Network et flux de données | Un service hébergé sur ce domaine reçoit les requêtes du SDK et en confirme la réception. L’acheminement et le traitement chez Adobe exigent un environnement Adobe. |
+| Propriété Tags et extension Web SDK | Un script charge et configure le SDK d’Adobe. |
+| Éléments de données et règles Tags | Un script lit les valeurs de la couche de données et les associe aux champs de chaque requête. |
 
-Le Web SDK est la bibliothèque d’Adobe, non modifiée, et les requêtes qu’il produit sont réelles : le côté navigateur de la mise en œuvre peut donc être inspecté et testé. Ce qu’on ne peut pas montrer, c’est tout ce qui se passe chez Adobe : le traitement dans la suite de rapports, la correspondance dans le flux de données, les rapports. [Tester le Web SDK d’Adobe sans compte Adobe](/fr/qualite-des-donnees/tester-adobe-web-sdk-sans-compte-adobe/) explique le montage et ses limites.
-
-Le côté Google n’est pas simulé. Les sites démo envoient leurs données à un vrai conteneur Google Tag Manager et à une vraie propriété GA4.
+Le [guide de test du SDK Web](/fr/qualite-des-donnees/tester-adobe-web-sdk-sans-compte-adobe/) explique la simulation. Du côté de Google, Google Tag Manager exécute les balises qui envoient les événements à GA4.
 
 ## Ce qui est prévu
 
-Les cases grises ne sont pas encore sur le site : les autorisations, le modèle d’engagement, la surveillance des données et les alertes de données. La [gestion du consentement](/fr/processus/gestion-du-consentement/) est rédigée comme norme, mais le bandeau lui-même n’est pas construit. Elles figurent ici pour que la carte montre tout le travail, pas seulement les parties terminées.
+La surveillance des données est **en partie en place**. Je peux lancer le [vérificateur de conformité à la SDR](/fr/qualite-des-donnees/verificateur-de-conformite-sdr/) pour comparer les requêtes Adobe à la SDR et examiner les requêtes GA4 qu’il enregistre. Les vérifications planifiées, la comparaison automatique avec les champs GA4 de la SDR et les alertes restent à mettre en place. Le [tableau des états](#imap-status-table) présente les autres travaux à venir.

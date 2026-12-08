@@ -1,7 +1,8 @@
 ---
 title: "Implementation Map: From Requirements to Maintenance"
-description: "One picture of an analytics implementation: requirements feed the SDR, and the SDR drives four streams of work. Every box links to where this site does it, with an honest status."
+description: "Follow a measurement requirement through the SDR, Adobe Analytics and GA4 setup, browser tagging and quality checks. See the status of each step on the demo sites."
 pubDate: 2026-11-15
+updatedDate: 2026-12-08
 category: Analytics practice
 tags: [implementation, SDR, governance, Adobe Analytics, Web SDK, GA4]
 platform: Both
@@ -9,50 +10,43 @@ order: 1
 ---
 import ImplementationMap from '../../../components/ImplementationMap.astro';
 
-**This is a body of work designed to streamline and standardize an analytics implementation.** It starts with business requirements, which become one solution design reference (SDR). Four streams of work follow, and all of them read from the SDR: platform configuration, page and tag code, documentation and upkeep. This page maps the work, and the rest of the site works through each step in detail.
+Where do shoppers drop out between viewing a product and placing an order? That’s the question behind [requirement BR-02](/implementation/business-requirements/) for the demo store. Two of the events it needs are a product view and an addition to the cart. The [solution design reference (SDR)](/implementation/sdr/) defines the data each event needs. The [product page specification](/implementation/product-page-specification/) tells developers when each event should fire and gives testers a way to check it.
 
-Select any coloured box to go to the page where this site does that step.
+The map shows how that work fits together for Adobe Analytics and Google Analytics 4 (GA4). Select an underlined step to open its guide, or [jump to the status table](#imap-status-table) for each step’s platform, status and implementation notes.
 
 <ImplementationMap platform="both" />
 
 ## How to read it
 
-- **The SDR is the hub.** It holds the variable map and points at the data layer specification. If a variable isn't in the SDR, no stream should be building it.
-- **Streams 1 and 2 are sequences.** Platform setup comes first because the tags need somewhere to send data: the Web SDK is configured with a datastream, so the datastream has to exist ([Adobe: implement Analytics with the Web SDK tag extension](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension)).
-- **Streams 3 and 4 are sets of deliverables.** They have no fixed order. Documentation can start on day one; maintenance has nothing to check until data flows.
-- **Platform rows.** In streams 1 and 2 each step sits in a row: **Both** (the same work for either platform), **Adobe** or **Google**. Streams 3 and 4 apply to both platforms. The status table has a Platform column to match.
-- **Four statuses.** **On this site**: built and running or published here. **Simulated**: works here through a stand-in, because there is no Adobe account, so nothing is configured inside Adobe (explained below). **Partly built**: some of it exists and some doesn't, for example a standard that is written but not yet built. **Planned**: not on the site yet.
-- **Maintenance feeds back.** What QA, monitoring and audits find goes back into the SDR, so the SDR stays the record of what is true now.
+In the first two streams, **Both** marks work the platforms share, such as defining the data layer. Follow the **Adobe** or **Google** row for the setup specific to that platform. For a platform-specific walkthrough, see the [Adobe Analytics approach](/process/adobe-analytics-approach/) or the [GA4 approach](/process/google-analytics-approach/).
+
+The status tells you what you can inspect on this site.
+
+- **On this site** means the feature runs here or the document is published. For example, the variable settings guide explains the configuration.
+- **Simulated** means you can test the browser’s behaviour using a local substitute for an Adobe service or tool.
+- **Partly built** means some work is complete. The [consent standard](/process/consent-handling/) is published, for example, and the banner is still planned.
+- **Planned** means the work is on the roadmap. Data alerts are one example.
 
 ## The four streams
 
-**1. Analytics platform setup.** What gets configured inside the analytics tools: report suites and their variable settings for Adobe Analytics, a schema, dataset and data view for Customer Journey Analytics, custom definitions for GA4. [Setting up variables in Adobe Analytics, CJA and GA4](/process/variable-setup/) compares the three.
-
-**2. Page and tag setup.** What runs in the browser: the [data layer](/implementation/data-layer-specification/), the base code on every page, and the tag manager's data elements and rules that turn data layer values into requests.
-
-**3. Procedure and documentation.** How people work with the implementation: [naming conventions](/process/#naming-conventions), the [change process](/process/#adding-or-changing-a-variable), [specifications developers can build from](/implementation/product-page-specification/).
-
-**4. Maintenance plan.** How it stays correct after launch: [QA standards](/process/#qa-standards), automated checks on every release, and periodic audits. See [Data quality monitoring](/data-quality/).
+1. **Analytics platform setup.** Configure the destination and decide how each value will appear in reporting. Adobe Analytics uses report suites. GA4 uses a property and data stream. The [variable setup guide](/process/variable-setup/) also covers Customer Journey Analytics.
+2. **Page and tag setup.** Developers expose the values in the [data layer](/implementation/data-layer-specification/). Adobe Tags or Google Tag Manager reads those values when an action occurs. For an Adobe Web SDK implementation, the [datastream](/process/datastreams/) identifies where Edge should route the event.
+3. **Procedures and documentation.** Give developers a [specification](/implementation/product-page-specification/), agree on [naming conventions](/process/#naming-conventions), and document [how to change a variable](/process/#adding-or-changing-a-variable). This work can begin alongside implementation.
+4. **Maintenance.** Use the [QA standards](/process/#qa-standards) to test releases. When a check finds a discrepancy, compare the observed event with the SDR. Correct the implementation if the event is wrong, or update the SDR if the requirement has changed.
 
 ## The Adobe side of this site is a workaround
 
-<div class="panel warn">
+The demo runs Adobe’s Web SDK. You can inspect the event name, product ID and other values the browser sends. The following table shows which parts of a production implementation the demo represents.
 
-I don't have access to an Adobe Experience Cloud account for this site. So the Adobe boxes that would need one (the datastream, the Web SDK extension, data elements and rules) are marked **simulated**, and this is what that means.
-
-</div>
-
-| A real implementation has | This site has instead |
+| Production component | What you can inspect here |
 |---|---|
-| A report suite with configured eVars, props and events | The intended settings, written in the [SDR](/implementation/sdr/). Nothing is configured in Adobe |
-| A datastream on Adobe's Edge Network | A stand-in Edge Network on this domain that answers the Web SDK's requests |
-| An Adobe Tags property with the Web SDK extension | Adobe's real Web SDK library, loaded and configured by a script |
-| Data elements and rules in Tags | The same mapping written as code in one bridge script |
+| Report suite | The [SDR](/implementation/sdr/) records the intended eVars, props and events. Verifying the resulting reports requires a connected report suite. |
+| Edge Network and datastream | A local endpoint receives and acknowledges the SDK’s requests. Routing and processing inside Adobe require an Adobe environment. |
+| Tags property and Web SDK extension | A script loads and configures Adobe’s SDK. |
+| Tags data elements and rules | A bridge script reads the data layer and maps its values into each request. |
 
-The Web SDK itself is Adobe's unmodified library, and the requests it builds are real, so the browser side of the implementation can be inspected and tested. What can't be shown is anything that happens inside Adobe: report suite processing, datastream mapping, reports. [Testing the Adobe Web SDK without an Adobe account](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/) explains the setup and its limits.
-
-The Google side is not simulated. The demo sites send to a real Google Tag Manager container and GA4 property.
+The [Web SDK testing guide](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/) explains the simulation. On the Google side, Google Tag Manager runs the tags that send events to GA4.
 
 ## What's planned
 
-The grey boxes are not on the site yet: permissions, the engagement model, data monitoring and data alerts. [Consent handling](/process/consent-handling/) is written as a standard, but the banner itself isn't built. They're listed here so the map shows the whole job, not only the finished parts.
+Data monitoring is **partly built**. I can run the [SDR compliance checker](/data-quality/sdr-compliance-checker/) to compare Adobe requests with the SDR and inspect the GA4 requests it captures. Scheduled runs, automated comparisons against the SDR’s GA4 fields, and alerts are still planned. The [status table](#imap-status-table) tracks the remaining work.

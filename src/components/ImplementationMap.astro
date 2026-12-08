@@ -217,8 +217,8 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
   <svg viewBox={`0 0 680 ${H}`} width="100%" aria-labelledby="imap-title imap-desc">
     <title id="imap-title">{tr(lang, 'Implementation map', 'Carte de mise en œuvre')}</title>
     <desc id="imap-desc">{tr(lang,
-      'Requirements feed the SDR, which drives four streams of work: analytics platform setup, page and tag setup, procedure and documentation, and the maintenance plan. ' + (lanes ? 'In streams 1 and 2, each step is grouped as shared by both platforms, Adobe only or Google only. ' : '') + (table ? 'The table below lists every step with its status and link.' : 'A list of every step, with its link, follows and replaces the diagram on phones.'),
-      'Les besoins alimentent la SDR, qui dirige quatre volets de travail : configuration de la plateforme, configuration des pages et des balises, procédures et documentation, et plan de maintenance. ' + (lanes ? 'Dans les volets 1 et 2, chaque étape est classée comme commune aux deux plateformes, propre à Adobe ou propre à Google. ' : '') + (table ? 'Le tableau ci-dessous énumère chaque étape avec son état et son lien.' : 'Une liste de chaque étape, avec son lien, suit et remplace le diagramme sur téléphone.'))}</desc>
+      'Requirements feed the SDR, which drives four streams of work: analytics platform setup, page and tag setup, procedure and documentation, and the maintenance plan. ' + (lanes ? 'In streams 1 and 2, each step is grouped as shared by both platforms, Adobe only or Google only. ' : '') + (table ? 'The table below gives the status of every step and links to the available guides.' : 'A list of every step, with its link, follows and replaces the diagram on phones.'),
+      'Les besoins alimentent la SDR, qui dirige quatre volets de travail : configuration de la plateforme, configuration des pages et des balises, procédures et documentation, et plan de maintenance. ' + (lanes ? 'Dans les volets 1 et 2, chaque étape est classée comme commune aux deux plateformes, propre à Adobe ou propre à Google. ' : '') + (table ? 'Le tableau ci-dessous indique l’état de chaque étape et donne accès aux guides disponibles.' : 'Une liste de chaque étape, avec son lien, suit et remplace le diagramme sur téléphone.'))}</desc>
     <defs>
       <marker id="imap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -293,7 +293,10 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
 
     </g>
   </svg>
-  {table && <figcaption>{tr(lang,
+  {table && <figcaption>{lanes ? tr(lang,
+    'The rows in the first two streams group steps by platform. The arrow between streams shows that tags need a configured destination to deliver events.',
+    'Dans les deux premiers volets, les rangées regroupent les étapes par plateforme. La flèche entre les volets indique que les balises ont besoin d’une destination configurée pour transmettre les événements.'
+  ) : tr(lang,
     'Arrows show order: streams 1 and 2 are sequences, and stream 1 comes before stream 2. Streams 3 and 4 are sets of deliverables. Maintenance findings feed back into the SDR.',
     'Les flèches indiquent l’ordre : les volets 1 et 2 sont des séquences, et le volet 1 précède le volet 2. Les volets 3 et 4 sont des ensembles de livrables. Les constats de maintenance retournent à la SDR.')}</figcaption>}
   {list && (
