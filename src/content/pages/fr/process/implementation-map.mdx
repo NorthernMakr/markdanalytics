@@ -13,13 +13,14 @@ import ImplementationMap from '../../../../components/ImplementationMap.astro';
 
 Sélectionnez une case colorée pour aller à la page où ce site réalise cette étape.
 
-<ImplementationMap />
+<ImplementationMap platform="both" />
 
 ## Comment la lire
 
 - **La SDR est le pivot.** Elle contient la carte des variables et renvoie à la spécification de la couche de données. Si une variable n’est pas dans la SDR, aucun volet ne devrait la construire.
 - **Les volets 1 et 2 sont des séquences.** La configuration de la plateforme vient en premier parce que les balises ont besoin d’un endroit où envoyer les données : le Web SDK se configure avec un flux de données, qui doit donc exister ([Adobe : mettre en œuvre Analytics avec l’extension de balise Web SDK](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension), en anglais).
 - **Les volets 3 et 4 sont des ensembles de livrables.** Ils n’ont pas d’ordre fixe. La documentation peut commencer le premier jour; la maintenance n’a rien à vérifier tant que les données ne circulent pas.
+- **Rangées par plateforme.** Dans les volets 1 et 2, chaque étape se trouve dans une rangée : **Les deux** (le même travail pour l’une ou l’autre plateforme), **Adobe** ou **Google**. Les volets 3 et 4 valent pour les deux plateformes. Le tableau des états a une colonne Plateforme en conséquence.
 - **Quatre états.** **Sur ce site** : construit et en fonction, ou publié ici. **Simulé** : fonctionne ici au moyen d’une doublure, faute de compte Adobe; rien n’est donc configuré dans Adobe (expliqué plus bas). **En partie construit** : une partie existe et une autre non, par exemple une norme rédigée mais pas encore construite. **Prévu** : pas encore sur le site.
 - **La maintenance alimente la SDR.** Ce que l’AQ, la surveillance et les audits découvrent retourne dans la SDR, qui reste ainsi le reflet de ce qui est vrai maintenant.
 

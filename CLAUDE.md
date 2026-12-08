@@ -99,7 +99,7 @@ Case studies, Store, Media site, About.
   `public/_headers` from git history.
 - Process: the implementation map (`/process/implementation-map/`) is the high-level page: requirements → SDR →
   four streams (platform setup, page and tag setup, procedure/documentation, maintenance). Every box links to its
-  content and carries a status (Dec 7, four: live "On this site" / simulated / partial "Partly built" / planned; keep the statuses honest when content lands). Simulated = works through a stand-in because Mark has no Adobe account (datastream, Web SDK extension, data elements, rules); Partly built = some of it exists. The map page explains all four, EN and FR.
+  content and carries a status (Dec 8: `<ImplementationMap platform="both" />` on the map page draws streams 1-2 in Both/Adobe/Google lanes from each box's `platform`, with a Platform column in the status table; the Adobe and GA4 approach pages stay as separate platform maps, Mark's decision. Dec 7, four: live "On this site" / simulated / partial "Partly built" / planned; keep the statuses honest when content lands). Simulated = works through a stand-in because Mark has no Adobe account (datastream, Web SDK extension, data elements, rules); Partly built = some of it exists. The map page explains all four, EN and FR.
   `/process/datastreams/` (FR `flux-de-donnees`, Dec 2): what a datastream is, 8 setup steps as a linked diagram
   (`src/components/DatastreamSetup.astro`: decision + pitfall per step, each step links Adobe docs), pros/cons, pitfalls table, credited sources.
   `/process/variable-setup/` compares variable setup in Adobe Analytics, CJA and GA4. The Adobe side (bridge script,
