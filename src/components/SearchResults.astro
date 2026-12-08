@@ -14,7 +14,7 @@ const json = JSON.stringify(items).replace(/</g, '\\u003c');
 ---
 <section class="search-page" data-site={site}>
   <h1>{tr(lang, 'Search', 'Recherche')}</h1>
-  <SearchBox site={site} class="search-page-box" />
+  <SearchBox site={site} placement="results" class="search-page-box" />
   <p class="search-status" role="status"></p>
   <div data-region="search">
     <ol class="search-results" data-module="results"></ol>

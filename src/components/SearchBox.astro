@@ -6,10 +6,10 @@
 import { SEARCH_PATH, type SearchSite } from '../lib/search';
 import { langFromPath, localize, tr } from '../i18n';
 
-interface Props { site: SearchSite; class?: string }
-const { site, class: cls = '' } = Astro.props;
+interface Props { site: SearchSite; class?: string; placement?: 'header' | 'results' }
+const { site, class: cls = '', placement = 'header' } = Astro.props;
 const lang = langFromPath(Astro.url.pathname);
-const id = `search-${site}`;
+const id = `${site}-${placement}-search`; // unique per placement: the results page has two boxes
 ---
 <form class={`search-box ${cls}`} role="search" action={localize(SEARCH_PATH[site], lang)} method="get">
   <label class="visually-hidden" for={id}>{tr(lang, 'Search this site', 'Rechercher dans ce site')}</label>

@@ -69,11 +69,11 @@ Which option is right is a privacy decision, not an analytics one. See [consent 
 
 ### 4. Identity
 
-The datastream sets the first-party ID cookie, third-party ID sync and the access type (mixed or authenticated only) ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). Decide this with whoever owns identity in Experience Platform: a namespace chosen here has to match the one used in your datasets.
+The datastream sets third-party ID sync and the access type (mixed or authenticated only) ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). It does not create the first-party ID (FPID) cookie: your own web server or CDN generates the ID and sets the cookie ([Adobe: FPID walkthrough](https://experienceleague.adobe.com/en/docs/platform-learn/data-collection/edge-network/generate-first-party-device-ids)). In the cookie-based setup, the datastream's First Party ID Cookie setting tells the Edge Network which cookie to read, and you give it the cookie's name ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). Decide this with whoever owns identity in Experience Platform: a namespace chosen here has to match the one used in your datasets.
 
 ### 5. Services and routing
 
-Each service has its own required target: a report suite for Analytics, an event dataset for Experience Platform, a property token for Target, a property and environment for event forwarding. Each also has an **Enabled** switch ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). Adobe suggests a separate Target environment ID for development, staging and production.
+Each service has its own required target: a report suite for Analytics, an event dataset for Experience Platform, a property and environment for event forwarding. Target needs no required target of its own for the basic setup: its property token is an optional detail, and it matters mainly if you manage Target permissions with properties ([Adobe: set up Target](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-target)). Each also has an **Enabled** switch ([Adobe: configure](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure)). Adobe suggests a separate Target environment ID for development, staging and production.
 
 By default every event goes to every enabled service. There are two ways to change that, and they don't mix: if both are on, overrides win ([Adobe: dynamic datastream configuration](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure-dynamic-datastream)).
 
