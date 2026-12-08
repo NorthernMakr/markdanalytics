@@ -207,7 +207,8 @@ const laid: Laid[] = STREAMS.map((s, i) => {
 });
 const arrowY = (L: Laid) => L.top + Math.min(81, L.h / 2);
 const lastL = laid[laid.length - 1];
-const H = lastL.top + lastL.h + 46;
+const LEG = 40; // the legend sits above the diagram; everything else shifts down by this much
+const H = lastL.top + lastL.h + 16 + LEG;
 const platName = (p: Plat) => t(LANES.find((l) => l.id === p)!);
 // Box colour class: by status, or by stream (planned steps get a dashed outline)
 const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'hub' : 's' + (i + 1)}${b.status === 'planned' ? ' todo' : ''}` : b.status;
@@ -224,6 +225,20 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
       </marker>
     </defs>
 
+    {/* Legend first, at the top; the diagram follows, shifted down */}
+    {!byStream && (['live', 'simulated', 'partial', 'planned'] as Status[]).map((st, k) => (
+      <g class={`imap-box ${st}`}>
+        <rect x={40 + k * 150} y={8} width="14" height="14" rx="3" />
+        <text class="imap-sub" x={62 + k * 150} y={15} dominant-baseline="central">{t(STATUS[st])}</text>
+      </g>
+    ))}
+    {byStream && (
+      <g class="imap-box stream hub todo">
+        <rect x="40" y={8} width="14" height="14" rx="3" />
+        <text class="imap-sub" x="62" y={15} dominant-baseline="central">{tr(lang, 'Dashed outline: not on this site yet', 'Contour pointillé : pas encore sur ce site')}</text>
+      </g>
+    )}
+    <g transform={`translate(0 ${LEG})`}>
     {/* Hub: requirements -> SDR, then a spine down to each stream */}
     {HUB.map((b, k) => {
       const x = k === 0 ? 110 : 320, w = k === 0 ? 150 : 240, cx = x + w / 2;
@@ -276,18 +291,7 @@ const cls = (b: Box, i: number | 'hub') => byStream ? `stream ${i === 'hub' ? 'h
       );
     })}
 
-    {!byStream && (['live', 'simulated', 'partial', 'planned'] as Status[]).map((st, k) => (
-      <g class={`imap-box ${st}`}>
-        <rect x={40 + k * 150} y={H - 30} width="14" height="14" rx="3" />
-        <text class="imap-sub" x={62 + k * 150} y={H - 23} dominant-baseline="central">{t(STATUS[st])}</text>
-      </g>
-    ))}
-    {byStream && (
-      <g class="imap-box stream hub todo">
-        <rect x="40" y={H - 30} width="14" height="14" rx="3" />
-        <text class="imap-sub" x="62" y={H - 23} dominant-baseline="central">{tr(lang, 'Dashed outline: not on this site yet', 'Contour pointillé : pas encore sur ce site')}</text>
-      </g>
-    )}
+    </g>
   </svg>
   {table && <figcaption>{lanes ? tr(lang,
     'The rows in the first two streams group steps by platform. The arrow between streams shows that tags need a configured destination to deliver events.',
