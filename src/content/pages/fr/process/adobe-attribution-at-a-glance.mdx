@@ -1,0 +1,60 @@
+---
+title: "L’attribution dans Adobe Analytics en un coup d’œil"
+description: "Une introduction visuelle à l’attribution dans Analysis Workspace : un parcours dessiné en visites et en points de contact, le crédit donné par chaque modèle, et une liste de vérification qui renvoie chaque étape à la documentation d’Adobe."
+pubDate: 2026-12-10
+category: Pratique d’analytique
+tags: [Adobe Analytics, attribution, Analysis Workspace, introduction visuelle]
+platform: Adobe
+---
+import AttributionMap from '../../../../components/AttributionMap.astro';
+import DocChecklist from '../../../../components/DocChecklist.astro';
+
+export const DOCS = 'https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/';
+
+**L’attribution décide quel point de contact reçoit le crédit d’une conversion.** Trois réglages donnent la réponse : le modèle, le conteneur et l’intervalle de recherche en amont. Cette page les dessine tous les trois à partir de l’exemple d’Adobe, puis liste ce qu’il faut vérifier.
+
+C’est une introduction, pas un remplacement de la documentation d’Adobe. Chaque élément de la liste renvoie à la page d’Adobe qu’il résume.
+
+## La carte
+
+<AttributionMap />
+
+## Comment la lire
+
+- **Lisez une colonne de haut en bas** pour voir à quel point un canal dépend du modèle. La recherche payante reçoit les 50 $ avec Première touche, et rien avec Dernière touche.
+- **Lisez une ligne** pour voir la règle d’un modèle à l’œuvre. En forme de U, Courbe en J et En forme de J inversé donnent les mêmes 20 % aux points du milieu; ils ne diffèrent que pour le premier et le dernier.
+- **Réduisez le conteneur** et les visites précédentes disparaissent. Avec le conteneur Visite, les visites 1 et 2 ne reçoivent aucun crédit.
+- **Atténuation temporelle** donne à chaque point de contact un poids de 2<sup>(−t / demi-vie)</sup>, où t est le temps entre le point de contact et la conversion. La demi-vie par défaut est de 7 jours ([Adobe : composants d’attribution](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/models)).
+
+## Liste de vérification
+
+<DocChecklist title="Avant de vous fier à un chiffre attribué" items={[
+  { text: 'Choisissez la mesure de succès et la dimension de canal à créditer. Le panneau d’attribution prend les deux, puis les modèles, un conteneur et un intervalle de recherche en amont. Certaines mesures ne peuvent pas être attribuées, dont Visites, Taux de rebond et Entrées.',
+    doc: DOCS + 'panels/attribution', docLabel: 'Panneau d’attribution' },
+  { text: 'Choisissez un modèle adapté à la question. Adobe propose Dernière touche quand le délai de conversion est court, Première touche pour la notoriété ou l’acquisition, et Linéaire pour les cycles de conversion plus longs.',
+    doc: DOCS + 'attribution/models', docLabel: 'Composants d’attribution : modèle' },
+  { text: 'Choisissez le conteneur. Visite ne regarde que la visite de la conversion et fixe l’intervalle de recherche en amont à l’intervalle de rapport. Visiteur regarde toutes les visites.',
+    doc: DOCS + 'attribution/models', docLabel: 'Composants d’attribution : conteneur' },
+  { text: 'Choisissez l’intervalle de recherche en amont : l’intervalle de rapport, 14, 30, 60 ou 90 jours, ou une durée personnalisée. Un point de contact antérieur à l’intervalle ne reçoit aucun crédit.',
+    doc: DOCS + 'attribution/models', docLabel: 'Composants d’attribution : intervalle' },
+  { text: 'Retenez qu’un modèle autre que celui par défaut ignore l’affectation et l’expiration d’une eVar. Les props peuvent aussi persister avec n’importe quel modèle.',
+    doc: DOCS + 'attribution/faq', docLabel: 'FAQ sur l’attribution' },
+  { text: 'Attendez-vous à un élément « None » : les conversions sans point de contact dans l’intervalle. Un intervalle personnalisé plus long le réduit.',
+    doc: DOCS + 'attribution/faq', docLabel: 'FAQ sur l’attribution' },
+  { text: 'L’attribution s’applique avant les segments, et les segments avant les filtres de rapport. Un segment qui retire les accès portant la mesure laisse ces conversions sans attribution.',
+    doc: DOCS + 'attribution/faq', docLabel: 'FAQ sur l’attribution' },
+  { text: 'Comparez les modèles côte à côte avant d’en choisir un. Les bonnes pratiques d’Adobe commencent par l’exploration, puis testent chaque hypothèse avec une attribution basée sur des règles. Ses exemples essaient le modèle En forme de J inversé et un intervalle de 90 jours.',
+    doc: DOCS + 'attribution/best-practices', docLabel: 'Bonnes pratiques d’attribution' },
+]} />
+
+## À lire ensuite chez Adobe
+
+- [Composants d’attribution](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/models) : chaque modèle, conteneur et intervalle, et l’exemple complet repris plus haut.
+- [Panneau d’attribution](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/panels/attribution) : comment en créer un et les graphiques qu’il produit.
+- [FAQ sur l’attribution](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/faq) : l’élément « None », les réglages des eVars, les segments.
+- [Bonnes pratiques d’attribution](https://experienceleague.adobe.com/fr/docs/analytics/analyze/analysis-workspace/attribution/best-practices) : l’exploration, les modèles basés sur des règles, puis l’attribution algorithmique.
+- Customer Journey Analytics a sa propre version : [composants d’attribution de CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-workspace/attribution/models).
+
+## Comment ce site s’en sert
+
+La plupart des eVars de ce site utilisent l’attribution à la plus récente et n’expirent jamais, et c’est voulu. L’analyste les précise dans Workspace avec un modèle et un intervalle, comme le décrit la liste ci-dessus. L’[approche Adobe Analytics](/fr/processus/approche-adobe-analytics/) explique pourquoi.
