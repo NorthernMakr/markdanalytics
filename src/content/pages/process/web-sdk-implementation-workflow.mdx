@@ -66,13 +66,13 @@ If a rule needs a helper such as getPreviousValue, install Common Web SDK Plugin
 
 ### 8. Create source and payload data elements
 
-Read each value from the site’s actual data-layer structure. Create a Web SDK Variable data element for XDM, Data, or one of each as needed. For XDM select the sandbox and schema. For an Analytics Data variable select Adobe Analytics.
+Read each value from the site’s actual data-layer structure. Create a Web SDK Variable data element for XDM, Data, or one of each as needed. For XDM select the sandbox and schema. For an Analytics Data variable select Adobe Analytics. How I name and set up data elements, and why: [Tags: data elements and rules](/process/adobe-tags-data-elements-and-rules/#data-elements).
 
 [Variable and identity map data elements](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/data-element-types)
 
 ### 9. Create the rule and send the event
 
-Have the site emit `product viewed` when the SKU is available. In Tags, listen for that event and apply the relevant conditions. Use Update variable to set `commerce.productViews.value` to `1` and populate `productListItems`. Pass the XDM variable to Send event. If an existing rule already sends this view, enrich that rule to avoid a duplicate.
+Have the site emit `product viewed` when the SKU is available. In Tags, listen for that event and apply the relevant conditions. Use Update variable to set `commerce.productViews.value` to `1` and populate `productListItems`. Pass the XDM variable to Send event. If an existing rule already sends this view, enrich that rule to avoid a duplicate. The rules I build and the practices behind them: [Tags: data elements and rules](/process/adobe-tags-data-elements-and-rules/#rules-for-a-web-sdk-property).
 
 [Rule events and actions](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/tags-configuration/create-tag-rule) · [Adobe Analytics setup](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)
 

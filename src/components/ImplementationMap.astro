@@ -34,6 +34,7 @@ const t = (o: { en: string; fr: string }) => o[lang];
 const link = (b: Box) => (b.href ? localize(b.href, lang) + (b.hash ? '#' + b.hash[lang] : '') : undefined);
 
 const WEBSDK = '/data-quality/testing-adobe-web-sdk-without-an-adobe-account/';
+const TAGS = '/process/adobe-tags-data-elements-and-rules/';
 const VARS = '/process/variable-setup/';
 
 const HUB: Box[] = [
@@ -63,10 +64,10 @@ const ADOBE_STREAMS: Stream[] = [
       note: { en: 'One page object, pushed before any tag manager loads', fr: 'Un seul objet de page, poussé avant tout gestionnaire de balises' } },
     { label: { en: 'Web SDK extension', fr: 'Extension Web SDK' }, status: 'simulated', href: WEBSDK,
       note: { en: 'Adobe’s real Web SDK, loaded by a script instead of a Tags property', fr: 'Le vrai Web SDK d’Adobe, chargé par un script plutôt que par une propriété Tags' } },
-    { label: { en: 'Data elements', fr: 'Éléments de données' }, status: 'simulated', href: WEBSDK, hash: { en: 'xdm-mapping', fr: 'correspondance-xdm' },
-      note: { en: 'Done in code by the bridge script (workaround)', fr: 'Faits en code par le script passerelle (solution de rechange)' } },
-    { label: { en: 'Rules', fr: 'Règles' }, status: 'simulated', href: WEBSDK, hash: { en: 'how-a-request-flows', fr: 'le-parcours-dune-requête' },
-      note: { en: 'Done in code by the bridge script (workaround)', fr: 'Faites en code par le script passerelle (solution de rechange)' } },
+    { label: { en: 'Data elements', fr: 'Éléments de données' }, status: 'simulated', href: TAGS, hash: { en: 'data-elements', fr: 'éléments-de-données' },
+      note: { en: 'How I’d build them in Tags; here the bridge script does it in code (workaround)', fr: 'Comment je les bâtirais dans Tags; ici, le script passerelle le fait en code (solution de rechange)' } },
+    { label: { en: 'Rules', fr: 'Règles' }, status: 'simulated', href: TAGS, hash: { en: 'rules-for-a-web-sdk-property', fr: 'règles-pour-une-propriété-web-sdk' },
+      note: { en: 'Rule practices for Tags; here the bridge script does it in code (workaround)', fr: 'Bonnes pratiques de règles dans Tags; ici, le script passerelle le fait en code (solution de rechange)' } },
     { label: { en: 'Consent handling', fr: 'Gestion du consentement' }, status: 'partial', href: '/process/consent-handling/',
       note: { en: 'The standard is written, with consent categories and defaults by region; the banner is not built yet', fr: 'La norme est rédigée, avec les catégories de consentement et les réglages par région; le bandeau n’est pas encore construit' } },
   ] },
