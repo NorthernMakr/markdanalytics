@@ -66,13 +66,13 @@ Si une règle a besoin d’une fonction comme `getPreviousValue`, installez l’
 
 ### 8. Créer les éléments de données
 
-Lisez les valeurs dans la structure réellement émise par le site. Créez un élément de données de type `Variable` pour l’objet XDM, pour l’objet `data`, ou un de chaque selon les besoins. Pour XDM, choisissez le sandbox et le schéma. Pour une variable `data` destinée à Analytics, sélectionnez Adobe Analytics.
+Lisez les valeurs dans la structure réellement émise par le site. Créez un élément de données de type `Variable` pour l’objet XDM, pour l’objet `data`, ou un de chaque selon les besoins. Pour XDM, choisissez le sandbox et le schéma. Pour une variable `data` destinée à Analytics, sélectionnez Adobe Analytics. Comment je nomme et configure les éléments de données, et pourquoi : [Tags : éléments de données et règles](/fr/processus/elements-de-donnees-et-regles-adobe-tags/#éléments-de-données).
 
 [Variables et carte des identités](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/data-element-types)
 
 ### 9. Créer la règle et envoyer l’événement
 
-Demandez à l’équipe Web d’émettre `product viewed` dès que le SKU est disponible. Dans Tags, choisissez le déclencheur correspondant et les conditions applicables. Avec `Update variable`, renseignez `commerce.productViews.value` et `productListItems`, puis passez la variable XDM à `Send event`. Si une règle envoie déjà cette consultation, modifiez-la pour éviter un double comptage.
+Demandez à l’équipe Web d’émettre `product viewed` dès que le SKU est disponible. Dans Tags, choisissez le déclencheur correspondant et les conditions applicables. Avec `Update variable`, renseignez `commerce.productViews.value` et `productListItems`, puis passez la variable XDM à `Send event`. Si une règle envoie déjà cette consultation, modifiez-la pour éviter un double comptage. Les règles que je construis et les pratiques qui les guident : [Tags : éléments de données et règles](/fr/processus/elements-de-donnees-et-regles-adobe-tags/#règles-pour-une-propriété-web-sdk).
 
 [Déclencheurs et actions des règles](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/create-tag-rule) · [Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)
 

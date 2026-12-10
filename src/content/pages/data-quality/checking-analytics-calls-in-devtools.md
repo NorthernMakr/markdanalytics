@@ -1,8 +1,8 @@
 ---
 title: "Checking Analytics Calls in Browser DevTools"
-description: "How to see what a page sends to Google Analytics 4 and to Adobe, using the Network panel: the filters to type, and the few parameters worth reading first."
+description: "How to see what a page sends to Google Analytics 4 and to Adobe: the Network panel filters to type, the few parameters worth reading first, and the console commands that switch on Adobe Tags and Web SDK debugging."
 pubDate: 2026-12-04
-updatedDate: 2026-12-04
+updatedDate: 2026-12-10
 category: Data quality monitoring
 tags: [QA, DevTools, GA4, Adobe Analytics, Web SDK, testing]
 platform: Both
@@ -59,9 +59,61 @@ Click an `interact` or `collect` row and open **Payload**. This one is a JSON bo
 | `events[0].xdm.web.webInteraction` | Link name and type | Present on every hit that is not a page view. A hit with a page name and no interaction type counts as a page view ([Adobe: hit types](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/hit-types)) |
 | `events[0].data.__adobe.analytics` | eVars, props and events | Each variable has the number the SDR gives it. One events list holds every event of the hit ([Adobe: variable mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)) |
 
-**Request versus reply.** On this site, an `interact` reply carries a `lab:received` handle that echoes what arrived. A `collect` request has an empty 204 reply. In production the reply is Adobe's, and an accepted request doesn't mean the data reached a report suite.
-
 Adobe's own extension, [Experience Platform Debugger](https://experienceleague.adobe.com/en/docs/experience-platform/debugger/home), lists the same calls in a friendlier layout. The setup of this site's stand-in Edge is described in [Testing the Adobe Web SDK without an Adobe account](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/).
+
+### Request versus reply
+
+Every Web SDK request goes to the Edge Network, and the Edge answers it. Which endpoint the SDK calls decides what you see in that answer:
+
+- **`interact`:** the SDK waits for the reply, because it can carry something back to the page, such as identity or personalization. On this site, the reply also holds a `lab:received` handle that echoes what the stand-in Edge received, so you can compare what the page sent with what arrived.
+- **`collect`:** the SDK sends the event and doesn't wait. It uses this endpoint for an event marked "document will unload" once the visitor's identity is set, and sends it with the browser's `sendBeacon`, which hands the request over even if the page closes. On this site, that's every event except the page view, and the stand-in Edge answers with an empty 204.
+
+In production the reply comes from Adobe, not from this site, and it can look different: Adobe's collect endpoint returns a 204 with no content when the request asks for a silent reply, and otherwise a small body with a request ID ([Adobe: collect endpoint](https://developer.adobe.com/data-collection-apis/docs/endpoints/collect/)). Either way, a successful reply only means the Edge Network accepted the request. It doesn't prove the data reached a report suite: the datastream, the report suite mapping and Adobe's processing all come after it, so confirm the numbers in Analytics reports, not in the browser.
+
+## Use the console
+
+The Network panel shows what left the page. The **Console** panel shows why: which rule fired, what the SDK was asked to do, and what the data layer held at the time. Turn on the tools' own logging first, so they tell you more than errors.
+
+### Adobe Tags (Launch): `_satellite.setDebug(true)`
+
+On a site that runs an Adobe Tags library, type this in the console and reload:
+
+```js
+_satellite.setDebug(true);
+```
+
+The console then logs each rule as it fires, with its events, conditions and actions, plus messages from extensions. It's the quickest way to answer "did my rule run, and which one?" Three things to know ([Adobe: enable debug logging](https://experienceleague.adobe.com/en/docs/experience-platform/collection/debugging/logging)):
+
+- **It stays on.** Adobe stores tag debug mode in the browser's local storage for that site, so it survives reloads and restarts. Turn it off with `_satellite.setDebug(false)` when you're done.
+- **It only affects your browser.** Visitors see nothing.
+- **It can be overridden for the Web SDK.** Adobe notes that a Web SDK override (below) can turn off the SDK's messages while tag debug mode is still on. To get them back, run `_satellite.setDebug(false)` and then `_satellite.setDebug(true)`.
+
+A few more commands from the same `_satellite` object help while you're there ([Adobe: satellite object](https://experienceleague.adobe.com/en/docs/experience-platform/tags/client-side/satellite-object)):
+
+| Type | Tells you |
+|---|---|
+| `_satellite.buildInfo` | When the library was built. If it's older than your last publish, you're testing a cached or wrong library |
+| `_satellite.environment` | Which environment's library loaded: development, staging or production |
+| `_satellite.getVar('page name')` | The current value of a data element, by its name |
+
+### Adobe Web SDK: `alloy("setDebug")` or `?alloy_debug=true`
+
+The Web SDK has its own logging, which works with or without Tags:
+
+```js
+alloy("setDebug", { enabled: true });
+```
+
+Or add `alloy_debug=true` to the page address (`?alloy_debug=true`, or `&alloy_debug=true` if the address already has a query string). The console then logs what the SDK does with each command, including the requests it sends. The setting lasts for the tab's session on that site, so removing the parameter from the address doesn't turn it off; use `alloy("setDebug", { enabled: false })` or load the page with `alloy_debug=false` (same Adobe page).
+
+### The data layers
+
+- **Adobe:** `adobeDataLayer` lists every push in order. Where the Adobe Client Data Layer library is loaded, `adobeDataLayer.getState()` returns the merged state, and `adobeDataLayer.getState('page.name')` returns one value ([Adobe Client Data Layer](https://github.com/adobe/adobe-client-data-layer/wiki)).
+- **Google:** `dataLayer` lists every push in order. Tag Manager's preview mode shows the values each tag read, which is easier than reading the array ([Google: preview and debug containers](https://support.google.com/tagmanager/answer/6107056)).
+
+### On this site
+
+This site has no Tags library (a bridge script stands in for it), so `_satellite` is undefined here. The Web SDK commands work, though: open any page with `?alloy_debug=true` and the console logs every request the SDK builds. `window.labEdgeLog` holds the same payloads the Event log shows, and `adobeDataLayer` is a plain array, so `getState()` isn't available.
 
 ## A short routine
 

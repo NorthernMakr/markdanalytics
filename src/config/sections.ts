@@ -69,6 +69,7 @@ const SUBMENUS: Record<string, NavItem['children']> = {
         { href: '/process/adobe-analytics-approach/', label: { en: 'Approach', fr: 'Approche' } },
         { href: '/process/web-sdk-implementation-workflow/', label: { en: 'Web SDK Implementation Workflow', fr: 'Mise en œuvre du SDK Web' } },
         { href: '/process/datastreams/', label: { en: 'Datastreams', fr: 'Flux de données' } },
+        { href: '/process/adobe-tags-data-elements-and-rules/', label: { en: 'Tags: Data Elements and Rules', fr: 'Tags : éléments de données et règles' } },
         { href: '/implementation/adobe-side-settings/', label: { en: 'Adobe-Side Settings', fr: 'Réglages côté Adobe' } },
       ] },
     // One page for now, so a direct link, not a fly-out with the same page as its only child. Add a fly-out when GA4 has a second page.

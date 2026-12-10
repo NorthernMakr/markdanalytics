@@ -1,8 +1,8 @@
 ---
 title: "Vérifier les appels d’analytique dans les outils du navigateur"
-description: "Comment voir ce qu’une page envoie à Google Analytics 4 et à Adobe avec le panneau Réseau : les filtres à saisir et les quelques paramètres à lire en premier."
+description: "Comment voir ce qu’une page envoie à Google Analytics 4 et à Adobe : les filtres à saisir dans le panneau Réseau, les quelques paramètres à lire en premier et les commandes de console qui activent le débogage d’Adobe Tags et du Web SDK."
 pubDate: 2026-12-04
-updatedDate: 2026-12-04
+updatedDate: 2026-12-10
 category: Surveillance de la qualité des données
 tags: [AQ, DevTools, GA4, Adobe Analytics, Web SDK, tests]
 platform: Both
@@ -59,9 +59,61 @@ Cliquez sur une ligne `interact` ou `collect` et ouvrez **Payload**. Le corps es
 | `events[0].xdm.web.webInteraction` | Nom et type du lien | Présent sur tout appel qui n’est pas une page vue. Un appel avec un nom de page et sans type d’interaction compte comme une page vue ([Adobe : types d’appels](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/hit-types)) |
 | `events[0].data.__adobe.analytics` | eVars, props et événements | Chaque variable a le numéro que lui donne la SDR. Une seule liste d’événements contient tous les événements de l’appel ([Adobe : correspondance des variables](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/data-var-mapping)) |
 
-**Requête et réponse.** Sur ce site, la réponse à un `interact` porte un bloc `lab:received` qui reprend ce qui est arrivé. Une requête `collect` reçoit une réponse 204 vide. En production, la réponse vient d’Adobe, et une requête acceptée ne veut pas dire que les données ont atteint une suite de rapports.
-
 L’extension d’Adobe, [Experience Platform Debugger](https://experienceleague.adobe.com/fr/docs/experience-platform/debugger/home), énumère les mêmes appels dans une présentation plus conviviale. La mise en place de l’Edge factice de ce site est décrite dans [Tester l’Adobe Web SDK sans compte Adobe](/fr/qualite-des-donnees/tester-adobe-web-sdk-sans-compte-adobe/).
+
+### Requête et réponse
+
+Chaque requête du Web SDK va à l’Edge Network, qui y répond. Le point d’accès que le SDK appelle détermine ce que vous voyez dans cette réponse :
+
+- **`interact` :** le SDK attend la réponse, parce qu’elle peut renvoyer quelque chose à la page, comme l’identité ou de la personnalisation. Sur ce site, la réponse contient aussi un bloc `lab:received` qui reprend ce que l’Edge simulé a reçu, pour comparer ce que la page a envoyé avec ce qui est arrivé.
+- **`collect` :** le SDK envoie l’événement sans attendre. Il utilise ce point d’accès pour un événement marqué « document will unload » une fois l’identité du visiteur établie, et l’envoie avec `sendBeacon`, qui remet la requête au navigateur même si la page se ferme. Sur ce site, c’est le cas de chaque événement sauf la consultation de page, et l’Edge simulé répond par un 204 vide.
+
+En production, la réponse vient d’Adobe, pas de ce site, et elle peut être différente : le point d’accès collect d’Adobe renvoie un 204 sans contenu quand la requête demande une réponse silencieuse, et sinon un court contenu avec un identifiant de requête ([Adobe : point d’accès collect](https://developer.adobe.com/data-collection-apis/docs/endpoints/collect/), en anglais). Dans les deux cas, une réponse réussie veut seulement dire que l’Edge Network a accepté la requête. Elle ne prouve pas que les données ont atteint une suite de rapports : le flux de données, l’association à la suite de rapports et le traitement d’Adobe viennent tous après, donc confirmez les chiffres dans les rapports d’Analytics, pas dans le navigateur.
+
+## Utiliser la console
+
+Le panneau Réseau montre ce qui a quitté la page. Le panneau **Console** montre pourquoi : quelle règle s’est déclenchée, ce qu’on a demandé au SDK et ce que contenait la couche de données à ce moment-là. Activez d’abord la journalisation des outils eux-mêmes, pour qu’ils vous en disent plus que les erreurs.
+
+### Adobe Tags (Launch) : `_satellite.setDebug(true)`
+
+Sur un site qui charge une bibliothèque Adobe Tags, tapez ceci dans la console, puis rechargez la page :
+
+```js
+_satellite.setDebug(true);
+```
+
+La console affiche alors chaque règle au moment où elle se déclenche, avec ses événements, ses conditions et ses actions, ainsi que les messages des extensions. C’est la façon la plus rapide de savoir si votre règle a roulé, et laquelle. Trois choses à savoir ([Adobe : activer la journalisation de débogage](https://experienceleague.adobe.com/fr/docs/experience-platform/collection/debugging/logging)) :
+
+- **Le réglage reste actif.** Adobe enregistre le mode débogage de Tags dans le stockage local du navigateur pour ce site, donc il survit aux rechargements et aux redémarrages. Désactivez-le avec `_satellite.setDebug(false)` quand vous avez terminé.
+- **Il ne touche que votre navigateur.** Les visiteurs ne voient rien.
+- **Le Web SDK peut le contourner.** Adobe précise qu’un réglage du Web SDK (plus bas) peut couper les messages du SDK même si le mode débogage de Tags est actif. Pour les ravoir, lancez `_satellite.setDebug(false)`, puis `_satellite.setDebug(true)`.
+
+Quelques autres commandes du même objet `_satellite` sont utiles en même temps ([Adobe : objet satellite](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/client-side/satellite-object)) :
+
+| Tapez | Vous apprenez |
+|---|---|
+| `_satellite.buildInfo` | Quand la bibliothèque a été générée. Si elle est plus vieille que votre dernière publication, vous testez une bibliothèque en cache ou la mauvaise |
+| `_satellite.environment` | Quelle bibliothèque d’environnement est chargée : développement, préproduction ou production |
+| `_satellite.getVar('page name')` | La valeur actuelle d’un élément de données, par son nom |
+
+### Adobe Web SDK : `alloy("setDebug")` ou `?alloy_debug=true`
+
+Le Web SDK a sa propre journalisation, avec ou sans Tags :
+
+```js
+alloy("setDebug", { enabled: true });
+```
+
+Vous pouvez aussi ajouter `alloy_debug=true` à l’adresse de la page (`?alloy_debug=true`, ou `&alloy_debug=true` si l’adresse a déjà des paramètres). La console affiche alors ce que le SDK fait de chaque commande, y compris les requêtes qu’il envoie. Le réglage dure le temps de la session de l’onglet sur ce site : retirer le paramètre de l’adresse ne le désactive donc pas. Utilisez `alloy("setDebug", { enabled: false })` ou chargez la page avec `alloy_debug=false` (même page d’Adobe).
+
+### Les couches de données
+
+- **Adobe :** `adobeDataLayer` énumère chaque envoi dans l’ordre. Là où la bibliothèque Adobe Client Data Layer est chargée, `adobeDataLayer.getState()` renvoie l’état fusionné, et `adobeDataLayer.getState('page.name')` renvoie une seule valeur ([Adobe Client Data Layer](https://github.com/adobe/adobe-client-data-layer/wiki), en anglais).
+- **Google :** `dataLayer` énumère chaque envoi dans l’ordre. Le mode Aperçu de Tag Manager montre les valeurs que chaque balise a lues, ce qui est plus simple que de lire le tableau ([Google : prévisualiser et déboguer des conteneurs](https://support.google.com/tagmanager/answer/6107056?hl=fr)).
+
+### Sur ce site
+
+Ce site n’a pas de bibliothèque Tags (un script passerelle la remplace), donc `_satellite` n’y est pas défini. Les commandes du Web SDK fonctionnent toutefois : ouvrez n’importe quelle page avec `?alloy_debug=true`, et la console affiche chaque requête que le SDK prépare. `window.labEdgeLog` contient les mêmes contenus que le Journal, et `adobeDataLayer` est un simple tableau, donc `getState()` n’y est pas offert.
 
 ## Une courte routine
 
