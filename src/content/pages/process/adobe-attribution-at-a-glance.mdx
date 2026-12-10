@@ -1,0 +1,60 @@
+---
+title: "Adobe Analytics Attribution at a Glance"
+description: "A visual intro to attribution in Analysis Workspace: one journey drawn as visits and touch points, the credit each model gives, and a checklist that links each step to Adobe's documentation."
+pubDate: 2026-12-10
+category: Analytics practice
+tags: [Adobe Analytics, attribution, Analysis Workspace, visual intro]
+platform: Adobe
+---
+import AttributionMap from '../../../components/AttributionMap.astro';
+import DocChecklist from '../../../components/DocChecklist.astro';
+
+export const DOCS = 'https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/';
+
+**Attribution decides which touch point gets credit for a conversion.** Three settings decide the answer: the model, the container and the lookback window. This page draws all three using Adobe's own example, then lists what to check.
+
+It is an introduction, not a replacement for Adobe's documentation. Every checklist item links to the Adobe page it summarizes.
+
+## The map
+
+<AttributionMap />
+
+## How to read it
+
+- **Read down a column** to see how much one channel depends on the model. Paid search gets all $50 under First Touch and nothing under Last Touch.
+- **Read across a row** to see one model's rule at work. U Shaped, J Curve and Inverse J give the same 20% to the middle touch points and differ only on the first and the last.
+- **Shrink the container** and earlier visits drop out. With the Visit container, visits 1 and 2 get no credit at all.
+- **Time Decay** gives each touch point a weight of 2<sup>(−t / half-life)</sup>, where t is the time between the touch point and the conversion. The default half-life is 7 days ([Adobe: attribution components](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models#attribution-model)).
+
+## Checklist
+
+<DocChecklist title="Before you trust an attributed number" items={[
+  { text: 'Pick the success metric and the channel dimension to credit. The attribution panel takes both, then the models, a container and a lookback window. Some metrics can’t be attributed, including Visits, Bounce rate and Entries.',
+    doc: DOCS + 'panels/attribution#panel-input', docLabel: 'Attribution panel: panel input' },
+  { text: 'Choose a model that fits the question. Adobe suggests Last Touch when the time to conversion is short, First Touch for brand awareness or acquisition, and Linear for longer conversion cycles.',
+    doc: DOCS + 'attribution/models#attribution-model', docLabel: 'Attribution components: model' },
+  { text: 'Choose the container. Visit looks only at the visit with the conversion and fixes the lookback window to the reporting window. Visitor looks across visits.',
+    doc: DOCS + 'attribution/models#container', docLabel: 'Attribution components: container' },
+  { text: 'Choose the lookback window: the reporting window, 14, 30, 60 or 90 days, or a custom length. A touch point set before the window gets no credit.',
+    doc: DOCS + 'attribution/models#lookback-window', docLabel: 'Attribution components: lookback window' },
+  { text: 'Remember that a non-default model ignores an eVar’s allocation and expiration settings. Props can persist under any model too.',
+    doc: DOCS + 'attribution/faq', docLabel: 'Attribution FAQ' },
+  { text: 'Expect a “None” item: conversions with no touch point inside the lookback window. A longer custom window makes it smaller.',
+    doc: DOCS + 'attribution/faq', docLabel: 'Attribution FAQ' },
+  { text: 'Attribution runs before segments, and segments run before report filters. A segment that removes the hits carrying the metric leaves those conversions unattributed.',
+    doc: DOCS + 'attribution/faq', docLabel: 'Attribution FAQ' },
+  { text: 'Compare models side by side before you settle on one. Adobe’s best practices start by exploring, then test each hypothesis with rule-based attribution. Its examples try the Inverse J model and a 90-day lookback window.',
+    doc: DOCS + 'attribution/best-practices#rule-based-attribution', docLabel: 'Attribution best practices' },
+]} />
+
+## Read Adobe's documentation next
+
+- [Attribution components](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models): every model, container and lookback window, and the full example used above.
+- [Attribution panel](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/panels/attribution): how to build one and the charts it draws.
+- [Attribution FAQ](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/faq): the "None" item, eVar settings, segments.
+- [Attribution best practices](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/best-practices): exploring, rule-based models, then algorithmic attribution.
+- Customer Journey Analytics has its own version: [CJA attribution components](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/attribution/models).
+
+## How this site uses it
+
+Most eVars on this site use Most recent allocation and never expire, on purpose. The analyst narrows them in Workspace with a model and a lookback window, as the checklist above describes. The [Adobe Analytics approach](/process/adobe-analytics-approach/) explains why.

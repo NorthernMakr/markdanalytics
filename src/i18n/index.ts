@@ -50,6 +50,7 @@ export const FR_SEGMENTS: Record<string, string> = {
   'adobe-side-settings': 'reglages-cote-adobe',
   datastreams: 'flux-de-donnees',
   'adobe-tags-data-elements-and-rules': 'elements-de-donnees-et-regles-adobe-tags',
+  'adobe-attribution-at-a-glance': 'attribution-adobe-en-un-coup-doeil',
   'sdr-business-users': 'sdr-utilisateurs-d-affaires',
   'product-page-specification': 'specification-fiche-produit',
   // Demo store products
