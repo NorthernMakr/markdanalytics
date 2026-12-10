@@ -59,9 +59,16 @@ Cliquez sur une ligne `interact` ou `collect` et ouvrez **Payload**. Le corps es
 | `events[0].xdm.web.webInteraction` | Nom et type du lien | Présent sur tout appel qui n’est pas une page vue. Un appel avec un nom de page et sans type d’interaction compte comme une page vue ([Adobe : types d’appels](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/hit-types)) |
 | `events[0].data.__adobe.analytics` | eVars, props et événements | Chaque variable a le numéro que lui donne la SDR. Une seule liste d’événements contient tous les événements de l’appel ([Adobe : correspondance des variables](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/data-var-mapping)) |
 
-**Requête et réponse.** Sur ce site, la réponse à un `interact` porte un bloc `lab:received` qui reprend ce qui est arrivé. Une requête `collect` reçoit une réponse 204 vide. En production, la réponse vient d’Adobe, et une requête acceptée ne veut pas dire que les données ont atteint une suite de rapports.
-
 L’extension d’Adobe, [Experience Platform Debugger](https://experienceleague.adobe.com/fr/docs/experience-platform/debugger/home), énumère les mêmes appels dans une présentation plus conviviale. La mise en place de l’Edge factice de ce site est décrite dans [Tester l’Adobe Web SDK sans compte Adobe](/fr/qualite-des-donnees/tester-adobe-web-sdk-sans-compte-adobe/).
+
+### Requête et réponse
+
+Chaque requête du Web SDK va à l’Edge Network, qui y répond. Le point d’accès que le SDK appelle détermine ce que vous voyez dans cette réponse :
+
+- **`interact` :** le SDK attend la réponse, parce qu’elle peut renvoyer quelque chose à la page, comme l’identité ou de la personnalisation. Sur ce site, la réponse contient aussi un bloc `lab:received` qui reprend ce que l’Edge simulé a reçu, pour comparer ce que la page a envoyé avec ce qui est arrivé.
+- **`collect` :** le SDK envoie l’événement sans attendre. Il utilise ce point d’accès pour un événement marqué « document will unload » une fois l’identité du visiteur établie, et l’envoie avec `sendBeacon`, qui remet la requête au navigateur même si la page se ferme. Sur ce site, c’est le cas de chaque événement sauf la consultation de page, et l’Edge simulé répond par un 204 vide.
+
+En production, la réponse vient d’Adobe, pas de ce site, et elle peut être différente : le point d’accès collect d’Adobe renvoie un 204 sans contenu quand la requête demande une réponse silencieuse, et sinon un court contenu avec un identifiant de requête ([Adobe : point d’accès collect](https://developer.adobe.com/data-collection-apis/docs/endpoints/collect/), en anglais). Dans les deux cas, une réponse réussie veut seulement dire que l’Edge Network a accepté la requête. Elle ne prouve pas que les données ont atteint une suite de rapports : le flux de données, l’association à la suite de rapports et le traitement d’Adobe viennent tous après, donc confirmez les chiffres dans les rapports d’Analytics, pas dans le navigateur.
 
 ## Utiliser la console
 

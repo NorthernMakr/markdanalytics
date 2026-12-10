@@ -59,9 +59,16 @@ Click an `interact` or `collect` row and open **Payload**. This one is a JSON bo
 | `events[0].xdm.web.webInteraction` | Link name and type | Present on every hit that is not a page view. A hit with a page name and no interaction type counts as a page view ([Adobe: hit types](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/hit-types)) |
 | `events[0].data.__adobe.analytics` | eVars, props and events | Each variable has the number the SDR gives it. One events list holds every event of the hit ([Adobe: variable mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)) |
 
-**Request versus reply.** On this site, an `interact` reply carries a `lab:received` handle that echoes what arrived. A `collect` request has an empty 204 reply. In production the reply is Adobe's, and an accepted request doesn't mean the data reached a report suite.
-
 Adobe's own extension, [Experience Platform Debugger](https://experienceleague.adobe.com/en/docs/experience-platform/debugger/home), lists the same calls in a friendlier layout. The setup of this site's stand-in Edge is described in [Testing the Adobe Web SDK without an Adobe account](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/).
+
+### Request versus reply
+
+Every Web SDK request goes to the Edge Network, and the Edge answers it. Which endpoint the SDK calls decides what you see in that answer:
+
+- **`interact`:** the SDK waits for the reply, because it can carry something back to the page, such as identity or personalization. On this site, the reply also holds a `lab:received` handle that echoes what the stand-in Edge received, so you can compare what the page sent with what arrived.
+- **`collect`:** the SDK sends the event and doesn't wait. It uses this endpoint for an event marked "document will unload" once the visitor's identity is set, and sends it with the browser's `sendBeacon`, which hands the request over even if the page closes. On this site, that's every event except the page view, and the stand-in Edge answers with an empty 204.
+
+In production the reply comes from Adobe, not from this site, and it can look different: Adobe's collect endpoint returns a 204 with no content when the request asks for a silent reply, and otherwise a small body with a request ID ([Adobe: collect endpoint](https://developer.adobe.com/data-collection-apis/docs/endpoints/collect/)). Either way, a successful reply only means the Edge Network accepted the request. It doesn't prove the data reached a report suite: the datastream, the report suite mapping and Adobe's processing all come after it, so confirm the numbers in Analytics reports, not in the browser.
 
 ## Use the console
 
