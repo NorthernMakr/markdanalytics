@@ -1,0 +1,10 @@
+{
+  "name": "sdr-checker",
+  "displayName": "SDR Checker",
+  "version": "0.1.0",
+  "description": "Checks any website against its solution design reference (SDR), or drafts an SDR from what the site sends when it has none. Reads Adobe Web SDK, AppMeasurement and GA4 hits in a real browser on your computer.",
+  "author": { "name": "Mark Dykeman", "url": "https://markdanalytics.ca" },
+  "homepage": "https://markdanalytics.ca/data-quality/sdr-compliance-checker/",
+  "repository": "https://github.com/NorthernMakr/markdanalytics",
+  "keywords": ["analytics", "adobe analytics", "ga4", "sdr", "qa", "data quality"]
+}

@@ -2,9 +2,23 @@
 
 Give it an SDR (solution design reference: the list of analytics variables a site is supposed to send) and a web address. It opens the site in a browser, records what the site pushes to its data layers and what it sends to Adobe and GA4, compares that with the SDR, and lists what needs fixing.
 
-It is plain Node code. Nothing in it calls an AI service, and the same run gives the same results. (An optional assistant wrapper, `.claude/agents/sdr-auditor.md`, can convert an odd SDR layout into this format and explain the findings; see `AGENT.md`.)
+It is plain Node code. Nothing in it calls an AI service, and the same run gives the same results. (An assistant wrapper can convert an odd SDR layout into this format and explain the findings: the Claude Code plugin below, or `.claude/agents/sdr-auditor.md` inside this repository; see `AGENT.md`. It can also draft an SDR for a site that has none.)
 
 **It sends nothing anywhere.** It only loads the pages you point it at and reads what the browser does. The site's own tags run as they would for any visitor, so use `--block-collection` if you do not want third-party analytics servers to receive the test visits. Only run it on sites you are allowed to test.
+
+## Install it as a Claude Code plugin
+
+This folder is also a Claude Code plugin, `sdr-checker`, listed in the repository's marketplace (`.claude-plugin/marketplace.json` at the root). Anyone can install it in Claude Code 2.1.275 or later:
+
+```
+/plugin install sdr-checker --marketplace NorthernMakr/markdanalytics
+```
+
+On an older version: `/plugin marketplace add NorthernMakr/markdanalytics`, then `/plugin install sdr-checker@markdanalytics`.
+
+It adds two skills. `/sdr-checker:check` converts an SDR in any layout, writes check rules and journeys where they are missing, runs the checker and explains the report. `/sdr-checker:draft` scans a site with no SDR and writes a draft one. The skills are in `skills/`; the plugin manifest is `.claude-plugin/plugin.json`. The checker's two packages and Chromium are installed in the plugin's data folder on first use (after asking), and `SDR_CHECK_DEPS` points the checker at them (see `lib/deps.mjs`).
+
+To try a change to the plugin locally: `claude plugin marketplace add <path to this repository>` then `claude plugin install sdr-checker@markdanalytics`, or `claude --plugin-dir tools/sdr-check`. `claude plugin validate tools/sdr-check` and `claude plugin validate .` check the manifests.
 
 ## Run it on this site
 
@@ -37,6 +51,7 @@ Options:
 | Option | Meaning |
 |---|---|
 | `--sdr <file>` | `.json` (this repo's format) or `.xlsx` |
+| `--draft` | no SDR: write a draft SDR from what the site sends (see "Draft an SDR" below); use instead of `--sdr` |
 | `--url <url>` | start page; the crawl stays on this origin |
 | `--pages <n>` | how many pages to crawl (default 15). It visits a mix of site sections first, then fills up in link order |
 | `--journey <file>` | journeys to run after the crawl (see below) |
@@ -48,7 +63,24 @@ Options:
 | `--ignore a,b` | variable names to leave out of the "not in the SDR" check (`pageURL` is always left out) |
 | `--block-collection` | answer third-party analytics requests with an empty reply instead of letting them through |
 
-Playwright is pre-installed globally here. The tool loads it with `require`, then falls back to `npm root -g`. If neither works: `npm install --no-save playwright && npx playwright install chromium`, or set `NODE_PATH` to the folder that holds it.
+The checker needs two packages, Playwright and read-excel-file (only for `.xlsx` SDRs). It looks for them next to itself (`npm install` in this folder installs both, from `package.json`), then in the folder named by `SDR_CHECK_DEPS`, then in the global npm folder. Playwright also needs a browser: `npx playwright install chromium`.
+
+## Draft an SDR
+
+```
+node tools/sdr-check/cli.mjs --draft --url https://www.example.com --pages 30 --journey their-journeys.json
+```
+
+With `--draft` and no `--sdr`, the crawl and journeys run as usual and `lib/draft.mjs` writes a draft SDR from what was recorded: `draft-sdr.xlsx` (sheets SDR, GA4 seen, Data layer events, About), `draft-sdr.json` (this repo's JSON shape, plus a `draft` object per row with what the scan saw) and `draft-sdr.md`. For each Adobe variable:
+
+- **Set on**: "Every hit" when it was on at least 95% of Adobe hits, "Page views" when it was on at least 95% of page views and on no other hit, otherwise the data layer events it rode on. A check rule (`when`) is written only in those cases; for events, only when the variable was on at least 95% of the hits of those events.
+- **Data layer source**: a field of the hit's own push or of the page-load push whose value equals the variable's on at least 90% of its hits. With fewer than three hits it is marked as a guess.
+- **Value pattern**: values are cut at their most common separator (`:`, `|`, `>`, `/`, ` - `) and each part is classed as a number, a lower-case slug or free text. The most common shape becomes a regular expression, with the share of values that follow it and the values that don't. It goes into the check rule only when at least 80% follow it and the row has a rule. Free text with no separator gets no pattern.
+- Values that look like personal data are masked and get no pattern.
+
+The workbook's SDR sheet uses this site's own column layout, and Status is Live (the variable was seen being sent), so the draft loads straight back into the checker: `--sdr draft-sdr.xlsx`. On the same site, a confirmed draft passes except for values off the pattern, which then show as FAIL. `draft-xlsx.mjs <draft-sdr.json>` rebuilds the workbook after `draft-sdr.json` is edited (the plugin fills in suggested names this way). `lib/xlsx-write.mjs` writes the workbook with no outside packages.
+
+Data layers: hits are matched with pushes to `window.adobeDataLayer` when the page has any, otherwise with pushes to `window.dataLayer` (tag manager entries such as `gtm.js` left out). A `window.digitalData` object is read at the end of each page and used for the page's values.
 
 ## SDR formats
 
@@ -172,4 +204,12 @@ lib/report.mjs     report.json, report.md, report.html
 journeys/          journey files
 test/              unit tests and the browser test
 AGENT.md           portable prompt for an assistant
+.claude-plugin/    plugin manifest (Claude Code)
+skills/            the plugin's two skills: check and draft
+package.json       the two packages the checker needs
+draft-xlsx.mjs     rebuild a draft workbook from an edited draft-sdr.json
+lib/deps.mjs       find Playwright and read-excel-file
+lib/draft.mjs      observations -> draft SDR
+lib/draft-report.mjs  draft SDR -> Excel and Markdown
+lib/xlsx-write.mjs Excel writer with no outside packages
 ```

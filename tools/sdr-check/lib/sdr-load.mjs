@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseCheckText, expandRow, normaliseStatus, splitNames } from './rules.mjs';
+import { importDep, INSTALL_HINT } from './deps.mjs';
 
 export function loadSdrJson(obj, lang = 'en') {
   const rows = (obj.variables || []).map((v, i) => ({
@@ -34,7 +35,7 @@ const HEADERS = {
 };
 
 export async function loadSdrXlsx(file, sheetName = 'SDR') {
-  const mod = await import('read-excel-file/node');
+  const mod = await importDep('read-excel-file/node', 'read-excel-file was not found, so an .xlsx SDR cannot be read. ' + INSTALL_HINT);
   const readSheet = mod.readSheet;
   let rows;
   try { rows = await readSheet(file, sheetName); }

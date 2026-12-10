@@ -1,21 +1,14 @@
 // Browser side: crawl pages, run journeys, record data layer pushes and analytics requests.
 // Uses the pre-installed Playwright. Nothing is sent anywhere by this tool itself.
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { requireDep, INSTALL_HINT } from './deps.mjs';
 import { parseRequest, classifyRequest } from './parsers.mjs';
 
 export function loadPlaywright() {
-  const require = createRequire(import.meta.url);
-  try { return require('playwright'); } catch { /* try the global install */ }
-  try {
-    const root = execSync('npm root -g', { encoding: 'utf8' }).trim();
-    return createRequire(root + '/').call(null, 'playwright');
-  } catch (e) {
-    throw new Error('Playwright was not found. Install it (npm install --no-save playwright && npx playwright install chromium) or set NODE_PATH to the folder that holds it.');
-  }
+  return requireDep('playwright', 'Playwright was not found. ' + INSTALL_HINT);
 }
 
-// Runs in every page before the page's own scripts: records every push to both data layers.
+// Runs in every page before the page's own scripts: records every push to both data layers (window.dataLayer and
+// window.adobeDataLayer). A digitalData object is read at the end of each page instead (see reconcile).
 const INIT_SCRIPT = `(() => {
   if (window.top !== window) return;
   const docId = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -110,13 +103,19 @@ export class Recorder {
   async reconcile(page) {
     let docId, arrays;
     try {
-      arrays = await page.evaluate(() => JSON.stringify({ dataLayer: (window.dataLayer || []).map((e) => { try { return JSON.parse(JSON.stringify(e)); } catch (x) { return null; } }), adobeDataLayer: (window.adobeDataLayer || []).map((e) => { try { return JSON.parse(JSON.stringify(e)); } catch (x) { return null; } }) }));
+      arrays = await page.evaluate(() => {
+        const copy = (e) => { try { return JSON.parse(JSON.stringify(e)); } catch (x) { return null; } };
+        const arr = (a) => (Array.isArray(a) ? a.map(copy) : []);
+        // digitalData (the W3C customer experience data layer) is an object, not a list of pushes: keep its state at the end of the page
+        const dd = window.digitalData && typeof window.digitalData === 'object' && !Array.isArray(window.digitalData) ? copy(window.digitalData) : null;
+        return JSON.stringify({ dataLayer: arr(window.dataLayer), adobeDataLayer: arr(window.adobeDataLayer), digitalData: dd ? [dd] : [] });
+      });
       docId = this.current.get(page);
     } catch { return; }
     const have = new Set(this.pushes.filter((p) => p.docId === docId).map((p) => p.layer + JSON.stringify(p.entry)));
     const doc = this.docs.get(docId);
     const a = JSON.parse(arrays);
-    for (const layer of ['dataLayer', 'adobeDataLayer']) {
+    for (const layer of ['dataLayer', 'adobeDataLayer', 'digitalData']) {
       for (const entry of a[layer]) {
         if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
         const k = layer + JSON.stringify(entry);

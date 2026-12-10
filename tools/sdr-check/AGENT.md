@@ -6,7 +6,7 @@ Use this when someone has an SDR in a layout the checker does not read (CSV, a d
 
 1. Give the assistant the SDR (file or pasted table) and the web address to test. Say that you are allowed to test the site.
 2. Paste the instructions below into the assistant as its system prompt or first message. The assistant needs a shell to run Node (this repository checked out, Playwright installed).
-3. In Claude Code the same instructions are saved as the subagent `sdr-auditor` (`.claude/agents/sdr-auditor.md`), so you can ask for it by name.
+3. In Claude Code, install the `sdr-checker` plugin instead (see README.md): its `check` skill carries these instructions, sets up the checker on any computer, and its `draft` skill writes an SDR for a site that has none. Inside this repository the same instructions are also saved as the subagent `sdr-auditor` (`.claude/agents/sdr-auditor.md`).
 4. The assistant does not run the checks itself. The checker (`tools/sdr-check/`) is plain code, so its results are repeatable. The assistant converts the SDR to the checker's format and explains the report.
 
 ## Instructions to paste

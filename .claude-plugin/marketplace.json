@@ -1,0 +1,12 @@
+{
+  "name": "markdanalytics",
+  "description": "Analytics tools from markdanalytics.ca",
+  "owner": { "name": "Mark Dykeman", "url": "https://markdanalytics.ca" },
+  "plugins": [
+    {
+      "name": "sdr-checker",
+      "source": "./tools/sdr-check",
+      "description": "Check a website against its SDR, or draft an SDR from what the site sends."
+    }
+  ]
+}

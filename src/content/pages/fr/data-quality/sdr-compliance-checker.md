@@ -10,7 +10,7 @@ platform: Both
 **Une SDR dit ce qu’un site doit envoyer. Cet outil vérifie ce qu’il envoie réellement.** Vous lui donnez une SDR et une adresse web. Il ouvre le site dans un navigateur, enregistre ce que le site pousse dans ses couches de données et ce qu’il envoie à Adobe et à GA4, puis dresse la liste de ce qui reste à corriger. Il fait partie du volet 4, le plan de maintenance, de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
 
 <div class="panel warn">
-<p><strong>Testé sur ce site seulement.</strong> Le vérificateur n’a été testé sur aucun autre site que le mien. Si vous aimeriez l’essayer sur le vôtre, <a href="/fr/contact/">écrivez-moi</a>.</p>
+<p><strong>Testé sur ce site seulement.</strong> Le vérificateur n’a été testé sur aucun autre site que le mien. Si vous l’essayez sur le vôtre, <a href="/fr/contact/">dites-moi comment ça s’est passé</a>.</p>
 </div>
 
 ## Le problème qu’il règle
@@ -59,23 +59,53 @@ Le vérificateur restreint une règle à un type de page quand une variable n’
 
 [Ouvrir le rapport d’exemple complet](/downloads/sdr-check-sample-report.html). Il ne contient que les données de démonstration de ce site (en anglais).
 
-## L’exécuter vous-même
+## L’exécuter sur votre propre site
 
-Il faut Node et une copie du dépôt de ce site. Avec le site de démonstration qui tourne en local sur le port 8787 (le vérificateur transmet les appels du SDK Web à l’Edge de remplacement du site en http, puisque rien n’écoute à l’adresse https que le SDK utilise) :
+Le vérificateur est offert comme extension (plugin) pour [Claude Code](https://code.claude.com/docs/en/overview) : vous pouvez donc l’exécuter sur votre ordinateur, contre votre propre site. Il fait deux choses :
+
+- **Vérifier un site par rapport à sa SDR.** Donnez-lui votre SDR, quelle que soit sa présentation (Excel, CSV, tableau collé), et une adresse web. L’assistant convertit la SDR, rédige les règles de vérification et les parcours qui manquent en les marquant comme déduits, exécute le vérificateur et explique les constats.
+- **Rédiger une SDR quand il n’y en a pas.** Donnez-lui une adresse web. Il balaie le site et rédige une SDR Excel dans la même présentation que [la mienne](/fr/mise-en-oeuvre/sdr/), que vous confirmez ensuite. Voyez la section « Rédiger une SDR à partir d’un balayage » plus bas.
+
+La vérification elle-même est du code ordinaire, sans IA : la même exécution donne les mêmes résultats. L’assistant ne fait que convertir, planifier et expliquer.
+
+Pour l’installer, tapez ceci dans Claude Code (version 2.1.275 ou plus récente) :
 
 ```
-npm run check:sdr
+/plugin install sdr-checker --marketplace NorthernMakr/markdanalytics
 ```
 
-Pour un autre site :
+Avec une version plus ancienne, ajoutez d’abord la place de marché (marketplace), puis installez :
 
 ```
-node tools/sdr-check/cli.mjs --sdr sa-sdr.xlsx --url https://www.exemple.com --journey ses-parcours.json
+/plugin marketplace add NorthernMakr/markdanalytics
+/plugin install sdr-checker@markdanalytics
 ```
 
-N’exécutez l’outil que sur un site que vous avez le droit de tester. Il n’envoie rien nulle part de lui-même; les balises du site s’exécutent comme pour n’importe quel visiteur. Le fichier README de `tools/sdr-check/` (en anglais) explique les formats de SDR, la syntaxe des règles de vérification et la façon d’écrire un fichier de parcours. Le même dossier contient des tests unitaires, dont une exécution contre une SDR volontairement fautive, qui doit être détectée.
+Demandez ensuite `/sdr-checker:check` ou `/sdr-checker:draft`, ou décrivez simplement ce que vous voulez. La première exécution demande la permission avant de télécharger ce dont le vérificateur a besoin : Node 20 ou plus récent doit déjà être installé, et il ajoute deux paquets et une copie du navigateur Chromium (environ 150 Mo).
 
-Il existe aussi un agent (`sdr-auditor`) pour Claude Code. Il lit une SDR dans n’importe quelle présentation (CSV, tableau collé, autre classeur), la convertit, propose des règles de vérification en les marquant comme déduites, exécute le vérificateur et rédige un court résumé des constats pour une personne qui n’est pas développeuse. Le vérificateur lui-même est du code ordinaire, sans IA : ses résultats sont donc reproductibles. L’agent ne fait que convertir et expliquer.
+N’exécutez l’outil que sur un site que vous avez le droit de tester. Il n’envoie rien nulle part de lui-même; les balises du site s’exécutent comme pour n’importe quel visiteur, et `--block-collection` empêche les visites de test d’atteindre vos serveurs d’analytique.
+
+### Sans Claude
+
+Le vérificateur fonctionne aussi seul, sans IA, à partir d’une copie du [dépôt de ce site](https://github.com/NorthernMakr/markdanalytics). Il faut Node 20 ou plus récent. Dans `tools/sdr-check/`, lancez une fois `npm install` et `npx playwright install chromium`, puis :
+
+```
+node cli.mjs --sdr votre-sdr.xlsx --url https://www.exemple.com --journey vos-parcours.json
+node cli.mjs --draft --url https://www.exemple.com --pages 30
+```
+
+Sans l’assistant, la SDR doit être en JSON au format du vérificateur ou dans une feuille Excel aux en-têtes ordinaires (Variable, Name, Data layer source, Set on, Status, Check rule). Le fichier README de `tools/sdr-check/` (en anglais) explique les formats, la syntaxe des règles de vérification et la façon d’écrire un fichier de parcours. Sur la démo de ce site, `npm run check:sdr` lance toute la vérification, avec la démo qui tourne en local sur le port 8787.
+
+## Rédiger une SDR à partir d’un balayage
+
+Certains sites ont perdu leur SDR, ou ont cessé de la tenir à jour. Le vérificateur enregistre déjà tout ce qu’un site envoie; le mode ébauche fonctionne donc sans SDR et en rédige une à partir de ce qu’il trouve.
+
+- **Ce qu’il produit.** Un classeur Excel avec une ligne pour chaque variable Adobe observée : quand elle est envoyée (chaque hit, pages vues seulement ou certains événements), le champ de la couche de données qui contenait la même valeur, des exemples de valeurs, le nombre de hits et de pages où elle est apparue, et une règle de vérification quand le balayage était sûr. D’autres feuilles listent les événements et paramètres GA4 observés, et les événements de la couche de données qui n’ont produit aucun hit Adobe.
+- **Le modèle le plus fréquent devient la convention.** Pour les noms de pages, les noms de liens et les valeurs semblables, le balayage trouve la forme que suivent la plupart des valeurs (par exemple en minuscules, séparées par des deux-points, de deux à quatre parties), la consigne avec la proportion qui la respecte et liste les valeurs qui s’en écartent.
+- **Elle retourne directement dans le vérificateur.** Une fois l’ébauche confirmée, vérifiez le site par rapport à elle. Les valeurs hors convention apparaissent alors comme des échecs, et c’est voulu.
+- **Ce qu’un balayage ne peut pas retrouver.** La raison d’être d’une variable; les réglages conservés dans Adobe ou Google, comme l’expiration, l’attribution et les classifications; tout ce qui se trouve sur des pages que le balayage n’a pas atteintes. Et fréquent ne veut pas dire correct : la convention observée n’est peut-être pas celle qui était voulue.
+
+Le résultat est une ébauche qu’une personne doit confirmer, pas une SDR terminée.
 
 ## État et limites
 
@@ -85,18 +115,9 @@ Il s’agit d’une première version. Elle est éprouvée sur la boutique et le
 - Seule la doublure de l’Edge Network de ce site a pu être exercée de bout en bout ici. Les lecteurs d’AppMeasurement d’Adobe et de GA4 sont testés avec des exemples de requêtes seulement, et les lignes de la SDR ne sont pas encore comparées aux paramètres GA4.
 - Elle ne vérifie que les pages visitées et les parcours exécutés. Une variable que rien n’a déclenchée est déclarée non vérifiée, jamais réussie.
 - Un site derrière une bannière de consentement n’affiche rien tant qu’une étape de parcours ne l’accepte pas. Les applications monopages et les connexions exigent des parcours. Une protection contre les robots peut la bloquer.
-- La partie agent lit une SDR dans n’importe quelle présentation et explique les constats. Le vérificateur lui-même est du code ordinaire : ses résultats sont reproductibles.
+- Le mode ébauche est nouveau. Il est testé avec des données d’exemple enregistrées, pas encore sur un site en ligne.
+- Avec l’extension, l’assistant lit une SDR dans n’importe quelle présentation et explique les constats. Le vérificateur lui-même est du code ordinaire : ses résultats sont reproductibles.
 
 ## La suite
 
 Une version hébergée où une personne téléverse une SDR et une adresse web et reçoit le rapport. Des exécutions planifiées avec des alertes quand un élément réussi se met à échouer. La vérification des paramètres GA4 par rapport aux colonnes GA4 de la SDR.
-
-### Prochaine étape : rédiger une SDR à partir d’un balayage
-
-Certains sites ont perdu leur SDR, ou ont cessé de la tenir à jour. Le vérificateur enregistre déjà tout ce qu’un site envoie; le prochain mode fonctionnera donc sans SDR et en rédigera une à partir de ce qu’il trouve. C’est prévu, pas encore construit.
-
-- **Ce qu’il produirait.** Une ligne provisoire pour chaque variable observée : où elle est définie (chaque hit, pages vues seulement ou certaines actions), des exemples de valeurs, le format que suivent les valeurs et les types de pages où elle apparaît.
-- **Le modèle le plus fréquent devient la norme.** Pour les noms de liens, les noms de pages et les valeurs semblables, le balayage trouve la forme que suivent la plupart d’entre eux et la consigne comme convention, avec la proportion qui la respecte. Tout le reste est listé comme exception, avec les pages concernées.
-- **Ce qu’un balayage ne peut pas retrouver.** La raison d’être d’une variable; les réglages conservés dans Adobe ou Google, comme l’expiration, l’attribution et les classifications; tout ce qui se trouve sur des pages que le balayage n’a pas atteintes. Et fréquent ne veut pas dire correct : la convention observée n’est peut-être pas celle qui était voulue.
-
-Le résultat est une ébauche qu’une personne doit confirmer, pas une SDR terminée.

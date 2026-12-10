@@ -3,6 +3,15 @@ import { pairHitsWithPushes } from './pair.mjs';
 import { scanObject, scanString, maskText } from './privacy.mjs';
 import { COMMERCE_EVENTS } from './parsers.mjs';
 
+// The pushes a page's hits are matched with: the Adobe Client Data Layer when the page has one (this site), otherwise
+// window.dataLayer, without the tag manager's own entries. A digitalData object, read at the end of the page, is used
+// only as the page's values (it has no events to pair with).
+export function dataLayerOf(pushes) {
+  const acdl = pushes.filter((p) => p.layer === 'adobeDataLayer');
+  if (acdl.length) return acdl;
+  return pushes.filter((p) => p.layer === 'dataLayer' && p.entry && !(typeof p.entry.event === 'string' && p.entry.event.startsWith('gtm.')) && !p.entry['gtm.start']);
+}
+
 export const getPath = (obj, p) => String(p).split('.').reduce((o, k) => (o === null || o === undefined ? undefined : o[k]), obj);
 const present = (v) => v !== undefined && v !== null && v !== '';
 const text = (v) => (typeof v === 'object' ? JSON.stringify(v) : String(v));
@@ -73,8 +82,10 @@ export function evaluate(sdrRules, obs, opts = {}) {
   const ctxOf = new Map();
   for (const d of docs.values()) {
     const adobePushes = d.pushes.filter((p) => p.layer === 'adobeDataLayer');
-    const pagePush = adobePushes.find((p) => p.entry && p.entry.page && typeof p.entry.page === 'object');
-    const pairs = pairHitsWithPushes(adobePushes, d.hits);
+    const sourcePushes = dataLayerOf(d.pushes);
+    const pagePush = sourcePushes.find((p) => p.entry && p.entry.page && typeof p.entry.page === 'object')
+      || d.pushes.find((p) => p.layer === 'digitalData') || null;
+    const pairs = pairHitsWithPushes(sourcePushes, d.hits);
     const paired = new Set(pairs.values());
     for (const p of adobePushes) {
       const ev = p.entry && p.entry.event;
@@ -111,7 +122,7 @@ export function evaluate(sdrRules, obs, opts = {}) {
   const findings = [];
   const rows = [];
   const docRules = new Map(sdrRules.map((r) => [r.variable, r]));
-  const eventsPushed = new Set(obs.pushes.filter((p) => p.layer === 'adobeDataLayer' && p.entry && p.entry.event).map((p) => p.entry.event));
+  const eventsPushed = new Set([...docs.values()].flatMap((d) => dataLayerOf(d.pushes)).filter((p) => p.entry && p.entry.event).map((p) => p.entry.event));
   const eventsHit = new Set(adobeHits.map((h) => h.eventName));
 
   for (const rule of sdrRules) {

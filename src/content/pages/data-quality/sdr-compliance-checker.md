@@ -10,7 +10,7 @@ platform: Both
 **An SDR says what a site should send. This tool checks what it actually sends.** You give it an SDR and a web address. It opens the site in a browser, records what the site pushes to its data layers and what it sends to Adobe and GA4, and lists the items that need fixing. It's part of stream 4, the maintenance plan, on the [implementation map](/process/implementation-map/).
 
 <div class="panel warn">
-<p><strong>Tested on this site only.</strong> The checker has not been tested against any site other than my own. If you’d like to try it on yours, <a href="/contact/">contact me</a>.</p>
+<p><strong>Tested on this site only.</strong> The checker has not been tested against any site other than my own. If you try it on yours, <a href="/contact/">tell me how it went</a>.</p>
 </div>
 
 ## The problem it solves
@@ -59,23 +59,53 @@ The checker narrows a rule to a page type when a variable is only sent on some p
 
 [Open the full sample report](/downloads/sdr-check-sample-report.html). It holds only this site's own demo data.
 
-## Run it yourself
+## Run it on your own site
 
-You need Node and a copy of this site's repository. With the demo site running locally on port 8787 (the checker hands the Web SDK's calls to the site's stand-in Edge over http, since nothing listens on the https address the SDK uses):
+The checker comes as a plugin for [Claude Code](https://code.claude.com/docs/en/overview), so you can run it on your own computer against your own site. It does two things:
+
+- **Check a site against its SDR.** Give it your SDR in whatever layout you keep it (Excel, CSV, a pasted table) and a web address. The assistant converts the SDR, writes check rules and journeys where they're missing and marks them as inferred, runs the checker and explains the findings.
+- **Draft an SDR when there isn't one.** Give it a web address. It scans the site and writes an Excel SDR in the same layout as [mine](/implementation/sdr/), for you to confirm. See [Draft an SDR from a scan](#draft-an-sdr-from-a-scan) below.
+
+The checking itself is plain code with no AI in it, so the same run gives the same results. The assistant only converts, plans and explains.
+
+To install it, run this in Claude Code (version 2.1.275 or later):
 
 ```
-npm run check:sdr
+/plugin install sdr-checker --marketplace NorthernMakr/markdanalytics
 ```
 
-For another site:
+On an older version, add the marketplace first, then install:
 
 ```
-node tools/sdr-check/cli.mjs --sdr their-sdr.xlsx --url https://www.example.com --journey their-journeys.json
+/plugin marketplace add NorthernMakr/markdanalytics
+/plugin install sdr-checker@markdanalytics
 ```
 
-Only run it on a site you're allowed to test. It sends nothing anywhere itself; the site's own tags run as they would for any visitor. The README in `tools/sdr-check/` explains the SDR formats, the check rule syntax and how to write a journey file. The same folder has unit tests, including a run against a deliberately wrong SDR that must be caught.
+Then ask for `/sdr-checker:check` or `/sdr-checker:draft`, or just describe what you want. The first run asks before it downloads what the checker needs: Node 20 or later must already be installed, and it adds two packages and a copy of the Chromium browser (about 150 MB).
 
-There is also an agent wrapper (`sdr-auditor`) for Claude Code. It reads an SDR in any layout (CSV, a pasted table, another workbook), converts it, proposes check rules and marks them as inferred, runs the checker and writes a short summary of the findings for a non-developer. The checker itself is plain code with no AI in it, so its results are repeatable. The agent only converts and explains.
+Only run it on a site you're allowed to test. It sends nothing anywhere itself; the site's own tags run as they would for any visitor, and `--block-collection` stops the test visits from reaching your analytics servers.
+
+### Without Claude
+
+The checker also runs on its own from a copy of [this site's repository](https://github.com/NorthernMakr/markdanalytics), with no AI. You need Node 20 or later. In `tools/sdr-check/`, run `npm install` and `npx playwright install chromium` once, then:
+
+```
+node cli.mjs --sdr your-sdr.xlsx --url https://www.example.com --journey your-journeys.json
+node cli.mjs --draft --url https://www.example.com --pages 30
+```
+
+Without the assistant, the SDR has to be JSON in the checker's format or an Excel sheet with ordinary headers (Variable, Name, Data layer source, Set on, Status, Check rule). The README in `tools/sdr-check/` explains the formats, the check rule syntax and how to write a journey file. On this site's own demo, `npm run check:sdr` runs the whole check with the demo running locally on port 8787.
+
+## Draft an SDR from a scan
+
+Some sites have lost their SDR, or stopped maintaining it. The checker already records everything a site sends, so the draft mode runs with no SDR at all and writes one from what it finds.
+
+- **What it writes.** An Excel workbook with a row for each Adobe variable seen: when it's sent (every hit, page views only, or certain events), the data layer field that held the same value, example values, how many hits and pages it appeared on, and a check rule where the scan was sure. Other sheets list the GA4 events and parameters seen, and the data layer events that never produced an Adobe hit.
+- **The most common pattern becomes the convention.** For page names, link names and similar values, the scan finds the shape most values follow (for example lower case, colon separated, two to four parts), records it with the share that follows it, and lists the values that don't.
+- **It goes straight back into the checker.** Once you've confirmed the draft, check the site against it. Values off the pattern then show up as failures, which is the point.
+- **What a scan can't recover.** Why a variable exists; the settings kept inside Adobe or Google, such as expiry, allocation and classifications; anything on pages the scan didn't reach. And common isn't the same as correct: the convention in practice may not be what was intended.
+
+The result is a draft for a person to confirm, not a finished SDR.
 
 ## Status and limits
 
@@ -85,18 +115,9 @@ This is a first version. It's proven on this site's demo store and news site. It
 - Only this site's stand-in Edge Network could be exercised end to end here. The Adobe AppMeasurement and GA4 readers are tested with sample requests only, and SDR rows are not yet compared with GA4 parameters.
 - It checks only the pages it visited and the journeys it ran. A variable nothing exercised is reported as not checked, not as a pass.
 - A site behind a consent banner shows nothing until a journey step accepts it. Single-page apps and logins need journeys. Bot protection may block it.
-- The agent part reads an SDR in any layout and explains findings. The checker itself is plain code, so its results are repeatable.
+- The draft mode is new. It's tested with recorded sample data, not yet on a live site.
+- With the plugin, the assistant reads an SDR in any layout and explains findings. The checker itself is plain code, so its results are repeatable.
 
 ## What's next
 
 A hosted version where a visitor uploads an SDR and a web address and gets the report back. Scheduled runs with alerts when something that passed starts to fail. Checks of GA4 parameters against the SDR's GA4 columns.
-
-### Next step: draft an SDR from a scan
-
-Some sites have lost their SDR, or stopped maintaining it. The checker already records everything a site sends, so the next mode runs with no SDR at all and writes one from what it finds. This is planned, not built.
-
-- **What it would produce.** A draft row for each variable seen: where it is set (every hit, page views only, or certain actions), example values, the format the values follow, and the page types it appears on.
-- **The most common pattern becomes the standard.** For link names, page names and similar values, the scan finds the shape most of them follow and records it as the convention, with the share that follows it. Everything else is listed as an exception, with the pages it is on.
-- **What a scan cannot recover.** Why a variable exists; settings held inside Adobe or Google, such as expiry, allocation and classifications; anything on pages the scan did not reach. And common is not the same as correct: the convention in practice may not be what was intended.
-
-The result is a draft for a person to confirm, not a finished SDR.
