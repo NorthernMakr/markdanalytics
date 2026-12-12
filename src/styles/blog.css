@@ -266,3 +266,25 @@
   .blog-nav ul.nav-sub { left: 0; right: 0; min-width: 0; }
   .blog-nav ul.nav-sub a { white-space: normal; }
 }
+
+/* Collapsible block in a content page: <details class="fold"> with a <summary>.
+   Native element, so it opens with Enter or Space and needs no script. */
+.post-body details.fold { border: 1px solid var(--rule); border-radius: 10px; margin: .6em 0; background: var(--paper); }
+.post-body details.fold > summary { cursor: pointer; list-style: none; padding: 12px 16px; display: flex; align-items: baseline; gap: 12px; font-weight: 700; }
+.post-body details.fold > summary::-webkit-details-marker { display: none; }
+.post-body details.fold > summary::before { content: "+"; flex: none; width: 1em; text-align: center; font: 700 1em var(--mono); color: var(--signal); }
+.post-body details.fold[open] > summary::before { content: "\2212"; }
+.post-body details.fold > summary:hover .fold-title { text-decoration: underline; }
+.post-body details.fold > summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 10px; }
+.post-body details.fold .fold-title { flex: 1; }
+.post-body details.fold .fold-count { flex: none; font: 400 15px/1.4 var(--sans); color: var(--muted); white-space: nowrap; }
+.post-body details.fold[open] > summary { border-bottom: 1px solid var(--rule); }
+.post-body details.fold > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.post-body details.fold > ul { padding-left: 1.2em; }
+@media (max-width: 640px) { .post-body details.fold > summary { flex-wrap: wrap; gap: 2px 12px; } .post-body details.fold .fold-title { flex: 1 1 calc(100% - 1em - 12px); } .post-body details.fold .fold-count { margin-left: calc(1em + 12px); } }
+/* On paper every block is printed open. */
+@media print {
+  .post-body details.fold::details-content { content-visibility: visible; display: block; height: auto; }
+  .post-body details.fold > summary::before { content: none; }
+  .post-body details.fold { break-inside: avoid; }
+}
