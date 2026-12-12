@@ -1,0 +1,37 @@
+---
+// A printable checklist for a visual intro page. Each item is one thing to do or know,
+// with a link to the exact Adobe (or Google) page it summarizes. Reusable on any intro page:
+//   <DocChecklist title="..." items={[{ text: '...', doc: 'https://...', docLabel: '...' }]} />
+import { langFromPath, tr } from '../i18n';
+
+interface Item { text: string; doc: string; docLabel: string }
+interface Props { title: string; items: Item[]; source?: string }
+const { title, items, source } = Astro.props as Props;
+const lang = langFromPath(Astro.url.pathname);
+const src = source ?? 'Adobe';
+---
+<figure class="doc-check">
+  <figcaption>{title}</figcaption>
+  <ol>
+    {items.map((it) => (
+      <li>
+        <span class="doc-box" aria-hidden="true"></span>
+        <div>
+          <p>{it.text}</p>
+          <p class="doc-link">{src}{tr(lang, ':', ' :')} <a href={it.doc} target="_blank" rel="noopener">{it.docLabel}</a></p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</figure>
+<style>
+  .doc-check { margin: 1.5rem 0; border: 1px solid var(--rule); border-radius: .6rem; background: #fff; padding: .9rem 1rem; }
+  figcaption { font-weight: 700; margin-bottom: .6rem; }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: doc; }
+  li { display: grid; grid-template-columns: 1.3rem 1fr; gap: .6rem; margin: 0; padding: .55rem 0; border-top: 1px solid var(--rule); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  .doc-box { width: 1.05rem; height: 1.05rem; border: 2px solid var(--ink); border-radius: 3px; margin-top: .2rem; }
+  p { margin: 0; font-size: .95rem; }
+  .doc-link { font-size: .8rem; color: var(--muted); margin-top: .15rem; }
+  @media print { .doc-check { break-inside: avoid; } }
+</style>

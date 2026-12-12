@@ -1,0 +1,133 @@
+---
+// Visual intro to Adobe Analytics attribution: Adobe's own example journey drawn as a map of
+// containers (visitor > visits > touch points), then the credit each model gives each channel.
+// Numbers marked `adobe` are Adobe's example; the others are worked out from Adobe's definitions
+// of the models on the same page, and the figure says so.
+import { langFromPath, tr } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const t = (en: string, fr: string) => tr(lang, en, fr);
+const MODELS_DOC = 'https://experienceleague.adobe.com/' + lang + '/docs/analytics/analyze/analysis-workspace/attribution/models';
+// Adobe's English page has these anchors; the French page's anchors are not checked, so French links go to the top.
+const anchor = (a: string) => (lang === 'en' ? '#' + a : '');
+const usd = (n: number) => {
+  const s = Number.isInteger(n) ? String(n) : n.toFixed(2);
+  return lang === 'fr' ? s.replace('.', ',') + ' $' : '$' + s;
+};
+
+// Adobe's example: one visitor, three visits, a $50 purchase in the third visit.
+const channels = [
+  { key: 'ps', name: t('Paid search', 'Recherche payante'), date: t('Sep 15', '15 sept.'), visit: 1 },
+  { key: 'so', name: t('Social', 'Réseaux sociaux'), date: t('Sep 18', '18 sept.'), visit: 2 },
+  { key: 'em', name: t('Email', 'Courriel'), date: t('Sep 24', '24 sept.'), visit: 3 },
+  { key: 'di', name: t('Display', 'Affichage'), date: t('Sep 24', '24 sept.'), visit: 3 },
+];
+
+interface Row { model: string; rule: string; credit: number[]; adobe: boolean }
+const rows: Row[] = [
+  { model: t('First Touch', 'Première touche'), rule: t('100% to the first touch point', '100 % au premier point de contact'), credit: [50, 0, 0, 0], adobe: true },
+  { model: t('Last Touch', 'Dernière touche'), rule: t('100% to the last touch point', '100 % au dernier point de contact'), credit: [0, 0, 0, 50], adobe: false },
+  { model: t('Linear', 'Linéaire'), rule: t('Equal shares', 'Parts égales'), credit: [12.5, 12.5, 12.5, 12.5], adobe: true },
+  { model: t('U Shaped', 'En forme de U'), rule: t('40% first, 40% last, 20% between', '40 % au premier, 40 % au dernier, 20 % entre les deux'), credit: [20, 5, 5, 20], adobe: false },
+  { model: t('J Curve', 'Courbe en J'), rule: t('60% last, 20% first, 20% between', '60 % au dernier, 20 % au premier, 20 % entre les deux'), credit: [10, 5, 5, 30], adobe: true },
+  { model: t('Inverse J', 'En forme de J inversé'), rule: t('60% first, 20% last, 20% between', '60 % au premier, 20 % au dernier, 20 % entre les deux'), credit: [30, 5, 5, 10], adobe: false },
+  { model: t('Time Decay', 'Atténuation temporelle'), rule: t('Recent touches count more (half-life 7 days by default)', 'Les points récents comptent plus (demi-vie de 7 jours par défaut)'), credit: [6.92, 9.32, 16.88, 16.88], adobe: true },
+  { model: t('Participation', 'Participation'), rule: t('100% to every touch point, so the total is more than $50', '100 % à chaque point de contact : le total dépasse 50 $'), credit: [50, 50, 50, 50], adobe: false },
+];
+const visitDate = (v: number) => channels.find((c) => c.visit === v)?.date ?? '';
+const pct = (n: number) => `${Math.round((n / 50) * 1000) / 10}%`;
+---
+<figure class="attr-map">
+  <figcaption>{t('One journey, three visits, one $50 purchase', 'Un parcours, trois visites, un achat de 50 $')}</figcaption>
+  <p class="attr-src">{t('Adobe’s own example from', 'L’exemple d’Adobe, tiré de')} <a href={MODELS_DOC} target="_blank" rel="noopener">{t('Attribution components', 'Composants d’attribution')}</a>.</p>
+
+  <div class="attr-visitor" role="group" aria-label={t('Visitor container: all three visits', 'Conteneur Visiteur : les trois visites')}>
+    <p class="attr-cont-label">{t('Visitor container: every visit in the lookback window (30 days here)', 'Conteneur Visiteur : toutes les visites de l’intervalle de recherche en amont (30 jours ici)')}</p>
+    <ol class="attr-visits">
+      {[1, 2, 3].map((v) => (
+        <li class={v === 3 ? 'attr-visit is-visit' : 'attr-visit'}>
+          {v === 3 && <p class="attr-cont-label inner">{t('Visit container: this visit only', 'Conteneur Visite : cette visite seulement')}</p>}
+          <p class="attr-visit-name">{t('Visit', 'Visite')} {v} · {visitDate(v)}</p>
+          <ul>
+            {channels.filter((c) => c.visit === v).map((c) => <li class={'attr-chip ' + c.key}>{c.name}</li>)}
+            {v === 3 && <li class="attr-chip buy">{t('Purchase $50', 'Achat 50 $')}</li>}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="attr-table-wrap">
+    <table class="attr-table">
+      <caption>{t('Who gets the $50 under each model (Visitor container, 30-day lookback window)', 'Qui reçoit les 50 $ selon chaque modèle (conteneur Visiteur, intervalle de 30 jours)')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t('Model', 'Modèle')}</th>
+          {channels.map((c) => <th scope="col"><span class={'attr-key ' + c.key} aria-hidden="true"></span>{c.name}<span class="attr-date">{c.date}</span></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row"><a href={MODELS_DOC + anchor('attribution-model')} target="_blank" rel="noopener">{r.model}</a>{!r.adobe && <sup title={t('Worked out from Adobe’s definition', 'Calculé à partir de la définition d’Adobe')}>*</sup>}<span class="attr-rule">{r.rule}</span></th>
+            {r.credit.map((n, i) => (
+              <td>
+                <span class="attr-bar-track"><span class={'attr-bar ' + channels[i].key} style={`width:${pct(n)}`}></span></span>
+                <span class="attr-val">{n === 0 ? '·' : usd(n)}</span>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="attr-note">* {t('Worked out from Adobe’s definition of the model. The other rows are Adobe’s own example numbers.', 'Calculé à partir de la définition d’Adobe. Les autres lignes reprennent les chiffres de l’exemple d’Adobe.')}</p>
+
+  <div class="attr-compare">
+    <p class="attr-compare-title">{t('Same model, smaller container', 'Même modèle, conteneur plus petit')}</p>
+    <p>{t('With the Visit container, only visit 3 counts. Adobe’s example:', 'Avec le conteneur Visite, seule la visite 3 compte. L’exemple d’Adobe :')}</p>
+    <ul>
+      <li><strong>{t('First Touch', 'Première touche')}</strong>: {t('Email gets all $50, not paid search.', 'Le courriel reçoit les 50 $, pas la recherche payante.')}</li>
+      <li><strong>{t('Linear', 'Linéaire')}</strong>: {t('Email $25 and display $25. Paid search and social get nothing.', 'Courriel 25 $ et affichage 25 $. La recherche payante et les réseaux sociaux n’ont rien.')}</li>
+    </ul>
+  </div>
+</figure>
+<style>
+  .attr-map { margin: 1.75rem 0; --ps: #1D62A8; --so: #7A4FB5; --em: #2F7D46; --di: #B4443F; }
+  figcaption { font-weight: 700; font-size: 1.05rem; }
+  .attr-src, .attr-note { font-size: .82rem; color: var(--muted); margin: .2rem 0 .8rem; }
+  .attr-cont-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 .5rem; }
+  .attr-cont-label.inner { color: var(--ink); }
+  .attr-visitor { border: 2px dashed var(--rule); border-radius: .6rem; padding: .8rem; background: #FDFDFE; }
+  .attr-visits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 2fr; gap: .6rem; }
+  .attr-visit { border: 1px solid var(--rule); border-radius: .5rem; background: #fff; padding: .6rem; margin: 0; position: relative; }
+  .attr-visit + .attr-visit::before { content: '→'; position: absolute; left: -.55rem; top: 45%; color: var(--muted); font-size: .9rem; }
+  .attr-visit.is-visit { border: 2px solid var(--ink); }
+  .attr-visit-name { font-weight: 700; font-size: .9rem; margin: 0 0 .4rem; }
+  .attr-visit ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+  .attr-chip { margin: 0; border-radius: 999px; padding: .2rem .6rem; font-size: .82rem; color: #fff; }
+  .attr-chip.ps { background: var(--ps); } .attr-chip.so { background: var(--so); }
+  .attr-chip.em { background: var(--em); } .attr-chip.di { background: var(--di); }
+  .attr-chip.buy { background: #fff; color: var(--ink); border: 2px solid var(--signal); font-weight: 700; }
+  .attr-table-wrap { overflow-x: auto; margin-top: 1.2rem; }
+  .attr-table { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 34rem; }
+  .attr-table caption { text-align: left; font-weight: 700; margin-bottom: .5rem; font-size: .95rem; }
+  .attr-table th, .attr-table td { border-bottom: 1px solid var(--rule); padding: .45rem .4rem; vertical-align: middle; text-align: left; }
+  .attr-table thead th { font-size: .8rem; }
+  .attr-table tbody th { width: 30%; font-weight: 700; }
+  .attr-date, .attr-rule { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); }
+  .attr-key { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; }
+  .attr-key.ps, .attr-bar.ps { background: var(--ps); } .attr-key.so, .attr-bar.so { background: var(--so); }
+  .attr-key.em, .attr-bar.em { background: var(--em); } .attr-key.di, .attr-bar.di { background: var(--di); }
+  .attr-bar-track { display: block; height: .7rem; background: #EEF0F3; border-radius: 3px; overflow: hidden; }
+  .attr-bar { display: block; height: 100%; }
+  .attr-val { display: block; font-variant-numeric: tabular-nums; font-size: .78rem; margin-top: .15rem; }
+  .attr-compare { border-left: 4px solid var(--signal); background: #FFF8EC; border-radius: .4rem; padding: .7rem .9rem; margin-top: 1rem; font-size: .93rem; }
+  .attr-compare p, .attr-compare ul { margin: 0 0 .35rem; }
+  .attr-compare-title { font-weight: 700; }
+  @media (max-width: 640px) {
+    .attr-visits { grid-template-columns: 1fr; }
+    .attr-visit + .attr-visit::before { content: '↓'; left: 50%; top: -1.05rem; }
+    .attr-visits { gap: 1.1rem; }
+  }
+</style>

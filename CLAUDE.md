@@ -101,6 +101,10 @@ Case studies, Store, Media site, About.
   rules (Update variable + Send event), the classic Analytics extension, rules best practices and testing. Its "Data elements"
   and "Rules" headings are the targets of those two map boxes (FR slugs `éléments-de-données`, `règles-pour-une-propriété-web-sdk`),
   so keep the headings if you edit. The DevTools page has a "Use the console" section (`_satellite.setDebug`, `alloy("setDebug")`).
+- Visual intros (Dec 10, SAMPLE for Mark's reaction, not merged): `/process/adobe-attribution-at-a-glance/` (FR `attribution-adobe-en-un-coup-doeil`)
+  is the first "visual intro" to an Adobe docs topic: a map (`src/components/AttributionMap.astro`, Adobe's own example journey; rows marked * are
+  worked out from Adobe's definitions) plus a checklist (`src/components/DocChecklist.astro`, reusable: each item links the exact Adobe page it
+  summarizes). Not a replacement for the docs. Listed in the Adobe Analytics fly-out. Next topics on Mark's shortlist wait for his yes on the format.
 - Process: the implementation map (`/process/implementation-map/`) is the high-level page: requirements → SDR →
   four streams (platform setup, page and tag setup, procedure/documentation, maintenance). Every box links to its
   content and carries a status (Dec 8: `<ImplementationMap platform="both" />` on the map page draws streams 1-2 in Both/Adobe/Google lanes from each box's `platform`, with a Platform column in the status table; the Adobe and GA4 approach pages stay as separate platform maps, Mark's decision. Dec 7, four: live "On this site" / simulated / partial "Partly built" / planned; keep the statuses honest when content lands). Simulated = works through a stand-in because Mark has no Adobe account (datastream, Web SDK extension, data elements, rules); Partly built = some of it exists. The map page explains all four, EN and FR.
