@@ -2,7 +2,7 @@
 title: "Spécification type : couche de données"
 description: "La spécification de la couche de données de markdanalytics.ca et de ses sites démo : chaque objet, clé, type et valeur permise, avec l’ordre de chargement, les règles de nommage et la façon dont la spécification est appliquée."
 pubDate: 2026-11-02
-updatedDate: 2026-11-29
+updatedDate: 2026-12-08
 category: Livrables de mise en œuvre
 tags: [spécifications, couche de données, dataLayer, ACDL, développeurs]
 platform: Both
