@@ -11,7 +11,7 @@ const pages = await getPages(lang);
 // Most recently published or updated pages inside sections
 const recent = pages.filter((p) => parseId(p.id).slug !== 'index')
   .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf())
-  .slice(0, 5);
+  .slice(0, 6);
 
 const pageData = {
   page: { name: 'wiki:home', type: 'home', section: 'wiki', subsection: 'home', siteName: siteMeta.blogName },

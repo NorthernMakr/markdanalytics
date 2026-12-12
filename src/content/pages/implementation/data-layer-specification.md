@@ -2,7 +2,7 @@
 title: "Sample Spec: Data Layer Specification"
 description: "The data layer specification for markdanalytics.ca and its demo sites: every object, key, type and allowed value, with load order, naming rules and how the spec is enforced."
 pubDate: 2026-11-02
-updatedDate: 2026-11-29
+updatedDate: 2026-12-08
 category: Implementation artifacts
 tags: [specifications, data layer, dataLayer, ACDL, developers]
 platform: Both
