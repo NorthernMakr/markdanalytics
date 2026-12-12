@@ -3,12 +3,13 @@
 // window.adobeDataLayer. It reads the arrays on a timer instead of wrapping
 // push(), so it never interferes with GTM or the Adobe Client Data Layer,
 // which both replace push() with their own functions.
+import { tags as siteTags } from '../config/tags';
 import { tr, type Lang } from '../i18n';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 const copy = tr(lang, 'Copy JSON', 'Copier le JSON');
 ---
-<div class="evlog" data-open="false" data-copy={copy} data-copied={tr(lang, 'Copied', 'Copié')} data-copy-failed={tr(lang, 'Copy failed', 'Échec de la copie')}>
+<div class="evlog" data-open="false" data-fr={String(lang === 'fr')} data-real={String(!!siteTags.adobeTagsUrl)} data-copy={copy} data-copied={tr(lang, 'Copied', 'Copié')} data-copy-failed={tr(lang, 'Copy failed', 'Échec de la copie')}>
   <button class="evlog-toggle" type="button" aria-expanded="false" aria-controls="evlog-panel">
     {tr(lang, 'Event log', 'Journal')} <span class="evlog-count">0</span>
   </button>
@@ -18,31 +19,88 @@ const copy = tr(lang, 'Copy JSON', 'Copier le JSON');
         <button role="tab" aria-selected="true" data-layer="dataLayer">dataLayer <span data-n="dataLayer">0</span></button>
         <button role="tab" aria-selected="false" data-layer="adobeDataLayer">adobeDataLayer <span data-n="adobeDataLayer">0</span></button>
         <button role="tab" aria-selected="false" data-layer="labEdgeLog" title="Requests built by the Adobe Web SDK">Web SDK <span data-n="labEdgeLog">0</span></button>
+        <button type="button" role="tab" aria-selected="false" data-layer="labTagLog">Adobe Tags <span data-n="labTagLog">0</span></button>
       </div>
       <button class="evlog-copy" type="button">{copy}</button>
     </header>
+    <div class="evlog-debug" hidden>
+      <p>{siteTags.adobeTagsUrl
+        ? tr(lang, 'Adobe Tags · Console logging stays on for this origin until disabled. Reload after enabling to include page load.', 'Adobe Tags · Le débogage reste actif pour cette origine. Rechargez la page pour voir le chargement initial.')
+        : tr(lang, 'Demo · The bridge calls the Web SDK directly. These are simulated Tags actions. No Adobe Tags library is loaded.', 'Démo · Le script appelle directement le SDK Web. Ces actions Tags sont simulées. Aucune bibliothèque Adobe Tags n’est chargée.')}</p>
+      <div class="evlog-actions">
+        <button type="button" data-debug="on">{tr(lang, 'Console on', 'Activer la console')}</button>
+        <button type="button" data-debug="off">{tr(lang, 'Console off', 'Désactiver la console')}</button>
+        <span class="evlog-status" role="status"></span>
+      </div>
+      <details open>
+        <summary>{tr(lang, 'Event order', 'Ordre des événements')}</summary>
+        {siteTags.adobeTagsUrl && <input type="text" class="evlog-base" aria-label={tr(lang, 'Base rule name', 'Nom de la règle de base')} placeholder={tr(lang, 'Exact base rule name', 'Nom exact de la règle de base')} />}
+        <div class="evlog-checks"></div>
+        <small>{tr(lang, 'Each source is checked separately. Web SDK shows build order. An early event merits review, but may be intentional.', 'Chaque source est vérifiée séparément. Le SDK Web indique l’ordre de préparation. Un événement précoce peut être intentionnel.')}</small>
+      </details>
+    </div>
     <ol class="evlog-list" reversed></ol>
     <p class="evlog-hint">{tr(lang, 'Newest first, this page only. Web SDK shows each request the SDK built and where it went.', 'Plus récents en premier, cette page seulement. L’onglet Web SDK montre chaque requête construite par le SDK et sa destination.')}</p>
   </section>
 </div>
 
 <script>
-  type Layer = 'dataLayer' | 'adobeDataLayer' | 'labEdgeLog';
-  const LAYERS: Layer[] = ['dataLayer', 'adobeDataLayer', 'labEdgeLog'];
+  import { pageOrder, describeOrder } from '../scripts/event-order.js';
+  type Layer = 'dataLayer' | 'adobeDataLayer' | 'labEdgeLog' | 'labTagLog';
+  const LAYERS: Layer[] = ['dataLayer', 'adobeDataLayer', 'labEdgeLog', 'labTagLog'];
   const root = document.querySelector<HTMLElement>('.evlog')!;
   const toggle = root.querySelector<HTMLButtonElement>('.evlog-toggle')!;
   const panel = root.querySelector<HTMLElement>('.evlog-panel')!;
   const list = root.querySelector<HTMLOListElement>('.evlog-list')!;
   const count = root.querySelector<HTMLElement>('.evlog-count')!;
   const tabs = root.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-  const seen: Record<Layer, unknown[]> = { dataLayer: [], adobeDataLayer: [], labEdgeLog: [] };
+  const seen: Record<Layer, unknown[]> = { dataLayer: [], adobeDataLayer: [], labEdgeLog: [], labTagLog: [] };
   let active: Layer = 'dataLayer';
 
   const OPEN_KEY = 'evlog-open';
   const safeGet = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
   const safeSet = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } };
 
+  const debug = root.querySelector<HTMLElement>('.evlog-debug')!;
+  const checks = root.querySelector<HTMLElement>('.evlog-checks')!;
+  const status = root.querySelector<HTMLElement>('.evlog-status')!;
+  const baseRule = root.querySelector<HTMLInputElement>('.evlog-base');
+  const real = root.dataset.real === 'true';
+  const fr = root.dataset.fr === 'true';
+  function checkSequence() {
+    const sdk = (seen.labEdgeLog as any[]).filter(x => x.xdm)
+      .map(x => ({event: x.xdm.eventType || x.event}));
+    const options = real ? { rules: seen.labTagLog, baseRule: baseRule?.value.trim() } : {};
+    const rows = pageOrder(seen.dataLayer, seen.adobeDataLayer, sdk, options);
+    checks.replaceChildren(...rows.map((r) => {
+      const row = document.createElement('div');
+      row.dataset.result = r.status;
+      row.textContent = describeOrder(r, fr);
+      return row;
+    }));
+  }
+  baseRule?.addEventListener('input', checkSequence);
+  debug.querySelectorAll<HTMLButtonElement>('[data-debug]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const enable = btn.dataset.debug === 'on';
+      const w = window as any;
+      try {
+        if (real) w._satellite.setDebug(enable);
+        else w.labDemoDebug = enable;
+        status.textContent = enable ? (fr ? 'Activée' : 'Enabled') : (fr ? 'Désactivée' : 'Disabled');
+      } catch { status.textContent = fr ? 'Tags indisponible' : 'Tags unavailable'; }
+    });
+  });
+
   function label(item: any): string {
+    if (active === 'labTagLog') {
+      const names: Record<string, string> = {
+        ruleTriggered: fr ? 'Déclenchée' : 'Triggered',
+        ruleCompleted: fr ? 'Terminée' : 'Completed',
+        ruleConditionFailed: fr ? 'Condition non remplie' : 'Condition failed'
+      };
+      return (names[item.status] || (fr ? 'Démo' : 'Demo')) + ' · ' + item.event + (item.condition ? ' · ' + item.condition : '');
+    }
     if (item && typeof item === 'object') {
       if ('event' in item) return String(item.event) + (item.sent ? ' → ' + item.sent : '');
       if (Array.isArray(item) || typeof item.length === 'number') return 'gtag(' + (item[0] ?? '') + ')';
@@ -62,6 +120,8 @@ const copy = tr(lang, 'Copy JSON', 'Copier le JSON');
   }
 
   function render() {
+    debug.hidden = active !== 'labTagLog';
+    if (!debug.hidden) checkSequence();
     list.innerHTML = '';
     const items = seen[active];
     for (let i = items.length - 1; i >= 0; i--) {
@@ -138,7 +198,7 @@ const copy = tr(lang, 'Copy JSON', 'Copier le JSON');
   }
   .evlog-panel {
     clear: both; margin-bottom: 8px;
-    width: min(440px, calc(100vw - 32px)); max-height: min(70vh, 560px);
+    width: min(580px, calc(100vw - 32px)); max-height: min(70vh, 560px);
     display: flex; flex-direction: column;
     background: #1B2A47; border-radius: 10px; overflow: hidden;
     box-shadow: 0 12px 40px rgba(20,33,61,.45);
@@ -152,10 +212,23 @@ const copy = tr(lang, 'Copy JSON', 'Copier le JSON');
     padding: 5px 9px; cursor: pointer; font: inherit;
   }
   .evlog-tabs button[aria-selected="true"] { background: #E9A23B; border-color: #E9A23B; color: #14213D; font-weight: 600; }
-  .evlog-list { list-style: none; margin: 0; padding: 6px 8px; overflow: auto; flex: 1; }
-  .evlog-list li { border-bottom: 1px solid #2E4068; }
-  .evlog-list summary { cursor: pointer; padding: 6px 2px; font-weight: 600; }
-  .evlog-list pre {
+  .evlog-copy { white-space: nowrap; }
+  .evlog-debug { background: #14213D; padding: 2px 10px 9px; overflow: auto; max-height: 34vh; font-size: 12px; }
+  .evlog-debug p { margin: 0 0 6px; }
+  .evlog-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .evlog-debug button, .evlog-base { background: #243858; color: #fff; border: 1px solid #536887; padding: 4px 7px; border-radius: 5px; font: inherit; }
+  .evlog-base { width: 90%; }
+  .evlog-base::placeholder { color: #ccd8e5; }
+  .evlog-debug button, .evlog-debug summary { cursor: pointer; }
+  .evlog-debug summary { margin-top: 5px; color: #ffbf5b; }
+  .evlog-checks { margin: 4px 0; overflow-wrap: anywhere; }
+  .evlog-checks :global([data-result="early"]), .evlog-checks :global([data-result="failed"]), .evlog-checks :global([data-result="multiple"]) { color: #ffb197; }
+  .evlog-checks :global([data-result="ordered"]) { color: #85e2c1; }
+  .evlog-debug small { color: #bac8de; font-size: 11px; }
+  .evlog-list { list-style: none; margin: 0; padding: 6px 8px; overflow: auto; flex: 1 1 auto; min-height: 36px; }
+  .evlog-list :global(li) { border-bottom: 1px solid #2E4068; }
+  .evlog-list :global(summary) { cursor: pointer; padding: 6px 2px; font-weight: 600; }
+  .evlog-list :global(pre) {
     margin: 0 0 8px; padding: 8px; background: #0F1A30; border-radius: 6px;
     white-space: pre-wrap; word-break: break-word; font-size: 12px; color: #CFE0FF;
   }
