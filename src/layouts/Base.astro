@@ -121,6 +121,38 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <!-- Structured data for search engines and AI answer engines -->
     {ldJson && <script is:inline type="application/ld+json" set:html={ldJson} />}
 
+    <!-- Observe real Tags before its loader runs. The demo records bridge calls
+         separately and never creates a fake _satellite object. -->
+    {tags.showEventLog && (
+      <script is:inline define:vars={{ hasTags: !!tags.adobeTagsUrl }}>
+        (function () {
+          var log = window.labTagLog = [];
+          if (!hasTags) {
+            window.labTraceBridge = function (name) {
+              var row = { event: name, source: 'demo', action: 'Web SDK sendEvent', time: new Date().toISOString() };
+              log.push(row);
+              if (window.labDemoDebug) console.info('[Demo / Web SDK bridge]', name);
+            };
+            return;
+          }
+          var sat = window._satellite = window._satellite || {};
+          var monitors = sat._monitors = sat._monitors || [];
+          function record(status, info) {
+            log.push({
+              event: info.rule && info.rule.name || '—', source: 'Adobe Tags',
+              status: status, time: new Date().toISOString(),
+              condition: info.condition && (info.condition.name || info.condition.modulePath)
+            });
+          }
+          if (Array.isArray(monitors)) monitors.push({
+            ruleTriggered: function (e) { record('ruleTriggered', e); },
+            ruleCompleted: function (e) { record('ruleCompleted', e); },
+            ruleConditionFailed: function (e) { record('ruleConditionFailed', e); }
+          });
+        })();
+      </script>
+    )}
+
     <!-- 0. Adobe Web SDK + bridge from adobeDataLayer events to sendEvent -->
     {tags.webSdk.mode !== 'off' && (
       <>
@@ -203,7 +235,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
         adobe: function (evt) {
           labCheck('adobeDataLayer', labRules.adobe, evt);
           window.adobeDataLayer.push(evt);
-          if (window.labWebSdk) window.labWebSdk(evt);
+          if (window.labWebSdk) {
+            window.labWebSdk(evt);
+            if (window.labTraceBridge && evt && evt.event) window.labTraceBridge(evt.event);
+          }
         }
       };
       window.lab.ga4(Object.assign({ event: 'page_data_ready' }, window.labPage));
