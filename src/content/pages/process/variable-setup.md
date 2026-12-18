@@ -9,7 +9,9 @@ platform: Both
 order: 2
 ---
 
-Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name. For example, the kind of page (`home`, `product detail`, `article`, etc.) is labelled as `page.type`. The tags then map that element to [`eVar2`](/implementation/sdr/#evar2) in Adobe Analytics, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. An eVar is one of Adobe Analytics' numbered custom variables; it keeps its value for later hits. This site uses `eVar2` for page type. To see it on this page, click the **Event log** button in the bottom-right corner: the `page_data_ready` entry on the `dataLayer` tab and the `page loaded` entry on the `adobeDataLayer` tab both hold `page.type` with the value `article`. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
+Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name. For example, the kind of page (`home`, `product detail`, `article`, etc.) is labelled as `page.type`. The tags then map that element to [`eVar2`](/implementation/sdr/#evar2) in Adobe Analytics, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. An eVar is one of Adobe Analytics' numbered custom variables; it keeps its value for later hits. This site uses `eVar2` for page type.
+
+To see it on this page, click the **Event log** button in the bottom-right corner: the `page_data_ready` entry on the `dataLayer` tab and the `page loaded` entry on the `adobeDataLayer` tab both hold `page.type` with the value `article`. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
 
 ## The three side by side
 
