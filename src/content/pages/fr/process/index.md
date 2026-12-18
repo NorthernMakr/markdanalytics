@@ -49,14 +49,14 @@ Chaque variable a une fiche dans le plan de marquage, toujours avec les mêmes c
 | Définition | Le gabarit de la page : accueil, article, fiche produit, panier, caisse, confirmation de commande |
 | Source dans la couche de données | `page.type` |
 | Valeurs permises et format | En minuscules, tirées d’une liste fixe; aucun texte libre |
-| Adobe Analytics | `eVar2`, n’expire jamais, attribution à la plus récente; avec le Web SDK, `data.__adobe.analytics` |
+| Adobe Analytics | [`eVar2`](/fr/mise-en-oeuvre/sdr/#evar2), n’expire jamais, attribution à la plus récente; avec le Web SDK, `data.__adobe.analytics` |
 | GA4 | Paramètre d’événement `page_type`, dimension personnalisée de portée événement « Page type » |
 | Définie sur | Chaque hit de la page : la page vue et chaque interaction. Chaque hit porte sa propre valeur; rien ne dépend de la persistance |
 | Classification de confidentialité | Pas une donnée personnelle |
 | Responsable | Responsable de l’analytique |
 | Statut | En production depuis le 2026-10-29 |
 | Vérifiée | Envois côté client dans l’Edge Network simulé; traitement côté Adobe pas encore vérifié dans une suite de rapports |
-| Notes et historique | 2026-11-02 : passage de [`prop1`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop) + `eVar1` sur les pages vues seulement à `eVar2` sur chaque hit (eVar1 est maintenant le nom de page); 2026-11-29 : l’expiration passe du hit à « n’expire jamais », et l’emplacement reste eVar2 (le type de page est aussi `prop2`) |
+| Notes et historique | 2026-11-02 : passage de [`prop1`](/fr/mise-en-oeuvre/sdr/#prop1) + [`eVar1`](/fr/mise-en-oeuvre/sdr/#evar1) sur les pages vues seulement à `eVar2` sur chaque hit (eVar1 est maintenant le nom de page); 2026-11-29 : l’expiration passe du hit à « n’expire jamais », et l’emplacement reste eVar2 (le type de page est aussi [`prop2`](/fr/mise-en-oeuvre/sdr/#prop2)) |
 
 Deux champs font l’essentiel du travail. La **question d’affaires** empêche de créer des variables « au cas où ». La **source dans la couche de données** sépare ce que le site expose de la façon dont chaque outil le stocke : une migration d’outil ne change donc pas le site.
 
@@ -160,14 +160,14 @@ Elles sont recueillies sur chaque propriété dès le premier jour. Les deux var
 |---|---|---|
 | `page.name` | `pageName` (`web.webPageDetails.name`), `eVar1`, `prop1` | `page_name` |
 | `page.type` | `eVar2`, `prop2` | `page_type` |
-| `page.section` (le site : `wiki`, `shop` ou `media`) | `eVar3`, `prop3`, canal | `site_section` |
-| `page.subsection` (le niveau sous le site) | `eVar4`, `prop4` | `site_subsection` |
-| `page.urlClean` (adresse sans chaîne de requête ni ancre `#`) | `eVar9`, `prop9` | `page_url_clean` |
-| L’adresse complète | `eVar10` (une prop contient 100 octets) | `page_location` (native; sans ancre `#`) |
+| `page.section` (le site : `wiki`, `shop` ou `media`) | [`eVar3`](/fr/mise-en-oeuvre/sdr/#evar3), [`prop3`](/fr/mise-en-oeuvre/sdr/#prop3), canal | `site_section` |
+| `page.subsection` (le niveau sous le site) | [`eVar4`](/fr/mise-en-oeuvre/sdr/#evar4), [`prop4`](/fr/mise-en-oeuvre/sdr/#prop4) | `site_subsection` |
+| `page.urlClean` (adresse sans chaîne de requête ni ancre `#`) | [`eVar9`](/fr/mise-en-oeuvre/sdr/#evar9), [`prop9`](/fr/mise-en-oeuvre/sdr/#prop9) | `page_url_clean` |
+| L’adresse complète | [`eVar10`](/fr/mise-en-oeuvre/sdr/#evar10) (une prop contient 100 octets) | `page_location` (native; sans ancre `#`) |
 | `page.siteName` | suite de rapports ou `eVar` | `site_name` |
 | `page.environment` | `eVar` | `site_environment` |
-| `page.language` | `eVar6` | `page_language` |
-| `user.browserLanguage` | `eVar11` | `browser_language` |
+| `page.language` | [`eVar6`](/fr/mise-en-oeuvre/sdr/#evar6) | `page_language` |
+| `user.browserLanguage` | [`eVar11`](/fr/mise-en-oeuvre/sdr/#evar11) | `browser_language` |
 | `user.languageMatch` | Non envoyé (un segment sur `eVar6` et `eVar11` repère les concordances et les non-concordances; le numéro qui la portait n’est pas attribué) | Non envoyé |
 | `user.loginStatus` | `eVar` (expiration à la visite) | `login_status` (portée utilisateur) |
 | `content.*` | des `eVar` par champ de contenu | paramètres `content_*` |
@@ -177,8 +177,8 @@ Elles sont recueillies sur chaque propriété dès le premier jour. Les deux var
 **Comment les variables Adobe sont réparties.** Les eVars *décrivent* le contexte; les props *comptent* des choses.
 
 - **Les eVars** portent les valeurs descriptives ci-dessus et sont envoyées sur **chaque hit de la page** : la page vue et chaque interaction (événements de produit, de panier, de vidéo et de clic). Chaque hit porte son propre contexte : aucun rapport ne dépend d’une valeur reportée d’un hit précédent. L’expiration et l’attribution des eVars sont des réglages de la suite de rapports, pas du code de page; elles font donc partie de la spécification : ici, n’expire jamais et attribution à la plus récente. La définition reste large dans l’implémentation, et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection.
-- **Les props** comptent des choses sur le hit où elles surviennent, sans jamais persister : `prop1` nom de page, `prop2` type de page, `prop3` section du site, `prop4` sous-section du site et `prop9` adresse de la page (pages vues), `prop21` interaction (tous les autres hits, p. ex. `cart add`, `purchase`, `media start`, etc.; `eVar21` contient la même valeur), `prop22` nom du lien, `prop23` emplacement du lien, `prop41` titre de la vidéo. Une prop et son eVar partagent un numéro partout où les deux existent.
-- **Les clics de liens** suivent l’habitude d’associer une prop à une eVar et à un événement compteur : le nom et la zone du lien vont aussi dans `eVar22` et `eVar23` (expiration à la visite, pour qu’une commande puisse être créditée au dernier lien cliqué), et `event5` compte les clics. Voir la [SDR](/fr/mise-en-oeuvre/sdr/).
+- **Les props** comptent des choses sur le hit où elles surviennent, sans jamais persister : `prop1` nom de page, `prop2` type de page, `prop3` section du site, `prop4` sous-section du site et `prop9` adresse de la page (pages vues), [`prop21`](/fr/mise-en-oeuvre/sdr/#prop21) interaction (tous les autres hits, p. ex. `cart add`, `purchase`, `media start`, etc.; [`eVar21`](/fr/mise-en-oeuvre/sdr/#evar21) contient la même valeur), [`prop22`](/fr/mise-en-oeuvre/sdr/#prop22) nom du lien, [`prop23`](/fr/mise-en-oeuvre/sdr/#prop23) emplacement du lien, [`prop41`](/fr/mise-en-oeuvre/sdr/#prop41) titre de la vidéo. Une prop et son eVar partagent un numéro partout où les deux existent.
+- **Les clics de liens** suivent l’habitude d’associer une prop à une eVar et à un événement compteur : le nom et la zone du lien vont aussi dans [`eVar22`](/fr/mise-en-oeuvre/sdr/#evar22) et [`eVar23`](/fr/mise-en-oeuvre/sdr/#evar23) (expiration à la visite, pour qu’une commande puisse être créditée au dernier lien cliqué), et [`event5`](/fr/mise-en-oeuvre/sdr/#event5) compte les clics. Voir la [SDR](/fr/mise-en-oeuvre/sdr/).
 
 GA4 n’a pas besoin d’une règle équivalente : les paramètres communs de la balise Google accompagnent chaque événement qu’elle envoie.
 

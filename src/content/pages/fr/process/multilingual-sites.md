@@ -56,8 +56,8 @@ Les deux plateformes recueillent déjà leur propre langue de navigateur. La [di
 
 | Couche de données | Adobe Analytics (Web SDK) | GA4 |
 |---|---|---|
-| `page.language` | [`eVar6`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar), sur chaque hit | `page_language` |
-| `user.browserLanguage` | `eVar11`, sur chaque hit | `browser_language` |
+| `page.language` | [`eVar6`](/fr/mise-en-oeuvre/sdr/#evar6), sur chaque hit | `page_language` |
+| `user.browserLanguage` | [`eVar11`](/fr/mise-en-oeuvre/sdr/#evar11), sur chaque hit | `browser_language` |
 | `user.languageMatch` | Non envoyé | Non envoyé |
 | Clic sur le sélecteur de langue | `language switched` | `language_switch` avec `language_from`, `language_to` |
 

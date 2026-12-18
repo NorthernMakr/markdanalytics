@@ -56,8 +56,8 @@ Both platforms already collect a browser language of their own. GA4's [Language 
 
 | Data layer | Adobe Analytics (Web SDK) | GA4 |
 |---|---|---|
-| `page.language` | [`eVar6`](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), on every hit | `page_language` |
-| `user.browserLanguage` | `eVar11`, on every hit | `browser_language` |
+| `page.language` | [`eVar6`](/implementation/sdr/#evar6), on every hit | `page_language` |
+| `user.browserLanguage` | [`eVar11`](/implementation/sdr/#evar11), on every hit | `browser_language` |
 | `user.languageMatch` | Not sent | Not sent |
 | Language switch click | `language switched` | `language_switch` with `language_from`, `language_to` |
 

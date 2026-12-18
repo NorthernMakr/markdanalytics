@@ -94,7 +94,7 @@ The page name is recorded where a visitor accepts or declines, so analysts can s
 
 - **A decline is sent as one analytics event with that page's page view,** and then tracking stops for later events and pages.
 - **That is only possible where tracking was on before the choice.** In the opt-in regions of the table nothing is loaded before the visitor accepts, so a visitor who declines there can't be counted.
-- The event is proposed as `event16` ("Consent choice") on the [SDR](/implementation/sdr/). It isn't sent yet.
+- The event is proposed as [`event16`](/implementation/sdr/#event16) ("Consent choice") on the [SDR](/implementation/sdr/). It isn't sent yet.
 
 ### Identifiers
 

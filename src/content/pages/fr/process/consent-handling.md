@@ -94,7 +94,7 @@ Le nom de la page est consigné là où un visiteur accepte ou refuse, pour que 
 
 - **Un refus est envoyé comme un seul événement d’analytique avec la page vue de cette page,** puis le suivi cesse pour les événements et les pages suivants.
 - **Cela n’est possible que là où le suivi était actif avant le choix.** Dans les régions du tableau où il faut accepter d’abord, rien n’est chargé avant l’acceptation : un visiteur qui refuse là-bas ne peut donc pas être compté.
-- L’événement est proposé sous le nom `event16` (« Consent choice ») dans la [SDR](/fr/mise-en-oeuvre/sdr/). Il n’est pas encore envoyé.
+- L’événement est proposé sous le nom [`event16`](/fr/mise-en-oeuvre/sdr/#event16) (« Consent choice ») dans la [SDR](/fr/mise-en-oeuvre/sdr/). Il n’est pas encore envoyé.
 
 ### Identifiants
 

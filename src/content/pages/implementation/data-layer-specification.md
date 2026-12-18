@@ -112,7 +112,7 @@ Added to the page object on the page types listed. Values are English on both la
 | `content.wordCount` | number | Yes | English word count | `128` |
 | `content.characterCount` | number | Yes | Characters in the English body text (paragraphs joined by one space), counted when the page is built. The same on both language versions | `770` |
 
-The article length and title length variables in the SDR come from these keys. The title length ([`eVar37`](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar)) is counted from `content.title` in tag management, not stored in the data layer.
+The article length and title length variables in the SDR come from these keys. The title length ([`eVar37`](/implementation/sdr/#evar37)) is counted from `content.title` in tag management, not stored in the data layer.
 
 ### 6.3 `product` on product pages (`page.type` = `product detail`)
 
@@ -200,7 +200,7 @@ The store home sends `view_promotion` / `promotion viewed` for each promotion sh
 
 ### 6.11 `app` on a mobile app (proposed, not sent by this site)
 
-This site is a web implementation. These keys are designed for a mobile app that doesn't exist yet, so nothing here is sent, checked or enforced today. They are the keys behind eVar15 to eVar18, event19 and event20 in the [SDR](/implementation/sdr/#mobile-app-proposed). Everything else in this spec keeps its name on the app: `page.name`, `page.type`, `page.section` and `page.subsection` are set for each screen, `page.language` is the language the app is showing, `user.browserLanguage` is filled with the device's language, and `link.name` and `link.region` are set in code when a link is tapped.
+This site is a web implementation. These keys are designed for a mobile app that doesn't exist yet, so nothing here is sent, checked or enforced today. They are the keys behind [eVar15](/implementation/sdr/#evar15) to [eVar18](/implementation/sdr/#evar18), [event19](/implementation/sdr/#event19) and [event20](/implementation/sdr/#event20) in the [SDR](/implementation/sdr/#mobile-app-proposed). Everything else in this spec keeps its name on the app: `page.name`, `page.type`, `page.section` and `page.subsection` are set for each screen, `page.language` is the language the app is showing, `user.browserLanguage` is filled with the device's language, and `link.name` and `link.region` are set in code when a link is tapped.
 
 | Key | Type | Req. | Format | Example |
 |---|---|---|---|---|

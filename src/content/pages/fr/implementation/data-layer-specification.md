@@ -112,7 +112,7 @@ Ajoutés à l’objet de page sur les types de pages indiqués. Les valeurs sont
 | `content.wordCount` | nombre | Oui | Nombre de mots en anglais | `128` |
 | `content.characterCount` | nombre | Oui | Caractères du texte du corps de l’article en anglais (paragraphes joints par une espace), comptés à la construction de la page. Le même nombre dans les deux langues | `770` |
 
-Les variables de longueur d’article et de longueur du titre de la SDR viennent de ces clés. La longueur du titre ([`eVar37`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar)) est comptée à partir de `content.title` dans la gestion des balises; elle n’est pas stockée dans la couche de données.
+Les variables de longueur d’article et de longueur du titre de la SDR viennent de ces clés. La longueur du titre ([`eVar37`](/fr/mise-en-oeuvre/sdr/#evar37)) est comptée à partir de `content.title` dans la gestion des balises; elle n’est pas stockée dans la couche de données.
 
 ### 6.3 `product` sur les fiches produits (`page.type` = `product detail`)
 
@@ -200,7 +200,7 @@ L’accueil de la boutique envoie `view_promotion` / `promotion viewed` pour cha
 
 ### 6.11 `app` pour une application mobile (proposé, pas envoyé par ce site)
 
-Ce site est une mise en œuvre Web. Ces clés sont conçues pour une application mobile qui n’existe pas encore : rien ici n’est envoyé, vérifié ni appliqué aujourd’hui. Ce sont les clés derrière eVar15 à eVar18, event19 et event20 dans la [SDR](/fr/mise-en-oeuvre/sdr/#application-mobile-proposée). Tout le reste de cette spécification garde son nom dans l’application : `page.name`, `page.type`, `page.section` et `page.subsection` sont définies pour chaque écran, `page.language` est la langue affichée par l’application, `user.browserLanguage` reçoit la langue de l’appareil, et `link.name` et `link.region` sont définis dans le code au toucher d’un lien.
+Ce site est une mise en œuvre Web. Ces clés sont conçues pour une application mobile qui n’existe pas encore : rien ici n’est envoyé, vérifié ni appliqué aujourd’hui. Ce sont les clés derrière [eVar15](/fr/mise-en-oeuvre/sdr/#evar15) à [eVar18](/fr/mise-en-oeuvre/sdr/#evar18), [event19](/fr/mise-en-oeuvre/sdr/#event19) et [event20](/fr/mise-en-oeuvre/sdr/#event20) dans la [SDR](/fr/mise-en-oeuvre/sdr/#application-mobile-proposée). Tout le reste de cette spécification garde son nom dans l’application : `page.name`, `page.type`, `page.section` et `page.subsection` sont définies pour chaque écran, `page.language` est la langue affichée par l’application, `user.browserLanguage` reçoit la langue de l’appareil, et `link.name` et `link.region` sont définis dans le code au toucher d’un lien.
 
 | Clé | Type | Req. | Format | Exemple |
 |---|---|---|---|---|
