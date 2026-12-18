@@ -1,7 +1,7 @@
 ---
 title: "Setting Up Variables in Adobe Analytics, CJA and GA4"
 description: "The same value, page type, set up three ways: as an eVar in Adobe Analytics, a schema field and data view component in Customer Journey Analytics, and a custom dimension in GA4. What you configure, what you send, and where the reporting behaviour lives."
-updatedDate: 2026-11-29
+updatedDate: 2026-12-18
 pubDate: 2026-11-15
 category: Analytics practice
 tags: [variables, eVars, XDM, data views, custom dimensions, Adobe Analytics, Customer Journey Analytics, GA4]
@@ -9,7 +9,7 @@ platform: Both
 order: 2
 ---
 
-**Name it on the page; number it in the tags.** The page exposes a value under a business name, `page.type`. Each analytics tool then stores it its own way. This page follows that one value into Adobe Analytics, Customer Journey Analytics (CJA) and GA4, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
+The page describes itself in its [data layer](/basics/what-is-a-data-layer/), using plain names anyone can read. For example, the kind of page (`home`, `product detail`, `article`) is stored as `page.type`. The tags then copy that value into each analytics tool, and each tool stores it its own way: Adobe Analytics in a numbered variable (`eVar2`), Customer Journey Analytics (CJA) in a named schema field, and GA4 in a named event parameter (`page_type`). This page follows that one value into all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
 
 ## The three side by side
 

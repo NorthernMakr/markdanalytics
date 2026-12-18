@@ -1,7 +1,7 @@
 ---
 title: "Configurer les variables dans Adobe Analytics, CJA et GA4"
 description: "La même valeur, le type de page, configurée de trois façons : une eVar dans Adobe Analytics, un champ de schéma et un composant de vue de données dans Customer Journey Analytics, et une dimension personnalisée dans GA4. Ce qu’on configure, ce qu’on envoie, et où se règle le comportement dans les rapports."
-updatedDate: 2026-11-29
+updatedDate: 2026-12-18
 pubDate: 2026-11-15
 category: Pratique d’analytique
 tags: [variables, eVars, XDM, vues de données, dimensions personnalisées, Adobe Analytics, Customer Journey Analytics, GA4]
@@ -9,7 +9,7 @@ platform: Both
 order: 2
 ---
 
-**On la nomme sur la page; on la numérote dans les balises.** La page expose une valeur sous un nom d’affaires, `page.type`. Chaque outil d’analytique la range ensuite à sa façon. Cette page suit cette valeur dans Adobe Analytics, Customer Journey Analytics (CJA) et GA4, pour montrer ce que veut dire « configurer une variable » dans chacun. C’est le détail du volet 1 de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
+La page se décrit dans sa [couche de données](/fr/notions-de-base/quest-ce-quune-couche-de-donnees/), avec des noms clairs que tout le monde peut lire. Par exemple, le genre de page (`home`, `product detail`, `article`; les valeurs restent en anglais) y est rangé sous `page.type`. Les balises copient ensuite cette valeur dans chaque outil d’analytique, et chaque outil la range à sa façon : Adobe Analytics dans une variable numérotée (`eVar2`), Customer Journey Analytics (CJA) dans un champ de schéma nommé, et GA4 dans un paramètre d’événement nommé (`page_type`). Cette page suit cette valeur dans les trois, pour montrer ce que veut dire « configurer une variable » dans chacun. C’est le détail du volet 1 de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
 
 ## Les trois côte à côte
 
