@@ -9,7 +9,7 @@ platform: Both
 order: 2
 ---
 
-Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name: the kind of page (e.g. `home`, `product detail`, `article`, etc.) is `page.type`. The tags then map that element to [`eVar2`](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) in Adobe Analytics, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. An eVar is one of Adobe Analytics' numbered custom variables; it keeps its value for later hits. To see it on this page, click the **Event log** button in the bottom-right corner: the `page_data_ready` entry on the `dataLayer` tab and the `page loaded` entry on the `adobeDataLayer` tab both hold `page.type` with the value `article`. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
+Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name: the kind of page (e.g. `home`, `product detail`, `article`, etc.) is `page.type`. The tags then map that element to [`eVar2`](/implementation/sdr/#evar2) in Adobe Analytics, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. An eVar is one of Adobe Analytics' numbered custom variables; it keeps its value for later hits. This site uses `eVar2` for page type. To see it on this page, click the **Event log** button in the bottom-right corner: the `page_data_ready` entry on the `dataLayer` tab and the `page loaded` entry on the `adobeDataLayer` tab both hold `page.type` with the value `article`. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
 
 ## The three side by side
 
@@ -17,7 +17,7 @@ Every example in this table is this page's own `page.type`, which holds `article
 
 | | Adobe Analytics | Customer Journey Analytics | GA4 |
 |---|---|---|---|
-| The variable is | A numbered slot: [`eVar2`](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) | A named schema field: `_yourTenantId.page.type` | A named event parameter: `page_type` |
+| The variable is | A numbered slot: [`eVar2`](/implementation/sdr/#evar2) | A named schema field: `_yourTenantId.page.type` | A named event parameter: `page_type` |
 | Defined in | The report suite: `eVar2`, named "Page type" | The XDM schema (`page.type` under your tenant ID), then the data view (a "Page type" dimension) | Custom definitions in the property: a "Page type" custom dimension on `page_type` |
 | The tags send | `data.__adobe.analytics.eVar2: "article"` | `xdm._yourTenantId.page.type: "article"` | `page_type: "article"` on the event |
 | Behaviour is set | On `eVar2`, in the report suite: never expires, most recent allocation | On the "Page type" component, in the data view: persistence is off by default | By scope: `page_type` is event-scoped |
