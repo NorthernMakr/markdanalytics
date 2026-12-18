@@ -9,11 +9,11 @@ platform: Both
 order: 2
 ---
 
-Chaque élément de la [couche de données](/fr/notions-de-base/quest-ce-quune-couche-de-donnees/) de la page est associé à une variable dans chaque outil d’analytique. La couche de données donne à la valeur un nom clair et lisible : le genre de page (`home`, `product detail`, `article`; les valeurs restent en anglais) s’appelle `page.type`. Les balises associent ensuite cet élément à la variable numérotée `eVar2` d’Adobe Analytics, à un champ de schéma nommé dans Customer Journey Analytics (CJA) et au paramètre d’événement nommé `page_type` dans GA4. Pour le voir sur cette page, cliquez sur le bouton **Journal** dans le coin inférieur droit : l’entrée `page_data_ready` de l’onglet `dataLayer` et l’entrée `page loaded` de l’onglet `adobeDataLayer` contiennent toutes deux `page.type` avec la valeur `article`. Cette page suit cette association dans les trois outils, pour montrer ce que veut dire « configurer une variable » dans chacun. C’est le détail du volet 1 de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
+Chaque élément de la [couche de données](/fr/notions-de-base/quest-ce-quune-couche-de-donnees/) de la page est associé à une variable dans chaque outil d’analytique. La couche de données donne à la valeur un nom clair et lisible : le genre de page (p. ex. `home`, `product detail`, `article`, etc.; les valeurs restent en anglais) s’appelle `page.type`. Les balises associent ensuite cet élément à la variable numérotée `eVar2` d’Adobe Analytics, à un champ de schéma nommé dans Customer Journey Analytics (CJA) et au paramètre d’événement nommé `page_type` dans GA4. Pour le voir sur cette page, cliquez sur le bouton **Journal** dans le coin inférieur droit : l’entrée `page_data_ready` de l’onglet `dataLayer` et l’entrée `page loaded` de l’onglet `adobeDataLayer` contiennent toutes deux `page.type` avec la valeur `article`. Cette page suit cette association dans les trois outils, pour montrer ce que veut dire « configurer une variable » dans chacun. C’est le détail du volet 1 de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
 
 ## Les trois côte à côte
 
-Chaque colonne suit `page.type`, qui vaut `article` sur cette page.
+Chaque exemple de ce tableau est le `page.type` de cette page, qui vaut ici `article`.
 
 | | Adobe Analytics | Customer Journey Analytics | GA4 |
 |---|---|---|---|
@@ -37,7 +37,7 @@ La colonne CJA est illustrative : ce site n’envoie pas le type de page en XDM 
    });
    ```
 
-4. **Laisser les champs standards se mapper seuls.** Les champs XDM standards, comme le nom de la page et les événements de commerce, sont associés automatiquement aux variables d’Analytics; ils n’ont donc pas besoin d’une eVar (même page d’Adobe).
+4. **Laisser les champs standards se mapper seuls.** Les champs XDM standards (p. ex. le nom de la page, les événements de commerce, etc.) sont associés automatiquement aux variables d’Analytics; ils n’ont donc pas besoin d’une eVar (même page d’Adobe).
 
 La même page d’Adobe présente deux méthodes plus anciennes, les règles de traitement d’Analytics et l’association directe de champs de schéma à des variables, comme n’étant plus recommandées. Elle précise aussi que, depuis mai 2024, un schéma XDM n’est plus nécessaire pour mettre en œuvre Analytics avec le Web SDK.
 
@@ -87,4 +87,4 @@ Une dimension personnalisée de GA4 n’a ni expiration ni allocation à configu
 
 </div>
 
-Pour rendre ce site prêt pour CJA, chaque valeur personnalisée (le type de page, la section, les variables de langue) devrait atteindre le jeu de données de l’une de trois façons : un champ nommé dans un schéma, envoyé dans l’objet `xdm` en plus de l’eVar; le mappage du flux de données (datastream), qui fait correspondre les champs de l’objet `data` au schéma ([Adobe : mappage de l’objet de données](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/data-var-mapping)); ou le connecteur source Analytics, qui amène les eVars des suites de rapports dans Platform ([Adobe : combiner des suites de rapports dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). Aucun schéma personnalisé n’est nécessaire si les données ne vont qu’à Analytics.
+Pour rendre ce site prêt pour CJA, chaque valeur personnalisée (p. ex. le type de page, la section, les variables de langue, etc.) devrait atteindre le jeu de données de l’une de trois façons : un champ nommé dans un schéma, envoyé dans l’objet `xdm` en plus de l’eVar; le mappage du flux de données (datastream), qui fait correspondre les champs de l’objet `data` au schéma ([Adobe : mappage de l’objet de données](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/data-var-mapping)); ou le connecteur source Analytics, qui amène les eVars des suites de rapports dans Platform ([Adobe : combiner des suites de rapports dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). Aucun schéma personnalisé n’est nécessaire si les données ne vont qu’à Analytics.

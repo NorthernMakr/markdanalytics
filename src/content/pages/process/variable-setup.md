@@ -9,11 +9,11 @@ platform: Both
 order: 2
 ---
 
-Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name: the kind of page (`home`, `product detail`, `article`) is `page.type`. The tags then map that element to Adobe Analytics' numbered variable `eVar2`, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. To see it on this page, click the **Event log** button in the bottom-right corner: the `page_data_ready` entry on the `dataLayer` tab and the `page loaded` entry on the `adobeDataLayer` tab both hold `page.type` with the value `article`. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
+Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name: the kind of page (e.g. `home`, `product detail`, `article`, etc.) is `page.type`. The tags then map that element to Adobe Analytics' numbered variable `eVar2`, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. To see it on this page, click the **Event log** button in the bottom-right corner: the `page_data_ready` entry on the `dataLayer` tab and the `page loaded` entry on the `adobeDataLayer` tab both hold `page.type` with the value `article`. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
 
 ## The three side by side
 
-Each column follows `page.type`, which holds `article` on this page.
+Every example in this table is this page's own `page.type`, which holds `article` here.
 
 | | Adobe Analytics | Customer Journey Analytics | GA4 |
 |---|---|---|---|
@@ -37,7 +37,7 @@ The CJA column is illustrative: this site doesn't send page type as XDM (see [Wh
    });
    ```
 
-4. **Let standard fields map themselves.** Standard XDM fields such as the page name and commerce events map to Analytics variables automatically, so they need no eVar (same Adobe page).
+4. **Let standard fields map themselves.** Standard XDM fields (e.g. the page name, commerce events, etc.) map to Analytics variables automatically, so they need no eVar (same Adobe page).
 
 The same Adobe page lists two older routes, Analytics processing rules and mapping schema fields directly to variables, as no longer recommended. It also notes that, as of May 2024, an XDM schema is no longer required to implement Analytics with the Web SDK.
 
@@ -87,4 +87,4 @@ A GA4 custom dimension has no expiration or allocation to configure. Its scope s
 
 </div>
 
-To make this site CJA-ready, each custom value (page type, section, the language variables) would need to reach the dataset in one of three ways: a named field in a schema, sent in the `xdm` object alongside the eVar; datastream mapping, which maps fields of the `data` object into the schema ([Adobe: data object mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)); or the Analytics source connector, which brings report suite eVars into Platform ([Adobe: combining report suites in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). A custom schema is not needed if the data only goes to Analytics.
+To make this site CJA-ready, each custom value (e.g. page type, section, the language variables, etc.) would need to reach the dataset in one of three ways: a named field in a schema, sent in the `xdm` object alongside the eVar; datastream mapping, which maps fields of the `data` object into the schema ([Adobe: data object mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)); or the Analytics source connector, which brings report suite eVars into Platform ([Adobe: combining report suites in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). A custom schema is not needed if the data only goes to Analytics.
