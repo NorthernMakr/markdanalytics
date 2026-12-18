@@ -9,7 +9,7 @@ platform: Both
 order: 2
 ---
 
-The page describes itself in its [data layer](/basics/what-is-a-data-layer/), using plain names anyone can read. For example, the kind of page (`home`, `product detail`, `article`) is stored as `page.type`. The tags then copy that value into each analytics tool, and each tool stores it its own way: Adobe Analytics in a numbered variable (`eVar2`), Customer Journey Analytics (CJA) in a named schema field, and GA4 in a named event parameter (`page_type`). This page follows that one value into all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
+Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name: the kind of page (`home`, `product detail`, `article`) is `page.type`. The tags then map that element to Adobe Analytics' numbered variable `eVar2`, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
 
 ## The three side by side
 

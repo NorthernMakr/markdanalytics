@@ -9,7 +9,7 @@ platform: Both
 order: 2
 ---
 
-La page se décrit dans sa [couche de données](/fr/notions-de-base/quest-ce-quune-couche-de-donnees/), avec des noms clairs que tout le monde peut lire. Par exemple, le genre de page (`home`, `product detail`, `article`; les valeurs restent en anglais) y est rangé sous `page.type`. Les balises copient ensuite cette valeur dans chaque outil d’analytique, et chaque outil la range à sa façon : Adobe Analytics dans une variable numérotée (`eVar2`), Customer Journey Analytics (CJA) dans un champ de schéma nommé, et GA4 dans un paramètre d’événement nommé (`page_type`). Cette page suit cette valeur dans les trois, pour montrer ce que veut dire « configurer une variable » dans chacun. C’est le détail du volet 1 de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
+Chaque élément de la [couche de données](/fr/notions-de-base/quest-ce-quune-couche-de-donnees/) de la page est associé à une variable dans chaque outil d’analytique. La couche de données donne à la valeur un nom clair et lisible : le genre de page (`home`, `product detail`, `article`; les valeurs restent en anglais) s’appelle `page.type`. Les balises associent ensuite cet élément à la variable numérotée `eVar2` d’Adobe Analytics, à un champ de schéma nommé dans Customer Journey Analytics (CJA) et au paramètre d’événement nommé `page_type` dans GA4. Cette page suit cette association dans les trois outils, pour montrer ce que veut dire « configurer une variable » dans chacun. C’est le détail du volet 1 de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
 
 ## Les trois côte à côte
 
