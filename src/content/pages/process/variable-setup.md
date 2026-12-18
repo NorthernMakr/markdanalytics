@@ -9,7 +9,9 @@ platform: Both
 order: 2
 ---
 
-Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name. For example, the kind of page (`home`, `product detail`, `article`, etc.) is labelled as `page.type`. The tags then map that element to [`eVar2`](/implementation/sdr/#evar2) in Adobe Analytics, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. An eVar is one of Adobe Analytics' numbered custom variables; it keeps its value for later hits. This site uses `eVar2` for page type.
+Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name. For example, the kind of page (`home`, `product detail`, `article`, etc.) is labelled as `page.type`.
+
+The tags then map that element to [`eVar2`](/implementation/sdr/#evar2) in Adobe Analytics, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. An eVar is one of Adobe Analytics' numbered custom variables; it keeps its value for later hits. This site uses `eVar2` for page type.
 
 To see it on this page, click the **Event log** button in the bottom-right corner: the `page_data_ready` entry on the `dataLayer` tab and the `page loaded` entry on the `adobeDataLayer` tab both hold `page.type` with the value `article`. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
 
@@ -71,7 +73,9 @@ One caution for a site that starts with Analytics: it doesn't need a custom sche
 3. **Pick the scope.** Event scope reports on a parameter of an event, user scope on a property of the user, and item scope on a product inside the `items` array of an ecommerce event (same Google page). Page type is event-scoped.
 4. **Mind the limits.** A standard property allows 50 event-scoped, 25 user-scoped and 10 item-scoped custom dimensions (same Google page), so registration goes through the [change process](/process/#adding-or-changing-a-variable) like any Adobe slot.
 
-**Compared with Adobe Analytics:** both tools need the variable set up in the admin console before it shows in reports, so in both the setup belongs before launch. What differs is a value sent too early. GA4 still collects the parameter, so the BigQuery export has it. In Adobe Analytics each eVar is enabled or disabled in the report suite ([Adobe: conversion variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)), and Adobe's guide to list variables says a disabled variable collects no data even when the implementation sends it ([Adobe: list variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/list-var-admin)). That page is about list variables, and I have not confirmed the same behaviour for eVars. I'd still enable the eVar before launch, and plan as if a value sent too early to Adobe could be lost, not just hidden.
+**Compared with Adobe Analytics:** both tools need the variable set up in the admin console before it shows in reports, so in both the setup belongs before launch. What differs is a value sent too early. GA4 still collects the parameter, so the BigQuery export has it.
+
+In Adobe Analytics each eVar is enabled or disabled in the report suite ([Adobe: conversion variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)), and Adobe's guide to list variables says a disabled variable collects no data even when the implementation sends it ([Adobe: list variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/list-var-admin)). That page is about list variables, and I have not confirmed the same behaviour for eVars. I'd still enable the eVar before launch, and plan as if a value sent too early to Adobe could be lost, not just hidden.
 
 A GA4 custom dimension has no expiration or allocation to configure. Its scope says what it describes (an event, a user or an item), not how long it gets credit. How key events are credited to traffic sources is a separate setting ([Google: attribution settings](https://support.google.com/analytics/answer/10597962)).
 
@@ -89,4 +93,10 @@ A GA4 custom dimension has no expiration or allocation to configure. Its scope s
 
 </div>
 
-To make this site CJA-ready, each custom value (e.g. page type, section, the language variables, etc.) would need to reach the dataset in one of three ways: a named field in a schema, sent in the `xdm` object alongside the eVar; datastream mapping, which maps fields of the `data` object into the schema ([Adobe: data object mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)); or the Analytics source connector, which brings report suite eVars into Platform ([Adobe: combining report suites in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). A custom schema is not needed if the data only goes to Analytics.
+To make this site CJA-ready, each custom value (e.g. page type, section, the language variables, etc.) would need to reach the dataset in one of three ways:
+
+- **A named field in a schema**, sent in the `xdm` object alongside the eVar.
+- **Datastream mapping**, which maps fields of the `data` object into the schema ([Adobe: data object mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)).
+- **The Analytics source connector**, which brings report suite eVars into Platform ([Adobe: combining report suites in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)).
+
+A custom schema is not needed if the data only goes to Analytics.
