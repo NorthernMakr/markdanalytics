@@ -13,13 +13,17 @@ Chaque élément de la [couche de données](/fr/notions-de-base/quest-ce-quune-c
 
 ## Les trois côte à côte
 
+Chaque colonne suit `page.type`, qui vaut `article` sur cette page.
+
 | | Adobe Analytics | Customer Journey Analytics | GA4 |
 |---|---|---|---|
-| La variable est | Un emplacement numéroté : `eVar2` | Un champ de schéma nommé | Un paramètre d’événement nommé : `page_type` |
-| Définie dans | La suite de rapports | Le schéma XDM, puis la vue de données | Les définitions personnalisées de la propriété |
-| Les balises envoient | `data.__adobe.analytics.eVar2` | Un champ XDM | Un paramètre sur l’événement |
-| Le comportement se règle | Sur l’eVar, dans la suite de rapports (la durée du crédit d’une valeur) | Sur le composant, dans la vue de données (la durée du crédit d’une valeur) | Par la portée : ce que la dimension décrit (événement, utilisateur ou article) |
-| Le sens se trouve dans | La SDR | Le nom du champ | Le nom du paramètre |
+| La variable est | Un emplacement numéroté : `eVar2` | Un champ de schéma nommé : `_yourTenantId.page.type` | Un paramètre d’événement nommé : `page_type` |
+| Définie dans | La suite de rapports : `eVar2`, nommée « Page type » | Le schéma XDM (`page.type` sous votre identifiant de locataire), puis la vue de données (une dimension « Page type ») | Les définitions personnalisées de la propriété : une dimension personnalisée « Page type » sur `page_type` |
+| Les balises envoient | `data.__adobe.analytics.eVar2: "article"` | `xdm._yourTenantId.page.type: "article"` | `page_type: "article"` sur l’événement |
+| Le comportement se règle | Sur `eVar2`, dans la suite de rapports : n’expire jamais, attribution à la plus récente | Sur le composant « Page type », dans la vue de données : la persistance est désactivée par défaut | Par la portée : `page_type` a une portée d’événement |
+| Le sens se trouve dans | La ligne de `eVar2` dans la [SDR](/fr/mise-en-oeuvre/sdr/) | Le nom du champ, `page.type` | Le nom du paramètre, `page_type` |
+
+La colonne CJA est illustrative : ce site n’envoie pas le type de page en XDM (voir [Ce que fait ce site](#ce-que-fait-ce-site)).
 
 ## Adobe Analytics
 
@@ -29,7 +33,7 @@ Chaque élément de la [couche de données](/fr/notions-de-base/quest-ce-quune-c
 
    ```js
    alloy("sendEvent", {
-     data: { __adobe: { analytics: { eVar2: "product detail" } } }
+     data: { __adobe: { analytics: { eVar2: "article" } } }
    });
    ```
 
@@ -47,7 +51,7 @@ CJA n’a pas d’emplacements numérotés. Il produit ses rapports à partir de
 
    ```js
    alloy("sendEvent", {
-     xdm: { _yourTenantId: { page: { type: "product detail" } } }
+     xdm: { _yourTenantId: { page: { type: "article" } } }
    });
    ```
 

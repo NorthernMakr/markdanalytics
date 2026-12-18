@@ -13,13 +13,17 @@ Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped
 
 ## The three side by side
 
+Each column follows `page.type`, which holds `article` on this page.
+
 | | Adobe Analytics | Customer Journey Analytics | GA4 |
 |---|---|---|---|
-| The variable is | A numbered slot: `eVar2` | A named schema field | A named event parameter: `page_type` |
-| Defined in | The report suite | The XDM schema, then the data view | Custom definitions in the property |
-| The tags send | `data.__adobe.analytics.eVar2` | An XDM field | A parameter on the event |
-| Behaviour is set | On the eVar, in the report suite (how long a value gets credit) | On the component, in the data view (how long a value gets credit) | By scope: what the dimension describes (event, user or item) |
-| Meaning lives in | The SDR | The field name | The parameter name |
+| The variable is | A numbered slot: `eVar2` | A named schema field: `_yourTenantId.page.type` | A named event parameter: `page_type` |
+| Defined in | The report suite: `eVar2`, named "Page type" | The XDM schema (`page.type` under your tenant ID), then the data view (a "Page type" dimension) | Custom definitions in the property: a "Page type" custom dimension on `page_type` |
+| The tags send | `data.__adobe.analytics.eVar2: "article"` | `xdm._yourTenantId.page.type: "article"` | `page_type: "article"` on the event |
+| Behaviour is set | On `eVar2`, in the report suite: never expires, most recent allocation | On the "Page type" component, in the data view: persistence is off by default | By scope: `page_type` is event-scoped |
+| Meaning lives in | The [SDR](/implementation/sdr/) row for `eVar2` | The field name, `page.type` | The parameter name, `page_type` |
+
+The CJA column is illustrative: this site doesn't send page type as XDM (see [What this site does](#what-this-site-does)).
 
 ## Adobe Analytics
 
@@ -29,7 +33,7 @@ Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped
 
    ```js
    alloy("sendEvent", {
-     data: { __adobe: { analytics: { eVar2: "product detail" } } }
+     data: { __adobe: { analytics: { eVar2: "article" } } }
    });
    ```
 
@@ -47,7 +51,7 @@ CJA has no numbered slots. It reports on datasets in Adobe Experience Platform, 
 
    ```js
    alloy("sendEvent", {
-     xdm: { _yourTenantId: { page: { type: "product detail" } } }
+     xdm: { _yourTenantId: { page: { type: "article" } } }
    });
    ```
 
