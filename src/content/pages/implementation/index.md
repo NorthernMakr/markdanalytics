@@ -18,7 +18,7 @@ Each document feeds the next. A change usually travels down the chain in this or
 | 1 | Business requirements | Stakeholders, analysts | What do we need to know, and what decision will it inform? |
 | 2 | Solution design reference (SDR) | Analysts, the analytics lead | Which variables answer each requirement, and how are they configured in Adobe (and GA4)? |
 | 3 | SDR for developers | Developers | What must the page expose, and why, in brief? |
-| 3 | SDR for business users | Report users in Adobe or GA4 | What does each variable mean, which metrics go with it, and why is it an eVar or a prop? |
+| 3 | SDR for business users | Report users in Adobe or GA4 | What does each variable mean, which metrics go with it, and why is it an [eVar](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) or a [prop](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop)? |
 | 4 | Specification | The developer building it, QA | Exactly what to build on one page: a numbered wireframe, every tracked element, its link name and payload |
 | 5 | QA document | QA, the analytics lead | Has each line of the specification been checked, when, and how? (In [Data quality](/data-quality/).) |
 

@@ -8,7 +8,9 @@ tags: [Web SDK, alloy.js, XDM, Edge Network, Adobe Analytics]
 platform: Adobe
 ---
 
-Practising a Web SDK implementation normally needs an Adobe org and a datastream before you can send a single event, plus a schema if the data is going to Experience Platform or CJA. For Adobe Analytics alone, no custom schema is needed ([Adobe: set up Analytics with the Web SDK](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)). This site skips all of that. It runs Adobe's real Web SDK library, but points it at a small stand-in for Adobe's Edge Network that lives on this domain. The SDK behaves exactly as it would in production: it builds XDM payloads, manages identity, sets its cookies and makes real network requests. Those requests just never leave markdanalytics.ca.
+Practising a Web SDK implementation normally needs an Adobe org and a datastream before you can send a single event, plus a schema if the data is going to Experience Platform or CJA. For Adobe Analytics alone, no custom schema is needed ([Adobe: set up Analytics with the Web SDK](https://experienceleague.adobe.com/en/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)).
+
+This site skips all of that. It runs Adobe's real Web SDK library, but points it at a small stand-in for Adobe's Edge Network that lives on this domain. The SDK behaves exactly as it would in production: it builds XDM payloads, manages identity, sets its cookies and makes real network requests. Those requests just never leave markdanalytics.ca.
 
 This is a workaround for not having access to an Adobe account, not a recommended architecture. The [implementation map](/process/implementation-map/#the-adobe-side-of-this-site-is-a-workaround) shows which parts of a real Adobe implementation it stands in for.
 
@@ -23,7 +25,7 @@ This is a workaround for not having access to an Adobe account, not a recommende
 
 ## How a request flows
 
-1. A page pushes an event to the Adobe Client Data Layer, for example `adobeDataLayer.push({ event: "cart add", productListItems: [...] })`.
+1. A page pushes an event to the Adobe Client Data Layer, e.g. `adobeDataLayer.push({ event: "cart add", productListItems: [...] })`.
 2. The bridge maps it to XDM and calls `alloy("sendEvent", { xdm, data })`.
 3. The SDK enriches the payload with its automatic fields (`device`, `environment`, `placeContext`, `timestamp`, `implementationDetails`) and runs `onBeforeEventSend`, which copies the finished payload into the Event log.
 4. The SDK POSTs to `https://markdanalytics.ca/ee/v1/interact`, because `edgeDomain` is set to this site instead of Adobe's default `edge.adobedc.net`.
@@ -70,7 +72,9 @@ An outside review found that an earlier version broke all three rules. The brows
 | `wishlist add` | `commerce.saveForLaters` | no Analytics success event (the products variable is blanked, see the rules above) |
 | everything else | `web.webinteraction.linkClicks` | link call named after the event |
 
-Products travel in `productListItems` (`SKU`, `name`, `quantity`, `priceTotal`, `productCategories`). Every request also sets Analytics variables directly through `data.__adobe.analytics`, to show that path. The eVars describe the context and go on **every** request, page views and interactions alike: `eVar1` page name, `eVar2` page type, `eVar3` site section (`wiki`, `shop` or `media`), `eVar4` site subsection (`none` when the page has none, so the previous page's value can't carry over), `eVar6` page language, `eVar9` page URL without decoration, `eVar10` the full page URL, `eVar11` browser language. The props count things on the hit where they happen: on page views `prop1` page name, `prop2` page type, `prop3` site section, `prop4` site subsection and `prop9` page URL; on every other request `prop21` (and `eVar21`) the interaction (`cart add`, `media start`…), `prop41` the video title, `prop22` the link name. A prop and its eVar share a number wherever both exist. Because each request carries its own context, no report depends on a value carried over from an earlier hit.
+Products travel in `productListItems` (`SKU`, `name`, `quantity`, `priceTotal`, `productCategories`). Every request also sets Analytics variables directly through `data.__adobe.analytics`, to show that path.
+
+The [eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) describe the context and go on **every** request, page views and interactions alike: [`eVar1`](/implementation/sdr/#evar1) page name, [`eVar2`](/implementation/sdr/#evar2) page type, [`eVar3`](/implementation/sdr/#evar3) site section (`wiki`, `shop` or `media`), [`eVar4`](/implementation/sdr/#evar4) site subsection (`none` when the page has none, so the previous page's value can't carry over), [`eVar6`](/implementation/sdr/#evar6) page language, [`eVar9`](/implementation/sdr/#evar9) page URL without decoration, [`eVar10`](/implementation/sdr/#evar10) the full page URL, [`eVar11`](/implementation/sdr/#evar11) browser language. The [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop) count things on the hit where they happen: on page views [`prop1`](/implementation/sdr/#prop1) page name, [`prop2`](/implementation/sdr/#prop2) page type, [`prop3`](/implementation/sdr/#prop3) site section, [`prop4`](/implementation/sdr/#prop4) site subsection and [`prop9`](/implementation/sdr/#prop9) page URL; on every other request [`prop21`](/implementation/sdr/#prop21) (and [`eVar21`](/implementation/sdr/#evar21)) the interaction (`cart add`, `media start`…), [`prop41`](/implementation/sdr/#prop41) the video title, [`prop22`](/implementation/sdr/#prop22) the link name. A prop and its eVar share a number wherever both exist. Because each request carries its own context, no report depends on a value carried over from an earlier hit.
 
 ## Seeing it work
 

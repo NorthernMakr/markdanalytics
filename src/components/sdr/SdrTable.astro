@@ -19,6 +19,8 @@ const status = (s: string) => (s === 'live' ? tr(lang, 'Live', 'En production') 
 const scope = (s: string) => ({ both: tr(lang, 'Web + app', 'Web et application'), web: tr(lang, 'Web only', 'Web seulement'), app: tr(lang, 'App only', 'Application seulement') }[s] ?? s);
 const mobileStatus = (s: string) => (s === 'na' ? tr(lang, 'Not applicable', 'Sans objet') : tr(lang, 'Proposed', 'Proposé'));
 const reqById = Object.fromEntries(sdr.requirements.map((r) => [r.id, r]));
+// Row anchors for variables (e.g. #evar2), so other pages can link to one row.
+const rowId = (v: { adobe: string }) => v.adobe.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const varsFor = (id: string) => sdr.variables.filter((v) => v.reqs.includes(id)).map((v) => v.adobe);
 type Row = (typeof sdr.variables)[number];
 type Pair = { en: string; fr: string };
@@ -75,7 +77,7 @@ const site = (s: string) => ({ all: tr(lang, 'All', 'Tous'), 'store-media': tr(l
       <th>{tr(lang, 'Mobile status', 'Statut mobile')}</th>
     </tr></thead>
     <tbody>{sdr.variables.map((v) => (
-      <tr>
+      <tr id={rowId(v)}>
         <td><code>{v.adobe}</code></td><td>{t(v.name)}</td><td>{v.reqs.join(', ')}</td><td><code>{v.dl}</code></td>
         <td><code>{v.example}</code></td><td>{v.expiry} / {v.allocation}</td><td>{t(v.setOn)}</td>
         <td><code>{v.ga4.name}</code> ({v.ga4.scope})</td><td class={`status-${v.status}`}>{status(v.status)}</td>
@@ -106,14 +108,14 @@ const site = (s: string) => ({ all: tr(lang, 'All', 'Tous'), 'store-media': tr(l
       <th>Adobe</th><th>{tr(lang, 'Example on this page', 'Exemple sur cette page')}</th><th>GA4</th><th>{tr(lang, 'Status', 'Statut')}</th>
     </tr></thead>
     <tbody>{sdr.variables.map((v) => (
-      <tr>
+      <tr id={rowId(v)}>
         <td><strong>{t(v.name)}</strong></td><td>{t(v.meaning)}</td><td>{t(v.metrics)}</td>
         <td>{optional(v, 'avoid') ? t(optional(v, 'avoid')!) : ''}</td><td>{t(v.why)}</td>
         <td><code>{v.adobe}</code></td>
         <td>{here[v.adobe]
           ? <code>{here[v.adobe]}</code>
           : <Fragment>{varies.has(v.adobe)
-              ? tr(lang, 'Depends on the visitor or the action, for example:', 'Dépend du visiteur ou de l’action, par exemple :')
+              ? tr(lang, 'Depends on the visitor or the action, e.g.:', 'Dépend du visiteur ou de l’action, p. ex. :')
               : tr(lang, 'Not set on this page. Elsewhere:', 'Non définie sur cette page. Ailleurs :')} <code>{v.example}</code></Fragment>}</td>
         <td><code>{v.ga4.name}</code></td><td class={`status-${v.status}`}>{status(v.status)}</td>
       </tr>))}</tbody>

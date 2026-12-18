@@ -201,8 +201,8 @@
         "fr": "Responsable de la protection des renseignements personnels"
       },
       "question": {
-        "en": "Constraint: no information that directly identifies a person (name, email, phone, address, text typed into a form) may be collected in analytics. The one exception is the site search term (BR-17): it is collected because it shows what visitors are looking for. Anything in it that looks like an email address or a long number is replaced with [redacted] before it is sent; a name or a street address typed into the search box could still get through, and that risk is accepted. Pseudonymous identifiers such as the ECID and a customer ID are allowed, and must not be joined to identifying data inside the analytics tools.",
-        "fr": "Contrainte : aucune information qui identifie directement une personne (nom, courriel, téléphone, adresse, texte tapé dans un formulaire) ne peut être recueillie dans l’analytique. La seule exception est le terme de recherche sur le site (BR-17) : on le recueille parce qu’il montre ce que les visiteurs cherchent. Tout ce qui ressemble à une adresse courriel ou à un long numéro est remplacé par [redacted] avant l’envoi; un nom ou une adresse municipale tapés dans la boîte de recherche pourraient quand même passer, et ce risque est accepté. Les identifiants pseudonymes, comme l’ECID et un identifiant client, sont permis et ne doivent pas être associés à des données identifiantes dans les outils d’analytique."
+        "en": "Constraint: no information that directly identifies a person (name, email, phone, address, text typed into a form) may be collected in analytics. The one exception is the site search term (BR-17): it is collected because it shows what visitors are looking for. Anything in it that looks like an email address or a long number is replaced with [redacted] before it is sent; a name or a street address typed into the search box could still get through, and that risk is accepted. Pseudonymous identifiers (e.g. the ECID, a customer ID, etc.) are allowed, and must not be joined to identifying data inside the analytics tools.",
+        "fr": "Contrainte : aucune information qui identifie directement une personne (nom, courriel, téléphone, adresse, texte tapé dans un formulaire) ne peut être recueillie dans l’analytique. La seule exception est le terme de recherche sur le site (BR-17) : on le recueille parce qu’il montre ce que les visiteurs cherchent. Tout ce qui ressemble à une adresse courriel ou à un long numéro est remplacé par [redacted] avant l’envoi; un nom ou une adresse municipale tapés dans la boîte de recherche pourraient quand même passer, et ce risque est accepté. Les identifiants pseudonymes (p. ex. l’ECID, un identifiant client, etc.) sont permis et ne doivent pas être associés à des données identifiantes dans les outils d’analytique."
       },
       "decision": {
         "en": "Applies to every variable below.",
@@ -487,8 +487,8 @@
         "fr": "Pages vues"
       },
       "meaning": {
-        "en": "Which page was viewed. Lowercase, colon-separated, English on every language version, starting with the site: wiki, shop or media (for example wiki:implementation:sdr). Filled in so Adobe’s default reports show names instead of web addresses; use prop1 or eVar1 for analysis (see “Which page name do I use?”).",
-        "fr": "La page vue. En minuscules, séparée par des deux-points, en anglais dans chaque version linguistique, et commençant par le site : wiki, shop ou media (par exemple wiki:implementation:sdr). Remplie pour que les rapports par défaut d’Adobe affichent des noms plutôt que des adresses Web; utilisez prop1 ou eVar1 pour l’analyse (voir « Quel nom de page utiliser? »)."
+        "en": "Which page was viewed. Lowercase, colon-separated, English on every language version, starting with the site: wiki, shop or media (e.g. wiki:implementation:sdr). Filled in so Adobe’s default reports show names instead of web addresses; use prop1 or eVar1 for analysis (see “Which page name do I use?”).",
+        "fr": "La page vue. En minuscules, séparée par des deux-points, en anglais dans chaque version linguistique, et commençant par le site : wiki, shop ou media (p. ex. wiki:implementation:sdr). Remplie pour que les rapports par défaut d’Adobe affichent des noms plutôt que des adresses Web; utilisez prop1 ou eVar1 pour l’analyse (voir « Quel nom de page utiliser? »)."
       },
       "metrics": {
         "en": "Page views, visits, entries, exits, bounce rate",
@@ -554,8 +554,8 @@
         "fr": "Ajouts au panier, clics de liens, démarrages de vidéo, jalons de défilement, clics sur des promotions, changements de langue"
       },
       "why": {
-        "en": "eVar copy of the page name, sent on every hit, so it can be paired with success events that happen on many pages (cart additions, link clicks, video starts) as well as traffic. Orders and searches each happen on one page, so they gain nothing from it. Never expires; a hit without a page name inherits the last one. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
-        "fr": "Copie du nom de page en eVar, envoyée sur chaque hit, pour l’associer aux événements de succès qui se produisent sur plusieurs pages (ajouts au panier, clics de liens, démarrages de vidéo) comme aux mesures de trafic. Les commandes et les recherches se produisent chacune sur une seule page : elle ne leur apporte rien. N’expire jamais; un hit sans nom de page hérite du dernier. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
+        "en": "eVar copy of the page name, sent on every hit, so it can be paired with success events that happen on many pages (e.g. cart additions, link clicks, video starts, etc.) as well as traffic. Orders and searches each happen on one page, so they gain nothing from it. Never expires; a hit without a page name inherits the last one. The definition is kept broad here and the analyst narrows it in Workspace with attribution models and lookback windows.",
+        "fr": "Copie du nom de page en eVar, envoyée sur chaque hit, pour l’associer aux événements de succès qui se produisent sur plusieurs pages (p. ex. ajouts au panier, clics de liens, démarrages de vidéo, etc.) comme aux mesures de trafic. Les commandes et les recherches se produisent chacune sur une seule page : elle ne leur apporte rien. N’expire jamais; un hit sans nom de page hérite du dernier. La définition reste large ici et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection."
       },
       "ga4": {
         "name": "page_name",
@@ -1448,8 +1448,8 @@
         },
         "status": "proposed",
         "notes": {
-          "en": "Screen area name, e.g. pdp, header, tab-bar.",
-          "fr": "Nom de la zone de l’écran, p. ex. pdp, header, tab-bar."
+          "en": "Screen area name, e.g. pdp, header, tab-bar, etc.",
+          "fr": "Nom de la zone de l’écran, p. ex. pdp, header, tab-bar, etc."
         }
       }
     },
@@ -4329,8 +4329,8 @@
         "fr": "Jusqu’où le spectateur s’est rendu dans la vidéo : 10, 25, 50, 75, 90 ou 100."
       },
       "metrics": {
-        "en": "Occurrences. Build segments on it, for example “visits whose highest milestone was 10”, then compare exit rate between segments.",
-        "fr": "Occurrences. Sert à bâtir des segments, par exemple « visites dont le jalon le plus élevé était 10 », puis à comparer le taux de sortie entre segments."
+        "en": "Occurrences. Build segments on it, e.g. “visits whose highest milestone was 10”, then compare exit rate between segments.",
+        "fr": "Occurrences. Sert à bâtir des segments, p. ex. « visites dont le jalon le plus élevé était 10 », puis à comparer le taux de sortie entre segments."
       },
       "why": {
         "en": "Prop: a value to segment on, on the hit where it happens. No eVar: persisting it has no value.",
@@ -5145,8 +5145,8 @@
       "expiry": "—",
       "allocation": "—",
       "setOn": {
-        "en": "A click on a link from the wiki to another site (the Adobe and Google documentation, for example)",
-        "fr": "Un clic sur un lien du wiki vers un autre site (la documentation d’Adobe et de Google, par exemple)"
+        "en": "A click on a link from the wiki to another site (e.g. the Adobe and Google documentation)",
+        "fr": "Un clic sur un lien du wiki vers un autre site (p. ex. la documentation d’Adobe et de Google)"
       },
       "meaning": {
         "en": "A visitor left for another site. The hit also carries the link name and location (prop22, eVar22, prop23, eVar23, event5), and the web interaction type is exit. The address is sent without its query string or #anchor.",

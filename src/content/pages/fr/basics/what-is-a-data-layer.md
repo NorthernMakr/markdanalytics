@@ -10,7 +10,7 @@ platform: Both
 
 **Une couche de données (data layer) est un objet ou un tableau JavaScript, dans une page web, qui contient les faits sur la page et sur ce que le visiteur y fait.** Les balises d’analytique et de marketing la lisent au lieu de fouiller la page elle-même. C’est le contrat entre les gens qui construisent le site et ceux qui le mesurent.
 
-Sans elle, une balise qui veut le prix d’un produit doit le trouver dans le HTML de la page : le troisième `<span>` dans `.price`, par exemple. À la prochaine refonte, ce span change de place, et les données se brisent sans bruit. Avec une couche de données, le site énonce le prix une seule fois, à un endroit connu, sous un nom connu, et les balises le lisent là.
+Sans elle, une balise qui veut le prix d’un produit doit le trouver dans le HTML de la page : p. ex. le troisième `<span>` dans `.price`. À la prochaine refonte, ce span change de place, et les données se brisent sans bruit. Avec une couche de données, le site énonce le prix une seule fois, à un endroit connu, sous un nom connu, et les balises le lisent là.
 
 ## Comment on crée une couche de données
 
@@ -31,9 +31,9 @@ La forme `window.dataLayer || []` compte : si un autre script a déjà créé le
 
 Les valeurs viennent de là où le site les connaît :
 
-- **À la construction de la page :** le CMS ou le gabarit côté serveur inscrit le nom de la page, son type, les détails du produit, etc. Sur ce site, Astro écrit l’objet de chaque page dans le HTML au moment de la construction.
-- **Pendant la visite :** le code de la page envoie des événements à mesure qu’ils surviennent, comme un produit ajouté au panier ou une vidéo qui démarre.
-- **Dans le navigateur, au chargement :** quelques faits que seul le navigateur connaît, comme la langue préférée du visiteur.
+- **À la construction de la page :** le CMS ou le gabarit côté serveur inscrit les données de la page (p. ex. le nom de la page, son type, les détails du produit, etc.). Sur ce site, Astro écrit l’objet de chaque page dans le HTML au moment de la construction.
+- **Pendant la visite :** le code de la page envoie des événements à mesure qu’ils surviennent (p. ex. un produit ajouté au panier, une vidéo qui démarre, etc.).
+- **Dans le navigateur, au chargement :** quelques faits que seul le navigateur connaît (p. ex. la langue préférée du visiteur).
 
 ## Deux styles : un objet statique ou une file d’événements
 
@@ -74,7 +74,7 @@ Le `dataLayer` de Google Tag Manager fonctionne ainsi ([le guide de Google sur l
 
 Les deux sont des files d’événements, et les deux commencent comme un simple tableau. Ils diffèrent par ce que le gestionnaire de balises en fait.
 
-**Le `dataLayer` de Google** est lu par GTM. GTM tient son propre modèle de tout ce qui a été envoyé jusque-là : une variable comme `page.type` a donc encore une valeur quand un événement plus tardif se déclenche. GA4 a des noms et des formes recommandés pour les événements courants, comme `add_to_cart` avec un tableau `items`.
+**Le `dataLayer` de Google** est lu par GTM. GTM tient son propre modèle de tout ce qui a été envoyé jusque-là : une variable (p. ex. `page.type`) a donc encore une valeur quand un événement plus tardif se déclenche. GA4 a des noms et des formes recommandés pour les événements courants (p. ex. `add_to_cart` avec un tableau `items`).
 
 **L’Adobe Client Data Layer** (`adobeDataLayer`) est une bibliothèque libre d’Adobe, habituellement chargée par son extension Adobe Tags. Une fois chargée, elle prend le contrôle du tableau, traite tout ce qui y a déjà été envoyé et ajoute quelques outils ([documentation de l’ACDL](https://github.com/adobe/adobe-client-data-layer/wiki)) :
 

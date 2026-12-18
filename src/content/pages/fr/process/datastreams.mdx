@@ -62,7 +62,7 @@ La géolocalisation, la recherche réseau, la recherche d’appareil et le masqu
 | Masquage de l’IP | Avantages | Inconvénients |
 |---|---|---|
 | Aucun | L’IP complète pour tous les produits. | La protection la plus faible. |
-| Partiel (dernier octet IPv4 à zéro) | Suffit en général pour la géographie. | Les filtres sur une IP exacte, comme le trafic interne, risquent de ne plus correspondre. *(Mon inférence; à vérifier avec vos filtres.)* |
+| Partiel (dernier octet IPv4 à zéro) | Suffit en général pour la géographie. | Les filtres sur une IP exacte (p. ex. le trafic interne) risquent de ne plus correspondre. *(Mon inférence; à vérifier avec vos filtres.)* |
 | Complet | La protection la plus forte. | Adobe Analytics traite l’IP comme vide. |
 
 Le bon choix est une décision de vie privée, pas d’analytique. Voir la [gestion du consentement](/fr/processus/gestion-du-consentement/) pour la façon dont ce site sépare les deux.
@@ -91,7 +91,7 @@ Dans l’extension Web SDK, choisissez un flux pour la production (obligatoire),
 | Symptôme | Cause probable | À vérifier d’abord | Source |
 |---|---|---|---|
 | Trafic de test dans les rapports de production | Flux de développement ou de préproduction laissé vide dans l’extension Web SDK | Réglages de l’extension, les trois environnements | [Adobe](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams) |
-| Événements en continu manquants | Configuration du flux ou de l’Edge, par exemple un service désactivé ou la mauvaise suite de rapports | La liste des services et la requête vers l’Edge Network | [Rahul Jagtap, LinkedIn, en anglais](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 14) |
+| Événements en continu manquants | Configuration du flux ou de l’Edge, p. ex. un service désactivé, la mauvaise suite de rapports, etc. | La liste des services et la requête vers l’Edge Network | [Rahul Jagtap, LinkedIn, en anglais](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 14) |
 | Échec de validation XDM | Le type d’un champ ne correspond pas au schéma, ou un champ obligatoire manque | Types de données et champs obligatoires | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 1); [WegWorks, en anglais](https://www.wegworks.com/blog/adobe-experience-platform/aep-data-ingestion-failures/) |
 | Échec de transformation Data Prep | Logique de correspondance erronée ou fonction non prise en charge | Tester la correspondance sur des exemples d’abord | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 10) |
 | Les identités ne se regroupent pas | Identifiant manquant, ou espaces de noms différents d’un jeu de données à l’autre | `identityMap` et espaces de noms | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (no 7 et 9) |

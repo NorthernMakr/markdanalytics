@@ -19,7 +19,7 @@ An [SDR](/implementation/sdr/) is a promise. Months later nobody knows whether t
 
 ## How it works
 
-1. **Load the SDR.** Either this site's JSON file or an Excel workbook. Columns are found by their headers, so another organization's SDR with similar headers loads too. Each variable can carry an optional check rule, such as "on every hit, equal to `page.name`, matching this pattern".
+1. **Load the SDR.** Either this site's JSON file or an Excel workbook. Columns are found by their headers, so another organization's SDR with similar headers loads too. Each variable can carry an optional check rule, e.g. "on every hit, equal to `page.name`, matching this pattern".
 2. **Visit the site.** A browser opens the start page, follows same-site links up to a page limit, and scrolls each page to the bottom. A journey file adds the things a crawler can't do: add to cart and check out, play a video, run a search, switch language.
 3. **Record.** Every push to `window.dataLayer` and `window.adobeDataLayer`, and every Adobe Web SDK, Adobe AppMeasurement and GA4 request, is recorded and turned into one common shape.
 4. **Compare.** Each hit is matched to the data layer push that caused it, then checked against the rules.
@@ -51,11 +51,13 @@ This is the second of two runs I made on the same build, on a local copy of this
 
 Items that need fixing:
 
-- **WARN: `channel` is sent but is not in the SDR.** The bridge script sends the site section in the standard XDM page field. The SDR documents it as `eVar3` and `prop3` but doesn't list the standard field. A gap in the SDR, to document or remove.
+- **WARN: `channel` is sent but is not in the SDR.** The bridge script sends the site section in the standard XDM page field. The SDR documents it as [`eVar3`](/implementation/sdr/#evar3) and [`prop3`](/implementation/sdr/#prop3) but doesn't list the standard field. A gap in the SDR, to document or remove.
 
-**Runs vary.** The first run on the same build gave FAIL 2, PRIVACY 0, WARN 1, PASS 85: two page scroll hits on the store home page (`event12` and `event13`) were not seen, though their data layer events were pushed. Earlier runs of the checker on earlier builds listed `language switched` or `link clicked` as pushed without a hit, a click that sent the visitor to another page at once. The checker's first run found that such hits were being lost, and the site has since been changed: every event except the page view is now sent with `documentUnloading: true`, so the Web SDK uses `sendBeacon`, and the stand-in Edge now sets an identity cookie the SDK can read. That change is not proven to have fixed the problem. A separate test, `npm run test:navhits`, measures arrival at a local Edge instead: with a normal 100 ms page load all clicks it tried arrived; with no delay at all some still did not. Worth confirming in a real browser.
+**Runs vary.** The first run on the same build gave FAIL 2, PRIVACY 0, WARN 1, PASS 85: two page scroll hits on the store home page ([`event12`](/implementation/sdr/#event11-event12-event13-event14) and [`event13`](/implementation/sdr/#event11-event12-event13-event14)) were not seen, though their data layer events were pushed. Earlier runs of the checker on earlier builds listed `language switched` or `link clicked` as pushed without a hit, a click that sent the visitor to another page at once.
 
-The checker narrows a rule to a page type when a variable is only sent on some pages (for example `every-hit?page.section=media&page.type=article` for the news story variables). The campaign rule is only really tested when a journey lands on a page that carries the parameter (without one it passes without being exercised), so a campaign journey is part of the run.
+The checker's first run found that such hits were being lost, and the site has since been changed: every event except the page view is now sent with `documentUnloading: true`, so the Web SDK uses `sendBeacon`, and the stand-in Edge now sets an identity cookie the SDK can read. That change is not proven to have fixed the problem. A separate test, `npm run test:navhits`, measures arrival at a local Edge instead: with a normal 100 ms page load all clicks it tried arrived; with no delay at all some still did not. Worth confirming in a real browser.
+
+The checker narrows a rule to a page type when a variable is only sent on some pages (e.g. `every-hit?page.section=media&page.type=article` for the news story variables). The campaign rule is only really tested when a journey lands on a page that carries the parameter (without one it passes without being exercised), so a campaign journey is part of the run.
 
 [Open the full sample report](/downloads/sdr-check-sample-report.html). It holds only this site's own demo data.
 
@@ -75,7 +77,7 @@ node tools/sdr-check/cli.mjs --sdr their-sdr.xlsx --url https://www.example.com 
 
 Only run it on a site you're allowed to test. It sends nothing anywhere itself; the site's own tags run as they would for any visitor. The README in `tools/sdr-check/` explains the SDR formats, the check rule syntax and how to write a journey file. The same folder has unit tests, including a run against a deliberately wrong SDR that must be caught.
 
-There is also an agent wrapper (`sdr-auditor`) for Claude Code. It reads an SDR in any layout (CSV, a pasted table, another workbook), converts it, proposes check rules and marks them as inferred, runs the checker and writes a short summary of the findings for a non-developer. The checker itself is plain code with no AI in it, so its results are repeatable. The agent only converts and explains.
+There is also an agent wrapper (`sdr-auditor`) for Claude Code. It reads an SDR in any layout (e.g. CSV, a pasted table, another workbook, etc.), converts it, proposes check rules and marks them as inferred, runs the checker and writes a short summary of the findings for a non-developer. The checker itself is plain code with no AI in it, so its results are repeatable. The agent only converts and explains.
 
 ## Status and limits
 
@@ -97,6 +99,6 @@ Some sites have lost their SDR, or stopped maintaining it. The checker already r
 
 - **What it would produce.** A draft row for each variable seen: where it is set (every hit, page views only, or certain actions), example values, the format the values follow, and the page types it appears on.
 - **The most common pattern becomes the standard.** For link names, page names and similar values, the scan finds the shape most of them follow and records it as the convention, with the share that follows it. Everything else is listed as an exception, with the pages it is on.
-- **What a scan cannot recover.** Why a variable exists; settings held inside Adobe or Google, such as expiry, allocation and classifications; anything on pages the scan did not reach. And common is not the same as correct: the convention in practice may not be what was intended.
+- **What a scan cannot recover.** Why a variable exists; settings held inside Adobe or Google (e.g. expiry, allocation, classifications, etc.); anything on pages the scan did not reach. And common is not the same as correct: the convention in practice may not be what was intended.
 
 The result is a draft for a person to confirm, not a finished SDR.

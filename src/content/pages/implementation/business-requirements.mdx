@@ -19,7 +19,7 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 | **Owner** | Mark Dykeman, analytics lead |
 | **Next step** | [Solution design reference](/implementation/sdr/) |
 
-**Every variable starts as a question someone needs answered.** This document records those questions before anyone thinks about eVars or GA4 parameters. Each requirement names the decision it will inform, so a request without a decision ("track everything, just in case") has nowhere to go.
+**Every variable starts as a question someone needs answered.** This document records those questions before anyone thinks about [eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) or GA4 parameters. Each requirement names the decision it will inform, so a request without a decision ("track everything, just in case") has nowhere to go.
 
 ## How the requirements would be gathered
 
@@ -79,7 +79,7 @@ Select a group to see its key questions.
 <details class="fold">
 <summary><span class="fold-title">Technology leaders</span> <span class="fold-count">13 key questions</span></summary>
 
-- What platforms run the site and apps (CMS, frameworks, single-page app, mobile)?
+- What platforms run the site and apps (e.g. CMS, frameworks, single-page app, mobile, etc.)?
 - Where does implementation sit: in the analytics team, wherever that is, or in a role in technology?
 - Who owns the tag manager today? (The analytics team should.)
 - If more than one analytics tool is on the site, who maintains each tool's tags?
@@ -88,12 +88,12 @@ Select a group to see its key questions.
 - Which replatforms, redesigns, migrations or new features are planned in the next 12 months, and when?
 - How is consent managed today, and what is changing?
 - Is there a data layer, and who would maintain it?
-- What customer or product data (CRM, IDs, back-end events) could join analytics, and through which systems?
+- What customer or product data (e.g. CRM, IDs, back-end events, etc.) could join analytics, and through which systems?
 - What test and staging environments exist for checking tracking before release?
 - Who owns the QA practice, and are there automated tools that analytics could also use?
 - Do you see the analytics team having a role on each launch night?
 
-Also: show what analytics could do for them, such as how people reach the site and how fast screens load.
+Also: show what analytics could do for them (e.g. how people reach the site, how fast screens load, etc.).
 
 </details>
 
@@ -103,7 +103,7 @@ Also: show what analytics could do for them, such as how people reach the site a
 - What may be collected, and on what conditions?
 - Do the site's terms and conditions add any constraints on digital analytics? (Pre-read the site's terms and conditions.)
 
-Result: the one constraint. Nothing that directly identifies a person. Pseudonymous identifiers, such as the ECID and a customer ID, are allowed.
+Result: the one constraint. Nothing that directly identifies a person. Pseudonymous identifiers (e.g. the ECID, a customer ID, etc.) are allowed.
 
 </details>
 
@@ -125,7 +125,7 @@ The last column is filled in from the [solution design reference](/implementatio
 
 - Logged-in behaviour (neither site has accounts).
 - Attribution models (campaign codes are captured for BR-11; which model gives credit is an analysis question, not an implementation one).
-- Information that directly identifies a person: name, email, phone, address or text typed into a form (BR-10). The one exception is the site search term (BR-17): it is collected because it shows what visitors are looking for. Anything in it that looks like an email address or a long number is replaced with [redacted] before it is sent; a name or a street address typed into the search box could still get through, and that risk is accepted. Pseudonymous identifiers such as the ECID and a customer ID are in scope, and must not be joined to identifying data inside the analytics tools.
+- Information that directly identifies a person: name, email, phone, address or text typed into a form (BR-10). The one exception is the site search term (BR-17): it is collected because it shows what visitors are looking for. Anything in it that looks like an email address or a long number is replaced with [redacted] before it is sent; a name or a street address typed into the search box could still get through, and that risk is accepted. Pseudonymous identifiers (e.g. the ECID, a customer ID, etc.) are in scope, and must not be joined to identifying data inside the analytics tools.
 
 ## Change history
 
@@ -134,6 +134,6 @@ The last column is filled in from the [solution design reference](/implementatio
 | 1.5 | 2026-12-12 | "How the requirements would be gathered": a preparation step added; "Who to talk to" rewritten, with directors and product owners as separate groups, marketing leaders added, and the key questions listed for each group |
 | 1.4 | 2026-11-29 | BR-10: the site search term is a stated exception to the rule against typed text; it is filtered before it is sent, and the remaining risk is written down |
 | 1.3 | 2026-11-29 | "How the requirements would be gathered" reworded: the organisations are fictional, so the section describes the method, not interviews that took place |
-| 1.2 | 2026-11-29 | BR-10 reworded: no information that directly identifies a person (name, email, phone, address, typed text); pseudonymous identifiers such as the ECID and a customer ID are allowed, and must not be joined to identifying data inside the analytics tools |
+| 1.2 | 2026-11-29 | BR-10 reworded: no information that directly identifies a person (e.g. name, email, phone, address, typed text, etc.); pseudonymous identifiers (e.g. the ECID, a customer ID, etc.) are allowed, and must not be joined to identifying data inside the analytics tools |
 | 1.1 | 2026-11-28 | Added BR-11 to BR-21 (campaigns, on-site ads, video, subjects, content discovery, search, article and video metadata); sites are now All, Store & Media, Store or Media |
 | 1.0 | 2026-11-02 | First approved version |

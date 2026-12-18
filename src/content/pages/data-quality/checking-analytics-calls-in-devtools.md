@@ -46,7 +46,7 @@ Click a `collect?v=2…` row, open **Payload**, and look under **Query string pa
 
 **The page title.** GA4 reads the title of a page view from the browser tab, so a French page would show a French title. This site's Google tag sets `page_title` to the English page name, and it travels in `dt`, so `dt` should read like `wiki:process:google-analytics-approach` on both language versions. If `dt` shows the tab title, the container is older than the one in the repository. The Pages and screens report then has one row per page, not one per language.
 
-For events with an `items` list (the store), the products appear as numbered parameters such as `pr1`. Tag Manager's own preview mode and GA4's DebugView show them in a readable list, so use those when the Network view gets hard to read ([Google: preview and debug containers](https://support.google.com/tagmanager/answer/6107056), [Google: DebugView](https://support.google.com/analytics/answer/7201382)).
+For events with an `items` list (the store), the products appear as numbered parameters (e.g. `pr1`, `pr2`, etc.). Tag Manager's own preview mode and GA4's DebugView show them in a readable list, so use those when the Network view gets hard to read ([Google: preview and debug containers](https://support.google.com/tagmanager/answer/6107056), [Google: DebugView](https://support.google.com/analytics/answer/7201382)).
 
 ## Adobe: what to read
 
@@ -57,7 +57,7 @@ Click an `interact` or `collect` row and open **Payload**. This one is a JSON bo
 | `events[0].xdm.eventType` | What kind of hit | `web.webpagedetails.pageViews` for a page view; a link, file or commerce event type for the rest |
 | `events[0].xdm.web.webPageDetails` | Page name, address, section | Name and section match the data layer |
 | `events[0].xdm.web.webInteraction` | Link name and type | Present on every hit that is not a page view. A hit with a page name and no interaction type counts as a page view ([Adobe: hit types](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/hit-types)) |
-| `events[0].data.__adobe.analytics` | eVars, props and events | Each variable has the number the SDR gives it. One events list holds every event of the hit ([Adobe: variable mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)) |
+| `events[0].data.__adobe.analytics` | [eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop) and events | Each variable has the number the SDR gives it. One events list holds every event of the hit ([Adobe: variable mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)) |
 
 Adobe's own extension, [Experience Platform Debugger](https://experienceleague.adobe.com/en/docs/experience-platform/debugger/home), lists the same calls in a friendlier layout. The setup of this site's stand-in Edge is described in [Testing the Adobe Web SDK without an Adobe account](/data-quality/testing-adobe-web-sdk-without-an-adobe-account/).
 
@@ -65,7 +65,7 @@ Adobe's own extension, [Experience Platform Debugger](https://experienceleague.a
 
 Every Web SDK request goes to the Edge Network, and the Edge answers it. Which endpoint the SDK calls decides what you see in that answer:
 
-- **`interact`:** the SDK waits for the reply, because it can carry something back to the page, such as identity or personalization. On this site, the reply also holds a `lab:received` handle that echoes what the stand-in Edge received, so you can compare what the page sent with what arrived.
+- **`interact`:** the SDK waits for the reply, because it can carry something back to the page (e.g. identity, personalization, etc.). On this site, the reply also holds a `lab:received` handle that echoes what the stand-in Edge received, so you can compare what the page sent with what arrived.
 - **`collect`:** the SDK sends the event and doesn't wait. It uses this endpoint for an event marked "document will unload" once the visitor's identity is set, and sends it with the browser's `sendBeacon`, which hands the request over even if the page closes. On this site, that's every event except the page view, and the stand-in Edge answers with an empty 204.
 
 In production the reply comes from Adobe, not from this site, and it can look different: Adobe's collect endpoint returns a 204 with no content when the request asks for a silent reply, and otherwise a small body with a request ID ([Adobe: collect endpoint](https://developer.adobe.com/data-collection-apis/docs/endpoints/collect/)). Either way, a successful reply only means the Edge Network accepted the request. It doesn't prove the data reached a report suite: the datastream, the report suite mapping and Adobe's processing all come after it, so confirm the numbers in Analytics reports, not in the browser.

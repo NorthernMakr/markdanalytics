@@ -44,7 +44,9 @@ Le site existe en anglais et en français, et l’objet de page consigne deux ch
 - `page.language` est la langue de la page (`en-CA` ou `fr-CA`), fixée à la construction.
 - `user.browserLanguage` est la langue préférée du navigateur du visiteur, lue dans `navigator.languages` au chargement. `user.languageMatch` indique si les deux concordent.
 
-Un visiteur francophone qui lit la page anglaise apparaît avec `languageMatch: false` : c’est l’auditoire visé par une invitation à changer de langue. Tout le reste reste en anglais dans les deux versions : noms de page, titres de contenu, noms de produits et de listes, titres de vidéo, texte des liens. Un analyste qui travaille dans une seule langue comprend donc tout ce qu’il voit, et une page forme une seule ligne dans les rapports. Seule l’adresse est dans la langue de la page (`/fr/mise-en-oeuvre/…`), comme l’URL de page d’Adobe côtoie un `pageName` anglais. GA4 n’a pas de `pageName` : la balise Google envoie donc le nom de page comme `page_title`, que GA4 lirait autrement dans l’onglet (en français) du navigateur. Le sélecteur EN | FR en haut de chaque page envoie `language_switch` / `language switched` quand quelqu’un change de langue.
+Un visiteur francophone qui lit la page anglaise apparaît avec `languageMatch: false` : c’est l’auditoire visé par une invitation à changer de langue. Tout le reste reste en anglais dans les deux versions : noms de page, titres de contenu, noms de produits et de listes, titres de vidéo, texte des liens. Un analyste qui travaille dans une seule langue comprend donc tout ce qu’il voit, et une page forme une seule ligne dans les rapports.
+
+Seule l’adresse est dans la langue de la page (`/fr/mise-en-oeuvre/…`), comme l’URL de page d’Adobe côtoie un `pageName` anglais. GA4 n’a pas de `pageName` : la balise Google envoie donc le nom de page comme `page_title`, que GA4 lirait autrement dans l’onglet (en français) du navigateur. Le sélecteur EN | FR en haut de chaque page envoie `language_switch` / `language switched` quand quelqu’un change de langue.
 
 ## Envoyé dans les deux couches, avant tout gestionnaire de balises
 
@@ -57,7 +59,7 @@ L’ordre compte. Quand l’un ou l’autre gestionnaire de balises démarre, le
 
 ## Le commerce et les médias suivent les conventions de chaque plateforme
 
-La boutique démo envoie les événements de commerce recommandés par GA4 (`view_item_list`, `view_item`, `add_to_cart`, `begin_checkout`, `purchase`, etc.), en vidant d’abord l’objet `ecommerce` précédent, comme le recommande Google. Côté Adobe, des événements équivalents (`product viewed`, `cart add`, `purchase`) portent un tableau `productListItems` de style XDM.
+La boutique démo envoie les événements de commerce recommandés par GA4 (p. ex. `view_item_list`, `view_item`, `add_to_cart`, `begin_checkout`, `purchase`, etc.), en vidant d’abord l’objet `ecommerce` précédent, comme le recommande Google. Côté Adobe, des événements équivalents (`product viewed`, `cart add`, `purchase`) portent un tableau `productListItems` de style XDM.
 
 Le lecteur vidéo du site média démo envoie `video_start`, `video_progress` (10, 25, 50, 75 et 90 %) et `video_complete` dans `dataLayer`, et `media start`, `media milestone` et `media complete` dans `adobeDataLayer`.
 
@@ -67,6 +69,6 @@ Chaque page a un bouton **Journal** dans le coin inférieur droit. Il reflète l
 
 ## À essayer
 
-- Associez `page.type`, `page.section` et `page.subsection` à des eVars ou à des dimensions personnalisées, puis comparez les rapports.
+- Associez `page.type`, `page.section` et `page.subsection` à des [eVars](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar) ou à des dimensions personnalisées, puis comparez les rapports.
 - Créez un déclencheur GTM sur `add_to_cart` et une règle Adobe sur `cart add`, et vérifiez que les deux se déclenchent une seule fois par clic.
 - Rechargez la page de confirmation de commande et vérifiez si votre balise d’achat se déclenche de nouveau (elle ne devrait pas : la page envoie `purchase` une seule fois par numéro de commande).

@@ -15,6 +15,6 @@ Chaque page répond à une seule question et montre le vrai code ou les vraies d
 
 - Pages vues, visites et visiteurs : ce que compte chaque plateforme, et pourquoi les chiffres ne concordent jamais
 - Les dimensions et les mesures, et lesquelles vont ensemble
-- Les props, les eVars et les dimensions personnalisées de GA4, côte à côte
+- Les [props](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop), les [eVars](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar) et les dimensions personnalisées de GA4, côte à côte
 - La gestion des balises : ce que font Adobe Tags et Google Tag Manager, et ce qu’ils ne font pas
 - Le consentement : ce qui change quand un visiteur refuse

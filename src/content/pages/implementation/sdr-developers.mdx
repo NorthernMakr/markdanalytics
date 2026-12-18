@@ -11,13 +11,13 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 import { Code } from 'astro:components';
 import linkScript from '../../../scripts/link-names.ts?raw';
 
-**Developers don't need to know what an eVar is.** They need to know what to expose, when, and why it's worth the effort. This view of the [SDR](/implementation/sdr/) leaves out the Adobe and GA4 configuration (tag management handles that) and keeps each reason to one line, taken from the [business requirement](/implementation/business-requirements/) it serves.
+**Developers don't need to know what an [eVar](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) is.** They need to know what to expose, when, and why it's worth the effort. This view of the [SDR](/implementation/sdr/) leaves out the Adobe and GA4 configuration (tag management handles that) and keeps each reason to one line, taken from the [business requirement](/implementation/business-requirements/) it serves.
 
 ## Ground rules
 
 - Push the page object **before** any tag manager loads; push events **when the action happens**, not on a timer.
-- **English values on every language version.** Use the stable English source (SKU, slug, English title), never translated display text.
-- **Nothing that directly identifies a person**, ever: no names, emails, phone numbers, addresses or text typed into a form. The one exception is the site search term, which is filtered first (see the [data layer specification](/implementation/data-layer-specification/)). Pseudonymous identifiers (the ECID, a customer ID) are allowed; they must not be joined to identifying data inside the analytics tools.
+- **English values on every language version.** Use the stable English source (e.g. SKU, slug, English title, etc.), never translated display text.
+- **Nothing that directly identifies a person**, ever: no names, emails, phone numbers, addresses or text typed into a form. The one exception is the site search term, which is filtered first (see the [data layer specification](/implementation/data-layer-specification/)). Pseudonymous identifiers (e.g. the ECID, a customer ID, etc.) are allowed; they must not be joined to identifying data inside the analytics tools.
 - Numbers as numbers (`129`, not `"129"`); prices are unit prices.
 - Exact names, types and examples for every key are in the [data layer specification](/implementation/data-layer-specification/).
 
@@ -25,7 +25,7 @@ import linkScript from '../../../scripts/link-names.ts?raw';
 
 <SdrTable view="developers" />
 
-Props aren't listed separately: they're filled from the same data layer keys by tag management.
+[Props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop) aren't listed separately: they're filled from the same data layer keys by tag management.
 
 ## Link names: the script
 
@@ -41,7 +41,7 @@ Every tracked link and button gets a name in the format `region:element:detail`,
 | `data-position` | Each item in a repeating list | Position, counting from 1 | `<article data-position="2">` |
 | `data-item-id` + `data-item-name` | The container of what the link acts on | SKU and English product name | `<form data-item-id="TG-PK-101" data-item-name="Tidepool daypack">` |
 | `data-link-name` | A link whose visible text is translated or changes | English text | `<a data-link-name="Packs & bags">Sacs</a>` |
-| `data-link-by` | A container of translated prose (Markdown pages, lists of pages): its links are named from where they go, not from their text | `destination` | `<div class="post-body" data-region="body" data-link-by="destination">` |
+| `data-link-by` | A container of translated prose (e.g. Markdown pages, lists of pages, etc.): its links are named from where they go, not from their text | `destination` | `<div class="post-body" data-region="body" data-link-by="destination">` |
 | `data-link-skip` | An element or container that is never tracked (the caret buttons of the menu) | No value | `<button data-link-skip>` |
 | `data-link-event` | An element that already sends its own event | No value | `<button data-link-event>` on add to cart |
 

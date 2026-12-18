@@ -32,7 +32,9 @@ Les deux outils suivent le même modèle en deux temps : une valeur par défaut 
 
 Les balises peuvent faire ce que l’organisation décide. La décision, elle, découle des lois et des politiques sur la protection des renseignements personnels; sa place est donc dans le registre de gouvernance et de confidentialité décrit à la page [Processus](/fr/processus/#lensemble-documentaire), pas dans le gestionnaire de balises.
 
-Pour la loi fédérale canadienne, les lignes directrices du Commissariat à la protection de la vie privée donnent les questions auxquelles répondre. Le consentement doit être valable : les gens comprennent quels renseignements sont recueillis, avec qui ils sont partagés, à quelles fins, et quel est le risque de préjudice. Toute collecte qui n’est pas nécessaire pour fournir le service exige un choix clair et facile d’accès. Le consentement explicite est généralement exigé quand les renseignements sont sensibles, quand la collecte dépasse ce à quoi une personne s’attendrait raisonnablement, ou quand elle crée un risque résiduel important de préjudice grave. Les gens doivent pouvoir retirer leur consentement ([CPVP : lignes directrices pour l’obtention d’un consentement valable](https://www.priv.gc.ca/en/privacy-topics/collecting-personal-information/consent/gl_omc_201805/), en anglais; une version française est offerte sur le site du Commissariat)..
+Pour la loi fédérale canadienne, les lignes directrices du Commissariat à la protection de la vie privée donnent les questions auxquelles répondre. Le consentement doit être valable : les gens comprennent quels renseignements sont recueillis, avec qui ils sont partagés, à quelles fins, et quel est le risque de préjudice. Toute collecte qui n’est pas nécessaire pour fournir le service exige un choix clair et facile d’accès.
+
+Le consentement explicite est généralement exigé quand les renseignements sont sensibles, quand la collecte dépasse ce à quoi une personne s’attendrait raisonnablement, ou quand elle crée un risque résiduel important de préjudice grave. Les gens doivent pouvoir retirer leur consentement ([CPVP : lignes directrices pour l’obtention d’un consentement valable](https://www.priv.gc.ca/en/privacy-topics/collecting-personal-information/consent/gl_omc_201805/), en anglais; une version française est offerte sur le site du Commissariat)..
 
 Les lois provinciales et étrangères peuvent ajouter des exigences; le registre devrait donc consigner la règle pour chaque endroit où le site exerce ses activités. Ce dont la mise en œuvre a besoin tient en peu de mots : pour chaque finalité (analytique, publicité), la valeur par défaut avant un choix est-elle **recueillir**, **retenir** ou **ne pas recueillir**?
 
@@ -46,7 +48,7 @@ Les lois provinciales et étrangères peuvent ajouter des exigences; le registre
 
 ### Trois catégories
 
-Les outils de consentement comme OneTrust classent les balises d’un site en catégories que le visiteur peut accepter ou refuser. Ce site en utilise trois.
+Les outils de consentement (p. ex. OneTrust) classent les balises d’un site en catégories que le visiteur peut accepter ou refuser. Ce site en utilise trois.
 
 | Catégorie | Ce qu’elle couvre | Le visiteur peut-il la refuser? |
 |---|---|---|
@@ -85,7 +87,7 @@ Un signal Global Privacy Control (GPC) est un réglage du navigateur qui indique
 - **L’analytique n’est pas touchée.** Le GPC porte sur la vente et le partage de données personnelles, ce que couvre la catégorie marketing. L’analytique suit le tableau par lieu et le choix du visiteur dans le bandeau, avec ou sans le signal.
 - **La catégorie obligatoire n’est pas touchée.** Le site fonctionne quand même.
 - **Il est respecté partout, pas seulement là où une loi l’exige.** Sa force juridique vient de lois de certains États américains, dont la Californie; à ma connaissance, aucune loi canadienne ne l’exige. Le respecter dans toutes les régions permet de garder une seule règle.
-- **Tous les navigateurs ne peuvent pas l’envoyer.** Safari, par exemple, ne prend pas en charge le GPC au moment d’écrire ces lignes (le tableau des navigateurs de la page MDN ci-dessous indique lesquels le font). L’absence de signal n’est pas un consentement : ces visiteurs voient le tableau par lieu et le bandeau, comme tout le monde.
+- **Tous les navigateurs ne peuvent pas l’envoyer.** Safari, p. ex., ne prend pas en charge le GPC au moment d’écrire ces lignes (le tableau des navigateurs de la page MDN ci-dessous indique lesquels le font). L’absence de signal n’est pas un consentement : ces visiteurs voient le tableau par lieu et le bandeau, comme tout le monde.
 - **Comment le tester :** quand le signal est actif, `navigator.globalPrivacyControl` vaut `true` dans le navigateur et chaque requête porte l’en-tête `Sec-GPC: 1` ([MDN : globalPrivacyControl](https://developer.mozilla.org/fr/docs/Web/API/Navigator/globalPrivacyControl)). Chargez une page avec le signal actif et confirmez qu’aucune balise marketing ne se déclenche pendant que l’analytique se comporte comme le dit le tableau; refaites le test sans le signal.
 
 ### L’événement de choix de consentement
@@ -94,7 +96,7 @@ Le nom de la page est consigné là où un visiteur accepte ou refuse, pour que 
 
 - **Un refus est envoyé comme un seul événement d’analytique avec la page vue de cette page,** puis le suivi cesse pour les événements et les pages suivants.
 - **Cela n’est possible que là où le suivi était actif avant le choix.** Dans les régions du tableau où il faut accepter d’abord, rien n’est chargé avant l’acceptation : un visiteur qui refuse là-bas ne peut donc pas être compté.
-- L’événement est proposé sous le nom `event16` (« Consent choice ») dans la [SDR](/fr/mise-en-oeuvre/sdr/). Il n’est pas encore envoyé.
+- L’événement est proposé sous le nom [`event16`](/fr/mise-en-oeuvre/sdr/#event16) (« Consent choice ») dans la [SDR](/fr/mise-en-oeuvre/sdr/). Il n’est pas encore envoyé.
 
 ### Identifiants
 

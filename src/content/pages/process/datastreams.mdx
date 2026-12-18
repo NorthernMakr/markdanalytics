@@ -62,7 +62,7 @@ Geolocation, network lookup, device lookup and IP obfuscation are all set on the
 | IP obfuscation | Pros | Cons |
 |---|---|---|
 | None | Full IP available to every product. | Least privacy protection. |
-| Partial (last IPv4 octet zeroed) | Usually enough for geography. | Exact-IP filters, such as internal traffic rules, may stop matching. *(My inference; check against your filters.)* |
+| Partial (last IPv4 octet zeroed) | Usually enough for geography. | Exact-IP filters (e.g. internal traffic rules) may stop matching. *(My inference; check against your filters.)* |
 | Full | Strongest protection. | Adobe Analytics treats the IP as blank. |
 
 Which option is right is a privacy decision, not an analytics one. See [consent handling](/process/consent-handling/) for how this site separates the two.
@@ -91,7 +91,7 @@ In the Web SDK extension, pick a datastream for production (required), staging a
 | Symptom | Likely cause | First check | Source |
 |---|---|---|---|
 | Test traffic in production reports | Development or staging datastream left empty in the Web SDK extension | Extension settings, all three environments | [Adobe](https://experienceleague.adobe.com/en/docs/experience-platform/tags/extensions/client/web-sdk/configure/datastreams) |
-| Streaming events missing | Datastream or Edge configuration, for example a service disabled or the wrong report suite | The service list and the Edge Network request | [Rahul Jagtap, LinkedIn](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#14) |
+| Streaming events missing | Datastream or Edge configuration, e.g. a service disabled, the wrong report suite, etc. | The service list and the Edge Network request | [Rahul Jagtap, LinkedIn](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#14) |
 | XDM validation failed | A field's type doesn't match the schema, or a required field is missing | Data types and required fields | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#1); [WegWorks](https://www.wegworks.com/blog/adobe-experience-platform/aep-data-ingestion-failures/) |
 | Data Prep transformation failed | Wrong mapping logic or an unsupported function | Test the mapping on sample records first | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#10) |
 | Identity stitching not working | ID missing, or namespaces don't match across datasets | `identityMap` and namespace setup | [Rahul Jagtap](https://www.linkedin.com/posts/rahul-jagtap_adobeexperienceplatform-aep-share-7486305118091378688-4JIR/) (#7, #9) |
