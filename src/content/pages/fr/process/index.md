@@ -79,7 +79,9 @@ Une documentation introuvable n’existe pas. Trois habitudes aident :
 - **Classifications et valeurs Adobe :** minuscules, hiérarchies séparées par des deux-points pour les noms de page (`shop:product:tidepool-daypack`).
 - **Noms affichés :** majuscule initiale seulement, aucune abréviation qu’une nouvelle recrue ne connaîtrait pas.
 
-Sur ce site bilingue, tout identifiant d’affaires envoyé à l’analytique est en anglais, quelle que soit la langue de la page : noms de page, titres, produits, listes, promotions, vidéos, texte des liens. Les adresses restent dans la langue de la page, et un terme de recherche reste dans les mots du visiteur. Les analystes travaillent habituellement dans une seule langue, et les données de Workspace ou de GA4 doivent leur rester compréhensibles; une page forme aussi une seule ligne dans le palmarès des pages. Pour séparer les langues, on segmente sur `page.language` et `user.browserLanguage`. [Mesurer un site multilingue](/fr/processus/sites-multilingues/) traite du sujet en détail.
+Sur ce site bilingue, tout identifiant d’affaires envoyé à l’analytique est en anglais, quelle que soit la langue de la page : noms de page, titres, produits, listes, promotions, vidéos, texte des liens. Les adresses restent dans la langue de la page, et un terme de recherche reste dans les mots du visiteur. Les analystes travaillent habituellement dans une seule langue, et les données de Workspace ou de GA4 doivent leur rester compréhensibles; une page forme aussi une seule ligne dans le palmarès des pages.
+
+Pour séparer les langues, on segmente sur `page.language` et `user.browserLanguage`. [Mesurer un site multilingue](/fr/processus/sites-multilingues/) traite du sujet en détail.
 
 ## Ajouter ou modifier une variable
 
@@ -202,7 +204,9 @@ Certaines normes s’appliquent à tous les niveaux :
 
 ### Automatiser les conventions
 
-Les normes qui reposent sur la mémoire dérivent. Sur ce site, les conventions vivent dans un seul fichier de valeurs permises (types de page, sections, format des noms de page, langues et chaque nom d’événement enregistré), et la construction vérifie chaque page par rapport à lui. Une page avec un type non enregistré, ou un nom de page qui n’est pas en minuscules séparées par des deux-points, fait échouer la construction et n’atteint jamais la production. Hors production, chaque envoi dans la couche de données est aussi vérifié dans le navigateur, avec un avertissement dans la console pour un événement non enregistré ou une clé (p. ex. `email`, `phone`, etc.) qui laisse croire qu’une donnée personnelle s’est glissée. Ajouter un type de page ou un événement oblige à l’ajouter d’abord à ce fichier : c’est le processus de changement en miniature.
+Les normes qui reposent sur la mémoire dérivent. Sur ce site, les conventions vivent dans un seul fichier de valeurs permises (types de page, sections, format des noms de page, langues et chaque nom d’événement enregistré), et la construction vérifie chaque page par rapport à lui. Une page avec un type non enregistré, ou un nom de page qui n’est pas en minuscules séparées par des deux-points, fait échouer la construction et n’atteint jamais la production.
+
+Hors production, chaque envoi dans la couche de données est aussi vérifié dans le navigateur, avec un avertissement dans la console pour un événement non enregistré ou une clé (p. ex. `email`, `phone`, etc.) qui laisse croire qu’une donnée personnelle s’est glissée. Ajouter un type de page ou un événement oblige à l’ajouter d’abord à ce fichier : c’est le processus de changement en miniature.
 
 La [boutique](/fr/boutique/) de ce site est prévue pour s’exercer à ces cas. Le journal, sur chaque page, montre les deux couches de données en direct, et la page de confirmation ne renvoie volontairement pas `purchase` au rechargement.
 

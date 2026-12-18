@@ -79,7 +79,9 @@ Agree these once and enforce them in review:
 - **Adobe classifications and values:** lowercase, colon-separated hierarchies for page names (`shop:product:tidepool-daypack`).
 - **Display names:** sentence case, no abbreviations a new hire wouldn't know.
 
-On a multilingual site, every business identifier sent to analytics is in one language (English here), whatever language the page is in: page names, titles, products, lists, promotions, videos, link text. Addresses stay in the page's language, and a search term stays in the visitor's words. Analysts usually work in one language, and the data in Workspace or GA4 has to make sense to them; it also keeps each page as one row in a top-pages report. To split by language, segment on `page.language` and `user.browserLanguage`. [Measuring a multilingual site](/process/multilingual-sites/) covers this in full.
+On a multilingual site, every business identifier sent to analytics is in one language (English here), whatever language the page is in: page names, titles, products, lists, promotions, videos, link text. Addresses stay in the page's language, and a search term stays in the visitor's words. Analysts usually work in one language, and the data in Workspace or GA4 has to make sense to them; it also keeps each page as one row in a top-pages report.
+
+To split by language, segment on `page.language` and `user.browserLanguage`. [Measuring a multilingual site](/process/multilingual-sites/) covers this in full.
 
 ## Adding or changing a variable
 
@@ -202,7 +204,9 @@ Some standards apply at every level:
 
 ### Automate the conventions
 
-Standards that rely on memory drift. On this site the conventions live in one file of allowed values (page types, sections, page-name format, languages, and every registered event name), and the build checks every page against it. A page with an unregistered page type, or a page name that isn't lowercase and colon-separated, fails the build and never reaches production. Outside production, every data layer push is also checked in the browser, with a console warning for an unregistered event or a key (e.g. `email`, `phone`, etc.) that suggests personal data has slipped in. Adding a page type or event means adding it to that file first, which is the change process in miniature.
+Standards that rely on memory drift. On this site the conventions live in one file of allowed values (page types, sections, page-name format, languages, and every registered event name), and the build checks every page against it. A page with an unregistered page type, or a page name that isn't lowercase and colon-separated, fails the build and never reaches production.
+
+Outside production, every data layer push is also checked in the browser, with a console warning for an unregistered event or a key (e.g. `email`, `phone`, etc.) that suggests personal data has slipped in. Adding a page type or event means adding it to that file first, which is the change process in miniature.
 
 This site's [store](/shop/) is set up to practise these cases. The Event log on every page shows both data layers live, and the confirmation page deliberately doesn't re-send `purchase` on reload.
 

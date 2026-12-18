@@ -23,7 +23,11 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 
 <div class="panel info">
 
-**These are demo sites sharing one domain.** In production, each site would be on its own domain. Two decisions would then be separate. One is whether the visitor's identity continues across the domains (a shared ECID). The other is where the hits are analysed together, e.g. a global report suite, which Adobe recommends in most cases ([Adobe: global report suites](https://experienceleague.adobe.com/en/docs/analytics/implementation/prepare/global-rs)), or a Customer Journey Analytics connection ([Adobe: combining report suites in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). A news story can be credited with a store order only when both are in place. The SDR is the shared standard all three sites follow: the wiki, the store and the news site.
+**These are demo sites sharing one domain.** In production, each site would be on its own domain.
+
+Two decisions would then be separate. One is whether the visitor's identity continues across the domains (a shared ECID). The other is where the hits are analysed together, e.g. a global report suite, which Adobe recommends in most cases ([Adobe: global report suites](https://experienceleague.adobe.com/en/docs/analytics/implementation/prepare/global-rs)), or a Customer Journey Analytics connection ([Adobe: combining report suites in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). A news story can be credited with a store order only when both are in place.
+
+The SDR is the shared standard all three sites follow: the wiki, the store and the news site.
 
 </div>
 
@@ -46,7 +50,9 @@ import SdrTable from '../../../components/sdr/SdrTable.astro';
 
 ## Mobile app (proposed)
 
-**This SDR describes a web implementation.** Notes on a mobile app implementation are planned, but not started. To make the gap visible, the last five columns of the table above say, row by row, whether a variable would also apply to an iOS and Android app, where the app would get the value, and when it would send it. The six new rows (eVar15 to eVar18, event19, event20) answer requirement BR-22; all but eVar15 (platform, which would send `web`, `ios` or `android`; the website does not send it yet) are app-only. Every mobile entry is Proposed or Not applicable: none of it is built or tested in an app.
+**This SDR describes a web implementation.** Notes on a mobile app implementation are planned, but not started. To make the gap visible, the last five columns of the table above say, row by row, whether a variable would also apply to an iOS and Android app, where the app would get the value, and when it would send it.
+
+The six new rows (eVar15 to eVar18, event19, event20) answer requirement BR-22; all but eVar15 (platform, which would send `web`, `ios` or `android`; the website does not send it yet) are app-only. Every mobile entry is Proposed or Not applicable: none of it is built or tested in an app.
 
 <SdrTable view="mobile" />
 

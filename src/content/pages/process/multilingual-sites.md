@@ -14,7 +14,9 @@ platform: Both
 
 Analysts usually work in one language. The data they see in Analysis Workspace or GA4 has to make sense to them, whichever version of the site produced it. A French headline in a top-content report is noise to an English-speaking analyst, and the reverse is just as true.
 
-There's a second, bigger reason: **splitting a page by language breaks the standard reports.** Most analysis starts with a list of top pages. If `/shop/` and `/fr/boutique/` arrive as two rows with two names, the English version usually wins on volume, and the French traffic disappears below the fold or into "Other". The team concludes the French pages don't matter, when they were just counted separately. One row per page, with language as a breakdown, avoids that.
+There's a second, bigger reason: **splitting a page by language breaks the standard reports.** Most analysis starts with a list of top pages.
+
+If `/shop/` and `/fr/boutique/` arrive as two rows with two names, the English version usually wins on volume, and the French traffic disappears below the fold or into "Other". The team concludes the French pages don't matter, when they were just counted separately. One row per page, with language as a breakdown, avoids that.
 
 ## What stays in the reporting language
 

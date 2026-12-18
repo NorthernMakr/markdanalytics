@@ -23,7 +23,11 @@ import SdrTable from '../../../../components/sdr/SdrTable.astro';
 
 <div class="panel info">
 
-**Ce sont des sites de démonstration qui partagent un seul domaine.** En production, chaque site aurait son propre domaine. Deux décisions seraient alors distinctes. La première : l’identité du visiteur se poursuit-elle d’un domaine à l’autre (un ECID partagé)? La seconde : où les hits sont-ils analysés ensemble, p. ex. dans une suite de rapports globale, qu’Adobe recommande dans la plupart des cas ([Adobe : suites de rapports globales](https://experienceleague.adobe.com/fr/docs/analytics/implementation/prepare/global-rs)), ou dans une connexion à Customer Journey Analytics ([Adobe : combiner des suites de rapports dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites))? Un article de nouvelles ne peut être crédité d’une commande de la boutique que si les deux sont en place. La SDR est la norme commune que suivent les trois sites : le wiki, la boutique et le site de nouvelles.
+**Ce sont des sites de démonstration qui partagent un seul domaine.** En production, chaque site aurait son propre domaine.
+
+Deux décisions seraient alors distinctes. La première : l’identité du visiteur se poursuit-elle d’un domaine à l’autre (un ECID partagé)? La seconde : où les hits sont-ils analysés ensemble, p. ex. dans une suite de rapports globale, qu’Adobe recommande dans la plupart des cas ([Adobe : suites de rapports globales](https://experienceleague.adobe.com/fr/docs/analytics/implementation/prepare/global-rs)), ou dans une connexion à Customer Journey Analytics ([Adobe : combiner des suites de rapports dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites))? Un article de nouvelles ne peut être crédité d’une commande de la boutique que si les deux sont en place.
+
+La SDR est la norme commune que suivent les trois sites : le wiki, la boutique et le site de nouvelles.
 
 </div>
 
@@ -46,7 +50,9 @@ import SdrTable from '../../../../components/sdr/SdrTable.astro';
 
 ## Application mobile (proposée)
 
-**Cette SDR décrit une mise en œuvre Web.** Des notes sur une mise en œuvre pour application mobile sont prévues, mais pas commencées. Pour rendre l’écart visible, les cinq dernières colonnes du tableau ci-dessus indiquent, ligne par ligne, si une variable s’appliquerait aussi à une application iOS et Android, d’où l’application tirerait la valeur et quand elle l’enverrait. Les six nouvelles lignes (eVar15 à eVar18, event19, event20) répondent au besoin BR-22; toutes sauf eVar15 (la plateforme, qui enverrait `web`, `ios` ou `android`; le site Web ne l’envoie pas encore) sont propres à l’application. Chaque entrée mobile est Proposée ou Sans objet : rien n’est construit ni testé dans une application.
+**Cette SDR décrit une mise en œuvre Web.** Des notes sur une mise en œuvre pour application mobile sont prévues, mais pas commencées. Pour rendre l’écart visible, les cinq dernières colonnes du tableau ci-dessus indiquent, ligne par ligne, si une variable s’appliquerait aussi à une application iOS et Android, d’où l’application tirerait la valeur et quand elle l’enverrait.
+
+Les six nouvelles lignes (eVar15 à eVar18, event19, event20) répondent au besoin BR-22; toutes sauf eVar15 (la plateforme, qui enverrait `web`, `ios` ou `android`; le site Web ne l’envoie pas encore) sont propres à l’application. Chaque entrée mobile est Proposée ou Sans objet : rien n’est construit ni testé dans une application.
 
 <SdrTable view="mobile" />
 

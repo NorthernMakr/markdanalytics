@@ -32,7 +32,9 @@ Both tools follow the same two-step pattern: a default for the unknown visitor, 
 
 The tags can do whatever the organisation decides. The decision itself comes from privacy law and policy, so it belongs in the governance and privacy register described on the [Process page](/process/#the-document-set), not in the tag manager.
 
-For Canadian federal law, the Office of the Privacy Commissioner's guidance gives the questions to answer. Consent has to be meaningful, which means people understand what is collected, who it's shared with, for what purposes, and the risk of harm. Any collection that isn't necessary to provide the service needs a clear and easily accessible choice. Express consent is generally required when the information is sensitive, when the collection is outside what a person would reasonably expect, or when it creates a meaningful risk of significant harm. People must be able to withdraw consent ([OPC: guidelines for obtaining meaningful consent](https://www.priv.gc.ca/en/privacy-topics/collecting-personal-information/consent/gl_omc_201805/)).
+For Canadian federal law, the Office of the Privacy Commissioner's guidance gives the questions to answer. Consent has to be meaningful, which means people understand what is collected, who it's shared with, for what purposes, and the risk of harm. Any collection that isn't necessary to provide the service needs a clear and easily accessible choice.
+
+Express consent is generally required when the information is sensitive, when the collection is outside what a person would reasonably expect, or when it creates a meaningful risk of significant harm. People must be able to withdraw consent ([OPC: guidelines for obtaining meaningful consent](https://www.priv.gc.ca/en/privacy-topics/collecting-personal-information/consent/gl_omc_201805/)).
 
 Provincial and foreign laws can add requirements, so the register should record the rule for each place the site operates. The output the implementation needs is small: for each purpose (analytics, advertising), is the default before a choice **collect**, **hold** or **don't collect**?
 

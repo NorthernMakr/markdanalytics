@@ -14,7 +14,9 @@ platform: Both
 
 Les analystes travaillent habituellement dans une seule langue. Les données qu’ils voient dans Analysis Workspace ou GA4 doivent avoir du sens pour eux, peu importe la version du site qui les a produites. Un titre français dans un rapport de contenus populaires est du bruit pour un analyste anglophone, et l’inverse est tout aussi vrai.
 
-Il y a une deuxième raison, plus importante : **séparer une page par langue brise les rapports standards.** La plupart des analyses commencent par la liste des pages les plus vues. Si `/shop/` et `/fr/boutique/` arrivent en deux lignes sous deux noms, la version anglaise l’emporte souvent en volume, et le trafic français disparaît plus bas dans la liste ou dans « Autre ». L’équipe conclut que les pages françaises ne comptent pas, alors qu’elles étaient simplement comptées à part. Une ligne par page, avec la langue en ventilation, évite ce piège.
+Il y a une deuxième raison, plus importante : **séparer une page par langue brise les rapports standards.** La plupart des analyses commencent par la liste des pages les plus vues.
+
+Si `/shop/` et `/fr/boutique/` arrivent en deux lignes sous deux noms, la version anglaise l’emporte souvent en volume, et le trafic français disparaît plus bas dans la liste ou dans « Autre ». L’équipe conclut que les pages françaises ne comptent pas, alors qu’elles étaient simplement comptées à part. Une ligne par page, avec la langue en ventilation, évite ce piège.
 
 ## Ce qui reste dans la langue de rapport
 

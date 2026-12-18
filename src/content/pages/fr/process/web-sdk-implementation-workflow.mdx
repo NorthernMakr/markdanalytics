@@ -12,7 +12,9 @@ Suivez une consultation de produit dans la boutique Taiga, depuis le besoin d’
 
 La question est simple : quelles fiches les gens consultent-ils? Ouvrez la [fiche du sac de jour Tidepool](/fr/boutique/produit/sac-de-jour-tidepool/) et consultez le journal des événements. Repérez `product viewed` dans `adobeDataLayer`. Dans la requête du SDK, cherchez `commerce.productViews.value` égal à `1` et `productListItems[0].SKU` égal à `TG-PK-101`.
 
-La [spécification de la fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/) et la [SDR](/fr/mise-en-oeuvre/sdr/) décrivent le résultat attendu. La boutique utilise le SDK d’Adobe, un script passerelle et un point de collecte simulé. Le navigateur permet donc de vérifier la requête. Les étapes de validation dans Assurance et Workspace ci-dessous s’appliquent à une organisation qui dispose d’un environnement Adobe. [Fonctionnement de la démonstration](/fr/qualite-des-donnees/tester-adobe-web-sdk-sans-compte-adobe/).
+La [spécification de la fiche produit](/fr/mise-en-oeuvre/specification-fiche-produit/) et la [SDR](/fr/mise-en-oeuvre/sdr/) décrivent le résultat attendu. La boutique utilise le SDK d’Adobe, un script passerelle et un point de collecte simulé.
+
+Le navigateur permet donc de vérifier la requête. Les étapes de validation dans Assurance et Workspace ci-dessous s’appliquent à une organisation qui dispose d’un environnement Adobe. [Fonctionnement de la démonstration](/fr/qualite-des-donnees/tester-adobe-web-sdk-sans-compte-adobe/).
 
 <WebSdkWorkflow />
 
@@ -40,7 +42,11 @@ Inscrivez dans la référence de conception de la solution (SDR) le déclencheur
 
 ### 4. Choisir où acheminer les données
 
-Pour Adobe Analytics, activez le service Analytics dans le flux de données et choisissez la suite de rapports. Une mise en œuvre réservée à Analytics peut utiliser les champs reconnus de `data.__adobe.analytics` sans créer de schéma XDM. Pour alimenter directement Customer Journey Analytics (CJA), choisissez un schéma XDM ExperienceEvent et un jeu de données d’événements. Activez le service Adobe Experience Platform dans le flux et sélectionnez ce jeu de données. Dans CJA, ajoutez-le à une connexion, choisissez l’identifiant de personne et exposez les champs dans une vue de données de test. Les deux services peuvent partager un flux.
+Pour Adobe Analytics, activez le service Analytics dans le flux de données et choisissez la suite de rapports. Une mise en œuvre réservée à Analytics peut utiliser les champs reconnus de `data.__adobe.analytics` sans créer de schéma XDM.
+
+Pour alimenter directement Customer Journey Analytics (CJA), choisissez un schéma XDM ExperienceEvent et un jeu de données d’événements. Activez le service Adobe Experience Platform dans le flux et sélectionnez ce jeu de données. Dans CJA, ajoutez-le à une connexion, choisissez l’identifiant de personne et exposez les champs dans une vue de données de test.
+
+Les deux services peuvent partager un flux.
 
 [Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics) · [Migration avec l’objet data](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/web-sdk/analytics-extension-to-web-sdk) · [Configuration du flux](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/initial-configuration/configure-datastream) · [Données du SDK Web dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)
 
@@ -66,13 +72,17 @@ Si une règle a besoin d’une fonction (p. ex. `getPreviousValue`), installez l
 
 ### 8. Créer les éléments de données
 
-Lisez les valeurs dans la structure réellement émise par le site. Créez un élément de données de type `Variable` pour l’objet XDM, pour l’objet `data`, ou un de chaque selon les besoins. Pour XDM, choisissez le sandbox et le schéma. Pour une variable `data` destinée à Analytics, sélectionnez Adobe Analytics. Comment je nomme et configure les éléments de données, et pourquoi : [Tags : éléments de données et règles](/fr/processus/elements-de-donnees-et-regles-adobe-tags/#éléments-de-données).
+Lisez les valeurs dans la structure réellement émise par le site. Créez un élément de données de type `Variable` pour l’objet XDM, pour l’objet `data`, ou un de chaque selon les besoins. Pour XDM, choisissez le sandbox et le schéma. Pour une variable `data` destinée à Analytics, sélectionnez Adobe Analytics.
+
+Comment je nomme et configure les éléments de données, et pourquoi : [Tags : éléments de données et règles](/fr/processus/elements-de-donnees-et-regles-adobe-tags/#éléments-de-données).
 
 [Variables et carte des identités](https://experienceleague.adobe.com/fr/docs/experience-platform/tags/extensions/client/web-sdk/data-element-types)
 
 ### 9. Créer la règle et envoyer l’événement
 
-Demandez à l’équipe Web d’émettre `product viewed` dès que le SKU est disponible. Dans Tags, choisissez le déclencheur correspondant et les conditions applicables. Avec `Update variable`, renseignez `commerce.productViews.value` et `productListItems`, puis passez la variable XDM à `Send event`. Si une règle envoie déjà cette consultation, modifiez-la pour éviter un double comptage. Les règles que je construis et les pratiques qui les guident : [Tags : éléments de données et règles](/fr/processus/elements-de-donnees-et-regles-adobe-tags/#règles-pour-une-propriété-web-sdk).
+Demandez à l’équipe Web d’émettre `product viewed` dès que le SKU est disponible. Dans Tags, choisissez le déclencheur correspondant et les conditions applicables. Avec `Update variable`, renseignez `commerce.productViews.value` et `productListItems`, puis passez la variable XDM à `Send event`.
+
+Si une règle envoie déjà cette consultation, modifiez-la pour éviter un double comptage. Les règles que je construis et les pratiques qui les guident : [Tags : éléments de données et règles](/fr/processus/elements-de-donnees-et-regles-adobe-tags/#règles-pour-une-propriété-web-sdk).
 
 [Déclencheurs et actions des règles](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/create-tag-rule) · [Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics)
 
@@ -86,7 +96,9 @@ Ajoutez les règles, les éléments de données et les extensions modifiés à l
 
 ### 11. Suivre une consultation du navigateur au rapport
 
-Ouvrez la fiche une fois. Comparez la couche de données à la requête dans Debugger. Dans un environnement Adobe, utilisez Assurance pour examiner le traitement sur le réseau Edge et l’acheminement. Après traitement, vérifiez la consultation et le SKU dans le rapport de test. Répétez l’essai après un refus, une acceptation et un changement de consentement. Ouvrez ensuite une autre fiche pour repérer un doublon ou un SKU conservé par erreur.
+Ouvrez la fiche une fois. Comparez la couche de données à la requête dans Debugger. Dans un environnement Adobe, utilisez Assurance pour examiner le traitement sur le réseau Edge et l’acheminement.
+
+Après traitement, vérifiez la consultation et le SKU dans le rapport de test. Répétez l’essai après un refus, une acceptation et un changement de consentement. Ouvrez ensuite une autre fiche pour repérer un doublon ou un SKU conservé par erreur.
 
 [Validation dans le navigateur](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/validate-with-debugger) · [Validation du réseau Edge avec Assurance](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/tags-configuration/validate-with-assurance) · [Configuration d’Adobe Analytics](https://experienceleague.adobe.com/fr/docs/platform-learn/implement-web-sdk/applications-setup/setup-analytics) · [Données du SDK Web dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk)
 
