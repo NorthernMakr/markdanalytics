@@ -57,7 +57,7 @@ Order matters. When either tag manager starts, the data is already waiting, so t
 
 ## Ecommerce and media follow each platform's conventions
 
-The demo store pushes GA4's recommended ecommerce events (`view_item_list`, `view_item`, `add_to_cart`, `begin_checkout`, `purchase` and so on), clearing the previous `ecommerce` object first, as Google recommends. The Adobe side gets matching events (`product viewed`, `cart add`, `purchase`) with an XDM-style `productListItems` array.
+The demo store pushes GA4's recommended ecommerce events (e.g. `view_item_list`, `view_item`, `add_to_cart`, `begin_checkout`, `purchase`, etc.), clearing the previous `ecommerce` object first, as Google recommends. The Adobe side gets matching events (`product viewed`, `cart add`, `purchase`) with an XDM-style `productListItems` array.
 
 The demo media site's video player pushes `video_start`, `video_progress` (10, 25, 50, 75, 90%) and `video_complete` to `dataLayer`, and `media start`, `media milestone` and `media complete` to `adobeDataLayer`.
 
@@ -67,6 +67,6 @@ Every page has an **Event log** button in the bottom-right corner. It mirrors bo
 
 ## What to try
 
-- Map `page.type`, `page.section` and `page.subsection` to eVars or custom dimensions and compare reports.
+- Map `page.type`, `page.section` and `page.subsection` to [eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) or custom dimensions and compare reports.
 - Build a GTM trigger on `add_to_cart` and an Adobe rule on `cart add`, and confirm both fire once per click.
 - Reload the order confirmation page and check whether your purchase tag fires again (it shouldn't: the page pushes `purchase` once per order ID).

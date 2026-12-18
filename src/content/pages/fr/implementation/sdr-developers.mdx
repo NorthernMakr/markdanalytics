@@ -11,13 +11,13 @@ import SdrTable from '../../../../components/sdr/SdrTable.astro';
 import { Code } from 'astro:components';
 import linkScript from '../../../../scripts/link-names.ts?raw';
 
-**Les développeurs n’ont pas besoin de savoir ce qu’est une eVar.** Ils doivent savoir quoi exposer, quand, et pourquoi l’effort en vaut la peine. Cette vue de la [SDR](/fr/mise-en-oeuvre/sdr/) laisse de côté la configuration d’Adobe et de GA4 (la gestion des balises s’en charge) et limite chaque raison à une ligne, tirée du [besoin d’affaires](/fr/mise-en-oeuvre/besoins-d-affaires/) qu’elle sert.
+**Les développeurs n’ont pas besoin de savoir ce qu’est une [eVar](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar).** Ils doivent savoir quoi exposer, quand, et pourquoi l’effort en vaut la peine. Cette vue de la [SDR](/fr/mise-en-oeuvre/sdr/) laisse de côté la configuration d’Adobe et de GA4 (la gestion des balises s’en charge) et limite chaque raison à une ligne, tirée du [besoin d’affaires](/fr/mise-en-oeuvre/besoins-d-affaires/) qu’elle sert.
 
 ## Règles de base
 
 - Envoyer l’objet de page **avant** tout gestionnaire de balises; envoyer les événements **au moment de l’action**, pas sur une minuterie.
-- **Des valeurs en anglais dans chaque version linguistique.** Utiliser la source anglaise stable (SKU, slug, titre anglais), jamais le texte affiché traduit.
-- **Rien qui identifie directement une personne**, jamais : ni nom, ni courriel, ni numéro de téléphone, ni adresse, ni texte tapé dans un formulaire. La seule exception est le terme de recherche sur le site, qui est d’abord filtré (voir la [spécification de la couche de données](/fr/mise-en-oeuvre/specification-couche-de-donnees/)). Les identifiants pseudonymes (l’ECID, un identifiant client) sont permis; ils ne doivent pas être associés à des données identifiantes dans les outils d’analytique.
+- **Des valeurs en anglais dans chaque version linguistique.** Utiliser la source anglaise stable (p. ex. SKU, slug, titre anglais, etc.), jamais le texte affiché traduit.
+- **Rien qui identifie directement une personne**, jamais : ni nom, ni courriel, ni numéro de téléphone, ni adresse, ni texte tapé dans un formulaire. La seule exception est le terme de recherche sur le site, qui est d’abord filtré (voir la [spécification de la couche de données](/fr/mise-en-oeuvre/specification-couche-de-donnees/)). Les identifiants pseudonymes (p. ex. l’ECID, un identifiant client, etc.) sont permis; ils ne doivent pas être associés à des données identifiantes dans les outils d’analytique.
 - Les nombres en nombres (`129`, pas `"129"`); les prix sont des prix unitaires.
 - Les noms, types et exemples exacts de chaque clé sont dans la [spécification de la couche de données](/fr/mise-en-oeuvre/specification-couche-de-donnees/).
 
@@ -25,7 +25,7 @@ import linkScript from '../../../../scripts/link-names.ts?raw';
 
 <SdrTable view="developers" />
 
-Les props ne sont pas listées à part : la gestion des balises les remplit à partir des mêmes clés de la couche de données.
+Les [props](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop) ne sont pas listées à part : la gestion des balises les remplit à partir des mêmes clés de la couche de données.
 
 ## Noms de liens : le script
 
@@ -41,7 +41,7 @@ Chaque lien et bouton suivi reçoit un nom au format `région:élément:détail`
 | `data-position` | Chaque élément d’une liste répétée | Position, en comptant à partir de 1 | `<article data-position="2">` |
 | `data-item-id` + `data-item-name` | Le conteneur de ce sur quoi le lien agit | SKU et nom anglais du produit | `<form data-item-id="TG-PK-101" data-item-name="Tidepool daypack">` |
 | `data-link-name` | Un lien dont le texte affiché est traduit ou change | Texte anglais | `<a data-link-name="Packs & bags">Sacs</a>` |
-| `data-link-by` | Un conteneur de texte traduit (pages Markdown, listes de pages) : ses liens sont nommés d’après leur destination, pas d’après leur texte | `destination` | `<div class="post-body" data-region="body" data-link-by="destination">` |
+| `data-link-by` | Un conteneur de texte traduit (p. ex. pages Markdown, listes de pages, etc.) : ses liens sont nommés d’après leur destination, pas d’après leur texte | `destination` | `<div class="post-body" data-region="body" data-link-by="destination">` |
 | `data-link-skip` | Un élément ou un conteneur qui n’est jamais suivi (les boutons à flèche du menu) | Aucune valeur | `<button data-link-skip>` |
 | `data-link-event` | Un élément qui envoie déjà son propre événement | Aucune valeur | `<button data-link-event>` sur l’ajout au panier |
 

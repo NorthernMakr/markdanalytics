@@ -113,7 +113,7 @@ const site = (s: string) => ({ all: tr(lang, 'All', 'Tous'), 'store-media': tr(l
         <td>{here[v.adobe]
           ? <code>{here[v.adobe]}</code>
           : <Fragment>{varies.has(v.adobe)
-              ? tr(lang, 'Depends on the visitor or the action, for example:', 'Dépend du visiteur ou de l’action, par exemple :')
+              ? tr(lang, 'Depends on the visitor or the action, e.g.:', 'Dépend du visiteur ou de l’action, p. ex. :')
               : tr(lang, 'Not set on this page. Elsewhere:', 'Non définie sur cette page. Ailleurs :')} <code>{v.example}</code></Fragment>}</td>
         <td><code>{v.ga4.name}</code></td><td class={`status-${v.status}`}>{status(v.status)}</td>
       </tr>))}</tbody>

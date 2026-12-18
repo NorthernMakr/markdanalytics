@@ -45,7 +45,7 @@ The page object must be in place before step 3, so no tag can fire before the da
 - **Types:** numbers are numbers (`129`, not `"129"`); dates are ISO 8601 (`2026-10-29`); booleans are `true`/`false`.
 - **Language:** every value is in English, whatever the page language, except `page.path`, which is the real address. Never use translated display text as a value.
 - **Case:** values from fixed lists are lowercase (`product detail`, `shop`).
-- **Nothing that directly identifies a person:** no names, email addresses, phone numbers, street addresses or free text typed by visitors. Pseudonymous identifiers (the ECID, a customer ID) are allowed in the analytics tools, and must not be joined to identifying data there (BR-10). Keys named `email`, `phone`, `address`, `message`, `firstName`, `lastName`, `fullName` or `password` are rejected (section 9).
+- **Nothing that directly identifies a person:** no names, email addresses, phone numbers, street addresses or free text typed by visitors. Pseudonymous identifiers (e.g. the ECID, a customer ID, etc.) are allowed in the analytics tools, and must not be joined to identifying data there (BR-10). Keys named `email`, `phone`, `address`, `message`, `firstName`, `lastName`, `fullName` or `password` are rejected (section 9).
 - **Absent, not empty:** leave out a key that doesn't apply. Don't send `""` or `null` placeholders.
 
 ## 5. Page object (every page)
@@ -112,7 +112,7 @@ Added to the page object on the page types listed. Values are English on both la
 | `content.wordCount` | number | Yes | English word count | `128` |
 | `content.characterCount` | number | Yes | Characters in the English body text (paragraphs joined by one space), counted when the page is built. The same on both language versions | `770` |
 
-The article length and title length variables in the SDR come from these keys. The title length (`eVar37`) is counted from `content.title` in tag management, not stored in the data layer.
+The article length and title length variables in the SDR come from these keys. The title length ([`eVar37`](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar)) is counted from `content.title` in tag management, not stored in the data layer.
 
 ### 6.3 `product` on product pages (`page.type` = `product detail`)
 
@@ -292,7 +292,7 @@ To add a value or event: add it to the allowed list first, then to this document
 | 1.9 | 2026-12-08 | New section 6.11: the proposed mobile app keys `app.platform`, `app.version`, `app.osVersion`, `app.deviceType` and two proposed events, `push notification opened` and `deep link opened`. Nothing in it is sent by the site |
 | 1.8 | 2026-11-29 | News stories gain `content.name` and `content.characterCount`. Video events gain `video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date` (GA4) and `media.producerName`, `media.author`, `media.subject`, `media.publishDate`, `media.secondsWatched`; `media complete` now carries `media.milestone` 100. New `campaign.trackingCode` from the `cid` address parameter. Promotions and the contact lead are described (section 6.9, 6.10); they were already pushed |
 | 1.7 | 2026-11-29 | Link names now come from the wiki too (header, footer, home page, the text of content pages; regions `home` and `body`). Added `file_download` / `file downloaded` and `outbound_click` / `exit link clicked` |
-| 1.6 | 2026-11-29 | `page.section` now says which site (`wiki`, `shop`, `media`); new `page.subsection` (on the wiki, the old section); wiki page names start with `wiki:`; new `page.urlClean`. Adobe props and eVars renumbered into subject blocks (see the SDR) |
+| 1.6 | 2026-11-29 | `page.section` now says which site (`wiki`, `shop`, `media`); new `page.subsection` (on the wiki, the old section); wiki page names start with `wiki:`; new `page.urlClean`. Adobe [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop) and eVars renumbered into subject blocks (see the SDR) |
 | 1.5 | 2026-11-28 | Added `page_scroll` / `page scrolled` on every page, `previousPage` (previous page percent viewed) and site search |
 | 1.4 | 2026-11-24 | Added `link_click` / `link clicked` and the link name fields on existing events |
 | 1.3 | 2026-11-02 | Sections renamed (basics, process, implementation, data-quality, case-studies, about) |

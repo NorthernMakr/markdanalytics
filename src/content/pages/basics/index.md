@@ -15,6 +15,6 @@ Each page answers one question and shows the actual code or data where it helps.
 
 - Page views, visits and visitors: what each platform counts, and why the numbers never match
 - Dimensions and metrics, and which ones belong together
-- Props, eVars and GA4 custom dimensions, side by side
+- [Props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop), [eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) and GA4 custom dimensions, side by side
 - Tag management: what Adobe Tags and Google Tag Manager do, and don't do
 - Consent: what changes when a visitor says no

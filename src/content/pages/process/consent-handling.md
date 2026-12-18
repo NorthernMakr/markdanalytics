@@ -46,7 +46,7 @@ Provincial and foreign laws can add requirements, so the register should record 
 
 ### Three categories
 
-Consent tools such as OneTrust sort a site's tags into categories that a visitor can accept or decline. This site uses three.
+Consent tools (e.g. OneTrust) sort a site's tags into categories that a visitor can accept or decline. This site uses three.
 
 | Category | What it covers | Can the visitor decline it? |
 |---|---|---|

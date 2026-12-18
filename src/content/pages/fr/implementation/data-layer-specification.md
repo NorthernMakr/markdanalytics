@@ -45,7 +45,7 @@ L’objet de page doit être en place avant l’étape 3, pour qu’aucune balis
 - **Types :** les nombres sont des nombres (`129`, pas `"129"`); les dates suivent ISO 8601 (`2026-10-29`); les booléens valent `true` ou `false`.
 - **Langue :** chaque valeur est en anglais, quelle que soit la langue de la page, sauf `page.path`, qui est la vraie adresse. Ne jamais utiliser un texte affiché traduit comme valeur.
 - **Casse :** les valeurs tirées de listes fixes sont en minuscules (`product detail`, `shop`).
-- **Rien qui identifie directement une personne :** ni nom, ni adresse courriel, ni numéro de téléphone, ni adresse postale, ni texte libre tapé par un visiteur. Les identifiants pseudonymes (l’ECID, un identifiant client) sont permis dans les outils d’analytique, et ne doivent pas y être associés à des données identifiantes (BR-10). Les clés nommées `email`, `phone`, `address`, `message`, `firstName`, `lastName`, `fullName` ou `password` sont rejetées (section 9).
+- **Rien qui identifie directement une personne :** ni nom, ni adresse courriel, ni numéro de téléphone, ni adresse postale, ni texte libre tapé par un visiteur. Les identifiants pseudonymes (p. ex. l’ECID, un identifiant client, etc.) sont permis dans les outils d’analytique, et ne doivent pas y être associés à des données identifiantes (BR-10). Les clés nommées `email`, `phone`, `address`, `message`, `firstName`, `lastName`, `fullName` ou `password` sont rejetées (section 9).
 - **Absente plutôt que vide :** omettre une clé qui ne s’applique pas. Ne pas envoyer `""` ni `null` comme valeur de remplissage.
 
 ## 5. Objet de page (chaque page)
@@ -112,7 +112,7 @@ Ajoutés à l’objet de page sur les types de pages indiqués. Les valeurs sont
 | `content.wordCount` | nombre | Oui | Nombre de mots en anglais | `128` |
 | `content.characterCount` | nombre | Oui | Caractères du texte du corps de l’article en anglais (paragraphes joints par une espace), comptés à la construction de la page. Le même nombre dans les deux langues | `770` |
 
-Les variables de longueur d’article et de longueur du titre de la SDR viennent de ces clés. La longueur du titre (`eVar37`) est comptée à partir de `content.title` dans la gestion des balises; elle n’est pas stockée dans la couche de données.
+Les variables de longueur d’article et de longueur du titre de la SDR viennent de ces clés. La longueur du titre ([`eVar37`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar)) est comptée à partir de `content.title` dans la gestion des balises; elle n’est pas stockée dans la couche de données.
 
 ### 6.3 `product` sur les fiches produits (`page.type` = `product detail`)
 
@@ -292,7 +292,7 @@ Pour ajouter une valeur ou un événement : l’ajouter d’abord à la liste pe
 | 1.9 | 2026-12-08 | Nouvelle section 6.11 : les clés proposées pour une application mobile `app.platform`, `app.version`, `app.osVersion`, `app.deviceType` et deux événements proposés, `push notification opened` et `deep link opened`. Rien n’y est envoyé par le site |
 | 1.8 | 2026-11-29 | Les articles de nouvelles gagnent `content.name` et `content.characterCount`. Les événements vidéo gagnent `video_name`, `video_id`, `video_author`, `video_subject`, `video_publish_date` (GA4) et `media.producerName`, `media.author`, `media.subject`, `media.publishDate`, `media.secondsWatched`; `media complete` porte maintenant `media.milestone` 100. Nouveau `campaign.trackingCode`, tiré du paramètre d’adresse `cid`. Les promotions et la demande par le formulaire de contact sont décrites (sections 6.9 et 6.10); elles étaient déjà envoyées |
 | 1.7 | 2026-11-29 | Les noms de liens viennent maintenant aussi du wiki (en-tête, pied de page, page d’accueil, texte des pages de contenu; zones `home` et `body`). Ajout de `file_download` / `file downloaded` et de `outbound_click` / `exit link clicked` |
-| 1.6 | 2026-11-29 | `page.section` dit maintenant de quel site il s’agit (`wiki`, `shop`, `media`); nouvelle `page.subsection` (sur le wiki, l’ancienne section); les noms de page du wiki commencent par `wiki:`; nouvelle `page.urlClean`. Props et eVars Adobe renumérotées par blocs thématiques (voir la SDR) |
+| 1.6 | 2026-11-29 | `page.section` dit maintenant de quel site il s’agit (`wiki`, `shop`, `media`); nouvelle `page.subsection` (sur le wiki, l’ancienne section); les noms de page du wiki commencent par `wiki:`; nouvelle `page.urlClean`. [Props](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop) et eVars Adobe renumérotées par blocs thématiques (voir la SDR) |
 | 1.5 | 2026-11-28 | Ajout de `page_scroll` / `page scrolled` sur chaque page, de `previousPage` (pourcentage vu de la page précédente) et de la recherche sur le site |
 | 1.4 | 2026-11-24 | Ajout de `link_click` / `link clicked` et des champs de nom de lien sur les événements existants |
 | 1.3 | 2026-11-02 | Sections renommées (basics, process, implementation, data-quality, case-studies, about) |

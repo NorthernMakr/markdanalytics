@@ -57,7 +57,7 @@ L’ordre compte. Quand l’un ou l’autre gestionnaire de balises démarre, le
 
 ## Le commerce et les médias suivent les conventions de chaque plateforme
 
-La boutique démo envoie les événements de commerce recommandés par GA4 (`view_item_list`, `view_item`, `add_to_cart`, `begin_checkout`, `purchase`, etc.), en vidant d’abord l’objet `ecommerce` précédent, comme le recommande Google. Côté Adobe, des événements équivalents (`product viewed`, `cart add`, `purchase`) portent un tableau `productListItems` de style XDM.
+La boutique démo envoie les événements de commerce recommandés par GA4 (p. ex. `view_item_list`, `view_item`, `add_to_cart`, `begin_checkout`, `purchase`, etc.), en vidant d’abord l’objet `ecommerce` précédent, comme le recommande Google. Côté Adobe, des événements équivalents (`product viewed`, `cart add`, `purchase`) portent un tableau `productListItems` de style XDM.
 
 Le lecteur vidéo du site média démo envoie `video_start`, `video_progress` (10, 25, 50, 75 et 90 %) et `video_complete` dans `dataLayer`, et `media start`, `media milestone` et `media complete` dans `adobeDataLayer`.
 
@@ -67,6 +67,6 @@ Chaque page a un bouton **Journal** dans le coin inférieur droit. Il reflète l
 
 ## À essayer
 
-- Associez `page.type`, `page.section` et `page.subsection` à des eVars ou à des dimensions personnalisées, puis comparez les rapports.
+- Associez `page.type`, `page.section` et `page.subsection` à des [eVars](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar) ou à des dimensions personnalisées, puis comparez les rapports.
 - Créez un déclencheur GTM sur `add_to_cart` et une règle Adobe sur `cart add`, et vérifiez que les deux se déclenchent une seule fois par clic.
 - Rechargez la page de confirmation de commande et vérifiez si votre balise d’achat se déclenche de nouveau (elle ne devrait pas : la page envoie `purchase` une seule fois par numéro de commande).

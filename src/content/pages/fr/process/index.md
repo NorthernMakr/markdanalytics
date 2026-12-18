@@ -8,7 +8,7 @@ tags: [gouvernance, assurance qualité, documentation, couche de données, Adobe
 platform: Both
 ---
 
-Dans les grandes organisations, la plupart des problèmes d’analytique ne sont pas des problèmes de balisage. Ce sont des problèmes de mémoire. Personne ne se souvient pourquoi l’eVar57 existe, quelle équipe l’a demandée, si l’événement d’étape de paiement se déclenche encore dans la nouvelle application, ou laquelle des trois dimensions « type de page » est la bonne. Les balises fonctionnent; le savoir qui les entoure s’est évaporé.
+Dans les grandes organisations, la plupart des problèmes d’analytique ne sont pas des problèmes de balisage. Ce sont des problèmes de mémoire. Personne ne se souvient pourquoi l’[eVar57](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar) existe, quelle équipe l’a demandée, si l’événement d’étape de paiement se déclenche encore dans la nouvelle application, ou laquelle des trois dimensions « type de page » est la bonne. Les balises fonctionnent; le savoir qui les entoure s’est évaporé.
 
 Une pratique règle ce problème en consignant les choses de façon cohérente, et en faisant de la version écrite celle que les gens utilisent vraiment. Cette page présente ce que je documenterais si je dirigeais une pratique d’analytique numérique en entreprise, et pourquoi chaque élément mérite sa place. Les pages suivantes de cette section approfondiront chacun d’eux, avec la [boutique démo](/fr/boutique/) et le [site média](/fr/medias/) de ce domaine comme exemples concrets. La [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/) montre comment les pièces s’assemblent et lesquelles ce site a construites.
 
@@ -56,7 +56,7 @@ Chaque variable a une fiche dans le plan de marquage, toujours avec les mêmes c
 | Responsable | Responsable de l’analytique |
 | Statut | En production depuis le 2026-10-29 |
 | Vérifiée | Envois côté client dans l’Edge Network simulé; traitement côté Adobe pas encore vérifié dans une suite de rapports |
-| Notes et historique | 2026-11-02 : passage de `prop1` + `eVar1` sur les pages vues seulement à `eVar2` sur chaque hit (eVar1 est maintenant le nom de page); 2026-11-29 : l’expiration passe du hit à « n’expire jamais », et l’emplacement reste eVar2 (le type de page est aussi `prop2`) |
+| Notes et historique | 2026-11-02 : passage de [`prop1`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop) + `eVar1` sur les pages vues seulement à `eVar2` sur chaque hit (eVar1 est maintenant le nom de page); 2026-11-29 : l’expiration passe du hit à « n’expire jamais », et l’emplacement reste eVar2 (le type de page est aussi `prop2`) |
 
 Deux champs font l’essentiel du travail. La **question d’affaires** empêche de créer des variables « au cas où ». La **source dans la couche de données** sépare ce que le site expose de la façon dont chaque outil le stocke : une migration d’outil ne change donc pas le site.
 
@@ -110,10 +110,10 @@ Les développeurs ne devraient pas avoir à comprendre Adobe ou Google pour impl
 
 - **La portée.** Les pages, gabarits, composants et plateformes (web, application) visés.
 - **Les objets de la couche de données** en JSON exact, un exemple par type de page.
-- **La définition des champs :** clé, type, obligatoire ou facultatif, valeurs permises, exemple et source (champ du CMS, réponse d’API).
-- **Les événements :** nom, action de l’utilisateur qui le déclenche, moment (avant la navigation, après la réponse de l’API) et contenu.
+- **La définition des champs :** clé, type, obligatoire ou facultatif, valeurs permises, exemple et source (p. ex. champ du CMS, réponse d’API, etc.).
+- **Les événements :** nom, action de l’utilisateur qui le déclenche, moment (p. ex. avant la navigation, après la réponse de l’API, etc.) et contenu.
 - **Les règles :** aucune donnée personnelle dans aucun champ; les prix en nombres, pas en chaînes; un événement par action; vider `ecommerce` avant chaque envoi de commerce GA4.
-- **Des critères d’acceptation** que le développeur peut vérifier lui-même, par exemple : « après Ajouter au panier, la dernière entrée de `dataLayer` est `add_to_cart` avec `items[0].item_id` égal au SKU du produit ».
+- **Des critères d’acceptation** que le développeur peut vérifier lui-même, p. ex. « après Ajouter au panier, la dernière entrée de `dataLayer` est `add_to_cart` avec `items[0].item_id` égal au SKU du produit ».
 - **La version et les contacts :** version de la spécification, analyste qui l’a rédigée, et où poser les questions.
 
 La spécification est le contrat. L’assurance qualité teste selon elle, pas selon ce que les outils affichent par hasard.
@@ -177,7 +177,7 @@ Elles sont recueillies sur chaque propriété dès le premier jour. Les deux var
 **Comment les variables Adobe sont réparties.** Les eVars *décrivent* le contexte; les props *comptent* des choses.
 
 - **Les eVars** portent les valeurs descriptives ci-dessus et sont envoyées sur **chaque hit de la page** : la page vue et chaque interaction (événements de produit, de panier, de vidéo et de clic). Chaque hit porte son propre contexte : aucun rapport ne dépend d’une valeur reportée d’un hit précédent. L’expiration et l’attribution des eVars sont des réglages de la suite de rapports, pas du code de page; elles font donc partie de la spécification : ici, n’expire jamais et attribution à la plus récente. La définition reste large dans l’implémentation, et l’analyste la restreint dans Workspace avec des modèles d’attribution et des fenêtres de rétrospection.
-- **Les props** comptent des choses sur le hit où elles surviennent, sans jamais persister : `prop1` nom de page, `prop2` type de page, `prop3` section du site, `prop4` sous-section du site et `prop9` adresse de la page (pages vues), `prop21` interaction (tous les autres hits, comme `cart add`, `purchase` ou `media start`; `eVar21` contient la même valeur), `prop22` nom du lien, `prop23` emplacement du lien, `prop41` titre de la vidéo. Une prop et son eVar partagent un numéro partout où les deux existent.
+- **Les props** comptent des choses sur le hit où elles surviennent, sans jamais persister : `prop1` nom de page, `prop2` type de page, `prop3` section du site, `prop4` sous-section du site et `prop9` adresse de la page (pages vues), `prop21` interaction (tous les autres hits, p. ex. `cart add`, `purchase`, `media start`, etc.; `eVar21` contient la même valeur), `prop22` nom du lien, `prop23` emplacement du lien, `prop41` titre de la vidéo. Une prop et son eVar partagent un numéro partout où les deux existent.
 - **Les clics de liens** suivent l’habitude d’associer une prop à une eVar et à un événement compteur : le nom et la zone du lien vont aussi dans `eVar22` et `eVar23` (expiration à la visite, pour qu’une commande puisse être créditée au dernier lien cliqué), et `event5` compte les clics. Voir la [SDR](/fr/mise-en-oeuvre/sdr/).
 
 GA4 n’a pas besoin d’une règle équivalente : les paramètres communs de la balise Google accompagnent chaque événement qu’elle envoie.
@@ -190,7 +190,7 @@ Les tests se font à quatre niveaux, chacun avec un responsable et des critères
 |---|---|---|---|
 | Vérification du développeur | Développeur | La couche de données respecte la spécification, avec les outils du navigateur | Chaque critère d’acceptation de la spécification est rempli |
 | Assurance qualité fonctionnelle | Analyste en assurance qualité | Chaque événement et ses envois aux outils, dans un environnement de test | Chaque cas de test réussit, preuves jointes |
-| Régression | Automatisée | Parcours scriptés (de la fiche produit à l’achat, vidéo) qui vérifient le contenu de la couche de données | La suite est au vert pour chaque version candidate |
+| Régression | Automatisée | Parcours scriptés (p. ex. de la fiche produit à l’achat, vidéo, etc.) qui vérifient le contenu de la couche de données | La suite est au vert pour chaque version candidate |
 | Surveillance en production | Équipe d’analytique | Volumes quotidiens, valeurs nulles et valeurs inattendues pour chaque variable clé | Alertes examinées en un jour ouvrable |
 
 Certaines normes s’appliquent à tous les niveaux :
@@ -202,7 +202,7 @@ Certaines normes s’appliquent à tous les niveaux :
 
 ### Automatiser les conventions
 
-Les normes qui reposent sur la mémoire dérivent. Sur ce site, les conventions vivent dans un seul fichier de valeurs permises (types de page, sections, format des noms de page, langues et chaque nom d’événement enregistré), et la construction vérifie chaque page par rapport à lui. Une page avec un type non enregistré, ou un nom de page qui n’est pas en minuscules séparées par des deux-points, fait échouer la construction et n’atteint jamais la production. Hors production, chaque envoi dans la couche de données est aussi vérifié dans le navigateur, avec un avertissement dans la console pour un événement non enregistré ou une clé comme `email` ou `phone` qui laisse croire qu’une donnée personnelle s’est glissée. Ajouter un type de page ou un événement oblige à l’ajouter d’abord à ce fichier : c’est le processus de changement en miniature.
+Les normes qui reposent sur la mémoire dérivent. Sur ce site, les conventions vivent dans un seul fichier de valeurs permises (types de page, sections, format des noms de page, langues et chaque nom d’événement enregistré), et la construction vérifie chaque page par rapport à lui. Une page avec un type non enregistré, ou un nom de page qui n’est pas en minuscules séparées par des deux-points, fait échouer la construction et n’atteint jamais la production. Hors production, chaque envoi dans la couche de données est aussi vérifié dans le navigateur, avec un avertissement dans la console pour un événement non enregistré ou une clé (p. ex. `email`, `phone`, etc.) qui laisse croire qu’une donnée personnelle s’est glissée. Ajouter un type de page ou un événement oblige à l’ajouter d’abord à ce fichier : c’est le processus de changement en miniature.
 
 La [boutique](/fr/boutique/) de ce site est prévue pour s’exercer à ces cas. Le journal, sur chaque page, montre les deux couches de données en direct, et la page de confirmation ne renvoie volontairement pas `purchase` au rechargement.
 

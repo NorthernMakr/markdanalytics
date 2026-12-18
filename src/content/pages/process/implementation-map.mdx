@@ -22,7 +22,7 @@ Select any coloured box to go to the page where this site does that step.
 - **Streams 1 and 2 are sequences.** Platform setup comes first because the tags need somewhere to send data: the Web SDK is configured with a datastream, so the datastream has to exist ([Adobe: implement Analytics with the Web SDK tag extension](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/web-sdk/web-sdk-tag-extension)).
 - **Streams 3 and 4 are sets of deliverables.** They have no fixed order. Documentation can start on day one; maintenance has nothing to check until data flows.
 - **Platform rows.** In streams 1 and 2 each step sits in a row: **Both** (the same work for either platform), **Adobe** or **Google**. Streams 3 and 4 apply to both platforms. The status table has a Platform column to match.
-- **Four statuses.** **On this site**: built and running or published here. **Simulated**: works here through a stand-in, because there is no Adobe account, so nothing is configured inside Adobe (explained below). **Partly built**: some of it exists and some doesn't, for example a standard that is written but not yet built. **Planned**: not on the site yet.
+- **Four statuses.** **On this site**: built and running or published here. **Simulated**: works here through a stand-in, because there is no Adobe account, so nothing is configured inside Adobe (explained below). **Partly built**: some of it exists and some doesn't, e.g. a standard that is written but not yet built. **Planned**: not on the site yet.
 - **Maintenance feeds back.** What QA, monitoring and audits find goes back into the SDR, so the SDR stays the record of what is true now.
 
 ## The four streams
@@ -45,7 +45,7 @@ I don't have access to an Adobe Experience Cloud account for this site. So the A
 
 | A real implementation has | This site has instead |
 |---|---|
-| A report suite with configured eVars, props and events | The intended settings, written in the [SDR](/implementation/sdr/). Nothing is configured in Adobe |
+| A report suite with configured [eVars](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop) and events | The intended settings, written in the [SDR](/implementation/sdr/). Nothing is configured in Adobe |
 | A datastream on Adobe's Edge Network | A stand-in Edge Network on this domain that answers the Web SDK's requests |
 | An Adobe Tags property with the Web SDK extension | Adobe's real Web SDK library, loaded and configured by a script |
 | Data elements and rules in Tags | The same mapping written as code in one bridge script |

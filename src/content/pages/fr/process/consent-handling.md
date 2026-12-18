@@ -46,7 +46,7 @@ Les lois provinciales et étrangères peuvent ajouter des exigences; le registre
 
 ### Trois catégories
 
-Les outils de consentement comme OneTrust classent les balises d’un site en catégories que le visiteur peut accepter ou refuser. Ce site en utilise trois.
+Les outils de consentement (p. ex. OneTrust) classent les balises d’un site en catégories que le visiteur peut accepter ou refuser. Ce site en utilise trois.
 
 | Catégorie | Ce qu’elle couvre | Le visiteur peut-il la refuser? |
 |---|---|---|
@@ -85,7 +85,7 @@ Un signal Global Privacy Control (GPC) est un réglage du navigateur qui indique
 - **L’analytique n’est pas touchée.** Le GPC porte sur la vente et le partage de données personnelles, ce que couvre la catégorie marketing. L’analytique suit le tableau par lieu et le choix du visiteur dans le bandeau, avec ou sans le signal.
 - **La catégorie obligatoire n’est pas touchée.** Le site fonctionne quand même.
 - **Il est respecté partout, pas seulement là où une loi l’exige.** Sa force juridique vient de lois de certains États américains, dont la Californie; à ma connaissance, aucune loi canadienne ne l’exige. Le respecter dans toutes les régions permet de garder une seule règle.
-- **Tous les navigateurs ne peuvent pas l’envoyer.** Safari, par exemple, ne prend pas en charge le GPC au moment d’écrire ces lignes (le tableau des navigateurs de la page MDN ci-dessous indique lesquels le font). L’absence de signal n’est pas un consentement : ces visiteurs voient le tableau par lieu et le bandeau, comme tout le monde.
+- **Tous les navigateurs ne peuvent pas l’envoyer.** Safari, p. ex., ne prend pas en charge le GPC au moment d’écrire ces lignes (le tableau des navigateurs de la page MDN ci-dessous indique lesquels le font). L’absence de signal n’est pas un consentement : ces visiteurs voient le tableau par lieu et le bandeau, comme tout le monde.
 - **Comment le tester :** quand le signal est actif, `navigator.globalPrivacyControl` vaut `true` dans le navigateur et chaque requête porte l’en-tête `Sec-GPC: 1` ([MDN : globalPrivacyControl](https://developer.mozilla.org/fr/docs/Web/API/Navigator/globalPrivacyControl)). Chargez une page avec le signal actif et confirmez qu’aucune balise marketing ne se déclenche pendant que l’analytique se comporte comme le dit le tableau; refaites le test sans le signal.
 
 ### L’événement de choix de consentement

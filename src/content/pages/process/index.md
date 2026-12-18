@@ -8,7 +8,7 @@ tags: [governance, QA, documentation, data layer, Adobe Analytics, GA4]
 platform: Both
 ---
 
-Most analytics problems in large organisations aren't tagging problems. They're memory problems. Nobody remembers why eVar57 exists, which team asked for it, whether the checkout step event still fires on the new app, or which of three "page type" dimensions is the right one. The tags work; the knowledge around them has evaporated.
+Most analytics problems in large organisations aren't tagging problems. They're memory problems. Nobody remembers why [eVar57](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar) exists, which team asked for it, whether the checkout step event still fires on the new app, or which of three "page type" dimensions is the right one. The tags work; the knowledge around them has evaporated.
 
 A practice fixes that by writing things down in a consistent way, and by making the written version the thing people actually use. This page sets out what I'd document if I were running an enterprise digital analytics practice, and why each piece earns its place. Later pages in this section go deeper on each one, using the [demo store](/shop/) and [media site](/media/) on this domain as worked examples. The [implementation map](/process/implementation-map/) shows how the pieces fit together and which of them this site has built.
 
@@ -56,7 +56,7 @@ Every variable gets one record in the tracking plan, with the same fields every 
 | Owner | Analytics lead |
 | Status | Live since 2026-10-29 |
 | Verified | Client payloads in the mock Edge Network; Adobe-side processing not yet verified in a report suite |
-| Notes and history | 2026-11-02: moved from `prop1` + `eVar1` on page views only to `eVar2` on every hit (eVar1 is now the page name); 2026-11-29: expiration changed from Hit to Never, and the slot kept as eVar2 (page type is also `prop2`) |
+| Notes and history | 2026-11-02: moved from [`prop1`](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop) + `eVar1` on page views only to `eVar2` on every hit (eVar1 is now the page name); 2026-11-29: expiration changed from Hit to Never, and the slot kept as eVar2 (page type is also `prop2`) |
 
 Two fields do most of the work. **Business question** stops variables being created "just in case". **Data layer source** separates what the site exposes from how each tool stores it, so a tool migration doesn't change the site.
 
@@ -110,10 +110,10 @@ Engineers shouldn't need to understand Adobe or Google to implement analytics co
 
 - **Scope.** Pages, templates, components and platforms (web, app) covered.
 - **Data layer objects** as exact JSON, one example per page type.
-- **Field definitions:** key, type, required or optional, allowed values, example, and source (CMS field, API response).
-- **Events:** name, the user action that triggers it, timing (before navigation, after the API responds), and the payload.
+- **Field definitions:** key, type, required or optional, allowed values, example, and source (e.g. CMS field, API response, etc.).
+- **Events:** name, the user action that triggers it, timing (e.g. before navigation, after the API responds, etc.), and the payload.
 - **Rules:** no personal data in any field; prices as numbers, not strings; one event per action; clear `ecommerce` before each GA4 ecommerce push.
-- **Acceptance criteria** the developer can check themselves, such as "after Add to cart, the last `dataLayer` entry is `add_to_cart` with `items[0].item_id` equal to the product SKU".
+- **Acceptance criteria** the developer can check themselves, e.g. "after Add to cart, the last `dataLayer` entry is `add_to_cart` with `items[0].item_id` equal to the product SKU".
 - **Version and contacts:** spec version, the analyst who wrote it, and where to ask questions.
 
 The spec is the contract. QA tests against it, not against what the tools happen to show.
@@ -177,7 +177,7 @@ These are collected on every property from day one. The two language variables a
 **How the Adobe variables are laid out.** eVars *describe* the context; props *count* things.
 
 - **eVars** hold the descriptive values above and are sent on **every hit from the page**: the page view and every interaction (product, cart, video and click events). Each hit carries its own context, so no report depends on a value being carried over from an earlier hit. eVar expiration and allocation are report suite settings, not page code, so they're part of the spec: here, Never expires and Most recent allocation. The definition is kept broad in the implementation, and the analyst narrows it in Workspace with attribution models and lookback windows.
-- **Props** count things on the hit where they happen, and never persist: `prop1` page name, `prop2` page type, `prop3` site section, `prop4` site subsection and `prop9` page URL (page views), `prop21` interaction (every other hit, such as `cart add`, `purchase` or `media start`; `eVar21` holds the same value), `prop22` link name, `prop23` link location, `prop41` video title. A prop and its eVar share a number wherever both exist.
+- **Props** count things on the hit where they happen, and never persist: `prop1` page name, `prop2` page type, `prop3` site section, `prop4` site subsection and `prop9` page URL (page views), `prop21` interaction (every other hit, e.g. `cart add`, `purchase`, `media start`, etc.; `eVar21` holds the same value), `prop22` link name, `prop23` link location, `prop41` video title. A prop and its eVar share a number wherever both exist.
 - **Link clicks** follow the habit of pairing a prop with an eVar and a counter event: the link name and region also go in `eVar22` and `eVar23` (Visit expiry, so an order can be credited to the last link clicked), with `event5` counting the clicks. See the [SDR](/implementation/sdr/).
 
 GA4 needs no equivalent rule: the Google tag's shared parameters go on every event it sends.
@@ -190,7 +190,7 @@ Testing happens at four levels, and each has a clear owner and exit criteria.
 |---|---|---|---|
 | Developer check | Engineer | Data layer matches the spec, using browser tools | Every acceptance criterion in the spec is met |
 | Functional QA | QA analyst | Each event and its tool payloads in a test environment | Every test case passes, with evidence attached |
-| Regression | Automated | Scripted journeys (product view to purchase, video) asserting data layer contents | Suite is green on every release candidate |
+| Regression | Automated | Scripted journeys (e.g. product view to purchase, video, etc.) asserting data layer contents | Suite is green on every release candidate |
 | Production monitoring | Analytics team | Daily volumes, nulls and unexpected values per key variable | Alerts reviewed within one business day |
 
 Some standards apply at every level:
@@ -202,7 +202,7 @@ Some standards apply at every level:
 
 ### Automate the conventions
 
-Standards that rely on memory drift. On this site the conventions live in one file of allowed values (page types, sections, page-name format, languages, and every registered event name), and the build checks every page against it. A page with an unregistered page type, or a page name that isn't lowercase and colon-separated, fails the build and never reaches production. Outside production, every data layer push is also checked in the browser, with a console warning for an unregistered event or a key like `email` or `phone` that suggests personal data has slipped in. Adding a page type or event means adding it to that file first, which is the change process in miniature.
+Standards that rely on memory drift. On this site the conventions live in one file of allowed values (page types, sections, page-name format, languages, and every registered event name), and the build checks every page against it. A page with an unregistered page type, or a page name that isn't lowercase and colon-separated, fails the build and never reaches production. Outside production, every data layer push is also checked in the browser, with a console warning for an unregistered event or a key (e.g. `email`, `phone`, etc.) that suggests personal data has slipped in. Adding a page type or event means adding it to that file first, which is the change process in miniature.
 
 This site's [store](/shop/) is set up to practise these cases. The Event log on every page shows both data layers live, and the confirmation page deliberately doesn't re-send `purchase` on reload.
 

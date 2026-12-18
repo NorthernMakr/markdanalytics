@@ -10,7 +10,7 @@ platform: Both
 
 **A data layer is a JavaScript object or array on a web page that holds facts about the page and what the visitor does there.** Analytics and marketing tags read from it instead of scraping the page itself. It's the contract between the people who build the site and the people who measure it.
 
-Without one, a tag that wants the product price has to find it in the page's HTML: the third `<span>` inside `.price`, say. The next redesign moves that span, and the data quietly breaks. With a data layer, the site states the price once, in a known place, with a known name, and the tags read it from there.
+Without one, a tag that wants the product price has to find it in the page's HTML: e.g. the third `<span>` inside `.price`. The next redesign moves that span, and the data quietly breaks. With a data layer, the site states the price once, in a known place, with a known name, and the tags read it from there.
 
 ## How a data layer is created
 
@@ -31,9 +31,9 @@ The `window.dataLayer || []` pattern matters: if another script has already crea
 
 The values come from wherever the site knows them:
 
-- **When the page is built:** the CMS or server template writes in the page name, type, product details and so on. On this site, Astro writes each page's object into the HTML at build time.
-- **While the visitor is on the page:** the page's own code pushes events as things happen, such as a product added to the cart or a video started.
-- **In the browser at load time:** a few facts only the browser knows, such as the visitor's preferred language.
+- **When the page is built:** the CMS or server template writes in the page data (e.g. the page name, type, product details, etc.). On this site, Astro writes each page's object into the HTML at build time.
+- **While the visitor is on the page:** the page's own code pushes events as things happen (e.g. a product added to the cart, a video started, etc.).
+- **In the browser at load time:** a few facts only the browser knows (e.g. the visitor's preferred language).
 
 ## Two styles: a static object or an event queue
 
@@ -74,7 +74,7 @@ Google Tag Manager's `dataLayer` works this way ([Google's guide to the data lay
 
 Both are event queues, and both start life as a plain array. They differ in what the tag manager does with it.
 
-**Google's `dataLayer`** is read by GTM. GTM keeps its own running model of everything pushed so far, so a variable like `page.type` still has a value when a later event fires. GA4 has recommended names and shapes for common events, such as `add_to_cart` with an `items` array.
+**Google's `dataLayer`** is read by GTM. GTM keeps its own running model of everything pushed so far, so a variable (e.g. `page.type`) still has a value when a later event fires. GA4 has recommended names and shapes for common events (e.g. `add_to_cart` with an `items` array).
 
 **Adobe's Client Data Layer** (`adobeDataLayer`) is an open-source library from Adobe, usually loaded by its Adobe Tags extension. Once the library loads, it takes over the array, processes anything already pushed, and adds a few tools ([ACDL documentation](https://github.com/adobe/adobe-client-data-layer/wiki)):
 

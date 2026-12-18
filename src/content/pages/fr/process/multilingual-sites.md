@@ -30,7 +30,7 @@ Tout ce qu’un analyste pourrait voir comme valeur de dimension :
 | Texte du lien sur les clics d’accroches | Le titre anglais | Le titre anglais |
 | Sujet du formulaire, mode de paiement, livraison | `credit card`, `standard` | les mêmes |
 
-Le visiteur voit du français; la couche de données transporte de l’anglais. En pratique, chaque élément traduisible a une valeur anglaise stable (un identifiant, un slug, le titre anglais) que la page envoie à l’analytique, et une valeur affichée à l’écran. Sur ce site, les couleurs de produit sont des boutons radio dont la `value` est anglaise et l’étiquette française, et les liens d’accroche portent le titre anglais dans un attribut `data-link-name`.
+Le visiteur voit du français; la couche de données transporte de l’anglais. En pratique, chaque élément traduisible a une valeur anglaise stable (p. ex. un identifiant, un slug, le titre anglais, etc.) que la page envoie à l’analytique, et une valeur affichée à l’écran. Sur ce site, les couleurs de produit sont des boutons radio dont la `value` est anglaise et l’étiquette française, et les liens d’accroche portent le titre anglais dans un attribut `data-link-name`.
 
 ### L’adresse fait exception
 
@@ -56,7 +56,7 @@ Les deux plateformes recueillent déjà leur propre langue de navigateur. La [di
 
 | Couche de données | Adobe Analytics (Web SDK) | GA4 |
 |---|---|---|
-| `page.language` | `eVar6`, sur chaque hit | `page_language` |
+| `page.language` | [`eVar6`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar), sur chaque hit | `page_language` |
 | `user.browserLanguage` | `eVar11`, sur chaque hit | `browser_language` |
 | `user.languageMatch` | Non envoyé | Non envoyé |
 | Clic sur le sélecteur de langue | `language switched` | `language_switch` avec `language_from`, `language_to` |
@@ -84,13 +84,13 @@ Certaines valeurs ne sont pas du tout dans votre couche de données, et elles se
 
 - **`page_title` dans GA4**, traité plus haut.
 - **Le `pageName` d’Adobe** vient de `web.webPageDetails.name`, que le script passerelle fixe à partir du `page.name` anglais. Laissé vide, Adobe se rabattrait sur l’URL.
-- **Le suivi des liens** qui lit le texte cliqué (collecte automatique des liens, ou variable « Click Text » de GTM) capte la langue de la page. Préférez un attribut de données avec la valeur anglaise, comme le fait ce site pour les accroches.
+- **Le suivi des liens** qui lit le texte cliqué (p. ex. collecte automatique des liens, variable « Click Text » de GTM, etc.) capte la langue de la page. Préférez un attribut de données avec la valeur anglaise, comme le fait ce site pour les accroches.
 
 Les moteurs de recherche ont besoin de l’inverse : ils doivent voir chaque version linguistique comme une page distincte. C’est le rôle des liens `hreflang` ([le guide de Google sur les versions localisées](https://developers.google.com/search/docs/specialty/international/localized-versions?hl=fr)). L’analytique regroupe, le référencement sépare, et chacun a raison pour son public.
 
 ## Ajouter une autre langue
 
-Rien dans cette approche n’est propre au français. Ajouter le chinois simplifié, par exemple, fonctionnerait de la même façon :
+Rien dans cette approche n’est propre au français. Ajouter une langue (p. ex. le chinois simplifié) fonctionnerait de la même façon :
 
 - Les pages vivraient sous `/zh/`, avec des adresses en chinois ou en pinyin, et des liens `hreflang` comme les pages françaises. Ajouter les mots des adresses à la liste de correspondance du site est le seul changement de routage.
 - `page.language` vaudrait `zh-CN`, ajoutée à la liste des langues permises par la construction.
@@ -109,7 +109,7 @@ Ce dernier point est le vrai test de la règle. Avec une langue dans une autre �
 
 À ajouter à la spécification d’implémentation de tout site multilingue :
 
-1. Chaque valeur envoyée à l’analytique provient d’une source anglaise stable (identifiant, slug, titre anglais), jamais d’un texte affiché traduit. Seule exception : l’adresse, qui peut être traduite pour les visiteurs.
+1. Chaque valeur envoyée à l’analytique provient d’une source anglaise stable (p. ex. identifiant, slug, titre anglais, etc.), jamais d’un texte affiché traduit. Seule exception : l’adresse, qui peut être traduite pour les visiteurs.
 2. Les pages traduites réutilisent le `page.name`, le `content.id` et le `content.title` de la page anglaise. Le nom de page est la clé de rapport; dans GA4, il part aussi comme `page_title`.
 3. `page.language` est fixée sur chaque page, sous forme de locale complète (`fr-CA`, pas `fr` ni `French`).
 4. Le texte de l’élément cliqué n’est jamais utilisé comme valeur; utilisez un attribut de données avec la valeur de rapport.

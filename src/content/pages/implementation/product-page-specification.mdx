@@ -83,8 +83,8 @@ Rules:
 - **Regions** come from a fixed list: `header`, `pdp` (product page body), `footer`, `search` (search results, named `search:results:{position}:…`), and, on the wiki, `home` (home page) and `body` (the text of a content page); other page specs add their own.
 - **English on every language version.** Translated or changing text carries a `data-link-name` attribute with the English text, rendered the same on both language versions; otherwise the visible text is used.
 - **Products: name and SKU on every link that acts on one.** They come from the container (`data-item-name`, `data-item-id`), so a product card's title link doesn't repeat the name.
-- **Position only where items repeat** (product grids, lists). Positions shift when layouts change, so a name never depends on position alone.
-- **Lowercase, hyphens, colons between parts, 100 characters at most.** Adobe truncates props at [100 bytes](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/prop); the name goes in `prop22`.
+- **Position only where items repeat** (e.g. product grids, lists, etc.). Positions shift when layouts change, so a name never depends on position alone.
+- **Lowercase, hyphens, colons between parts, 100 characters at most.** Adobe truncates [props](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/prop) at [100 bytes](https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/prop); the name goes in `prop22`.
 
 ### How the names are built
 
@@ -104,9 +104,9 @@ Every page of the main site (the wiki) uses the same script and the same rules, 
 
 - **Header and footer:** region `header` (`header:logo`, `header:contact`, `header:search`, `header:nav:{menu item}`) and `footer` (`footer:{link_text}`). A drop-down adds a `data-group` level for each parent, so a link in the fly-out of the Implementation menu is `header:nav:implementation:implementation-artifacts:sdr`. The caret buttons that open drop-downs carry `data-link-skip` and send nothing.
 - **Home page:** region `home`, with the modules `trail` (the six steps, with the step number as the position: `home:trail:1:business-requirements`), `demo-sites`, `recent` and `contact`.
-- **Text of content pages:** region `body`. Markdown links carry no attributes and their text is French on French pages, so a container marked `data-link-by="destination"` names its links from where they go: an internal link uses its English path (`/fr/mise-en-oeuvre/sdr/` and `/implementation/sdr/` are both `body:link:implementation-sdr`), the lists of pages in a section use the module `hub` (`body:hub:implementation-sdr`), and the breadcrumb uses `breadcrumb`. Same-page anchors, such as the table of contents, are not tracked.
+- **Text of content pages:** region `body`. Markdown links carry no attributes and their text is French on French pages, so a container marked `data-link-by="destination"` names its links from where they go: an internal link uses its English path (`/fr/mise-en-oeuvre/sdr/` and `/implementation/sdr/` are both `body:link:implementation-sdr`), the lists of pages in a section use the module `hub` (`body:hub:implementation-sdr`), and the breadcrumb uses `breadcrumb`. Same-page anchors (e.g. the table of contents) are not tracked.
 
-A link to a file (`body:download:markdanalytics-sdr-xlsx`; the language ending of the file name is dropped so both languages agree) and a link to another site (`body:exit:experienceleague-adobe-com-docs`: the site, then the first part of its path, ignoring a language folder such as `/en/` or `/fr/`) send their own events, `file_download` / `file downloaded` and `outbound_click` / `exit link clicked`, with the same name and region fields. They set `event17` and `event18` in Adobe, plus `event5`.
+A link to a file (`body:download:markdanalytics-sdr-xlsx`; the language ending of the file name is dropped so both languages agree) and a link to another site (`body:exit:experienceleague-adobe-com-docs`: the site, then the first part of its path, ignoring a language folder, e.g. `/en/`, `/fr/`, etc.) send their own events, `file_download` / `file downloaded` and `outbound_click` / `exit link clicked`, with the same name and region fields. They set `event17` and `event18` in Adobe, plus `event5`.
 
 ## 5. Payloads
 
@@ -132,7 +132,7 @@ window.lab.adobe({ event: 'cart add', link: { name: 'pdp:add-to-cart:tidepool-da
   productListItems: [{ SKU: 'TG-PK-101', name: 'Tidepool daypack', quantity: 1, priceTotal: 129 }] });
 ```
 
-Tag management maps the link name to `prop22` and `eVar22`, the region to `prop23` and `eVar23`, and sets `event5` on every hit with a link name; GA4 receives `link_name` and `link_region`. Details are in the [SDR](/implementation/sdr/). `link_click` and `link clicked` are registered in the site's list of allowed events.
+Tag management maps the link name to `prop22` and [`eVar22`](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), the region to `prop23` and `eVar23`, and sets `event5` on every hit with a link name; GA4 receives `link_name` and `link_region`. Details are in the [SDR](/implementation/sdr/). `link_click` and `link clicked` are registered in the site's list of allowed events.
 
 ## 6. Acceptance criteria
 

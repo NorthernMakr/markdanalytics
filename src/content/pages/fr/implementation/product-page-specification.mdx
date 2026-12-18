@@ -83,8 +83,8 @@ Règles :
 - **Les zones** viennent d’une liste fixe : `header`, `pdp` (corps de la fiche produit), `footer`, `search` (résultats de recherche, nommés `search:results:{position}:…`) et, sur le wiki, `home` (page d’accueil) et `body` (le texte d’une page de contenu); les autres spécifications ajoutent les leurs.
 - **En anglais dans chaque version linguistique.** Un texte traduit ou qui change porte un attribut `data-link-name` avec le texte anglais, rendu de la même façon dans les deux versions linguistiques; sinon, le texte visible sert.
 - **Produits : nom et SKU sur chaque lien qui agit sur un produit.** Ils viennent du conteneur (`data-item-name`, `data-item-id`) : le lien du titre d’une carte produit ne répète donc pas le nom.
-- **La position seulement là où les éléments se répètent** (grilles de produits, listes). Les positions changent quand la mise en page change : un nom ne dépend donc jamais de la position seule.
-- **Minuscules, traits d’union, deux-points entre les parties, 100 caractères au plus.** Adobe tronque les props à [100 octets](https://experienceleague.adobe.com/fr/docs/analytics/implementation/vars/page-vars/prop); le nom va dans `prop22`.
+- **La position seulement là où les éléments se répètent** (p. ex. grilles de produits, listes, etc.). Les positions changent quand la mise en page change : un nom ne dépend donc jamais de la position seule.
+- **Minuscules, traits d’union, deux-points entre les parties, 100 caractères au plus.** Adobe tronque les [props](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop) à [100 octets](https://experienceleague.adobe.com/fr/docs/analytics/implementation/vars/page-vars/prop); le nom va dans `prop22`.
 
 ### Comment les noms sont construits
 
@@ -104,9 +104,9 @@ Chaque page du site principal (le wiki) utilise le même script et les mêmes r�
 
 - **En-tête et pied de page :** zone `header` (`header:logo`, `header:contact`, `header:search`, `header:nav:{élément du menu}`) et `footer` (`footer:{texte_du_lien}`). Un menu déroulant ajoute un niveau `data-group` pour chaque parent : un lien du menu volant de Mise en œuvre est donc `header:nav:implementation:implementation-artifacts:sdr`. Les boutons à flèche qui ouvrent les menus déroulants portent `data-link-skip` et n’envoient rien.
 - **Page d’accueil :** zone `home`, avec les modules `trail` (les six étapes, dont le numéro sert de position : `home:trail:1:business-requirements`), `demo-sites`, `recent` et `contact`.
-- **Texte des pages de contenu :** zone `body`. Les liens Markdown n’ont aucun attribut et leur texte est en français sur les pages françaises : un conteneur marqué `data-link-by="destination"` nomme donc ses liens d’après leur destination. Un lien interne utilise son chemin anglais (`/fr/mise-en-oeuvre/sdr/` et `/implementation/sdr/` donnent tous deux `body:link:implementation-sdr`), les listes de pages d’une section utilisent le module `hub` (`body:hub:implementation-sdr`) et le fil d’Ariane utilise `breadcrumb`. Les ancres de la même page, comme la table des matières, ne sont pas suivies.
+- **Texte des pages de contenu :** zone `body`. Les liens Markdown n’ont aucun attribut et leur texte est en français sur les pages françaises : un conteneur marqué `data-link-by="destination"` nomme donc ses liens d’après leur destination. Un lien interne utilise son chemin anglais (`/fr/mise-en-oeuvre/sdr/` et `/implementation/sdr/` donnent tous deux `body:link:implementation-sdr`), les listes de pages d’une section utilisent le module `hub` (`body:hub:implementation-sdr`) et le fil d’Ariane utilise `breadcrumb`. Les ancres de la même page (p. ex. la table des matières) ne sont pas suivies.
 
-Un lien vers un fichier (`body:download:markdanalytics-sdr-xlsx`; la terminaison de langue du nom de fichier est retirée pour que les deux langues concordent) et un lien vers un autre site (`body:exit:experienceleague-adobe-com-docs` : le site, puis la première partie de son chemin, sans tenir compte d’un dossier de langue comme `/en/` ou `/fr/`) envoient leurs propres événements, `file_download` / `file downloaded` et `outbound_click` / `exit link clicked`, avec les mêmes champs de nom et de zone. Ils fixent `event17` et `event18` dans Adobe, en plus de `event5`.
+Un lien vers un fichier (`body:download:markdanalytics-sdr-xlsx`; la terminaison de langue du nom de fichier est retirée pour que les deux langues concordent) et un lien vers un autre site (`body:exit:experienceleague-adobe-com-docs` : le site, puis la première partie de son chemin, sans tenir compte d’un dossier de langue, p. ex. `/en/`, `/fr/`, etc.) envoient leurs propres événements, `file_download` / `file downloaded` et `outbound_click` / `exit link clicked`, avec les mêmes champs de nom et de zone. Ils fixent `event17` et `event18` dans Adobe, en plus de `event5`.
 
 ## 5. Données envoyées
 
@@ -132,7 +132,7 @@ window.lab.adobe({ event: 'cart add', link: { name: 'pdp:add-to-cart:tidepool-da
   productListItems: [{ SKU: 'TG-PK-101', name: 'Tidepool daypack', quantity: 1, priceTotal: 129 }] });
 ```
 
-La gestion des balises associe le nom du lien à `prop22` et à `eVar22`, la zone à `prop23` et à `eVar23`, et fixe `event5` sur chaque hit qui porte un nom de lien; GA4 reçoit `link_name` et `link_region`. Les détails sont dans la [SDR](/fr/mise-en-oeuvre/sdr/). `link_click` et `link clicked` sont inscrits dans la liste des événements permis du site.
+La gestion des balises associe le nom du lien à `prop22` et à [`eVar22`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar), la zone à `prop23` et à `eVar23`, et fixe `event5` sur chaque hit qui porte un nom de lien; GA4 reçoit `link_name` et `link_region`. Les détails sont dans la [SDR](/fr/mise-en-oeuvre/sdr/). `link_click` et `link clicked` sont inscrits dans la liste des événements permis du site.
 
 ## 6. Critères d’acceptation
 

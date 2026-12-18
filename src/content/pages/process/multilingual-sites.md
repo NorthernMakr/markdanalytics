@@ -30,7 +30,7 @@ Everything an analyst might see as a dimension value:
 | Link text on teaser clicks | The English headline | The English headline |
 | Form topic, payment type, shipping tier | `credit card`, `standard` | the same |
 
-The visitor sees French; the data layer carries English. In practice, this means each translatable thing has a stable English value (an ID, a slug, the English title) that the page sends to analytics, and a display value it shows on screen. On this site, product colours are a radio button whose `value` is English and whose label is French, and teaser links carry the English headline in a `data-link-name` attribute.
+The visitor sees French; the data layer carries English. In practice, this means each translatable thing has a stable English value (e.g. an ID, a slug, the English title, etc.) that the page sends to analytics, and a display value it shows on screen. On this site, product colours are a radio button whose `value` is English and whose label is French, and teaser links carry the English headline in a `data-link-name` attribute.
 
 ### The address is the exception
 
@@ -56,7 +56,7 @@ Both platforms already collect a browser language of their own. GA4's [Language 
 
 | Data layer | Adobe Analytics (Web SDK) | GA4 |
 |---|---|---|
-| `page.language` | `eVar6`, on every hit | `page_language` |
+| `page.language` | [`eVar6`](https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar), on every hit | `page_language` |
 | `user.browserLanguage` | `eVar11`, on every hit | `browser_language` |
 | `user.languageMatch` | Not sent | Not sent |
 | Language switch click | `language switched` | `language_switch` with `language_from`, `language_to` |
@@ -84,13 +84,13 @@ Some values aren't in your data layer at all, and they'll split by language unle
 
 - **GA4 `page_title`**, covered above.
 - **Adobe's `pageName`** comes from `web.webPageDetails.name`, which the bridge script sets from the English `page.name`. Left empty, Adobe would fall back to the URL.
-- **Link tracking** that reads the clicked text (automatic link collection, or a GTM "Click Text" variable) picks up whatever language the page is in. Prefer a data attribute with the English value, as this site does for teasers.
+- **Link tracking** that reads the clicked text (e.g. automatic link collection, a GTM "Click Text" variable, etc.) picks up whatever language the page is in. Prefer a data attribute with the English value, as this site does for teasers.
 
 Search engines need the opposite: they must see each language version as its own page. That's what `hreflang` links are for ([Google's guide to localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions)). Analytics combines, SEO separates, and both are right for their audience.
 
 ## Adding another language
 
-Nothing in this approach is specific to French. Adding Simplified Chinese, for example, would work the same way:
+Nothing in this approach is specific to French. Adding a language (e.g. Simplified Chinese) would work the same way:
 
 - The pages would live under `/zh/`, with addresses in Chinese or pinyin, and `hreflang` links like the French pages. Adding the address words to the site's English-to-other-language word list is the only routing change.
 - `page.language` would be `zh-CN`, added to the build's list of allowed languages.
@@ -109,7 +109,7 @@ That last point is the real test of the rule. With a language in a different scr
 
 Add these to the implementation spec for any multilingual site:
 
-1. Every value sent to analytics comes from a stable English source (ID, slug, English title), never from translated display text. The one exception is the address, which can be translated for visitors.
+1. Every value sent to analytics comes from a stable English source (e.g. ID, slug, English title, etc.), never from translated display text. The one exception is the address, which can be translated for visitors.
 2. Translated pages reuse the English page's `page.name`, `content.id` and `content.title`. The page name is the reporting key; in GA4 it's also sent as `page_title`.
 3. `page.language` is set on every page, as a full locale (`fr-CA`, not `fr` or `French`).
 4. Clicked-element text is never used as a value; use a data attribute with the reporting value.

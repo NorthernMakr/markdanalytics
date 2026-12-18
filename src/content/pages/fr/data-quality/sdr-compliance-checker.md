@@ -19,7 +19,7 @@ Une [SDR](/fr/mise-en-oeuvre/sdr/) est une promesse. Quelques mois plus tard, pe
 
 ## Comment il fonctionne
 
-1. **Charger la SDR.** Soit le fichier JSON de ce site, soit un classeur Excel. Les colonnes sont repérées par leur titre : la SDR d’une autre organisation dont les titres ressemblent à ceux-ci se charge donc aussi. Chaque variable peut porter une règle de vérification facultative, par exemple « sur chaque requête, égale à `page.name` et conforme à ce motif ».
+1. **Charger la SDR.** Soit le fichier JSON de ce site, soit un classeur Excel. Les colonnes sont repérées par leur titre : la SDR d’une autre organisation dont les titres ressemblent à ceux-ci se charge donc aussi. Chaque variable peut porter une règle de vérification facultative, p. ex. « sur chaque requête, égale à `page.name` et conforme à ce motif ».
 2. **Visiter le site.** Un navigateur ouvre la page de départ, suit les liens internes jusqu’à une limite de pages et fait défiler chaque page jusqu’en bas. Un fichier de parcours ajoute ce qu’un robot ne peut pas faire : ajouter au panier et passer à la caisse, lire une vidéo, faire une recherche, changer de langue.
 3. **Enregistrer.** Chaque ajout à `window.dataLayer` et à `window.adobeDataLayer`, ainsi que chaque requête du Web SDK d’Adobe, d’AppMeasurement d’Adobe et de GA4, est enregistré et converti dans une forme commune.
 4. **Comparer.** Chaque requête est associée à l’ajout à la couche de données qui l’a causée, puis vérifiée selon les règles.
@@ -51,11 +51,11 @@ Voici la deuxième de deux exécutions faites sur la même version, sur une copi
 
 Éléments à corriger :
 
-- **WARN : `channel` est envoyé mais ne figure pas dans la SDR.** Le script passerelle envoie la section du site dans le champ XDM standard de la page. La SDR la documente sous `eVar3` et `prop3`, mais pas le champ standard. Une lacune de la SDR : à documenter ou à retirer.
+- **WARN : `channel` est envoyé mais ne figure pas dans la SDR.** Le script passerelle envoie la section du site dans le champ XDM standard de la page. La SDR la documente sous [`eVar3`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/evar) et [`prop3`](https://experienceleague.adobe.com/fr/docs/analytics/components/dimensions/prop), mais pas le champ standard. Une lacune de la SDR : à documenter ou à retirer.
 
 **Les exécutions varient.** La première exécution sur la même version a donné FAIL 2, PRIVACY 0, WARN 1, PASS 85 : deux requêtes de défilement sur la page d’accueil de la boutique (`event12` et `event13`) n’ont pas été vues, même si leurs événements de la couche de données avaient été envoyés. Des exécutions antérieures sur des versions antérieures ont plutôt listé `language switched` ou `link clicked` comme envoyés sans requête : un clic qui envoyait aussitôt le visiteur vers une autre page. La première exécution du vérificateur avait trouvé que de telles requêtes se perdaient, et le site a depuis été modifié : chaque événement sauf la page vue est maintenant envoyé avec `documentUnloading: true`, donc le SDK Web utilise `sendBeacon`, et l’Edge de remplacement pose maintenant un témoin d’identité que le SDK sait lire. Il n’est pas démontré que ce changement a réglé le problème. Un test distinct, `npm run test:navhits`, mesure plutôt l’arrivée à un Edge local : avec un chargement de page normal de 100 ms, tous les clics essayés sont arrivés; sans aucun délai, certains ne sont toujours pas arrivés. À confirmer dans un vrai navigateur.
 
-Le vérificateur restreint une règle à un type de page quand une variable n’est envoyée que sur certaines pages (par exemple `every-hit?page.section=media&page.type=article` pour les variables des articles de nouvelles). La règle de la campagne n’est vraiment mise à l’épreuve que si un parcours arrive sur une page qui porte le paramètre (sans cela, elle réussit sans avoir été exercée) : un parcours de campagne fait donc partie de l’exécution.
+Le vérificateur restreint une règle à un type de page quand une variable n’est envoyée que sur certaines pages (p. ex. `every-hit?page.section=media&page.type=article` pour les variables des articles de nouvelles). La règle de la campagne n’est vraiment mise à l’épreuve que si un parcours arrive sur une page qui porte le paramètre (sans cela, elle réussit sans avoir été exercée) : un parcours de campagne fait donc partie de l’exécution.
 
 [Ouvrir le rapport d’exemple complet](/downloads/sdr-check-sample-report.html). Il ne contient que les données de démonstration de ce site (en anglais).
 
@@ -75,7 +75,7 @@ node tools/sdr-check/cli.mjs --sdr sa-sdr.xlsx --url https://www.exemple.com --j
 
 N’exécutez l’outil que sur un site que vous avez le droit de tester. Il n’envoie rien nulle part de lui-même; les balises du site s’exécutent comme pour n’importe quel visiteur. Le fichier README de `tools/sdr-check/` (en anglais) explique les formats de SDR, la syntaxe des règles de vérification et la façon d’écrire un fichier de parcours. Le même dossier contient des tests unitaires, dont une exécution contre une SDR volontairement fautive, qui doit être détectée.
 
-Il existe aussi un agent (`sdr-auditor`) pour Claude Code. Il lit une SDR dans n’importe quelle présentation (CSV, tableau collé, autre classeur), la convertit, propose des règles de vérification en les marquant comme déduites, exécute le vérificateur et rédige un court résumé des constats pour une personne qui n’est pas développeuse. Le vérificateur lui-même est du code ordinaire, sans IA : ses résultats sont donc reproductibles. L’agent ne fait que convertir et expliquer.
+Il existe aussi un agent (`sdr-auditor`) pour Claude Code. Il lit une SDR dans n’importe quelle présentation (p. ex. CSV, tableau collé, autre classeur, etc.), la convertit, propose des règles de vérification en les marquant comme déduites, exécute le vérificateur et rédige un court résumé des constats pour une personne qui n’est pas développeuse. Le vérificateur lui-même est du code ordinaire, sans IA : ses résultats sont donc reproductibles. L’agent ne fait que convertir et expliquer.
 
 ## État et limites
 
@@ -97,6 +97,6 @@ Certains sites ont perdu leur SDR, ou ont cessé de la tenir à jour. Le vérifi
 
 - **Ce qu’il produirait.** Une ligne provisoire pour chaque variable observée : où elle est définie (chaque hit, pages vues seulement ou certaines actions), des exemples de valeurs, le format que suivent les valeurs et les types de pages où elle apparaît.
 - **Le modèle le plus fréquent devient la norme.** Pour les noms de liens, les noms de pages et les valeurs semblables, le balayage trouve la forme que suivent la plupart d’entre eux et la consigne comme convention, avec la proportion qui la respecte. Tout le reste est listé comme exception, avec les pages concernées.
-- **Ce qu’un balayage ne peut pas retrouver.** La raison d’être d’une variable; les réglages conservés dans Adobe ou Google, comme l’expiration, l’attribution et les classifications; tout ce qui se trouve sur des pages que le balayage n’a pas atteintes. Et fréquent ne veut pas dire correct : la convention observée n’est peut-être pas celle qui était voulue.
+- **Ce qu’un balayage ne peut pas retrouver.** La raison d’être d’une variable; les réglages conservés dans Adobe ou Google (p. ex. l’expiration, l’attribution, les classifications, etc.); tout ce qui se trouve sur des pages que le balayage n’a pas atteintes. Et fréquent ne veut pas dire correct : la convention observée n’est peut-être pas celle qui était voulue.
 
 Le résultat est une ébauche qu’une personne doit confirmer, pas une SDR terminée.
