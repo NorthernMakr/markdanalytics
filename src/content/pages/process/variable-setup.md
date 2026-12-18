@@ -1,7 +1,7 @@
 ---
 title: "Setting Up Variables in Adobe Analytics, CJA and GA4"
 description: "The same value, page type, set up three ways: as an eVar in Adobe Analytics, a schema field and data view component in Customer Journey Analytics, and a custom dimension in GA4. What you configure, what you send, and where the reporting behaviour lives."
-updatedDate: 2026-11-29
+updatedDate: 2026-12-18
 pubDate: 2026-11-15
 category: Analytics practice
 tags: [variables, eVars, XDM, data views, custom dimensions, Adobe Analytics, Customer Journey Analytics, GA4]
@@ -9,17 +9,25 @@ platform: Both
 order: 2
 ---
 
-**Name it on the page; number it in the tags.** The page exposes a value under a business name, `page.type`. Each analytics tool then stores it its own way. This page follows that one value into Adobe Analytics, Customer Journey Analytics (CJA) and GA4, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
+Each element of the page's [data layer](/basics/what-is-a-data-layer/) is mapped to a variable in each analytics tool. The data layer gives the value a plain, readable name. For example, the kind of page (`home`, `product detail`, `article`, etc.) is labelled as `page.type`.
+
+The tags then map that element to [`eVar2`](/implementation/sdr/#evar2) in Adobe Analytics, to a named schema field in Customer Journey Analytics (CJA), and to the named event parameter `page_type` in GA4. An eVar is one of Adobe Analytics' numbered custom variables; it keeps its value for later hits. This site uses `eVar2` for page type.
+
+To see it on this page, click the **Event log** button in the bottom-right corner: the `page_data_ready` entry on the `dataLayer` tab and the `page loaded` entry on the `adobeDataLayer` tab both hold `page.type` with the value `article`. This page follows that one mapping through all three, to show what "setting up a variable" means in each. It's the detail behind stream 1 of the [implementation map](/process/implementation-map/).
 
 ## The three side by side
 
+Every example in this table is this page's own `page.type`, which holds `article` here.
+
 | | Adobe Analytics | Customer Journey Analytics | GA4 |
 |---|---|---|---|
-| The variable is | A numbered slot: `eVar2` | A named schema field | A named event parameter: `page_type` |
-| Defined in | The report suite | The XDM schema, then the data view | Custom definitions in the property |
-| The tags send | `data.__adobe.analytics.eVar2` | An XDM field | A parameter on the event |
-| Behaviour is set | On the eVar, in the report suite (how long a value gets credit) | On the component, in the data view (how long a value gets credit) | By scope: what the dimension describes (event, user or item) |
-| Meaning lives in | The SDR | The field name | The parameter name |
+| The variable is | A numbered slot: [`eVar2`](/implementation/sdr/#evar2) | A named schema field: `_yourTenantId.page.type` | A named event parameter: `page_type` |
+| Defined in | The report suite: `eVar2`, named "Page type" | The XDM schema (`page.type` under your tenant ID), then the data view (a "Page type" dimension) | Custom definitions in the property: a "Page type" custom dimension on `page_type` |
+| The tags send | `data.__adobe.analytics.eVar2: "article"` | `xdm._yourTenantId.page.type: "article"` | `page_type: "article"` on the event |
+| Behaviour is set | On `eVar2`, in the report suite: never expires, most recent allocation | On the "Page type" component, in the data view: persistence is off by default | By scope: `page_type` is event-scoped |
+| Meaning lives in | The [SDR](/implementation/sdr/) row for `eVar2` | The field name, `page.type` | The parameter name, `page_type` |
+
+The CJA column is illustrative: this site doesn't send page type as XDM (see [What this site does](#what-this-site-does)).
 
 ## Adobe Analytics
 
@@ -29,11 +37,11 @@ order: 2
 
    ```js
    alloy("sendEvent", {
-     data: { __adobe: { analytics: { eVar2: "product detail" } } }
+     data: { __adobe: { analytics: { eVar2: "article" } } }
    });
    ```
 
-4. **Let standard fields map themselves.** Standard XDM fields such as the page name and commerce events map to Analytics variables automatically, so they need no eVar (same Adobe page).
+4. **Let standard fields map themselves.** Standard XDM fields (e.g. the page name, commerce events, etc.) map to Analytics variables automatically, so they need no eVar (same Adobe page).
 
 The same Adobe page lists two older routes, Analytics processing rules and mapping schema fields directly to variables, as no longer recommended. It also notes that, as of May 2024, an XDM schema is no longer required to implement Analytics with the Web SDK.
 
@@ -47,7 +55,7 @@ CJA has no numbered slots. It reports on datasets in Adobe Experience Platform, 
 
    ```js
    alloy("sendEvent", {
-     xdm: { _yourTenantId: { page: { type: "product detail" } } }
+     xdm: { _yourTenantId: { page: { type: "article" } } }
    });
    ```
 
@@ -65,7 +73,9 @@ One caution for a site that starts with Analytics: it doesn't need a custom sche
 3. **Pick the scope.** Event scope reports on a parameter of an event, user scope on a property of the user, and item scope on a product inside the `items` array of an ecommerce event (same Google page). Page type is event-scoped.
 4. **Mind the limits.** A standard property allows 50 event-scoped, 25 user-scoped and 10 item-scoped custom dimensions (same Google page), so registration goes through the [change process](/process/#adding-or-changing-a-variable) like any Adobe slot.
 
-**Compared with Adobe Analytics:** both tools need the variable set up in the admin console before it shows in reports, so in both the setup belongs before launch. What differs is a value sent too early. GA4 still collects the parameter, so the BigQuery export has it. In Adobe Analytics each eVar is enabled or disabled in the report suite ([Adobe: conversion variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)), and Adobe's guide to list variables says a disabled variable collects no data even when the implementation sends it ([Adobe: list variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/list-var-admin)). That page is about list variables, and I have not confirmed the same behaviour for eVars. I'd still enable the eVar before launch, and plan as if a value sent too early to Adobe could be lost, not just hidden.
+**Compared with Adobe Analytics:** both tools need the variable set up in the admin console before it shows in reports, so in both the setup belongs before launch. What differs is a value sent too early. GA4 still collects the parameter, so the BigQuery export has it.
+
+In Adobe Analytics each eVar is enabled or disabled in the report suite ([Adobe: conversion variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)), and Adobe's guide to list variables says a disabled variable collects no data even when the implementation sends it ([Adobe: list variables](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/list-var-admin)). That page is about list variables, and I have not confirmed the same behaviour for eVars. I'd still enable the eVar before launch, and plan as if a value sent too early to Adobe could be lost, not just hidden.
 
 A GA4 custom dimension has no expiration or allocation to configure. Its scope says what it describes (an event, a user or an item), not how long it gets credit. How key events are credited to traffic sources is a separate setting ([Google: attribution settings](https://support.google.com/analytics/answer/10597962)).
 
@@ -83,4 +93,10 @@ A GA4 custom dimension has no expiration or allocation to configure. Its scope s
 
 </div>
 
-To make this site CJA-ready, each custom value (page type, section, the language variables) would need to reach the dataset in one of three ways: a named field in a schema, sent in the `xdm` object alongside the eVar; datastream mapping, which maps fields of the `data` object into the schema ([Adobe: data object mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)); or the Analytics source connector, which brings report suite eVars into Platform ([Adobe: combining report suites in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). A custom schema is not needed if the data only goes to Analytics.
+To make this site CJA-ready, each custom value (e.g. page type, section, the language variables, etc.) would need to reach the dataset in one of three ways:
+
+- **A named field in a schema**, sent in the `xdm` object alongside the eVar.
+- **Datastream mapping**, which maps fields of the `data` object into the schema ([Adobe: data object mapping](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping)).
+- **The Analytics source connector**, which brings report suite eVars into Platform ([Adobe: combining report suites in CJA](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)).
+
+A custom schema is not needed if the data only goes to Analytics.

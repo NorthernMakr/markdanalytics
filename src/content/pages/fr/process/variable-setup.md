@@ -1,7 +1,7 @@
 ---
 title: "Configurer les variables dans Adobe Analytics, CJA et GA4"
 description: "La même valeur, le type de page, configurée de trois façons : une eVar dans Adobe Analytics, un champ de schéma et un composant de vue de données dans Customer Journey Analytics, et une dimension personnalisée dans GA4. Ce qu’on configure, ce qu’on envoie, et où se règle le comportement dans les rapports."
-updatedDate: 2026-11-29
+updatedDate: 2026-12-18
 pubDate: 2026-11-15
 category: Pratique d’analytique
 tags: [variables, eVars, XDM, vues de données, dimensions personnalisées, Adobe Analytics, Customer Journey Analytics, GA4]
@@ -9,17 +9,25 @@ platform: Both
 order: 2
 ---
 
-**On la nomme sur la page; on la numérote dans les balises.** La page expose une valeur sous un nom d’affaires, `page.type`. Chaque outil d’analytique la range ensuite à sa façon. Cette page suit cette valeur dans Adobe Analytics, Customer Journey Analytics (CJA) et GA4, pour montrer ce que veut dire « configurer une variable » dans chacun. C’est le détail du volet 1 de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
+Chaque élément de la [couche de données](/fr/notions-de-base/quest-ce-quune-couche-de-donnees/) de la page est associé à une variable dans chaque outil d’analytique. La couche de données donne à la valeur un nom clair et lisible. Par exemple, le genre de page (`home`, `product detail`, `article`, etc.; les valeurs restent en anglais) porte l’étiquette `page.type`.
+
+Les balises associent ensuite cet élément à [`eVar2`](/fr/mise-en-oeuvre/sdr/#evar2) dans Adobe Analytics, à un champ de schéma nommé dans Customer Journey Analytics (CJA) et au paramètre d’événement nommé `page_type` dans GA4. Une eVar est l’une des variables personnalisées numérotées d’Adobe Analytics; elle garde sa valeur pour les hits suivants. Ce site utilise `eVar2` pour le type de page.
+
+Pour le voir sur cette page, cliquez sur le bouton **Journal** dans le coin inférieur droit : l’entrée `page_data_ready` de l’onglet `dataLayer` et l’entrée `page loaded` de l’onglet `adobeDataLayer` contiennent toutes deux `page.type` avec la valeur `article`. Cette page suit cette association dans les trois outils, pour montrer ce que veut dire « configurer une variable » dans chacun. C’est le détail du volet 1 de la [carte de mise en œuvre](/fr/processus/carte-de-mise-en-oeuvre/).
 
 ## Les trois côte à côte
 
+Chaque exemple de ce tableau est le `page.type` de cette page, qui vaut ici `article`.
+
 | | Adobe Analytics | Customer Journey Analytics | GA4 |
 |---|---|---|---|
-| La variable est | Un emplacement numéroté : `eVar2` | Un champ de schéma nommé | Un paramètre d’événement nommé : `page_type` |
-| Définie dans | La suite de rapports | Le schéma XDM, puis la vue de données | Les définitions personnalisées de la propriété |
-| Les balises envoient | `data.__adobe.analytics.eVar2` | Un champ XDM | Un paramètre sur l’événement |
-| Le comportement se règle | Sur l’eVar, dans la suite de rapports (la durée du crédit d’une valeur) | Sur le composant, dans la vue de données (la durée du crédit d’une valeur) | Par la portée : ce que la dimension décrit (événement, utilisateur ou article) |
-| Le sens se trouve dans | La SDR | Le nom du champ | Le nom du paramètre |
+| La variable est | Un emplacement numéroté : [`eVar2`](/fr/mise-en-oeuvre/sdr/#evar2) | Un champ de schéma nommé : `_yourTenantId.page.type` | Un paramètre d’événement nommé : `page_type` |
+| Définie dans | La suite de rapports : `eVar2`, nommée « Page type » | Le schéma XDM (`page.type` sous votre identifiant de locataire), puis la vue de données (une dimension « Page type ») | Les définitions personnalisées de la propriété : une dimension personnalisée « Page type » sur `page_type` |
+| Les balises envoient | `data.__adobe.analytics.eVar2: "article"` | `xdm._yourTenantId.page.type: "article"` | `page_type: "article"` sur l’événement |
+| Le comportement se règle | Sur `eVar2`, dans la suite de rapports : n’expire jamais, attribution à la plus récente | Sur le composant « Page type », dans la vue de données : la persistance est désactivée par défaut | Par la portée : `page_type` a une portée d’événement |
+| Le sens se trouve dans | La ligne de `eVar2` dans la [SDR](/fr/mise-en-oeuvre/sdr/) | Le nom du champ, `page.type` | Le nom du paramètre, `page_type` |
+
+La colonne CJA est illustrative : ce site n’envoie pas le type de page en XDM (voir [Ce que fait ce site](#ce-que-fait-ce-site)).
 
 ## Adobe Analytics
 
@@ -29,11 +37,11 @@ order: 2
 
    ```js
    alloy("sendEvent", {
-     data: { __adobe: { analytics: { eVar2: "product detail" } } }
+     data: { __adobe: { analytics: { eVar2: "article" } } }
    });
    ```
 
-4. **Laisser les champs standards se mapper seuls.** Les champs XDM standards, comme le nom de la page et les événements de commerce, sont associés automatiquement aux variables d’Analytics; ils n’ont donc pas besoin d’une eVar (même page d’Adobe).
+4. **Laisser les champs standards se mapper seuls.** Les champs XDM standards (p. ex. le nom de la page, les événements de commerce, etc.) sont associés automatiquement aux variables d’Analytics; ils n’ont donc pas besoin d’une eVar (même page d’Adobe).
 
 La même page d’Adobe présente deux méthodes plus anciennes, les règles de traitement d’Analytics et l’association directe de champs de schéma à des variables, comme n’étant plus recommandées. Elle précise aussi que, depuis mai 2024, un schéma XDM n’est plus nécessaire pour mettre en œuvre Analytics avec le Web SDK.
 
@@ -47,7 +55,7 @@ CJA n’a pas d’emplacements numérotés. Il produit ses rapports à partir de
 
    ```js
    alloy("sendEvent", {
-     xdm: { _yourTenantId: { page: { type: "product detail" } } }
+     xdm: { _yourTenantId: { page: { type: "article" } } }
    });
    ```
 
@@ -65,7 +73,9 @@ Une mise en garde pour un site qui commence par Analytics : il n’a pas besoin 
 3. **Choisir la portée.** La portée événement porte sur un paramètre d’événement, la portée utilisateur sur une propriété de l’utilisateur, et la portée article sur un produit dans le tableau `items` d’un événement de commerce (même page de Google). Le type de page a une portée événement.
 4. **Surveiller les limites.** Une propriété standard permet 50 dimensions personnalisées à portée événement, 25 à portée utilisateur et 10 à portée article (même page de Google); l’enregistrement passe donc par le [processus de changement](/fr/processus/#ajouter-ou-modifier-une-variable), comme tout emplacement Adobe.
 
-**Par rapport à Adobe Analytics :** les deux outils exigent que la variable soit configurée dans la console d’administration avant qu’elle apparaisse dans les rapports; dans les deux cas, la configuration se fait donc avant le lancement. Ce qui diffère, c’est le sort d’une valeur envoyée trop tôt. GA4 recueille quand même le paramètre, et l’exportation BigQuery le contient. Dans Adobe Analytics, chaque eVar est activée ou désactivée dans la suite de rapports ([Adobe : variables de conversion](https://experienceleague.adobe.com/fr/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)), et le guide d’Adobe sur les variables de liste indique qu’une variable désactivée ne recueille aucune donnée, même si la mise en œuvre lui en envoie ([Adobe : variables de liste](https://experienceleague.adobe.com/fr/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/list-var-admin)). Cette page porte sur les variables de liste, et je n’ai pas confirmé le même comportement pour les eVars. J’activerais quand même l’eVar avant le lancement, et je prévoirais qu’une valeur envoyée trop tôt à Adobe puisse être perdue, et pas seulement masquée.
+**Par rapport à Adobe Analytics :** les deux outils exigent que la variable soit configurée dans la console d’administration avant qu’elle apparaisse dans les rapports; dans les deux cas, la configuration se fait donc avant le lancement. Ce qui diffère, c’est le sort d’une valeur envoyée trop tôt. GA4 recueille quand même le paramètre, et l’exportation BigQuery le contient.
+
+Dans Adobe Analytics, chaque eVar est activée ou désactivée dans la suite de rapports ([Adobe : variables de conversion](https://experienceleague.adobe.com/fr/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin)), et le guide d’Adobe sur les variables de liste indique qu’une variable désactivée ne recueille aucune donnée, même si la mise en œuvre lui en envoie ([Adobe : variables de liste](https://experienceleague.adobe.com/fr/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/list-var-admin)). Cette page porte sur les variables de liste, et je n’ai pas confirmé le même comportement pour les eVars. J’activerais quand même l’eVar avant le lancement, et je prévoirais qu’une valeur envoyée trop tôt à Adobe puisse être perdue, et pas seulement masquée.
 
 Une dimension personnalisée de GA4 n’a ni expiration ni allocation à configurer. Sa portée dit ce qu’elle décrit (un événement, un utilisateur ou un article), pas la durée de son crédit. L’attribution des événements clés aux sources de trafic est un réglage distinct ([Google : paramètres d’attribution](https://support.google.com/analytics/answer/10597962)).
 
@@ -83,4 +93,10 @@ Une dimension personnalisée de GA4 n’a ni expiration ni allocation à configu
 
 </div>
 
-Pour rendre ce site prêt pour CJA, chaque valeur personnalisée (le type de page, la section, les variables de langue) devrait atteindre le jeu de données de l’une de trois façons : un champ nommé dans un schéma, envoyé dans l’objet `xdm` en plus de l’eVar; le mappage du flux de données (datastream), qui fait correspondre les champs de l’objet `data` au schéma ([Adobe : mappage de l’objet de données](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/data-var-mapping)); ou le connecteur source Analytics, qui amène les eVars des suites de rapports dans Platform ([Adobe : combiner des suites de rapports dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)). Aucun schéma personnalisé n’est nécessaire si les données ne vont qu’à Analytics.
+Pour rendre ce site prêt pour CJA, chaque valeur personnalisée (p. ex. le type de page, la section, les variables de langue, etc.) devrait atteindre le jeu de données de l’une de trois façons :
+
+- **Un champ nommé dans un schéma**, envoyé dans l’objet `xdm` en plus de l’eVar.
+- **Le mappage du flux de données** (datastream), qui fait correspondre les champs de l’objet `data` au schéma ([Adobe : mappage de l’objet de données](https://experienceleague.adobe.com/fr/docs/analytics/implementation/aep-edge/data-var-mapping)).
+- **Le connecteur source Analytics**, qui amène les eVars des suites de rapports dans Platform ([Adobe : combiner des suites de rapports dans CJA](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/cja-usecases/aa-data/combine-report-suites)).
+
+Aucun schéma personnalisé n’est nécessaire si les données ne vont qu’à Analytics.
